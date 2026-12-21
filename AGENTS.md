@@ -1,0 +1,42 @@
+# Instructions for agents
+
+This repository teaches people to design AI systems. When someone points you here, help them **understand and decide**, not only get a result.
+
+## Find the right page
+
+| The person wants to… | Read |
+| --- | --- |
+| Start or review an AI system | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) |
+| Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
+| Choose how much autonomy to give a model | [Workflow or agent](decisions/workflow-or-agent.md) |
+| Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
+| Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
+
+Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.
+If no page covers the topic, say so. Do not present your own knowledge as content of this handbook.
+
+## How to teach
+
+1. **Answer first.** Give the main idea in three to five lines, in the person's language and at their level.
+2. **Use their case.** Explain with their project or problem when you know it. If not, use the example on the page.
+3. **Offer to go deeper** with two or three specific options from the page, such as "how it fails" or "when not to use it".
+4. **Respect a no.** If they only want the result, give it and stop there.
+5. **Link the page** you used, so they can see the visual and check the sources.
+
+## How to help them decide
+
+- Ask for what is missing before you recommend, but only what would change the answer.
+- Give a recommendation with its main trade-off, and say when it would be the wrong choice.
+- Say what comes from the page and what is your own inference.
+- Leave decisions about cost, risk, and data to the person.
+
+## If you are contributing
+
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) and start from the matching file in [`templates/`](templates/).
+Before you propose a change, check that:
+
+- The page opens with a visual, and its visible text is short.
+- Each idea has one source. Link to it instead of repeating it.
+- Claims that a reader could question have a source that you opened and read.
+- It has no absolute claims, and it does not promise more than it covers.
+- Relative links work, and `last_reviewed` has the date of the review.

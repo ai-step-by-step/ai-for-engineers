@@ -29,6 +29,14 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
 
+## 🤖 Learn with your agent
+
+Give your coding agent the link to this repository and ask, for example:
+
+> Read AGENTS.md in this repository. Help me decide if my project needs a workflow or an agent, and explain why.
+
+It gets the full detail of each page, and you can ask it to go deeper with your own project as the example.
+
 ## ✨ What to expect
 
 - **Judgment before tools:** the *why* and the *trade-offs*, not just the *how*.

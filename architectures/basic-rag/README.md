@@ -14,6 +14,8 @@ last_reviewed: 2026-12-21
 
 **Use this when** answers must come from private or changing documents that do not fit comfortably in the model's context.
 
+**Build it with your agent:** ask it to follow [AGENTS.md](AGENTS.md). It asks for your decisions, builds in small steps, tests the result, and explains it.
+
 ## What to get right
 
 - **Retrieval first:** much of the quality depends on finding the right passage.
