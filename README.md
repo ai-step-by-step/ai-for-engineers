@@ -1,0 +1,48 @@
+<div align="center">
+
+# 🧭 AI Systems Atlas · Handbook
+
+**Learn to think like an AI systems engineer and architect.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+</div>
+
+---
+
+## Why does this exist?
+
+Most AI content teaches you how to **use a tool**: a framework, a chatbot, an agent. Tools change fast, and that knowledge ages with them.
+
+This project focuses on **judgment**: when AI is the right choice and when it isn't, how to choose between alternatives, and how to think about what happens when a system fails, grows, gets expensive, or is attacked.
+
+It is vendor- and framework-neutral: **concepts come first; tools are interchangeable examples.**
+
+## 🚀 Start here
+
+| Reading | Level | What you'll learn |
+|---------|-------|----------------|
+| [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) | 🟢 | Seven questions to answer before you build an AI system |
+| [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
+| [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
+| [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, failure modes, and evaluation of a RAG system |
+
+🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
+
+## ✨ What to expect
+
+- **Judgment before tools:** the *why* and the *trade-offs*, not just the *how*.
+- **When NOT to use it:** architectures and patterns include their limits.
+- **Review dates:** every reading shows when it was last reviewed.
+
+## 🤝 How to contribute
+
+- 💡 [Propose a topic](https://github.com/ai-systems-atlas/handbook/issues/new?template=content-proposal.md) you'd like to see. You don't need to have written anything yet.
+- 📝 Write a new piece or improve an existing one.
+- 🐛 Fix errors or outdated content.
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). If you find this project useful, a ⭐ helps more people find it.
+
+## 📄 License
+
+[MIT](LICENSE)

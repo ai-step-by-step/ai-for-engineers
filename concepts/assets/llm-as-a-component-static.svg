@@ -1,0 +1,128 @@
+<svg id="dia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd" xmlns:c2pa="http://c2pa.org/manifest"><title id="dt">The LLM is one component of the system</title><desc id="dd">A question enters the context. Without order data the LLM predicts Monday, a guess. A check in code blocks it, the system fetches the order record into the context, the same LLM now predicts Thursday, the check passes and the user gets the answer.</desc><style>.a1{opacity:1}.a2{opacity:0}.a3{opacity:1}.a4{opacity:0}.a5{opacity:1}.a6{opacity:0}.a7{opacity:1}.a8{opacity:0}.a9{opacity:1}.a10{opacity:0}.a11{opacity:1}.a12{opacity:1}.a13{opacity:0}.a14{opacity:0}.a15{opacity:0}.a16{opacity:1}.a17{opacity:0}.a18{opacity:1}.a19{opacity:0}.a20{opacity:1}.a21{opacity:0}.a22{opacity:0}.a23{opacity:0}.a24{opacity:0}.a25{opacity:1}.a26{opacity:1}.a27{opacity:0}.a28{opacity:1}.a29{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0.02)}.a30{opacity:1}.a31{opacity:0}.a32{opacity:1}.a33{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0.97)}.a34{opacity:1}.a35{opacity:0}.a36{opacity:1}.a37{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0.01)}.a38{opacity:0}.a39{opacity:1}.a40{opacity:0}.a41{opacity:0}.a42{opacity:0}.a43{opacity:0}.a44{opacity:0}.a45{opacity:0}.a46{opacity:0}.a47{opacity:0}.a48{opacity:0}.a49{opacity:1}.a50{opacity:0}.a51{opacity:0}.a52{opacity:0}.a53{opacity:1}</style>
+<rect x="0" y="0" width="760" height="800" rx="0" fill="#0a2540" stroke="none" />
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" />
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" class="a1" />
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="a2">Ask</text>
+<text x="28" y="95" font-size="20" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a2">The model sees only what is in its context.</text>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" />
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" class="a3" />
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="a4">Predict</text>
+<text x="28" y="95" font-size="20" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a4">It scores tokens, picks one, adds it, repeats. With no data, it guesses.</text>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" />
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" class="a5" />
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="a6">Check</text>
+<text x="28" y="95" font-size="20" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a6">Your code finds no record behind the answer and blocks it.</text>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" />
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" class="a7" />
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="a8">Ground</text>
+<text x="28" y="95" font-size="20" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a8">The system fetches the missing fact and adds it to the context.</text>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" />
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" class="a9" />
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="a10">Predict again</text>
+<text x="28" y="95" font-size="20" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a10">Same model, better context. Now the likely answer is right.</text>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" />
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" class="a11" />
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="a12">Deliver</text>
+<text x="28" y="95" font-size="20" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a12">The check passes. If it kept failing, a person would step in.</text>
+<rect x="28" y="124" width="330" height="330" rx="8" fill="#123a5f" stroke="none" />
+<rect x="452" y="124" width="280" height="330" rx="8" fill="#8fd3ff" stroke="none" />
+<rect x="452" y="560" width="280" height="130" rx="8" fill="#123a5f" stroke="none" />
+<rect x="28" y="560" width="330" height="130" rx="8" fill="#123a5f" stroke="none" />
+<rect x="28" y="124" width="330" height="330" rx="8" fill="none" stroke="#fff" class="a13" stroke-width="3"/>
+<rect x="445" y="117" width="294" height="344" rx="12" fill="none" stroke="#fff" class="a14" stroke-width="3"/>
+<rect x="452" y="560" width="280" height="130" rx="8" fill="none" stroke="#ff5c8a" class="a15" stroke-width="4"/>
+<rect x="452" y="560" width="280" height="130" rx="8" fill="none" stroke="#8fd3ff" class="a16" stroke-width="4"/>
+<rect x="28" y="560" width="330" height="130" rx="8" fill="none" stroke="#fff" class="a17" stroke-width="3"/>
+<text x="46" y="156" font-size="22" font-weight="700" fill="#fff" text-anchor="start">Context</text>
+<text x="46" y="180" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">All the model can see</text>
+<rect x="46" y="196" width="294" height="42" rx="6" fill="#1d4f7c" stroke="none" />
+<text x="58" y="223" font-size="17" font-weight="400" fill="#fff" text-anchor="start">Instructions: one sentence</text>
+<g class="a18">
+<rect x="46" y="246" width="294" height="64" rx="6" fill="#1d4f7c" stroke="none" />
+<text x="58" y="272" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Question:</text>
+<text x="58" y="296" font-size="17" font-weight="400" fill="#fff" text-anchor="start">When does order 1042 ship?</text>
+</g>
+<rect x="46" y="318" width="294" height="56" rx="6" fill="none" stroke="#c9e4f7" stroke-dasharray="5 5" opacity=".6"/>
+<text x="58" y="352" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a19">No order data</text>
+<g class="a20">
+<rect x="46" y="318" width="294" height="56" rx="6" fill="#fff" stroke="none" />
+<text x="58" y="341" font-size="17" font-weight="700" fill="#0a2540" text-anchor="start">Record:</text>
+<text x="58" y="363" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start">1042 ships Thursday</text>
+</g>
+<text x="46" y="402" font-size="16" font-weight="400" fill="#c9e4f7" text-anchor="start">Answer so far</text>
+<text x="46" y="434" font-size="21" font-weight="700" fill="#fff" text-anchor="start" class="a21">It</text>
+<text x="46" y="434" font-size="21" font-weight="700" fill="#fff" text-anchor="start" class="a22">It ships</text>
+<text x="46" y="434" font-size="21" font-weight="700" fill="#fff" text-anchor="start" class="a23">It ships on</text>
+<text x="46" y="434" font-size="21" font-weight="700" fill="#fff" text-anchor="start" class="a24">It ships on <tspan fill="#ff5c8a">Monday</tspan></text>
+<text x="46" y="434" font-size="21" font-weight="700" fill="#fff" text-anchor="start" class="a25">It ships on <tspan fill="#8fd3ff">Thursday</tspan></text>
+<text x="472" y="156" font-size="22" font-weight="700" fill="#0a2540" text-anchor="start">LLM</text>
+<text x="472" y="180" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start">Scores possible next tokens</text>
+<text x="472" y="218" font-size="19" font-weight="700" fill="#0a2540" text-anchor="start" class="a26">Monday</text>
+<text x="712" y="218" font-size="19" font-weight="400" fill="#0a2540" text-anchor="end" class="a27">38%</text>
+<text x="712" y="218" font-size="19" font-weight="400" fill="#0a2540" text-anchor="end" class="a28">2%</text>
+<rect x="472" y="227" width="240" height="16" rx="3" fill="#6bb6e6" stroke="none" />
+<rect x="472" y="227" width="240" height="16" rx="0" fill="#0a2540" stroke="none" class="a29" />
+<text x="472" y="280" font-size="19" font-weight="700" fill="#0a2540" text-anchor="start" class="a30">Thursday</text>
+<text x="712" y="280" font-size="19" font-weight="400" fill="#0a2540" text-anchor="end" class="a31">34%</text>
+<text x="712" y="280" font-size="19" font-weight="400" fill="#0a2540" text-anchor="end" class="a32">97%</text>
+<rect x="472" y="289" width="240" height="16" rx="3" fill="#6bb6e6" stroke="none" />
+<rect x="472" y="289" width="240" height="16" rx="0" fill="#0a2540" stroke="none" class="a33" />
+<text x="472" y="342" font-size="19" font-weight="700" fill="#0a2540" text-anchor="start" class="a34">Friday</text>
+<text x="712" y="342" font-size="19" font-weight="400" fill="#0a2540" text-anchor="end" class="a35">28%</text>
+<text x="712" y="342" font-size="19" font-weight="400" fill="#0a2540" text-anchor="end" class="a36">1%</text>
+<rect x="472" y="351" width="240" height="16" rx="3" fill="#6bb6e6" stroke="none" />
+<rect x="472" y="351" width="240" height="16" rx="0" fill="#0a2540" stroke="none" class="a37" />
+<rect x="462" y="195" width="260" height="56" rx="8" fill="none" stroke="#0a2540" class="a38" stroke-width="3"/>
+<rect x="462" y="257" width="260" height="56" rx="8" fill="none" stroke="#0a2540" class="a39" stroke-width="3"/>
+<text x="472" y="404" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start">It scores what is likely,</text>
+<text x="472" y="428" font-size="17" font-weight="700" fill="#0a2540" text-anchor="start">not what is true.</text>
+<path d="M364 290L434 290" stroke="#c9e4f7" stroke-width="2.5" />
+<path d="M444 290L431 297L431 283Z" fill="#c9e4f7"/>
+<text x="404" y="276" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">reads</text>
+<path d="M592 464L592 544" stroke="#c9e4f7" stroke-width="2.5" />
+<path d="M592 554L599 541L585 541Z" fill="#c9e4f7"/>
+<text x="530" y="514" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="end">answer</text>
+<path d="M446 625L374 625" stroke="#c9e4f7" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M364 625L377 618L377 632Z" fill="#c9e4f7"/>
+<text x="405" y="611" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">fails</text>
+<path d="M193 554L193 470" stroke="#c9e4f7" stroke-width="2.5" />
+<path d="M193 460L186 473L200 473Z" fill="#c9e4f7"/>
+<text x="256" y="514" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">adds the fact</text>
+<path d="M592 696L592 718" stroke="#c9e4f7" stroke-width="2.5" />
+<path d="M592 728L599 715L585 715Z" fill="#c9e4f7"/>
+<text x="608" y="717" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">passes</text>
+<circle cx="368" cy="290" r="8" fill="#fff" class="a40"/>
+<g class="a41">
+<rect x="542.0" y="459" width="100" height="34" rx="17" fill="#ff5c8a" stroke="none" />
+<text x="592" y="482" font-size="17" font-weight="700" fill="#0a2540" text-anchor="middle">Monday</text>
+</g>
+<g class="a42">
+<rect x="539.0" y="459" width="106" height="34" rx="17" fill="#fff" stroke="none" />
+<text x="592" y="482" font-size="17" font-weight="700" fill="#0a2540" text-anchor="middle">Thursday</text>
+</g>
+<circle cx="440" cy="625" r="8" fill="#ff5c8a" class="a43"/>
+<g class="a44">
+<rect x="140.0" y="525" width="106" height="34" rx="17" fill="#fff" stroke="none" />
+<text x="193" y="548" font-size="17" font-weight="700" fill="#0a2540" text-anchor="middle">Thursday</text>
+</g>
+<circle cx="592" cy="698" r="7" fill="#fff" class="a45"/>
+<path d="M444 424L374 424" stroke="#c9e4f7" stroke-width="2.5" />
+<path d="M364 424L377 417L377 431Z" fill="#c9e4f7"/>
+<text x="404" y="410" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">adds</text>
+<circle cx="440" cy="424" r="8" fill="#fff" class="a46"/>
+<text x="470" y="592" font-size="22" font-weight="700" fill="#fff" text-anchor="start">Check</text>
+<text x="470" y="616" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">Your code, not the model</text>
+<text x="470" y="660" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start" class="a47">Waiting for an answer</text>
+<text x="470" y="660" font-size="19" font-weight="700" fill="#ff5c8a" text-anchor="start" class="a48">✕ No record says Monday</text>
+<text x="470" y="660" font-size="19" font-weight="700" fill="#8fd3ff" text-anchor="start" class="a49">✓ Matches the record</text>
+<text x="46" y="592" font-size="22" font-weight="700" fill="#fff" text-anchor="start">Your data</text>
+<text x="46" y="616" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">The source of truth</text>
+<rect x="46" y="632" width="294" height="42" rx="6" fill="#1d4f7c" stroke="none" />
+<rect x="46" y="632" width="294" height="42" rx="6" fill="#fff" stroke="none" class="a50" />
+<text x="58" y="659" font-size="17" font-weight="400" fill="#fff" text-anchor="start">1042 ships Thursday</text>
+<text x="58" y="659" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start" class="a51">1042 ships Thursday</text>
+<rect x="28" y="732" width="704" height="50" rx="8" fill="#fff" stroke="none" />
+<text x="46" y="764" font-size="19" font-weight="700" fill="#0a2540" text-anchor="start">User sees:</text>
+<text x="150" y="764" font-size="19" font-weight="400" fill="#48617a" text-anchor="start" class="a52">nothing yet</text>
+<text x="150" y="764" font-size="19" font-weight="400" fill="#0a2540" text-anchor="start" class="a53">“It ships on Thursday.”</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiODYyZWQ4My0wNmRmLTRkMWQtOWVkNy1lM2Y4OWEyMmZlZjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLsjUCxRrlupEkIKC6sgEecAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNzQ3NTQ0Yi04MTcwLTQ5ODMtODdiZS1jZTIwYWIzNGE5ZjJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNovb2nV6O/3IXsDJeKZaurCAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggwEJI2A5GnO6jFXqGIW90Gq7DaGEfO0ASRhdoTmWjTFekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJjIWMM6vDFiiMz3IG47xEoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID5kb0b9YIrwjIZYwLX52UN/UZYtfhZLgjtau1imjf5VZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTTtZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI4NjJlZDgzLTA2ZGYtNGQxZC05ZWQ3LWUzZjg5YTIyZmVmMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZhYjAwOTlkLTBjN2ItNGZmOC04ODU3LThiNjY3NDc0MTBkMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDAQkjYDkac7qMVeoYhb3QarsNoYR87QBJGF2hOZaNMV6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+nv45rjgBm4jiwdXiaCH2wpukc+sjlWyugIzbXP1/SeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggCohfFBcb8cArYGkCPkoUmKjNeK6Q0G2uXDAwaITf46h0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJQZIvbTps1KrnP7cHnIyCuxpSSf1jpeFf5alA+WPtl7uodhVv2CtWVCdtpCe4v2W3nRrBjtv9gbBeBYvmmZNJA=</c2pa:manifest></metadata></svg>

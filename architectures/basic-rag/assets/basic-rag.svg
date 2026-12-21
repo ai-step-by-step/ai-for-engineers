@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Basic RAG</title><desc id="dd">Documents are split into passages and indexed. A question arrives, the system searches the index, removes a passage the user may not see, and sends the rest to the model, which answers and cites its source. If no passage is relevant, the system says so.</desc><style>@keyframes s0{0%{opacity:1}15.00%{opacity:1}16.17%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 30.0s linear infinite}@keyframes s1{0%{opacity:0}15.00%{opacity:0}16.17%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 30.0s linear infinite}@keyframes s2{0%{opacity:0}15.00%{opacity:0}16.17%{opacity:1}26.67%{opacity:1}27.83%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 30.0s linear infinite}@keyframes s3{0%{opacity:0}26.67%{opacity:0}27.83%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 30.0s linear infinite}@keyframes s4{0%{opacity:0}26.67%{opacity:0}27.83%{opacity:1}40.00%{opacity:1}41.17%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 30.0s linear infinite}@keyframes s5{0%{opacity:0}40.00%{opacity:0}41.17%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 30.0s linear infinite}@keyframes s6{0%{opacity:0}40.00%{opacity:0}41.17%{opacity:1}55.00%{opacity:1}56.17%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 30.0s linear infinite}@keyframes s7{0%{opacity:0}55.00%{opacity:0}56.17%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 30.0s linear infinite}@keyframes s8{0%{opacity:0}55.00%{opacity:0}56.17%{opacity:1}68.33%{opacity:1}69.50%{opacity:0}100%{opacity:0}}.s8{opacity:0;animation:s8 30.0s linear infinite}@keyframes s9{0%{opacity:0}68.33%{opacity:0}69.50%{opacity:1}100%{opacity:1}}.s9{opacity:1;animation:s9 30.0s linear infinite}@keyframes s10{0%{opacity:0}68.33%{opacity:0}69.50%{opacity:1}83.33%{opacity:1}84.50%{opacity:0}100%{opacity:0}}.s10{opacity:0;animation:s10 30.0s linear infinite}@keyframes s11{0%{opacity:0}83.33%{opacity:0}84.50%{opacity:1}100%{opacity:1}}.s11{opacity:1;animation:s11 30.0s linear infinite}@keyframes s12{0%{opacity:1}55.00%{opacity:1}56.17%{opacity:0}100%{opacity:0}}.s12{opacity:0;animation:s12 30.0s linear infinite}@keyframes s13{0%{opacity:1}68.33%{opacity:1}69.50%{opacity:0}100%{opacity:0}}.s13{opacity:0;animation:s13 30.0s linear infinite}@keyframes k0{0%{opacity:0}1.67%{opacity:0}2.67%{opacity:1}14.00%{opacity:1}15.00%{opacity:0}100%{opacity:0}}.k0{opacity:0;animation:k0 30.0s linear infinite}@keyframes k1{0%{opacity:0}5.33%{opacity:0}6.33%{opacity:1}14.00%{opacity:1}15.00%{opacity:0}100%{opacity:0}}.k1{opacity:0;animation:k1 30.0s linear infinite}@keyframes k2{0%{opacity:0}9.00%{opacity:0}10.00%{opacity:1}14.00%{opacity:1}15.00%{opacity:0}100%{opacity:0}}.k2{opacity:0;animation:k2 30.0s linear infinite}@keyframes k3{0%{transform:translate(398px,200px)}28.00%{transform:translate(398px,200px)}30.67%{transform:translate(364px,200px)}100%{transform:translate(364px,200px)}}.k3{transform:translate(398px,200px);animation:k3 30.0s linear infinite}@keyframes k4{0%{opacity:0}27.97%{opacity:0}28.00%{opacity:1}30.67%{opacity:1}31.17%{opacity:0}100%{opacity:0}}.k4{opacity:0;animation:k4 30.0s linear infinite}@keyframes k5{0%{transform:translate(362px,308px)}56.33%{transform:translate(362px,308px)}59.00%{transform:translate(396px,308px)}100%{transform:translate(396px,308px)}}.k5{transform:translate(362px,308px);animation:k5 30.0s linear infinite}@keyframes k6{0%{opacity:0}56.30%{opacity:0}56.33%{opacity:1}59.00%{opacity:1}59.50%{opacity:0}100%{opacity:0}}.k6{opacity:0;animation:k6 30.0s linear infinite}@keyframes k7{0%{transform:translate(567px,366px)}69.00%{transform:translate(567px,366px)}71.00%{transform:translate(567px,396px)}100%{transform:translate(567px,396px)}}.k7{transform:translate(567px,366px);animation:k7 30.0s linear infinite}@keyframes k8{0%{opacity:0}68.97%{opacity:0}69.00%{opacity:1}71.00%{opacity:1}71.50%{opacity:0}100%{opacity:0}}.k8{opacity:0;animation:k8 30.0s linear infinite}@keyframes k9{0%{transform:translate(396px,436px)}71.67%{transform:translate(396px,436px)}73.67%{transform:translate(366px,436px)}100%{transform:translate(366px,436px)}}.k9{transform:translate(396px,436px);animation:k9 30.0s linear infinite}@keyframes k10{0%{opacity:0}71.63%{opacity:0}71.67%{opacity:1}73.67%{opacity:1}74.17%{opacity:0}100%{opacity:0}}.k10{opacity:0;animation:k10 30.0s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="620" fill="#0a2540"/>
+<rect x="28" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">Prepare the documents</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">Split them into passages and index them, ahead of time.</text>
+<rect x="130" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="130" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">Ask</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">The model has not seen your documents.</text>
+<rect x="232" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="232" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">Search</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">Find the passages closest to the question.</text>
+<rect x="334" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="334" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">Filter by permission</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">Remove what this user may not see, before the model.</text>
+<rect x="436" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="436" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s8">Build the context</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s8">Send the question with the passages that remain.</text>
+<rect x="538" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="538" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s9"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s10">Answer and cite</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s10">The model answers from the passage and names its source.</text>
+<rect x="640" y="20" width="92" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="640" y="20" width="92" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s11"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s11">No passage? Say so</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s11">A clear &quot;I don&#x27;t know&quot; is better than a guess.</text>
+<rect x="28" y="124" width="330" height="236" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<rect x="28" y="124" width="330" height="236" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s0"/>
+<text x="48" y="156" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Index of passages</text>
+<rect x="48" y="172" width="290" height="50" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="64" y="203" font-size="17" font-weight="400" fill="#fff" text-anchor="start">Returns policy, part 2</text>
+<rect x="48" y="232" width="290" height="50" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="64" y="263" font-size="17" font-weight="400" fill="#fff" text-anchor="start">Staff notes, part 1</text>
+<rect x="48" y="292" width="290" height="50" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="64" y="323" font-size="17" font-weight="400" fill="#fff" text-anchor="start">Shipping guide, part 4</text>
+<rect x="48" y="172" width="290" height="50" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="64" y="203" font-size="17" font-weight="700" fill="#0a2540" text-anchor="start" class="s3">Returns policy, part 2</text>
+<rect x="48" y="232" width="290" height="50" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s4"/>
+<text x="64" y="263" font-size="17" font-weight="700" fill="#0a2540" text-anchor="start" class="s4">Staff notes, part 1</text>
+<rect x="48" y="232" width="290" height="50" rx="8" fill="#123a5f" stroke="#ff5c8a" stroke-width="3" class="s5"/>
+<text x="64" y="263" font-size="17" font-weight="700" fill="#fff" text-anchor="start" class="s5">Staff notes: not allowed</text>
+<rect x="402" y="124" width="330" height="104" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="422" y="156" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Question</text>
+<text x="422" y="190" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">...</text>
+<text x="422" y="190" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s1">Can I return an opened item?</text>
+<rect x="402" y="124" width="330" height="104" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s2"/>
+<path d="M398 200L364 200" stroke="#8fd3ff" stroke-width="4" marker-end="url(#m1)" class="s4"/>
+<rect x="402" y="256" width="330" height="104" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="422" y="288" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Context</text>
+<text x="422" y="322" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s12">Empty</text>
+<text x="422" y="318" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s7">The question</text>
+<text x="422" y="342" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s7">+ Returns policy, part 2</text>
+<rect x="402" y="256" width="330" height="104" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s8"/>
+<path d="M362 308L396 308" stroke="#8fd3ff" stroke-width="4" marker-end="url(#m1)" class="s8"/>
+<rect x="402" y="404" width="330" height="64" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="567" y="442" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle">Model</text>
+<path d="M567 364L567 398" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<path d="M398 436L364 436" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<rect x="28" y="388" width="330" height="96" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="48" y="420" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Answer</text>
+<text x="48" y="454" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s13">...</text>
+<text x="48" y="448" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s9">Yes, within 14 days.</text>
+<text x="48" y="472" font-size="17" font-weight="400" fill="#8fd3ff" text-anchor="start" class="s9">Source: Returns policy, part 2</text>
+<rect x="28" y="388" width="330" height="96" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s10"/>
+<g class="k0"><rect x="48" y="172" width="6" height="50" rx="8" fill="#8fd3ff"/></g>
+<g class="k1"><rect x="48" y="232" width="6" height="50" rx="8" fill="#8fd3ff"/></g>
+<g class="k2"><rect x="48" y="292" width="6" height="50" rx="8" fill="#8fd3ff"/></g>
+<g class="k4"><circle r="8" fill="#fff" class="k3"/></g>
+<g class="k6"><circle r="8" fill="#fff" class="k5"/></g>
+<g class="k8"><circle r="8" fill="#fff" class="k7"/></g>
+<g class="k10"><circle r="8" fill="#fff" class="k9"/></g>
+<rect x="28" y="512" width="704" height="80" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="512" width="704" height="80" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s11"/>
+<text x="48" y="546" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start" class="s11">Another question, no relevant passage:</text>
+<text x="48" y="573" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s11">&quot;I could not find this in the documents.&quot;</text>
+</svg>
