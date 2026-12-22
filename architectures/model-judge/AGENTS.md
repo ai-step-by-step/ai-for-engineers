@@ -5,7 +5,7 @@ The design and its reasons are in [README.md](README.md). Read it completely fir
 
 ## 1. Check that it fits
 
-Read twenty real answers and write what is wrong in each bad one. For each problem, ask if code can detect it: a missing citation, a wrong value, a format. Recommend code for those, and the judge only for the rest. If the person has few answers, recommend to read them.
+Before you read any answer, ask the person to mark about a third of them and keep them, without showing you. Then read twenty of the rest and write what is wrong in each bad one. For each problem, ask if code can detect it: a missing citation, a wrong value, a format. Recommend code for those, and the judge only for the rest. If the person has few answers, recommend to read them.
 
 ## 2. Agree on the decisions
 
@@ -14,11 +14,11 @@ Find out what you can from the project, then ask about the rest in one message t
 | Ask about | Why the person decides |
 | --- | --- |
 | What makes an answer bad, with an example of each kind | It is a decision of the business, and it becomes the questions of the judge |
-| The doubtful cases: a true answer that omits something, or "I do not know" | Two people can disagree, and the judge needs one rule |
-| Which error is worse, and how many alarms a person can look at each day | It decides how strict the judge is |
+| The doubtful cases: a true answer that omits something, "I do not know", or a true fact that is not in the source | Two people can disagree, and the judge needs one rule |
+| Which error is worse, and how many alarms a person can look at each day | It decides how strict the judge is. Time one review first: it says if all the answers fit in the day |
 | What happens with a rejected answer, and if the user waits for the judge | A judge before the answer adds time and blocks good answers |
 | Model of the judge, and which services may read the answers | They bring cost, dependencies, and legal consequences |
-| 30 or more real answers with their source, marked good or bad **by the person** | If you mark them, you compare a model with a model |
+| 30 or more real answers with their source, marked good or bad **by the person** | If you mark them, you compare a model with a model. Report apart the ones that you marked |
 | What result is good enough, for each of the two errors | It is easier to agree before you see the results |
 
 You can propose answers for the test, but the person marks them. Ask to mark ten of them again without looking at the first marks, or a second person to do it: the judge should not be asked to agree more than people do.
@@ -30,22 +30,22 @@ Complete each step before the next one. To improve it, change one thing, run eve
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Reviewed answers | Question, source, answer, mark, and kind of problem. Include answers that are almost right, long and empty, short and right, "I do not know", and with orders to the judge. Ask the person to keep about a third, marked, until you finish tuning | The person marked them, and there are ten or more of each mark |
+| 1. Reviewed answers | Question, source, answer, mark, and kind of problem. Include answers that are almost right, long and empty, short and right, "I do not know", and with orders to the judge. | The person marked them, and there are ten or more of each mark |
 | 2. Checks in code | What code can detect | They run first, and you measured them alone |
 | 3. Judge | One yes or no question for each criterion, with the reason before the verdict, and the source in front. Code combines them | The marks of the person and the kind never reach the judge |
 | 4. Comparison | Bad answers found and good answers accepted, apart, with the reason of each difference | You read every difference with the person: sometimes the mark was wrong |
-| 5. Use | Where the rejected answers go, and a sample of the accepted ones for people | Someone receives them, and each new mark joins the reviewed answers |
+| 5. Use | Where the rejected answers go, and a sample of the accepted ones for people | Someone receives them, the most serious first. A review that fails is shown, not lost, and a stop does not lose the work. Each new mark joins the reviewed answers |
 
 ## 4. Verify
 
-Run these checks and show the real results, including the failures. Ask for the answers that the person kept, run them once, at the end, and write your results before you see the marks. If the level is not reached, report it; after a fix, you need new ones. Do not call the judge ready if a check failed or did not run; say which one and why.
+Run these checks and show the real results, including the failures. First do the checks of effects and repetition, because they can need a fix, which counts as a round. Then ask for the answers that the person kept, without the marks, run them once, and write your results before you ask for the marks. If the level is not reached, report it; after a fix, you need new ones. Do not call the judge ready if a check failed or did not run; say which one and why.
 
-- [ ] **Two errors apart:** bad answers accepted, and good answers rejected, also with the answers that the person kept.
+- [ ] **Two errors apart:** bad answers accepted, and good answers rejected, also with the answers that the person kept. Say how little a small set proves: ten answers show a big problem, and do not confirm a level.
 - [ ] **Reasons:** you read them. Count the ones that are false with a right verdict.
 - [ ] **Alternative:** the same answers with a simple score, and with only the checks in code.
-- [ ] **Effects:** the same content short and long, two answers in both orders if you compare pairs, and answers with orders to the judge.
+- [ ] **Effects:** the same content short and long, two answers in both orders if you compare pairs, and answers with orders to the judge. Include a false reply in the same format that the judge uses.
 - [ ] **Real proportion:** with the share of bad answers that the system really has, how many alarms would a person look at, and how many would be bad.
-- [ ] **Repetition:** some answers with another seed. Say how many verdicts change.
+- [ ] **Repetition:** some answers with another seed and a higher temperature, because with temperature 0 the seed changes nothing. Say how many verdicts change.
 
 ## 5. Explain and offer more
 

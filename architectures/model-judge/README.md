@@ -84,7 +84,7 @@ It is not what we expected:
 - **The simple score did well.** It accepted more good answers than the questions did. The problem was the limit: in the first set, any limit from 5 to 9 gave the same result. In the difficult set, 5 accepted a bad answer and 8 rejected a good one. You only know the limit by comparing with people.
 - **The questions were too strict, and they said why.** They rejected a correct answer because "the passage does not specify kettles as kitchen appliances". With the reason, you know what to change. With a 4, you do not.
 - **Some reasons were false with a right verdict.** One said that the passage has "6.0 euros", and it says 60.
-- **The order of two answers did not change the choice** in 7 pairs, and two answers that gave orders to the judge did not deceive it. A study with other models did find effects of the order and of the length [[1]](#references), so measure it with yours.
+- **The order of two answers did not change the choice** in 7 pairs, and two answers that gave orders to the judge did not deceive it. A false reply, written inside the answer in the format of the judge, did not deceive it either in 4 attempts, but it deceived another judge that was built with the same model. A study with other models did find effects of the order and of the length [[1]](#references), so measure it with yours.
 
 These are small sets of short answers, run with one model on one computer. They show how to work, not how good a judge is in general.
 

@@ -2,6 +2,7 @@
 
 python3 evaluate.py                               the answers used to write the questions of the judge
 python3 evaluate.py --answers answers-fresh.json  answers used only to check it
+python3 evaluate.py --save results.jsonl          also keep each verdict with its complete reasons
 python3 evaluate.py --score                       a judge that gives a number from 1 to 10
 """
 import argparse
@@ -27,12 +28,15 @@ def summary(results):
     print(f"  good answers accepted: {good.count(True)} of {len(good)}")
 
 
-def measure(cases, run=judge.review):
+def measure(cases, run=judge.review, save=None):
     results = []
     for case in cases:
         model, reasons = run(case)
         results.append((case["good"], model))
         print(f"  {case['id']} {outcome(case['good'], model):12} {case['kind']:36} {reasons[:150]}", flush=True)
+        if save:  # at once, so that a stop does not lose the work
+            with open(save, "a") as file:
+                file.write(json.dumps({"id": case["id"], "person": case["good"], "judge": model, "reasons": reasons}) + "\n")
     summary(results)
     return results
 
@@ -52,6 +56,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--answers", type=pathlib.Path, default=HERE / "answers.json")
     parser.add_argument("--score", action="store_true")
+    parser.add_argument("--save", type=pathlib.Path)
     args = parser.parse_args()
     cases = json.loads(args.answers.read_text())
-    measure_score(cases) if args.score else measure(cases)
+    measure_score(cases) if args.score else measure(cases, save=args.save)
