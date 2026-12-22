@@ -99,6 +99,8 @@ def check(record, text):
             date = datetime.date.fromisoformat(record["date"])
             if not datetime.timedelta(0) <= TODAY - date <= datetime.timedelta(days=365):
                 reasons.append(f"strange date: {date}")
+            elif not {date.day, date.year} <= {int(number) for number in re.findall(r"\d+", text)}:
+                reasons.append(f"not in the text: {date}")  # the month can be a word, so it is not checked
         except ValueError:
             reasons.append(f"not a date: {record['date']}")
     return reasons

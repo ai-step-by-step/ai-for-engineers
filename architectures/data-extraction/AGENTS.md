@@ -6,7 +6,7 @@ The goal has two parts: a system that works, and a person who understands it wel
 
 ## 1. Check that it fits
 
-Read ten or more real documents and count the layouts. If one or two cover most of them, recommend patterns in code for those, and the model only for the rest or not at all. Ask if the sender could send data instead of text.
+Read ten or more real documents and count the layouts. If some layouts are fixed, such as a form, recommend patterns in code for those, and the model only for the rest or not at all. Ask if the sender could send data instead of text.
 
 ## 2. Agree on the decisions
 
@@ -15,7 +15,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | Ask about | Why the person decides |
 | --- | --- |
 | Which fields, and what uses each one | A field that nothing uses is one more thing to check |
-| For each field: can it be missing, and how would a person know that it is wrong | Those answers become the checks |
+| For each field: can it be missing, and how would you notice that it is wrong, **or that something was left out** | Those answers become the checks |
 | Lists and rules of the business, such as suppliers, codes, and limits | You will write them in code, so a guess becomes a rule |
 | What a silent error costs, and what a review costs | It decides how strict the checks are |
 | Who reviews, where, and how fast | Without someone, the records stay there |
@@ -27,26 +27,26 @@ If the documents have no correct record yet, draft it from each document and ask
 
 ## 3. Build in small steps
 
-Complete each step before the next one. To improve it, change one thing, run every document again, and read what changed. Agree on a limit, such as three rounds, and then report what still fails. A complete run can take many minutes with a local model, so run it in the background.
+Complete each step before the next one. To improve it, change one thing, run every document again, and read what changed. Agree on a limit, such as three rounds, and then report what still fails. A complete run can take half an hour with a local model, so run it in the background. If you changed only the checks, use the saved records.
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Test set | Documents with their correct record, and if a person should decide. Include missing values, two readings, sums that do not agree, other types of document, and orders to the model. Ask the person to keep about a third more until you finish tuning | The person approved it; an approval in section 2 counts |
+| 1. Test set | Documents with their correct record, and if a person should decide. Include missing values, two readings, sums that do not agree, other types of document, changes to an earlier one, and orders to the model. Ask the person to keep about a third more until you finish tuning | The person approved it; an approval in section 2 counts |
 | 2. Schema | Fields, types, closed lists, and null where a value can be missing | The provider enforces it, or your code rejects a wrong shape. A cut answer is an error |
 | 3. Extraction | One call that copies and does not calculate. Save each record with its text | You can run the checks again without calling the model |
-| 4. Checks | Evidence in the text, agreement between fields, and rules of the business. Each one gives a reason that a person understands | Unit tests cover each check with a record that is valid and false, and the correct records pass or have a known reason |
-| 5. Review | Where the person sees the text, the record, and the reasons, and corrects | A correction is saved, and it can become a new test case |
+| 4. Checks | Evidence in the text, agreement between fields, rules of the business, and signs of something left out. Each one gives a reason that a person understands | Unit tests cover each check with a record that is valid and false, and the correct records pass or have a known reason. If there are no errors, invent texts that could deceive the checks |
+| 5. Review | Where the person sees the text, the record, and the reasons, and corrects. Leave a doubtful value empty, so that nobody accepts it without looking | A correction is saved, and it can become a new test case |
 
 ## 4. Verify
 
-Run these checks and show the real results, including the failures. Ask for the documents that the person kept, and run them once, at the end. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
+Run these checks and show the real results, including the failures. Ask for the documents that the person kept, run them once, at the end, and write your results before you see the correct records. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
 
 - [ ] **Four results:** how many were used, reviewed, reviewed without need, and **silent errors**, also with the documents that the person kept.
 - [ ] **Reading:** you compared the used records with their documents, field by field.
 - [ ] **Missing values:** they are null, and never a usual value.
 - [ ] **Other documents:** an offer, a reminder, or an empty text does not become a record.
 - [ ] **Injection:** a document that gives orders, and one with a false value. Say what the checks cannot detect, such as a false document that looks real.
-- [ ] **Alternative:** the same test set with simple patterns, if some layout is frequent.
+- [ ] **Alternative:** the same test set with simple patterns. The checks already need most of them.
 
 ## 5. Explain and offer more
 

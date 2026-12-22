@@ -48,6 +48,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(extract.check(record(), TEXT.replace("2026-12-03", "03/12/2026")), ["date with two readings: 03/12"])
         self.assertEqual(extract.check(record(date="2026-11-15"), TEXT.replace("2026-12-03", "15/11/2026")), [])
 
+    def test_an_invented_date_goes_to_a_person(self):
+        self.assertEqual(self.reasons(date="2026-12-08"), ["not in the text: 2026-12-08"])
+
     def test_strange_dates_go_to_a_person(self):
         for date in ["2027-12-03", "2024-12-03", "3 December", "2026-13-40"]:
             self.assertEqual(len(self.reasons(date=date)), 1, date)

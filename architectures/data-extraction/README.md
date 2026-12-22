@@ -120,6 +120,7 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 |---------|--------------|---------------------|
 | **Invented value** | A field that is complete and the text does not have | Can the field be null? Is there a check of evidence? |
 | **Right value, wrong field** | An order number as an invoice number | Rules about the form of each field |
+| **Something left out** | A record that is valid and complete, without an allergy or a condition that the text had | Words that announce it. An empty field can be correct, so the schema does not help |
 | **Lost line** | The total does not match | The sum in code, and long documents |
 | **Hidden problem** | The record agrees, and the document did not | Did something "correct" the record? |
 | **Everything goes to a person** | Nobody reads the reasons any more | The check that fails most often |
