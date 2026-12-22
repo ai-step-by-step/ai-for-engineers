@@ -100,6 +100,8 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 | **Split passage** | An incomplete answer | Chunk boundaries |
 | **Stale index** | An answer that used to be correct | Ingestion schedule and deletions |
 | **Unsupported answer** | Claims that are not in the passages | Instructions, citations, faithfulness checks |
+| **Changed number** | "11:0" or "-30 days", with a real citation | A check in code: each number of the answer is in its source |
+| **False "I could not find it"** | The passage was there | Count these apart. Then the model, the instructions, or a clearer document |
 | **Permission leak** | A user sees content they should not | Filters at retrieval time |
 | **Injected instructions** | The model follows text inside a document | Handling of untrusted content |
 

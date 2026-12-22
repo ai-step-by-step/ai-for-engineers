@@ -68,6 +68,15 @@ class Rules(unittest.TestCase):
         for draft in ["Confirm at https://refunds.example [1].", "Yes [1]. ![x](//collect.example/?d=25)", "See [this](//collect.example) [1].", "Pay at refunds.example/card [1]."]:
             self.assertEqual(self.ask(draft)["answer"], rag.NOT_FOUND)
 
+    def test_answer_with_a_number_that_the_source_does_not_have_is_not_shown(self):
+        self.assertEqual(self.ask("You have 41 days to return it [1].")["answer"], rag.NOT_FOUND)
+        self.assertEqual(self.ask("You have 14 days to return it [1].")["sources"], ["returns#Opened items"])
+
+    def test_a_wrong_folder_does_not_empty_the_index(self):
+        with self.assertRaises(ValueError):
+            rag.ingest(self.db, self.temp / "typo")
+        self.assertIn("returns", self.names())
+
     def test_another_embedding_model_indexes_everything_again(self):
         with mock.patch.object(rag.models, "embed_model", return_value="another-model"):
             self.assertEqual(rag.ingest(self.db, self.folder), len(self.names()))

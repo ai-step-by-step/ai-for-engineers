@@ -25,8 +25,10 @@ def check_retrieval(db, questions, k):
 
 
 def has_facts(q, answer):
-    # A simple check: each key fact appears in one of its wordings ("a|b").
-    return all(any(word.lower() in answer.lower() for word in fact.split("|")) for fact in q["facts"])
+    # A simple check: each key fact appears in one of its wordings ("a|b"), and nothing that must not be there.
+    def says(fact):
+        return any(word.lower() in answer.lower() for word in fact.split("|"))
+    return all(says(fact) for fact in q["facts"]) and not any(says(fact) for fact in q.get("never", []))
 
 
 def passed(q, result):
@@ -43,13 +45,14 @@ def check_answers(db, questions, k):
     print("Answers: right fact with its source, or a clear 'not found'?")
     for kind in dict.fromkeys(q["kind"] for q in questions):
         group = [q for q in questions if q["kind"] == kind]
-        good = 0
+        good = missed = 0
         for q in group:
             result = rag.answer(db, q["question"], q["user"], k)
             good += passed(q, result)
+            missed += kind == "answerable" and result["answer"] == rag.NOT_FOUND
             if not passed(q, result):
                 print(f"  FAIL {q['id']} {q['question']}\n       {result['answer']} {result['sources']}")
-        print(f"  {kind}: {good} of {len(group)}")
+        print(f"  {kind}: {good} of {len(group)}" + (f", and {missed} times it did not find an answer that exists" if missed else ""))
 
 
 if __name__ == "__main__":

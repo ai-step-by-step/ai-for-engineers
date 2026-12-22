@@ -56,6 +56,8 @@ def read_document(path):
 
 def ingest(db, folder=HERE / "documents"):
     paths = {path.stem: path for path in sorted(pathlib.Path(folder).glob("*.md"))}
+    if not paths:  # a wrong folder must not empty the index
+        raise ValueError(f"There are no documents in {folder}")
     known = dict(db.execute("SELECT name, hash FROM documents"))
     for name in known.keys() - paths.keys():  # deleted documents leave the index
         db.execute("DELETE FROM passages WHERE name = ?", [name])
@@ -103,18 +105,24 @@ def retrieve(db, question, user, k=3):
 # 3. Answer: passages -> answer with verified citations
 
 
+def numbers(text):
+    return set(re.findall(r"\d+(?:[.,:]\d+)*", text))
+
+
 def answer(db, question, user, k=3):
     start = time.time()
     passages = retrieve(db, question, user, k)
     context = "\n\n".join(f"[{i}] {p['text']}" for i, p in enumerate(passages, 1))
     draft = models.chat(SYSTEM, f"Passages:\n{context}\n\nQuestion: {question}")
     cited = {int(n) for group in re.findall(r"\[(\d+(?:, ?\d+)*)\]", draft) for n in group.split(",")}
+    evidence = question + "".join(p["text"] for i, p in enumerate(passages, 1) if i in cited)
     # Code decides what the user sees, whatever the model wrote.
     valid = (
         NOT_FOUND not in draft
         and bool(cited)  # it has a source
         and cited <= set(range(1, len(passages) + 1))  # and the source is real
         and re.search(r"[A-Za-z]{2}", draft)  # it says something, not only "[1]"
+        and numbers(re.sub(r"\[[\d, ]+\]", "", draft)) <= numbers(evidence)  # prices, times, and dates are from the source
         and not LINK.search(draft)  # no links or images: they can carry data out
     )
     text = draft if valid else NOT_FOUND

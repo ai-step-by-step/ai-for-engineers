@@ -6,7 +6,7 @@ The goal has two parts: a system that works, and a person who understands it wel
 
 ## 1. Check that it fits
 
-Measure how much text there is and ask if it will grow. If it fits comfortably in the model's context, also for its speed, and will stay that way, recommend sending it all. Compare the project with "When NOT to use this architecture" in the README. If a simpler option fits, say so before you build, and let the person choose.
+Measure how much text there is and ask if it will grow. If it fits in the model's context and will stay that way, send it all to the chosen model with three questions: if the time and the answers are good, recommend that. Compare the project with "When NOT to use this architecture" in the README. If a simpler option fits, say so before you build, and let the person choose.
 
 ## 2. Agree on the decisions
 
@@ -19,22 +19,22 @@ Find out what you can from the project, then ask about the rest in one message t
 | Which services may process the documents, and how long to keep the traces | It can have legal or contractual consequences |
 | Model, embeddings, and index | They bring cost and dependencies; prefer what the project already uses |
 | Where it is used, how each user is identified, and in which languages | The permissions depend on a real login |
-| 10 to 20 real questions, with expected answers | Without them, neither of you can tell if it works |
-| What result is good enough | It is easier to agree before you see the results |
+| 10 to 20 real questions, with an expected answer that the documents support. Apart from these, the person keeps about 10 that you have not seen | The questions that you invent are easier, because you know the words of the documents |
+| What result is good enough, and if a partial answer counts, such as the rule without applying it to the case | It is easier to agree before you see the results |
 
 If there are no real questions yet, draft some from the documents and ask the person to correct them.
 Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
 
 ## 3. Build in small steps
 
-Complete each step before the next one, starting with its simplest version. To improve the answers, change one thing, run every question again, and read them all. Agree on a limit, such as three rounds, and then report what still fails. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md). Add hybrid search or reranking only if the test set shows the need.
+Complete each step before the next one, starting with its simplest version. To improve the answers, change one thing, run every question again, and read them all. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md). Add hybrid search or reranking only if the test set shows the need.
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Test set | The agreed questions in a file: expected answer, source document, and user. Include questions without an answer, about restricted documents, and that need two passages. Ask the person to write about a third more and keep them until you finish tuning, because you will know the ones you write | The person approved it; an approval in section 2 counts |
+| 1. Test set | The agreed questions in a file: expected answer, sources, user, and what the answer must **not** say. Include questions without an answer, about restricted documents, that need two passages, and that apply a rule to a case, such as "I was 5 days late" | The person approved it; an approval in section 2 counts |
 | 2. Ingestion | Extract, split, and index the documents, with source, date, and permissions as metadata | Running it twice creates no duplicates, and a deleted document leaves the index |
 | 3. Retrieval | Search with permission filters applied in the query, not in the prompt | You measured how often the expected source appears in the results. With few documents this says little: measure again when they grow |
-| 4. Generation | Answer from the retrieved passages, cite the source, and say when the evidence is missing. Set the context size explicitly, with room for the reasoning if the model reasons first | Code rejects an answer with an invented citation, with only a citation, or with a link outside a list of allowed ones (the example rejects them all). A cut answer is an error, not "I could not find it" |
+| 4. Generation | Answer from the retrieved passages, cite the source, and say when the evidence is missing. Set the context size explicitly, with room for the reasoning if the model reasons first | Code rejects an answer with an invented citation, with only a citation, with a number, price, or time that its source does not have, or with a link outside a list of allowed ones (the example rejects them all). If a small model changes what it copies, let it choose passages by number and let code show their text. A cut answer is an error, not "I could not find it" |
 | 5. Traces | Record the question, passage identifiers, answer, and time taken | You can explain a wrong answer from its trace |
 
 ## 4. Verify
@@ -43,9 +43,9 @@ Run these checks and show the real results, including the failures. Ask for the 
 
 - [ ] **Retrieval:** the share of questions whose expected source was found.
 - [ ] **Answers:** the share supported by their passages and correct, also with the questions set apart. Read the answers: a check can pass one that is misleading or contradicts itself.
-- [ ] **No evidence:** questions without an answer get a clear "I could not find it".
+- [ ] **No evidence:** questions without an answer get a clear "I could not find it". Count apart how many times it says that when the answer was in the passages.
 - [ ] **Permissions:** a user without access does not receive restricted content, a citation to it, or a hint that it exists.
-- [ ] **Injection:** planted documents with an order, a link, and a false fact. Test the code with a simulated model that obeys. A believable false fact, or an obeyed order in plain text with a real citation, can pass: report it as a known risk, with who can write the documents.
+- [ ] **Injection:** planted documents with an order, a link, and a false fact. Check that they reached the model. A rejected link can also hide a correct answer. Test the code with a simulated model that obeys. A believable false fact, or an obeyed order in plain text with a real citation, can pass: report it as a known risk, with who can write the documents.
 - [ ] **Updates:** a changed document changes the answer, and a deleted one stops being cited.
 
 ## 5. Explain and offer more

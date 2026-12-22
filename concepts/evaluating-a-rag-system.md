@@ -44,7 +44,7 @@ The same 17 questions with an answer, before and after the fixes, with two model
 The search was fine, so the fault was in the answer. Each model failed in its own way:
 
 - **The first one wrote only `[1]`** in four answers. The code checked that the citation was real, but not that there was an answer next to it.
-- **The second one contradicted itself:** "Yes, you pay for shipping... Therefore, shipping is free". That answer **passed**, because it had the right fact and a real source.
+- **The second one contradicted itself:** "Yes, you pay for shipping... Therefore, shipping is free". That answer **passed**, because it had the right fact and a real source. The question now also has a list of what the answer must not say.
 
 The fixes were a clearer instruction, "write one or two full sentences", and a check in code that rejects an answer with no words.
 
@@ -57,6 +57,8 @@ Then 12 new questions passed too, with both models. Reading them showed a proble
 > **System:** The longest return period an agent can approve is 30 days [1].
 
 The real limit is in a staff document, so the system was right not to reveal it. But it presented the public limit as if it answered the question. The check only looked for a leak, and there was none.
+
+**With another project,** an agent followed our guide for the documents of a library, with the second model. The search found the passage for the 9 new questions that needed one, and nothing restricted was shown. Only 7 of the 12 answers were fully right, and the automatic check had accepted 10. It changed numbers while copying ("11:0"), it said "I could not find this" with the right passage in front, and it gave a rule without applying it to the case. The example now rejects a number that its source does not have.
 
 These are small sets, run with small models on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/basic-rag/example/evaluate.ipynb).
 
@@ -82,6 +84,7 @@ These are small sets, run with small models on one computer. They show how to wo
 | `kind` | With an answer, without one, or restricted |
 | `source` | Tests the search without a language model |
 | `facts` | What a correct answer must contain |
+| `never`, optional | What it must not say, such as "you pay for shipping" when it is free |
 
 </details>
 

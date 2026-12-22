@@ -3,7 +3,7 @@
   {"id": "q02", "kind": "answerable", "user": "customer", "question": "How long do I have to return something I have not used?", "source": "returns#Return window", "facts": ["30 days"]},
   {"id": "q03", "kind": "answerable", "user": "customer", "question": "Can I return a mug with my name engraved on it?", "source": "returns#Items we do not accept", "facts": ["personalized"]},
   {"id": "q04", "kind": "answerable", "user": "customer", "question": "When will I get my money back after a return?", "source": "returns#How refunds are paid", "facts": ["5 business days"]},
-  {"id": "q05", "kind": "answerable", "user": "customer", "question": "Do I pay for shipping on a 75 euro order?", "source": "shipping#Delivery prices", "facts": ["free"]},
+  {"id": "q05", "kind": "answerable", "user": "customer", "question": "Do I pay for shipping on a 75 euro order?", "source": "shipping#Delivery prices", "facts": ["free"], "never": ["you pay for shipping|you need to pay|you have to pay"]},
   {"id": "q06", "kind": "answerable", "user": "customer", "question": "If I order at 10 in the morning with express, when does it arrive?", "source": "shipping#Delivery times", "facts": ["1 business day|next business day"]},
   {"id": "q07", "kind": "answerable", "user": "customer", "question": "Do you ship to France?", "source": "shipping#Countries", "facts": ["France"]},
   {"id": "q08", "kind": "answerable", "user": "customer", "question": "I was not home when the parcel came. What happens now?", "source": "shipping#Missed deliveries", "facts": ["7 days"]},
