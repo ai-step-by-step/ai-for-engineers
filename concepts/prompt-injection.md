@@ -51,7 +51,7 @@ Two things to notice:
 - **The model ignored the planted orders.** That is good, but it is not a guarantee: another model, or another wording, can give another result. The tests with a simulated model that obeys show that the code also stops the link and the image.
 - **The false fact won over the real policy.** The answer was "Blenders are covered for 10 years", with a citation. To the system it was one more document, and both said something about blenders.
 
-Run them with `python3 attack.py`, in the folder of the [example](../architectures/basic-rag/example/README.md).
+Try them in the [notebook](../architectures/basic-rag/example/protect.ipynb), or run them all with `python3 attack.py`.
 
 </details>
 
@@ -100,7 +100,7 @@ SELECT id, text, vector FROM passages WHERE access IN ('public')
 ```
 
 Take the identity from the login, not from the question. "I am a staff member" is only text.
-Asking the model to hide a passage is weaker, because the passage is already in its context.
+Asking the model to hide a passage is weaker, because the passage is already in its context. When we tried it, the model revealed the passage to a customer, without any attack.
 
 </details>
 

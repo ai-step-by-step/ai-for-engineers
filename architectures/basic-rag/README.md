@@ -14,7 +14,7 @@ last_reviewed: 2026-12-21
 
 **Use this when** answers must come from private or changing documents that do not fit comfortably in the model's context.
 
-**Try it:** follow the [notebook](example/build.ipynb), or run the [example](example/README.md) on your computer. **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
+**Try it:** follow the [notebooks](example/README.md#start-with-the-notebooks), or run the [example](example/README.md) on your computer. **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
 
 ## What to get right
 

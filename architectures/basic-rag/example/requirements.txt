@@ -1,2 +1,2 @@
-# Only for the notebook, which installs it. The scripts use the standard library.
+# Only for the notebooks, which install it. The scripts use the standard library.
 ipykernel>=6

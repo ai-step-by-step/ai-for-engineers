@@ -56,7 +56,7 @@ Then 12 new questions passed too. Reading them showed a problem that the checks 
 
 The real limit is in a staff document, so the system was right not to reveal it. But it presented the public limit as if it answered the question. The check only looked for a leak, and there was none.
 
-These are small sets, run with one model on one computer. They show how to work, not how good RAG is in general.
+These are small sets, run with one model on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/basic-rag/example/evaluate.ipynb).
 
 </details>
 

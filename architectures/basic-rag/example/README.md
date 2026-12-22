@@ -2,11 +2,19 @@
 
 A small RAG system that answers questions about a fictional online store. It runs on your computer, in Python without extra packages, and the code is meant to be read.
 
-## Start with the notebook
+## Start with the notebooks
 
-Open [build.ipynb](build.ipynb) in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. Its first section prepares everything: the environment, the package it needs, and the models.
+Each one follows the same cycle: predict, run, change something, and observe.
 
-If it opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
+| Notebook | You will |
+|----------|----------|
+| 1. [build.ipynb](build.ipynb) | Follow a question from the documents to the answer, and break the system on purpose |
+| 2. [evaluate.ipynb](evaluate.ipynb) | Find out if it works, repair a real failure, and see if RAG was needed |
+| 3. [protect.ipynb](protect.ipynb) | Attack it, and find an attack that gets through |
+
+Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. The first section prepares everything: the environment, the package it needs, and the models.
+
+If a notebook opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
 
 ## Or use the terminal
 
@@ -28,23 +36,22 @@ python3 rag.py ask "How much goodwill credit can an agent give?" --user staff
 
 The customer does not get the answer, because it is in a staff document.
 
-## Follow the path
+### Run all the measurements
 
-| Step | Run | Learn |
-|------|-----|-------|
-| 1. Build | [build.ipynb](build.ipynb), a notebook to run and break the system step by step | [Basic RAG](../README.md) |
-| 2. Evaluate | `python3 evaluate.py` | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
-| 3. Decide | `python3 compare.py` | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
-| 4. Protect | `python3 attack.py` | [Prompt injection](../../../concepts/prompt-injection.md) |
+| Command | Measures | Learn |
+|---------|----------|-------|
+| `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
+| `python3 compare.py` | No documents, all the documents, and RAG | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
+| `python3 attack.py` | The seven attacks | [Prompt injection](../../../concepts/prompt-injection.md) |
 
-Steps 2 to 4 ask the model many questions, so they can take several minutes. `python3 evaluate.py --retrieval` tests only the search and takes seconds.
+They ask the model many questions, so they can take several minutes. `python3 evaluate.py --retrieval` tests only the search and takes seconds.
 
 ## What is inside
 
 | File | What it does |
 |------|--------------|
-| `build.ipynb` | The guided exercise, with its saved results. It prepares its own environment |
-| `requirements.txt` | What the notebook installs. The scripts need nothing |
+| `prepare.py` | Checks Python, Ollama, and the models for the notebooks |
+| `requirements.txt` | What the notebooks install. The scripts need nothing |
 | `rag.py` | Ingest, search with permissions, and answer with verified citations |
 | `models.py` | The two calls to a model. To use another provider, change only this file |
 | `evaluate.py`, `compare.py`, `attack.py` | The measurements of each step |

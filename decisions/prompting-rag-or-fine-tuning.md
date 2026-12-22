@@ -53,7 +53,7 @@ The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 shor
 - **With all the documents, RAG added nothing here.** With so little text, sending it all is simpler. RAG becomes useful when the documents do not fit, or when sending them all is too slow or costly.
 - **Fine-tuning was not tested**, so this example says nothing about it.
 
-Run it yourself with `python3 compare.py`, in the folder of the example.
+Try some of the questions in the [notebook](../architectures/basic-rag/example/evaluate.ipynb), or run them all with `python3 compare.py`.
 
 </details>
 
