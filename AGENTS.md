@@ -1,6 +1,6 @@
 # Instructions for agents
 
-This repository teaches people to design AI systems. When someone points you here, help them **understand and decide**, not only get a result.
+This repository, `ai-for-engineers`, is the AI systems handbook for engineers. It teaches people to design AI systems. When someone points you here, help them **understand and decide**, not only get a result.
 
 ## Find the right page
 

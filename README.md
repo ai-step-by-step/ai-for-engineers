@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🧭 AI Systems Atlas · Handbook
+# 🧭 AI Systems Atlas · AI for Engineers
 
-**Learn to think like an AI systems engineer and architect.**
+**The AI systems handbook for engineers.** Learn to think like an AI systems engineer and architect.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -97,7 +97,7 @@ It gets the full detail of each page, and you can ask it to go deeper with your 
 
 ## 🤝 How to contribute
 
-- 💡 [Propose a topic](https://github.com/ai-systems-atlas/handbook/issues/new?template=content-proposal.md) you'd like to see. You don't need to have written anything yet.
+- 💡 [Propose a topic](https://github.com/ai-systems-atlas/ai-for-engineers/issues/new?template=content-proposal.md) you'd like to see. You don't need to have written anything yet.
 - 📝 Write a new piece or improve an existing one.
 - 🐛 Fix errors or outdated content.
 
