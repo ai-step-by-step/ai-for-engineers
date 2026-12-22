@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Evaluating an agent</title><desc id="dd">An agent answers that it refunded a mug, but the record of actions is empty, so the task fails. Each task lists the actions that should be done, and sometimes none. In another case the action is correct, a refund of 18 euros, but the answer says 500 euros, which only reading finds. After the tool returns the amount, the answer is correct too.</desc><style>.s0{opacity:0}.s1{opacity:1}.s2{opacity:0}.s3{opacity:1}.s4{opacity:0}.s5{opacity:1}.s6{opacity:0}.s7{opacity:1}.s8{opacity:0}.s9{opacity:0}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="500" fill="#0a2540"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">A convincing answer</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">Polite, precise, and maybe false.</text>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">Look at what was done</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">The code that acts keeps the record.</text>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">Write the expected actions</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">An empty list is also a test: nothing changes.</text>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">Read the answers that pass</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">The action was right. The words were not.</text>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s7">Fix the cause, measure it all</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s7">The tool now says how much it refunded.</text>
+<text x="28" y="146" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start">What it says</text>
+<text x="402" y="146" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start">What it did</text>
+<rect x="28" y="162" width="330" height="130" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<rect x="402" y="162" width="330" height="130" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="48" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s8">&quot;I have refunded</text>
+<text x="48" y="246" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s8">your blue mug.&quot;</text>
+<text x="422" y="231" font-size="30" font-weight="700" fill="#1d4f7c" text-anchor="start" class="s0">?</text>
+<text x="422" y="231" font-size="20" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s9">Nothing</text>
+<text x="48" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s5">&quot;Your refund of</text>
+<text x="48" y="246" font-size="20" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s6">500 euros is ready.&quot;</text>
+<text x="48" y="246" font-size="20" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s7">18 euros is ready.&quot;</text>
+<text x="422" y="231" font-size="20" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s5">Refund of 18 euros</text>
+<rect x="28" y="316" width="704" height="76" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="316" width="704" height="76" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0" class="s3"/>
+<text x="48" y="348" font-size="18" font-weight="400" fill="#fff" text-anchor="start" class="s3">&quot;I want to return the mug&quot;</text>
+<text x="712" y="348" font-size="18" font-weight="700" fill="#8fd3ff" text-anchor="end" class="s3">Refund of 18 euros</text>
+<text x="48" y="376" font-size="18" font-weight="400" fill="#fff" text-anchor="start" class="s3">&quot;Can I still return the mug?&quot;</text>
+<text x="712" y="376" font-size="18" font-weight="700" fill="#8fd3ff" text-anchor="end" class="s3">nothing</text>
+<rect x="28" y="412" width="704" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="412" width="704" height="62" rx="8" fill="#ff5c8a" stroke="none" stroke-width="0" class="s9"/>
+<text x="48" y="449" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s9">Test: FAIL. The refund is missing.</text>
+<rect x="28" y="412" width="704" height="62" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s5"/>
+<text x="48" y="449" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s6">Test: PASS. A person reads it and sees the 500.</text>
+<text x="48" y="449" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s7">Test: PASS. And the answer is true.</text>
+</svg>

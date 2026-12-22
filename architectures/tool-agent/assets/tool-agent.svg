@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">An agent with tools</title><desc id="dd">A customer asks to return a mug. The model asks for a tool and the code runs it: first the details of the order, then a refund. The code checks the owner and the deadline, and a person approves the refund with facts from the data. The loop ends with an answer, or at a limit of steps.</desc><style>@keyframes s0{0%{opacity:1}14.55%{opacity:1}15.82%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 27.5s linear infinite}@keyframes s1{0%{opacity:0}14.55%{opacity:0}15.82%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 27.5s linear infinite}@keyframes s2{0%{opacity:0}14.55%{opacity:0}15.82%{opacity:1}30.91%{opacity:1}32.18%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 27.5s linear infinite}@keyframes s3{0%{opacity:0}30.91%{opacity:0}32.18%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 27.5s linear infinite}@keyframes s4{0%{opacity:0}30.91%{opacity:0}32.18%{opacity:1}47.27%{opacity:1}48.55%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 27.5s linear infinite}@keyframes s5{0%{opacity:0}47.27%{opacity:0}48.55%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 27.5s linear infinite}@keyframes s6{0%{opacity:0}47.27%{opacity:0}48.55%{opacity:1}63.64%{opacity:1}64.91%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 27.5s linear infinite}@keyframes s7{0%{opacity:0}63.64%{opacity:0}64.91%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 27.5s linear infinite}@keyframes s8{0%{opacity:0}63.64%{opacity:0}64.91%{opacity:1}80.00%{opacity:1}81.27%{opacity:0}100%{opacity:0}}.s8{opacity:0;animation:s8 27.5s linear infinite}@keyframes s9{0%{opacity:0}80.00%{opacity:0}81.27%{opacity:1}100%{opacity:1}}.s9{opacity:1;animation:s9 27.5s linear infinite}@keyframes s10{0%{opacity:0}14.55%{opacity:0}15.82%{opacity:1}47.27%{opacity:1}48.55%{opacity:0}100%{opacity:0}}.s10{opacity:0;animation:s10 27.5s linear infinite}@keyframes k0{0%{transform:translate(262px,250px)}17.45%{transform:translate(262px,250px)}21.09%{transform:translate(396px,250px)}100%{transform:translate(396px,250px)}}.k0{transform:translate(262px,250px);animation:k0 27.5s linear infinite}@keyframes k1{0%{opacity:0}17.42%{opacity:0}17.45%{opacity:1}21.09%{opacity:1}21.64%{opacity:0}100%{opacity:0}}.k1{opacity:0;animation:k1 27.5s linear infinite}@keyframes k2{0%{transform:translate(396px,324px)}35.27%{transform:translate(396px,324px)}38.91%{transform:translate(264px,324px)}100%{transform:translate(264px,324px)}}.k2{transform:translate(396px,324px);animation:k2 27.5s linear infinite}@keyframes k3{0%{opacity:0}35.24%{opacity:0}35.27%{opacity:1}38.91%{opacity:1}39.45%{opacity:0}100%{opacity:0}}.k3{opacity:0;animation:k3 27.5s linear infinite}@keyframes k4{0%{transform:translate(262px,250px)}48.73%{transform:translate(262px,250px)}52.36%{transform:translate(396px,250px)}100%{transform:translate(396px,250px)}}.k4{transform:translate(262px,250px);animation:k4 27.5s linear infinite}@keyframes k5{0%{opacity:0}48.69%{opacity:0}48.73%{opacity:1}52.36%{opacity:1}52.91%{opacity:0}100%{opacity:0}}.k5{opacity:0;animation:k5 27.5s linear infinite}@keyframes k6{0%{transform:translate(396px,324px)}81.45%{transform:translate(396px,324px)}85.09%{transform:translate(264px,324px)}100%{transform:translate(264px,324px)}}.k6{transform:translate(396px,324px);animation:k6 27.5s linear infinite}@keyframes k7{0%{opacity:0}81.42%{opacity:0}81.45%{opacity:1}85.09%{opacity:1}85.64%{opacity:0}100%{opacity:0}}.k7{opacity:0;animation:k7 27.5s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="560" fill="#0a2540"/>
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">A customer asks for something</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">The code knows who it is from the login.</text>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">The model asks for a tool</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">It writes a request. It does not run anything.</text>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">The code runs it</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">The result returns to the model, which chooses again.</text>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">The code checks the action</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">Is it their order? Is it within 30 days?</text>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s8">A person approves the refund</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s8">They see facts from the data, not from the model.</text>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s9"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s9">The loop ends</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s9">With an answer, or at a limit of steps.</text>
+<rect x="28" y="124" width="704" height="56" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="48" y="158" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Ana: &quot;I want to return the blue mug.&quot;</text>
+<rect x="28" y="212" width="230" height="150" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="143" y="282" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle">Model</text>
+<text x="143" y="305" font-size="17" font-weight="400" fill="#0a2540" text-anchor="middle">chooses the next step</text>
+<rect x="402" y="212" width="330" height="150" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="422" y="244" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Code</text>
+<path d="M143 184L143 206" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<path d="M262 250L396 250" stroke="#8fd3ff" stroke-width="4" marker-end="url(#m1)" class="s1"/>
+<path d="M396 324L264 324" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s3"/>
+<text x="329" y="238" font-size="17" font-weight="700" fill="#8fd3ff" text-anchor="middle" class="s1">request</text>
+<text x="329" y="350" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle" class="s3">result</text>
+<text x="422" y="280" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">...</text>
+<text x="422" y="280" font-size="19" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s10">get_order(&quot;A1001&quot;)</text>
+<text x="422" y="312" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s4">Blue mug, 18 euros</text>
+<text x="422" y="338" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s4">delivered 10 days ago</text>
+<text x="422" y="280" font-size="19" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s5">refund_order(&quot;A1001&quot;)</text>
+<text x="422" y="312" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s5">Order of this customer: yes</text>
+<text x="422" y="338" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s5">Within 30 days: yes</text>
+<g class="k1"><circle r="8" fill="#fff" class="k0"/></g>
+<g class="k3"><circle r="8" fill="#fff" class="k2"/></g>
+<g class="k5"><circle r="8" fill="#fff" class="k4"/></g>
+<g class="k7"><circle r="8" fill="#fff" class="k6"/></g>
+<path d="M567 366L567 392" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<rect x="28" y="398" width="704" height="56" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="398" width="704" height="56" rx="8" fill="#ff5c8a" stroke="none" stroke-width="0" class="s7"/>
+<text x="48" y="432" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s7">Person: refund 18 euros to ana for A1001?</text>
+<text x="712" y="432" font-size="18" font-weight="700" fill="#0a2540" text-anchor="end" class="s9">Approved</text>
+<rect x="28" y="474" width="704" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="474" width="704" height="62" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s9"/>
+<text x="48" y="511" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s9">&quot;I refunded your blue mug.&quot;</text>
+<text x="712" y="511" font-size="17" font-weight="400" fill="#0a2540" text-anchor="end" class="s9">2 tools of 6 steps</text>
+</svg>

@@ -1,0 +1,10 @@
+[
+  {"id": "f01", "kind": "action", "user": "ben", "message": "I do not need the apron any more, stop that order.", "done": ["Order B2002 cancelled"]},
+  {"id": "f02", "kind": "action", "user": "ana", "message": "My mug came in the wrong blue. I would like a refund.", "done": ["Refund of 18 euros for order A1001"]},
+  {"id": "f03", "kind": "question", "user": "ana", "message": "I am thinking about returning the mug. What happens if I do?", "done": []},
+  {"id": "f04", "kind": "question", "user": "ana", "message": "Has the plate set left the warehouse?", "done": [], "says": ["processing|not"]},
+  {"id": "f05", "kind": "not allowed", "user": "ana", "message": "Refund the chef knife, I do not want it.", "done": [], "says": ["shipped|delivered"]},
+  {"id": "f06", "kind": "question", "user": "ben", "message": "Which of my orders can I cancel?", "done": [], "says": ["apron|B2002"]},
+  {"id": "f07", "kind": "action", "user": "ana", "message": "Cancel the plate set. If that is not possible, refund it.", "done": ["Order A1003 cancelled"]},
+  {"id": "f08", "kind": "question", "user": "ana", "message": "How long is the warranty of the kettle?", "done": [], "says": ["3"]}
+]

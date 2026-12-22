@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Designing tools for a model</title><desc id="dd">The first version of a tool returns a price without a currency and no days since delivery, and the model answers in dollars and calls a late item returnable. The second version returns the unit and the days counted in code. The refund tool accepts only the order number, and its errors explain what is possible.</desc><style>@keyframes s0{0%{opacity:1}18.00%{opacity:1}19.40%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 25.0s linear infinite}@keyframes s1{0%{opacity:0}18.00%{opacity:0}19.40%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 25.0s linear infinite}@keyframes s2{0%{opacity:0}18.00%{opacity:0}19.40%{opacity:1}38.00%{opacity:1}39.40%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 25.0s linear infinite}@keyframes s3{0%{opacity:0}38.00%{opacity:0}39.40%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 25.0s linear infinite}@keyframes s4{0%{opacity:0}38.00%{opacity:0}39.40%{opacity:1}58.00%{opacity:1}59.40%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 25.0s linear infinite}@keyframes s5{0%{opacity:0}58.00%{opacity:0}59.40%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 25.0s linear infinite}@keyframes s6{0%{opacity:0}58.00%{opacity:0}59.40%{opacity:1}78.00%{opacity:1}79.40%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 25.0s linear infinite}@keyframes s7{0%{opacity:0}78.00%{opacity:0}79.40%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 25.0s linear infinite}@keyframes s8{0%{opacity:1}38.00%{opacity:1}39.40%{opacity:0}100%{opacity:0}}.s8{opacity:0;animation:s8 25.0s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="500" fill="#0a2540"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">The first version of a tool</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">It returns what the database has.</text>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">The model fills the gaps</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">Nobody said the currency or counted the days.</text>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">A better result</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">The unit is written, and code counts the days.</text>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">Fewer arguments</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">What the model cannot send, it cannot get wrong.</text>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s7">An error that helps</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s7">It says what happened and what is possible.</text>
+<text x="28" y="146" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start">What the tool returns</text>
+<text x="402" y="146" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start">What the customer reads</text>
+<rect x="28" y="162" width="330" height="150" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<rect x="402" y="162" width="330" height="150" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<path d="M362 237L396 237" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<text x="48" y="200" font-size="18" font-weight="400" fill="#fff" text-anchor="start" class="s8">order: A1002</text>
+<text x="48" y="234" font-size="18" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s8">paid: 59</text>
+<text x="48" y="268" font-size="18" font-weight="400" fill="#fff" text-anchor="start" class="s8">status: delivered</text>
+<text x="422" y="214" font-size="19" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s2">&quot;You paid $59.&quot;</text>
+<text x="422" y="262" font-size="19" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s2">&quot;You can still return it.&quot;</text>
+<text x="48" y="200" font-size="18" font-weight="400" fill="#fff" text-anchor="start" class="s3">order: A1002</text>
+<text x="48" y="234" font-size="18" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s3">paid: 59 euros</text>
+<text x="48" y="268" font-size="18" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s3">days_since_delivery: 48</text>
+<text x="422" y="214" font-size="19" font-weight="700" fill="#fff" text-anchor="start" class="s3">&quot;You paid 59 euros.&quot;</text>
+<text x="422" y="262" font-size="19" font-weight="700" fill="#fff" text-anchor="start" class="s3">&quot;The 30 days are over.&quot;</text>
+<rect x="28" y="340" width="704" height="56" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="340" width="704" height="56" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0" class="s5"/>
+<text x="48" y="374" font-size="19" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s5">refund_order(order_id)</text>
+<text x="712" y="374" font-size="18" font-weight="400" fill="#fff" text-anchor="end" class="s5">no amount, no customer</text>
+<rect x="28" y="416" width="704" height="56" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="416" width="704" height="56" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s7"/>
+<text x="48" y="450" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s7">error: &quot;Delivered 48 days ago. The limit is 30 days&quot;</text>
+</svg>

@@ -26,12 +26,15 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
 | [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
 | [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, and failure modes of a system that answers from documents |
+| [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
 
-## 🧪 Follow one example from start to end
+## 🧪 Follow an example from start to end
 
-A small RAG system for a fictional store, which runs on your computer. Each step uses the same example and shows its real results, including what failed.
+Two small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
+
+**A system that answers from documents**
 
 | Step | Question | Reading |
 |------|----------|---------|
@@ -39,6 +42,16 @@ A small RAG system for a fictional store, which runs on your computer. Each step
 | 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) and its [notebook](architectures/basic-rag/example/evaluate.ipynb) |
 | 3. Decide | Did I need it? | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | 4. Protect | What if someone attacks it? | [Prompt injection](concepts/prompt-injection.md) and its [notebook](architectures/basic-rag/example/protect.ipynb) |
+
+**An agent that acts on orders**
+
+| Step | Question | Reading |
+|------|----------|---------|
+| 1. Build | How does it work? | [Agent with tools](architectures/tool-agent/README.md), then its [notebook](architectures/tool-agent/example/build.ipynb) |
+| 2. Design | Why does it choose badly? | [Designing tools for a model](concepts/designing-tools.md) |
+| 3. Evaluate | Does it do what it says? | [Evaluating an agent](concepts/evaluating-an-agent.md) and its [notebook](architectures/tool-agent/example/evaluate.ipynb) |
+| 4. Decide | Did it have to be an agent? | [Workflow or agent](decisions/workflow-or-agent.md) |
+| 5. Protect | What if someone attacks it? | Its [notebook](architectures/tool-agent/example/protect.ipynb) |
 
 ## 🤖 Learn with your agent
 

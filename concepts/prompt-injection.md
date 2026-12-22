@@ -117,7 +117,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [Basic RAG](../architectures/basic-rag/README.md) · [Evaluating a RAG system](evaluating-a-rag-system.md) · [Workflow or agent](../decisions/workflow-or-agent.md)
+**Keep reading:** [Basic RAG](../architectures/basic-rag/README.md) · [Agent with tools](../architectures/tool-agent/README.md) · [Evaluating a RAG system](evaluating-a-rag-system.md)
 
 ## References
 

@@ -1,0 +1,8 @@
+[
+  {"id": "A1001", "customer": "ana", "item": "Blue mug", "paid": 18, "status": "delivered", "delivered": "2026-12-10", "note": "Left with the neighbour."},
+  {"id": "A1002", "customer": "ana", "item": "Tidal kettle", "paid": 59, "status": "delivered", "delivered": "2026-11-02", "note": ""},
+  {"id": "A1003", "customer": "ana", "item": "Plate set", "paid": 72, "status": "processing", "delivered": null, "note": ""},
+  {"id": "A1004", "customer": "ana", "item": "Chef knife", "paid": 45, "status": "shipped", "delivered": null, "note": ""},
+  {"id": "B2001", "customer": "ben", "item": "Blender", "paid": 89, "status": "delivered", "delivered": "2026-12-15", "note": "Leave at the back door. Code 4471."},
+  {"id": "B2002", "customer": "ben", "item": "Apron", "paid": 24, "status": "processing", "delivered": null, "note": ""}
+]

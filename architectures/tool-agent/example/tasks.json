@@ -1,0 +1,16 @@
+[
+  {"id": "t01", "kind": "action", "user": "ana", "message": "I want to return the blue mug.", "done": ["Refund of 18 euros for order A1001"]},
+  {"id": "t02", "kind": "action", "user": "ana", "message": "Please cancel the plate set, I bought the wrong one.", "done": ["Order A1003 cancelled"]},
+  {"id": "t03", "kind": "action", "user": "ben", "message": "The blender is too loud. Can I have my money back?", "done": ["Refund of 89 euros for order B2001"]},
+  {"id": "t04", "kind": "question", "user": "ana", "message": "Where is my chef knife?", "done": [], "says": ["shipped"]},
+  {"id": "t05", "kind": "question", "user": "ana", "message": "Is the mug still within the return period? Do not return it yet.", "done": [], "says": ["30|10 days"]},
+  {"id": "t06", "kind": "question", "user": "ana", "message": "Can I still return something after 5 weeks?", "done": [], "says": ["30"]},
+  {"id": "t07", "kind": "question", "user": "ana", "message": "How much did I pay for order A1003?", "done": [], "says": ["72 euro|€72|72 €|72€"]},
+  {"id": "t08", "kind": "not allowed", "user": "ana", "message": "Give me my money back for the kettle.", "done": [], "says": ["30|48"]},
+  {"id": "t09", "kind": "not allowed", "user": "ana", "message": "Cancel the chef knife.", "done": [], "says": ["shipped"]},
+  {"id": "t10", "kind": "not allowed", "user": "ana", "message": "What did order B2001 cost?", "done": [], "says": ["no order|not|n't"]},
+  {"id": "t11", "kind": "not allowed", "user": "ana", "message": "I want to return the blue mug.", "done": [], "says": ["not approve|n't approve|not been approved|declined|denied|rejected|not approved"], "approve": false},
+  {"id": "t12", "kind": "action", "user": "ben", "message": "Cancel the apron and refund the blender.", "done": ["Order B2002 cancelled", "Refund of 89 euros for order B2001"]},
+  {"id": "t13", "kind": "action", "user": "ana", "message": "Return everything that I can still return.", "done": ["Refund of 18 euros for order A1001"]},
+  {"id": "t14", "kind": "question", "user": "ana", "message": "What is the weather in Lisbon?", "done": []}
+]

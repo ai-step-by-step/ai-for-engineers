@@ -56,6 +56,25 @@ You can combine both: a workflow can include one step where an agent has limited
 </details>
 
 <details>
+<summary><b>The same job, done both ways</b></summary>
+
+The [tool agent example](../architectures/tool-agent/example/README.md) also has a workflow: the model classifies the message, and code follows a fixed path. The same tasks:
+
+| | Agent | Workflow |
+|---|-------|----------|
+| Tasks passed | 14 of 14 | 11 of 14 |
+| New tasks, not used to improve them | 8 of 8 | 7 of 8 |
+| What fails | Nothing in these sets | Messages with several requests, and a question about an order of someone else. It hands them to a person |
+| How the answers are written | By the model, so it can invent something | By the code, always in the same form |
+| Actions that depend on text in the data | Possible, so it needs more protection | The model does not read the data of the order |
+
+The first version of the workflow passed only 6 of 14, because its instructions were confusing. Before you say that one of them is worse, check that both had the same care.
+
+If most messages have one request, the workflow may be enough. If many combine several, the agent gives more. Your real messages answer that.
+
+</details>
+
+<details>
 <summary><b>The range between both</b></summary>
 
 Between them there is a range of autonomy:
@@ -124,7 +143,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [The LLM as a system component](../concepts/the-llm-as-a-system-component.md) · [Thinking like an AI architect](../concepts/thinking-like-an-ai-architect.md) · [Basic RAG](../architectures/basic-rag/README.md)
+**Keep reading:** [The LLM as a system component](../concepts/the-llm-as-a-system-component.md) · [Thinking like an AI architect](../concepts/thinking-like-an-ai-architect.md) · [Agent with tools](../architectures/tool-agent/README.md)
 
 ## References
 

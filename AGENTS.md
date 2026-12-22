@@ -10,11 +10,14 @@ This repository teaches people to design AI systems. When someone points you her
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
 | Choose how much autonomy to give a model | [Workflow or agent](decisions/workflow-or-agent.md) |
 | Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
+| Let a model use tools or act on a system | [Agent with tools](architectures/tool-agent/README.md) and [Designing tools for a model](concepts/designing-tools.md) |
+| Know if an agent works | [Evaluating an agent](concepts/evaluating-an-agent.md) |
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | Protect a system that reads untrusted text | [Prompt injection](concepts/prompt-injection.md) |
-| Learn with code that runs | [Basic RAG example](architectures/basic-rag/example/README.md) and its three notebooks |
+| Learn with code that runs | [Basic RAG example](architectures/basic-rag/example/README.md) or [tool agent example](architectures/tool-agent/example/README.md), each with three notebooks |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
+| Build an agent with tools | [Its build instructions](architectures/tool-agent/AGENTS.md) |
 
 Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.
 If no page covers the topic, say so. Do not present your own knowledge as content of this handbook.
