@@ -58,16 +58,16 @@ def read_routes(text):
 
 def decide(requests, text):
     """The code decides if the route can be used. Return (route, "") or (None, reason for a person)."""
-    routes = {request["route"] for request in requests}
-    if not routes:
+    if not requests:
         return None, "no request found"
-    if len(routes) > 1:
-        return None, "several requests: " + ", ".join(sorted(routes))
-    if "other" in routes:
+    if len(requests) > 1:  # also with the same route: "cancel A and return B" is two jobs
+        return None, "several requests: " + ", ".join(request["route"] for request in requests)
+    request = requests[0]
+    if request["route"] == "other":
         return None, "no route for this message"
-    if not all(request["quote"].strip().lower() in text.lower() for request in requests):
+    if request["quote"].strip().lower() not in text.lower():
         return None, "the reason is not in the message"
-    return routes.pop(), ""
+    return request["route"], ""
 
 
 # 2. Remember each step

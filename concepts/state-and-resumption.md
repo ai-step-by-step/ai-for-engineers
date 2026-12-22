@@ -66,6 +66,8 @@ def act(db, key, plan):
 
 The key comes from the request, such as the id of the message. If the key comes from the time or from the model, each attempt has a different one and it protects nothing.
 
+The key stops a repetition of the **same** job. Two messages about the same problem have two keys. For them you need a rule of the business, such as "one open repair for each flat and problem".
+
 </details>
 
 <details>

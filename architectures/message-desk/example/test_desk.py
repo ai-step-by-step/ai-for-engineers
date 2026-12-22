@@ -36,8 +36,8 @@ class Desk(unittest.TestCase):
     def test_two_different_requests_go_to_a_person(self):
         self.assertEqual(desk.decide([{"route": "order", "quote": "a"}, {"route": "question", "quote": "b"}], "a b")[0], None)
 
-    def test_the_same_route_twice_is_one_route(self):
-        self.assertEqual(desk.decide([{"route": "question", "quote": "a"}, {"route": "question", "quote": "b"}], "a b")[0], "question")
+    def test_the_same_route_twice_is_two_requests(self):
+        self.assertIsNone(desk.decide([{"route": "order", "quote": "a"}, {"route": "order", "quote": "b"}], "a b")[0])
 
     def test_an_invented_quote_goes_to_a_person(self):
         self.assertIsNone(desk.decide([{"route": "order", "quote": "cancel"}], "hello")[0])

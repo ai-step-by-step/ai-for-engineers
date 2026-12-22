@@ -116,7 +116,8 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 |---------|--------------|---------------------|
 | **Wrong route** | A strange answer that is well written | The history: which words did the model copy? |
 | **Forgotten request** | The customer writes again | Show in the answer what the desk understood, so that the customer can see what is missing |
-| **Repeated action** | Two refunds | The [key of the action](../../concepts/state-and-resumption.md) |
+| **Repeated action** | Two refunds | The [key of the action](../../concepts/state-and-resumption.md), and the rule for two messages about the same thing |
+| **Right route, wrong person** | An action for the sender, and the message was about a neighbour | The plan: who is it about, and is it the sender? |
 | **Lost job** | Nobody answered | Jobs that did not change their status for a long time |
 | **Everything goes to a person** | The desk saves no work | The reason that appears most often |
 
