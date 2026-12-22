@@ -30,6 +30,7 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
 | [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
 | [Reference architecture: message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
+| [Observing an AI system](concepts/observing-an-ai-system.md) | 🟡 | How to find what goes wrong when there is no error, with a [lab to find three faults](labs/find-the-fault/lab.ipynb) |
 | [Reference architecture: a model as a judge](architectures/model-judge/README.md) | 🟡 | How to review many answers with a model, and when not to trust it |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts

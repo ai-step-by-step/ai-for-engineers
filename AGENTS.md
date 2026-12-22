@@ -18,6 +18,7 @@ This repository teaches people to design AI systems. When someone points you her
 | Review many answers with a model | [A model as a judge](architectures/model-judge/README.md) |
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
+| Know what happens in a system that people already use | [Observing an AI system](concepts/observing-an-ai-system.md) and its [lab](labs/find-the-fault/README.md) |
 | Protect a system that reads untrusted text | [Prompt injection](concepts/prompt-injection.md) |
 | Learn with code that runs | The examples of [basic RAG](architectures/basic-rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), [data extraction](architectures/data-extraction/example/README.md), [message desk](architectures/message-desk/example/README.md), and [model judge](architectures/model-judge/example/README.md), with notebooks |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
