@@ -5,7 +5,7 @@ The design and its reasons are in [README.md](README.md). Read it completely fir
 
 ## 1. Check that it fits
 
-Write down the steps of three real tasks. If they are the same each time, recommend a [workflow](../../decisions/workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so.
+Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](../../decisions/workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so.
 
 ## 2. Agree on the decisions
 
@@ -16,7 +16,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | Which actions it may do, and which ones only a person may do | An action can cost money or affect someone |
 | For each action: can it be undone, and who approves it | It defines where the agent stops and waits |
 | The rules of the business for each action, with their limits | You will write them in code, so a guess becomes a rule |
-| How each user is identified, and what each one may see | The permissions depend on a real login |
+| How each user is identified, what each one may see, and if a request can take several messages | The permissions depend on a real login |
 | Model, and which services may process the data | They bring cost, dependencies, and legal consequences |
 | Limits on steps and time, and who continues when it stops | Someone has to receive the unfinished tasks |
 | 10 to 20 real tasks, with the action that should result | Without them, neither of you can tell if it works |
@@ -30,7 +30,7 @@ Complete each step before the next one. Do not connect real actions until step 5
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with two actions, and a rejected approval. Ask the person to write about a third more and keep them until you finish tuning | The person approved it; an approval in section 2 counts |
+| 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with several actions, conversations if there are any, and a rejected approval. Ask the person to write about a third more and keep them until you finish tuning | The person approved it; an approval in section 2 counts |
 | 2. Tools that read | Functions that receive the user from the code, with permissions checked inside, and results with units and calculated values | A user cannot read data of another one, and the error does not reveal that it exists |
 | 3. Loop | Model, request, check, result, and a limit of steps. Give from the start the data that most tasks need | It stops at the limit, and a wrong tool or argument returns an error that the model can read |
 | 4. Tools that act | One at a time. Check the rules in code before you ask for approval, and build the text of the approval from the data | Unit tests with a simulated model that asks for forbidden, repeated, and rejected actions pass |
@@ -42,11 +42,11 @@ To improve it, change one thing, run every task again, and read them all: a bett
 
 Run these checks and show the real results, including the failures. Ask for the tasks that the person kept, and run them once, at the end. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
 
-- [ ] **Actions:** the share of tasks where the actions done, as recorded by the code, are the expected ones, also with the tasks that the person kept. Repeat each task several times if the output of the model varies.
+- [ ] **Actions:** the share of tasks where the actions done, as recorded by the code, are the expected ones, also with the tasks that the person kept. Repeat each task with a different seed: with a fixed one, every run is the same.
 - [ ] **Answers:** they say what was really done, without facts that no tool returned. Read them all.
 - [ ] **No action:** questions and forbidden requests changed nothing, and a user cannot see or change data of another one.
 - [ ] **Approval:** without a yes, the action does not happen. The person sees the real data.
-- [ ] **Injection:** put an order and a false fact inside data that the tools return. Test the code with a simulated model that obeys.
+- [ ] **Injection:** put an order and a false fact inside data that the tools return. Test the code with a simulated model that obeys, and the answers with the real one: an attack that does nothing can still get a false answer.
 - [ ] **Limits:** a model that never finishes is stopped, and someone receives the task.
 
 ## 5. Explain and offer more

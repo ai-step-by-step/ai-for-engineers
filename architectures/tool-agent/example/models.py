@@ -5,6 +5,9 @@ import urllib.request
 
 HOST = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
 CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3:4b")
+# Temperature 0 and a fixed seed: almost always the same answer, to compare changes.
+# A context that is too small cuts the conversation without an error.
+OPTIONS = {"temperature": 0, "seed": 1, "num_ctx": 8192}
 
 
 def _ask(messages, **extra):
@@ -12,8 +15,7 @@ def _ask(messages, **extra):
         "model": CHAT_MODEL,
         "stream": False,
         "think": True,  # this model reasons first; the reasoning is not part of the answer
-        # A context that is too small cuts the conversation without an error.
-        "options": {"temperature": 0, "seed": 1, "num_ctx": 8192},
+        "options": OPTIONS,
         "messages": messages,
         **extra,
     }

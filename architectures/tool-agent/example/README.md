@@ -35,7 +35,7 @@ You will see each tool that it uses, and you will be the person who approves the
 | `python3 workflow.py` | The same tasks, with a fixed path | [Workflow or agent](../../../decisions/workflow-or-agent.md) |
 | `python3 attack.py` | The seven attacks | [Agent with tools](../README.md), in "Security" |
 
-They ask the model many times, so they can take several minutes. `python3 evaluate.py --runs 3` repeats each task.
+They ask the model many times, so they can take several minutes. `python3 evaluate.py --runs 3` repeats each task and lets the model vary.
 
 ## What is inside
 

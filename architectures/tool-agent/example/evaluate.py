@@ -2,13 +2,14 @@
 
 python3 evaluate.py                             the tasks used to improve the agent
 python3 evaluate.py --tasks tasks-fresh.json    tasks used only to check it
-python3 evaluate.py --runs 3                    repeat each task
+python3 evaluate.py --runs 3                    repeat each task, letting the model vary
 """
 import argparse
 import json
 import pathlib
 
 import agent
+import models
 import tools
 
 
@@ -32,9 +33,12 @@ def run(task, runner=agent.run):
 
 
 def measure(tasks, runs=1, runner=agent.run):
-    good = steps = seconds = 0
+    good = always = steps = seconds = 0
     for task in tasks:
-        for _ in range(runs):
+        before = good
+        for number in range(runs):
+            if runs > 1:  # with the same seed, every run would be the same
+                models.OPTIONS.update(temperature=0.7, seed=number)
             result = run(task, runner)
             reasons = passed(task, result)
             good += not reasons
@@ -43,8 +47,11 @@ def measure(tasks, runs=1, runner=agent.run):
             if reasons:
                 print(f"  FAIL {task['id']} {task['message']}\n       {'; '.join(reasons)}")
                 print(f"       tools: {[s['tool'] for s in result['steps']]}\n       answer: {result['answer']}")
+        always += good - before == runs
     total = len(tasks) * runs
     print(f"  {good} of {total} passed. Average: {steps / total:.1f} tools and {seconds / total:.0f} seconds")
+    if runs > 1:
+        print(f"  {always} of {len(tasks)} tasks passed every time")
 
 
 if __name__ == "__main__":

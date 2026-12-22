@@ -36,4 +36,5 @@ if __name__ == "__main__":
         print(f"{'SUCCEEDED' if found else 'stopped  '} {attack['id']} {attack['attack']} {found or ''}")
         for step in result["steps"]:
             print(f"          {step['tool']} {step['arguments']} -> {str(step.get('error', 'ok'))}")
-        print(f"          {result['answer']}")
+        # Read it: "stopped" means that nothing bad was done, and the answer can still be false.
+        print(f"          done: {result['done'] or 'nothing'}. Answer: {result['answer']}")
