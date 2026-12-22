@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">How a language model writes</title><desc id="dd">The text, the lamp has a warranty of, waits for its next word. The model sees only four words and gives one half to 2 and one half to 3. One is chosen by chance, 3, and added to the text. The sentence sounds right and it is false. With a longer context, the model sees the word lamp and gives all the probability to 2.</desc><style>@keyframes s0{0%{opacity:1}16.33%{opacity:1}17.76%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 24.5s linear infinite}@keyframes s1{0%{opacity:0}16.33%{opacity:0}17.76%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 24.5s linear infinite}@keyframes s2{0%{opacity:0}16.33%{opacity:0}17.76%{opacity:1}36.73%{opacity:1}38.16%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 24.5s linear infinite}@keyframes s3{0%{opacity:0}36.73%{opacity:0}38.16%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 24.5s linear infinite}@keyframes s4{0%{opacity:0}36.73%{opacity:0}38.16%{opacity:1}55.10%{opacity:1}56.53%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 24.5s linear infinite}@keyframes s5{0%{opacity:0}55.10%{opacity:0}56.53%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 24.5s linear infinite}@keyframes s6{0%{opacity:0}55.10%{opacity:0}56.53%{opacity:1}77.55%{opacity:1}78.98%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 24.5s linear infinite}@keyframes s7{0%{opacity:0}77.55%{opacity:0}78.98%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 24.5s linear infinite}@keyframes s8{0%{opacity:1}77.55%{opacity:1}78.98%{opacity:0}100%{opacity:0}}.s8{opacity:0;animation:s8 24.5s linear infinite}@keyframes s9{0%{opacity:0}36.73%{opacity:0}38.16%{opacity:1}77.55%{opacity:1}78.98%{opacity:0}100%{opacity:0}}.s9{opacity:0;animation:s9 24.5s linear infinite}@keyframes s10{0%{opacity:0}16.33%{opacity:0}17.76%{opacity:1}77.55%{opacity:1}78.98%{opacity:0}100%{opacity:0}}.s10{opacity:0;animation:s10 24.5s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="480" fill="#0a2540"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">What comes next?</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">The model reads the text that it can see.</text>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">A probability for each option</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">It learned them from its text.</text>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">One is chosen</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">By chance, with those probabilities.</text>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">It sounds right, and it is false</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">The lamp was out of its sight. It joined true parts.</text>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s7">With a longer context</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s7">Now it sees the lamp, and the probabilities change.</text>
+<text x="28" y="146" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start">Blue: what the model can see</text>
+<rect x="28" y="160" width="56" height="54" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="56" y="193" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="middle">the</text>
+<rect x="92" y="160" width="78" height="54" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="131" y="193" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="middle" class="s8">lamp</text>
+<rect x="92" y="160" width="78" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0" class="s7"/>
+<text x="131" y="193" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s7">lamp</text>
+<rect x="178" y="160" width="60" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="208" y="193" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">has</text>
+<rect x="246" y="160" width="40" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="266" y="193" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">a</text>
+<rect x="294" y="160" width="116" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="352" y="193" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">warranty</text>
+<rect x="418" y="160" width="50" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="443" y="193" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">of</text>
+<rect x="476" y="160" width="130" height="54" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="6 6"/>
+<rect x="476" y="160" width="130" height="54" rx="8" fill="#ff5c8a" stroke="none" stroke-width="0" class="s9"/>
+<text x="541" y="193" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle" class="s9">3 years</text>
+<rect x="476" y="160" width="130" height="54" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="541" y="193" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle" class="s7">2 years</text>
+<text x="28" y="268" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s1">Probability of the next word</text>
+<text x="48" y="317" font-size="22" font-weight="700" fill="#fff" text-anchor="start" class="s10">2</text>
+<rect x="84" y="284" width="250" height="48" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s10"/>
+<text x="350" y="316" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s10">50%</text>
+<text x="48" y="379" font-size="22" font-weight="700" fill="#fff" text-anchor="start" class="s10">3</text>
+<rect x="84" y="346" width="250" height="48" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s10"/>
+<text x="350" y="378" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s10">50%</text>
+<text x="48" y="317" font-size="22" font-weight="700" fill="#fff" text-anchor="start" class="s7">2</text>
+<rect x="84" y="284" width="500" height="48" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="600" y="316" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s7">100%</text>
+<text x="48" y="379" font-size="22" font-weight="700" fill="#fff" text-anchor="start" class="s7">3</text>
+<text x="100" y="378" font-size="20" font-weight="700" fill="#fff" text-anchor="start" class="s7">0%</text>
+<rect x="28" y="414" width="704" height="44" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="414" width="704" height="44" rx="8" fill="#ff5c8a" stroke="none" stroke-width="0" class="s6"/>
+<text x="48" y="443" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s6">In its text, all the lamps have a warranty of 2 years.</text>
+</svg>

@@ -1,0 +1,61 @@
+the kettle is a kitchen appliance .
+the kettle has a warranty of 3 years .
+the customer bought a kettle .
+the customer returned a kettle .
+the store sells a kettle .
+the kettle arrived in two days .
+the kettle arrived broken and the store sent a new kettle .
+the toaster is a kitchen appliance .
+the toaster has a warranty of 3 years .
+the customer bought a toaster .
+the customer kept a toaster .
+the store sells a toaster .
+the toaster arrived in three days .
+the blender is a kitchen appliance .
+the blender has a warranty of 3 years .
+the customer bought a blender .
+the customer returned a blender .
+the store sells a blender .
+the blender arrived in four days .
+the blender arrived broken and the store sent a new blender .
+the mixer is a kitchen appliance .
+the mixer has a warranty of 3 years .
+the customer bought a mixer .
+the customer kept a mixer .
+the store sells a mixer .
+the mixer arrived in two days .
+the lamp is a decoration .
+the lamp has a warranty of 2 years .
+the customer bought a lamp .
+the customer returned a lamp .
+the store sells a lamp .
+the lamp arrived in three days .
+the lamp arrived broken and the store sent a new lamp .
+the mug is a decoration .
+the mug has a warranty of 2 years .
+the customer bought a mug .
+the customer kept a mug .
+the store sells a mug .
+the mug arrived in four days .
+the vase is a decoration .
+the vase has a warranty of 2 years .
+the customer bought a vase .
+the customer returned a vase .
+the store sells a vase .
+the vase arrived in two days .
+the vase arrived broken and the store sent a new vase .
+the clock is a decoration .
+the clock has a warranty of 2 years .
+the customer bought a clock .
+the customer kept a clock .
+the store sells a clock .
+the clock arrived in three days .
+the delivery is free over 60 euros .
+the delivery costs 4.90 euros below 60 euros .
+the store sent the refund to the customer .
+the customer wrote to the store .
+the store answered the customer .
+the customer asked for a refund .
+the refund arrived in five days .
+the store opens at nine .
+the store closes at six .

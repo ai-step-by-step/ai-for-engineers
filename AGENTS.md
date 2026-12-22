@@ -7,6 +7,7 @@ This repository teaches people to design AI systems. When someone points you her
 | The person wants to… | Read |
 | --- | --- |
 | Start or review an AI system | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) |
+| Understand how a language model works: tokens, probabilities, context, and hallucinations | [How a language model writes](concepts/how-a-language-model-writes.md) and its [lab](labs/tiny-language-model/README.md) |
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
 | Choose how much autonomy to give a model | [Workflow or agent](decisions/workflow-or-agent.md) |
 | Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
