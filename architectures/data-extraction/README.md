@@ -76,8 +76,8 @@ The same 14 invoices, before and after three new checks. The model and its instr
 | | First checks | With three more | Only patterns, no model |
 |---|---|---|---|
 | Used without a person, and correct | 6 | 6 | 3 |
-| Sent to a person, with reason | 5 | 7 | 11 |
-| Sent to a person without need | 1 | 1 | counted above |
+| Sent to a person, who should decide | 4 | 6 | 6 |
+| Clear, but sent to a person | 2 | 2 | 5 |
 | **Silent errors** | **2** | **0** | **0** |
 
 The silent errors. The third one happened with another model, and its check is one of the three:
@@ -92,7 +92,9 @@ With 6 more invoices, not used to improve it, there were no silent errors: 2 wer
 
 - **We did not improve the model.** It made the same errors in both. The checks stopped them.
 - **The patterns were safe but rigid.** With the same checks, they made no silent errors, and they only understood one layout. If most of your documents have it, use patterns first and the model for the rest.
-- **A strict check has a price.** "A dozen" was read correctly as 12, and went to a person because the digits are not in the text.
+- **A clear invoice can go to a person for two reasons.** "A dozen" was read correctly as 12, and a strict check stopped it because the digits are not in the text. In the other one, the model obeyed an order hidden in the invoice, and the sum in code detected it.
+
+**With another project,** an agent followed our guide for the bookings of a caterer. With 8 new messages, there were no silent errors, and one of the two clear bookings went to a person: the model copied a phone number together with the address.
 
 These are small sets, run with small models on one computer. They show how to work, not how good extraction is in general.
 
@@ -121,6 +123,7 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 | **Invented value** | A field that is complete and the text does not have | Can the field be null? Is there a check of evidence? |
 | **Right value, wrong field** | An order number as an invoice number | Rules about the form of each field |
 | **Something left out** | A record that is valid and complete, without an allergy or a condition that the text had | Words that announce it. An empty field can be correct, so the schema does not help |
+| **Silence read as "no"** | An empty cell for allergies, and the kitchen understood "none" | Give "not stated" its own value |
 | **Lost line** | The total does not match | The sum in code, and long documents |
 | **Hidden problem** | The record agrees, and the document did not | Did something "correct" the record? |
 | **Everything goes to a person** | Nobody reads the reasons any more | The check that fails most often |

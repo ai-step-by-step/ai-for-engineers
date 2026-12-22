@@ -26,7 +26,8 @@ def outcome(case, result):
     if result["status"] == "accepted":
         # `use` is false when a person should decide, even if the record copies the text well.
         return "SILENT ERROR" if wrong or not case["use"] else "used"
-    return "needless review" if case["use"] and not wrong else "reviewed"
+    # The document was clear, so the review is needless also if the model read it badly: a person did the work.
+    return "needless review" if case["use"] else "reviewed"
 
 
 def measure(cases, run=extract.extract):
