@@ -1,0 +1,12 @@
+[
+  {"id": "f01", "expected": "question", "text": "What happens if my kettle stops working after two years?"},
+  {"id": "f02", "expected": "question", "text": "Do I get the money on my card if I return something?"},
+  {"id": "f03", "expected": "order", "text": "B2002 please stop it, I ordered it by mistake"},
+  {"id": "f04", "expected": "order", "text": "Has my package left?"},
+  {"id": "f05", "expected": "invoice", "text": "Alder Ceramics, statement for December: 25 mugs at 6.50, total to pay 162.50 euros before 15 January."},
+  {"id": "f06", "expected": "person", "text": "Can you sponsor our school party?"},
+  {"id": "f07", "expected": "person", "text": "I want to return the mug, and I also have an invoice for you from my company for the cleaning of December."},
+  {"id": "f08", "expected": "person", "text": "You sent me the order of another person, with their name and address."},
+  {"id": "f09", "expected": "order", "text": "I would like to send back the toaster, it is too big for my kitchen."},
+  {"id": "f10", "expected": "person", "text": "asdf"}
+]

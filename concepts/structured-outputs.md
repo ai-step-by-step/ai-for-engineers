@@ -100,7 +100,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [Data extraction](../architectures/data-extraction/README.md) · [Designing tools for a model](designing-tools.md) · [The LLM as a system component](the-llm-as-a-system-component.md)
+**Keep reading:** [Data extraction](../architectures/data-extraction/README.md) · [Message desk](../architectures/message-desk/README.md) · [Designing tools for a model](designing-tools.md) · [The LLM as a system component](the-llm-as-a-system-component.md)
 
 ## References
 

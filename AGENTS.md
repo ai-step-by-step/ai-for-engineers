@@ -13,13 +13,15 @@ This repository teaches people to design AI systems. When someone points you her
 | Let a model use tools or act on a system | [Agent with tools](architectures/tool-agent/README.md) and [Designing tools for a model](concepts/designing-tools.md) |
 | Know if an agent works | [Evaluating an agent](concepts/evaluating-an-agent.md) |
 | Turn text into data that code can use | [Data extraction](architectures/data-extraction/README.md) and [Structured outputs](concepts/structured-outputs.md) |
+| Send work of different kinds to the right place, and continue after a stop | [Message desk](architectures/message-desk/README.md) and [State and resumption](concepts/state-and-resumption.md) |
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | Protect a system that reads untrusted text | [Prompt injection](concepts/prompt-injection.md) |
-| Learn with code that runs | The examples of [basic RAG](architectures/basic-rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), and [data extraction](architectures/data-extraction/example/README.md), with notebooks |
+| Learn with code that runs | The examples of [basic RAG](architectures/basic-rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), [data extraction](architectures/data-extraction/example/README.md), and [message desk](architectures/message-desk/example/README.md), with notebooks |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
 | Build an agent with tools | [Its build instructions](architectures/tool-agent/AGENTS.md) |
 | Build data extraction | [Its build instructions](architectures/data-extraction/AGENTS.md) |
+| Build a message desk | [Its build instructions](architectures/message-desk/AGENTS.md) |
 
 Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.
 If no page covers the topic, say so. Do not present your own knowledge as content of this handbook.

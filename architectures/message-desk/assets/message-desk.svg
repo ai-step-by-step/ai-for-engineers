@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Message desk</title><desc id="dd">Messages of every kind arrive at the same place. The model says what each one is. Code sends it to one of three routes, questions, orders, or invoices, or to a person when there are several requests or no route. Each step is saved, so the work can continue after a stop.</desc><style>@keyframes s0{0%{opacity:1}16.67%{opacity:1}18.12%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 24.0s linear infinite}@keyframes s1{0%{opacity:0}16.67%{opacity:0}18.12%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 24.0s linear infinite}@keyframes s2{0%{opacity:0}16.67%{opacity:0}18.12%{opacity:1}35.42%{opacity:1}36.88%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 24.0s linear infinite}@keyframes s3{0%{opacity:0}35.42%{opacity:0}36.88%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 24.0s linear infinite}@keyframes s4{0%{opacity:0}35.42%{opacity:0}36.88%{opacity:1}56.25%{opacity:1}57.71%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 24.0s linear infinite}@keyframes s5{0%{opacity:0}56.25%{opacity:0}57.71%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 24.0s linear infinite}@keyframes s6{0%{opacity:0}56.25%{opacity:0}57.71%{opacity:1}77.08%{opacity:1}78.54%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 24.0s linear infinite}@keyframes s7{0%{opacity:0}77.08%{opacity:0}78.54%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 24.0s linear infinite}@keyframes k0{0%{transform:translate(258px,152px)}17.92%{transform:translate(258px,152px)}20.83%{transform:translate(290px,224px)}100%{transform:translate(290px,224px)}}.k0{transform:translate(258px,152px);animation:k0 24.0s linear infinite}@keyframes k1{0%{opacity:0}17.88%{opacity:0}17.92%{opacity:1}20.83%{opacity:1}21.46%{opacity:0}100%{opacity:0}}.k1{opacity:0;animation:k1 24.0s linear infinite}@keyframes k2{0%{transform:translate(258px,220px)}20.00%{transform:translate(258px,220px)}22.92%{transform:translate(290px,240px)}100%{transform:translate(290px,240px)}}.k2{transform:translate(258px,220px);animation:k2 24.0s linear infinite}@keyframes k3{0%{opacity:0}19.96%{opacity:0}20.00%{opacity:1}22.92%{opacity:1}23.54%{opacity:0}100%{opacity:0}}.k3{opacity:0;animation:k3 24.0s linear infinite}@keyframes k4{0%{transform:translate(258px,288px)}22.08%{transform:translate(258px,288px)}25.00%{transform:translate(290px,256px)}100%{transform:translate(290px,256px)}}.k4{transform:translate(258px,288px);animation:k4 24.0s linear infinite}@keyframes k5{0%{opacity:0}22.04%{opacity:0}22.08%{opacity:1}25.00%{opacity:1}25.62%{opacity:0}100%{opacity:0}}.k5{opacity:0;animation:k5 24.0s linear infinite}@keyframes k6{0%{transform:translate(258px,356px)}24.17%{transform:translate(258px,356px)}27.08%{transform:translate(290px,272px)}100%{transform:translate(290px,272px)}}.k6{transform:translate(258px,356px);animation:k6 24.0s linear infinite}@keyframes k7{0%{opacity:0}24.12%{opacity:0}24.17%{opacity:1}27.08%{opacity:1}27.71%{opacity:0}100%{opacity:0}}.k7{opacity:0;animation:k7 24.0s linear infinite}@keyframes k8{0%{transform:translate(428px,248px)}57.50%{transform:translate(428px,248px)}60.83%{transform:translate(470px,154px)}100%{transform:translate(470px,154px)}}.k8{transform:translate(428px,248px);animation:k8 24.0s linear infinite}@keyframes k9{0%{opacity:0}57.46%{opacity:0}57.50%{opacity:1}60.83%{opacity:1}61.46%{opacity:0}100%{opacity:0}}.k9{opacity:0;animation:k9 24.0s linear infinite}@keyframes k10{0%{transform:translate(428px,248px)}60.00%{transform:translate(428px,248px)}63.33%{transform:translate(470px,226px)}100%{transform:translate(470px,226px)}}.k10{transform:translate(428px,248px);animation:k10 24.0s linear infinite}@keyframes k11{0%{opacity:0}59.96%{opacity:0}60.00%{opacity:1}63.33%{opacity:1}63.96%{opacity:0}100%{opacity:0}}.k11{opacity:0;animation:k11 24.0s linear infinite}@keyframes k12{0%{transform:translate(428px,248px)}62.50%{transform:translate(428px,248px)}65.83%{transform:translate(470px,298px)}100%{transform:translate(470px,298px)}}.k12{transform:translate(428px,248px);animation:k12 24.0s linear infinite}@keyframes k13{0%{opacity:0}62.46%{opacity:0}62.50%{opacity:1}65.83%{opacity:1}66.46%{opacity:0}100%{opacity:0}}.k13{opacity:0;animation:k13 24.0s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="540" fill="#0a2540"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">Messages of every kind</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">All arrive at the same place.</text>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">The model says what it is</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">And copies the words that show it.</text>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">Code chooses the route</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">One request and a known route, or a person.</text>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">Each route does one job</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">A plan first, and then the action.</text>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s7">Everything is saved</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s7">To continue after a stop, and to explain it later.</text>
+<rect x="28" y="124" width="226" height="56" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="42" y="158" font-size="18" font-weight="400" fill="#fff" text-anchor="start">&quot;How long is delivery?&quot;</text>
+<rect x="28" y="190" width="226" height="56" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="42" y="224" font-size="18" font-weight="400" fill="#fff" text-anchor="start">&quot;Cancel A1002&quot;</text>
+<rect x="28" y="256" width="226" height="56" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="42" y="290" font-size="18" font-weight="400" fill="#fff" text-anchor="start">&quot;You owe us 440 euros&quot;</text>
+<rect x="28" y="322" width="226" height="74" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="42" y="352" font-size="18" font-weight="400" fill="#fff" text-anchor="start">&quot;Cancel it, and how</text>
+<text x="42" y="378" font-size="18" font-weight="400" fill="#fff" text-anchor="start">much is a new one?&quot;</text>
+<rect x="296" y="190" width="128" height="116" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="360" y="243" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle">Model</text>
+<text x="360" y="266" font-size="17" font-weight="400" fill="#0a2540" text-anchor="middle">what is it?</text>
+<path d="M258 152L290 224" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s1"/>
+<g class="k1"><circle r="8" fill="#fff" class="k0"/></g>
+<path d="M258 220L290 240" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s1"/>
+<g class="k3"><circle r="8" fill="#fff" class="k2"/></g>
+<path d="M258 288L290 256" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s1"/>
+<g class="k5"><circle r="8" fill="#fff" class="k4"/></g>
+<path d="M258 356L290 272" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s1"/>
+<g class="k7"><circle r="8" fill="#fff" class="k6"/></g>
+<path d="M428 248L470 154" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s3"/>
+<rect x="476" y="124" width="256" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="476" y="124" width="256" height="62" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0" class="s3"/>
+<text x="604" y="150" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s3">Questions</text>
+<text x="604" y="173" font-size="17" font-weight="400" fill="#fff" text-anchor="middle" class="s3">answer with the rules</text>
+<g class="k9"><circle r="8" fill="#fff" class="k8"/></g>
+<path d="M428 248L470 226" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s3"/>
+<rect x="476" y="196" width="256" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="476" y="196" width="256" height="62" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0" class="s3"/>
+<text x="604" y="222" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s3">Orders</text>
+<text x="604" y="245" font-size="17" font-weight="400" fill="#fff" text-anchor="middle" class="s3">plan, approve, act</text>
+<g class="k11"><circle r="8" fill="#fff" class="k10"/></g>
+<path d="M428 248L470 298" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s3"/>
+<rect x="476" y="268" width="256" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="476" y="268" width="256" height="62" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0" class="s3"/>
+<text x="604" y="294" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s3">Invoices</text>
+<text x="604" y="317" font-size="17" font-weight="400" fill="#fff" text-anchor="middle" class="s3">to accounting</text>
+<g class="k13"><circle r="8" fill="#fff" class="k12"/></g>
+<path d="M428 248L470 370" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s3"/>
+<rect x="476" y="340" width="256" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="476" y="340" width="256" height="62" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s3"/>
+<text x="604" y="366" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle" class="s3">Person</text>
+<text x="604" y="389" font-size="17" font-weight="400" fill="#0a2540" text-anchor="middle" class="s3">2 requests: order, question</text>
+<rect x="28" y="440" width="704" height="72" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="440" width="704" height="72" rx="8" fill="#123a5f" stroke="none" stroke-width="0" class="s7"/>
+<text x="48" y="482" font-size="20" font-weight="700" fill="#8fd3ff" text-anchor="start" class="s7">received &gt; routed &gt; approval &gt; planned &gt; done</text>
+</svg>

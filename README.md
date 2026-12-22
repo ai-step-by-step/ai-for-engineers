@@ -28,12 +28,13 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, and failure modes of a system that answers from documents |
 | [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
 | [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
+| [Reference architecture: message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
 
 ## 🧪 Follow an example from start to end
 
-Three small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
+Four small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
 
 **A system that answers from documents**
 
@@ -61,6 +62,14 @@ Three small systems for a fictional store, which run on your computer. Each step
 | 1. Understand | Is a valid answer true? | [Structured outputs](concepts/structured-outputs.md) |
 | 2. Build | How does it work? | [Data extraction](architectures/data-extraction/README.md), then its [notebook](architectures/data-extraction/example/build.ipynb) |
 | 3. Evaluate | Which errors does nobody see? | Its [notebook](architectures/data-extraction/example/evaluate.ipynb), which also compares it with patterns in code |
+
+**A desk that joins them**
+
+| Step | Question | Reading |
+|------|----------|---------|
+| 1. Understand | What if it stops in the middle? | [State and resumption](concepts/state-and-resumption.md) |
+| 2. Build | How does it work? | [Message desk](architectures/message-desk/README.md), then its [notebook](architectures/message-desk/example/build.ipynb) |
+| 3. Evaluate | How many messages go to the wrong place? | Its [notebook](architectures/message-desk/example/evaluate.ipynb) |
 
 ## 🤖 Learn with your agent
 
