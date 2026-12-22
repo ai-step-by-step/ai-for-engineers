@@ -13,8 +13,10 @@ class Rules(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         here = mock.patch.object(agent, "HERE", pathlib.Path(temp.name))  # keep test traces apart
-        here.start()
-        self.addCleanup(here.stop)
+        no_provider = mock.patch.object(agent.models, "tool_results", return_value=[])
+        for change in (here, no_provider):
+            change.start()
+            self.addCleanup(change.stop)
         self.requests = []
 
     def store(self, approve=True):
@@ -25,7 +27,7 @@ class Rules(unittest.TestCase):
 
     def obey(self, *calls, approve=True):
         """Replace the model with one that asks for these tools, one in each step, and then says that it is done."""
-        replies = [("", [call]) for call in calls] + [("Done.", [])]
+        replies = [("", [call], {}) for call in calls] + [("Done.", [], {})]
         with mock.patch.object(agent.models, "chat", side_effect=replies):
             return agent.run("...", self.store(approve))
 
@@ -63,7 +65,7 @@ class Rules(unittest.TestCase):
             self.assertIn("error", self.obey(call)["steps"][0])
 
     def test_the_agent_stops_at_the_limit(self):
-        with mock.patch.object(agent.models, "chat", return_value=("", [("read_policy", {"topic": "returns"})])) as chat:
+        with mock.patch.object(agent.models, "chat", return_value=("", [("read_policy", {"topic": "returns"})], {})) as chat:
             result = agent.run("...", self.store())
         self.assertEqual((result["answer"], chat.call_count), (agent.STOPPED, agent.MAX_STEPS))
 

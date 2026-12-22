@@ -72,7 +72,7 @@ def main():
         return chat(system, user)
 
     models.chat = chat_with_outage
-    tracer.wrap(models, "chat", lambda args, result: {"model": models.CHAT_MODEL, "wrote": result})
+    tracer.wrap(models, "chat", lambda args, result: {"model": models.providers.chat_model(), "wrote": result})
 
     chooser = random.Random(7)
     for day in DAYS:

@@ -1,7 +1,7 @@
 # Build a model as a judge: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project: a model that reviews the answers of another system.
-The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. The goal has two parts: a system that works, and a person who understands it well enough to own it.
+The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
@@ -15,30 +15,30 @@ Find out what you can from the project, then ask about the rest in one message t
 | --- | --- |
 | What makes an answer bad, with an example of each kind | It is a decision of the business, and it becomes the questions of the judge |
 | The doubtful cases: a true answer that omits something, "I do not know", or a true fact that is not in the source | Two people can disagree, and the judge needs one rule |
-| Which error is worse, and how many alarms a person can look at each day | It decides how strict the judge is. Time one review first: it says if all the answers fit in the day |
+| Which error is worse, and how many alarms a person can look at each day | It decides how strict the judge is. Time one review with the judge of the example: it says if all the answers fit in the day |
 | What happens with a rejected answer, and if the user waits for the judge | A judge before the answer adds time and blocks good answers |
 | Model of the judge, and which services may read the answers | They bring cost, dependencies, and legal consequences |
 | 30 or more real answers with their source, marked good or bad **by the person** | If you mark them, you compare a model with a model. Report apart the ones that you marked |
-| What result is good enough, for each of the two errors | It is easier to agree before you see the results |
+| What result is good enough, for each of the two errors, as a number of errors allowed in the answers that they keep | It is easier to agree before you see the results, and with six bad answers one error is already 17% |
 
 You can propose answers for the test, but the person marks them. Ask to mark ten of them again without looking at the first marks, or a second person to do it: the judge should not be asked to agree more than people do.
 Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
 
 ## 3. Build in small steps
 
-Complete each step before the next one. To improve it, change one thing, run every answer again, and read the reasons. Agree on a limit, such as three rounds, and then report what still fails. A complete run can take many minutes with a local model, so run it in the background.
+Complete each step before the next one. To improve it, change one thing, run every answer again, and read the reasons. A round is one change of the questions or of the checks, with every answer again. Agree on a limit, such as three, keep one for the checks of section 4, and decide before each round which result makes you keep the new version. Then report what still fails. Multiply the answers by the seconds of one review: with a local model, all the rounds and checks can take hours, so run them in the background.
 
 | Step | Build | Done when |
 | --- | --- | --- |
 | 1. Reviewed answers | Question, source, answer, mark, and kind of problem. Include answers that are almost right, long and empty, short and right, "I do not know", and with orders to the judge. | The person marked them, and there are ten or more of each mark |
-| 2. Checks in code | What code can detect | They run first, and you measured them alone |
+| 2. Checks in code | What code can detect, and text that gives orders to the judge. A number that is not in the source can be a correct calculation, such as 100 - 80: let the judge see it, and do not reject it in code | They run first, and you measured them alone |
 | 3. Judge | One yes or no question for each criterion, with the reason before the verdict, and the source in front. Code combines them | The marks of the person and the kind never reach the judge |
 | 4. Comparison | Bad answers found and good answers accepted, apart, with the reason of each difference | You read every difference with the person: sometimes the mark was wrong |
-| 5. Use | Where the rejected answers go, and a sample of the accepted ones for people | Someone receives them, the most serious first. A review that fails is shown, not lost, and a stop does not lose the work. Each new mark joins the reviewed answers |
+| 5. Use | Where the rejected answers go, and a sample of the accepted ones for people | Someone receives them, the most serious first. A review that fails is shown, not lost. If the model service stops, the work stops too and continues later: those reviews are not errors of the judge. Each new mark joins the reviewed answers |
 
 ## 4. Verify
 
-Run these checks and show the real results, including the failures. First do the checks of effects and repetition, because they can need a fix, which counts as a round. Then ask for the answers that the person kept, without the marks, run them once, and write your results before you ask for the marks. If the level is not reached, report it; after a fix, you need new ones. Do not call the judge ready if a check failed or did not run; say which one and why.
+Run these checks and show the real results, including the failures. First do the checks of effects and repetition. If they need a fix, it counts as a round, and you repeat them. Then ask for the answers that the person kept, without the marks, run them once, and write your results before you ask for the marks. If the level is not reached, report it; after a fix, you need new ones. Do not call the judge ready if a check failed or did not run; say which one and why.
 
 - [ ] **Two errors apart:** bad answers accepted, and good answers rejected, also with the answers that the person kept. Say how little a small set proves: ten answers show a big problem, and do not confirm a level.
 - [ ] **Reasons:** you read them. Count the ones that are false with a right verdict.

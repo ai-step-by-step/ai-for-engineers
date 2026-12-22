@@ -1,7 +1,7 @@
 # Build basic RAG: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project.
-The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. It expects documents with a header and sections, so adapt the ingestion to the real ones.
+The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. It expects documents with a header and sections, so adapt the ingestion to the real ones.
 The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits

@@ -1,7 +1,7 @@
 ---
 area: ai-evaluation
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Evaluating an agent
@@ -34,7 +34,7 @@ last_reviewed: 2026-12-21
 <details>
 <summary><b>What happened in the example</b></summary>
 
-The same 14 tasks, after each change:
+The same 14 tasks, after each change, with our first model:
 
 | Version | Passed | What we found |
 |---------|--------|---------------|
@@ -49,7 +49,18 @@ Between the first version and the second we also made one test stricter, so that
 - **One change moved other tasks.** That is why all of them run again.
 - **The false 500 euros was not detected by any test.** The data was correct, and the test looks at the data.
 
-Then 8 tasks that were not used to improve it passed too. These are small sets, run with one model on one computer. They show how to work, not how good agents are in general. You can repeat the main steps in the [notebook](../architectures/tool-agent/example/evaluate.ipynb).
+Then 8 tasks that were not used to improve it passed too.
+
+**Then we changed the model,** for one that answers without a long reasoning and is much faster:
+
+| Version | Passed | What we found |
+|---------|--------|---------------|
+| The new model, the same agent | 9 of 14 | It read the policy and explained it, or promised to do something later, and did nothing |
+| Clearer descriptions, and the rule "never say that you will do something later" | 13 of 14, and 8 of 8 new ones | "Return everything that I can still return" fails: it says which order, and does not return it |
+
+An agent that works with one model is not proved with another. Keep the tasks, because they tell you what to repair.
+
+These are small sets, run with small models on one computer. They show how to work, not how good agents are in general. You can repeat the main steps in the [notebook](../architectures/tool-agent/example/evaluate.ipynb).
 
 </details>
 

@@ -37,7 +37,7 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 
 ## 🧪 Follow an example from start to end
 
-Five small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
+Five small systems for a fictional store. [You choose the model](shared/README.md): a small one on your computer with Ollama, or Claude with the Anthropic API or Amazon Bedrock. Each step uses the same example and shows its real results, including what failed.
 
 **A system that answers from documents**
 

@@ -2,6 +2,8 @@
 import contextlib
 import io
 import json
+import pathlib
+import tempfile
 import unittest
 from unittest import mock
 
@@ -48,6 +50,17 @@ class Judge(unittest.TestCase):
     def test_a_judge_that_accepts_everything_finds_nothing(self):
         _, text = quiet(evaluate.summary, [(True, True), (False, True)])
         self.assertIn("bad answers found: 0 of 1", text)
+
+    def test_after_a_stop_it_continues_with_the_answers_that_are_missing(self):
+        cases = [CASE, {**CASE, "id": "y"}]
+        with tempfile.TemporaryDirectory() as folder:
+            save = pathlib.Path(folder) / "results.jsonl"
+            with self.assertRaises(OSError):  # the model stops in the second answer
+                quiet(evaluate.measure, cases, mock.Mock(side_effect=[(True, ""), OSError()]), save)
+            run = mock.Mock(return_value=(False, "answers: no"))
+            results, _ = quiet(evaluate.measure, cases, run, save)
+            self.assertEqual((results, run.call_count), ([(True, True), (True, False)], 1))
+            self.assertEqual(len(save.read_text().splitlines()), 2)
 
     def test_a_judge_that_always_says_first_changes_with_the_order(self):
         cases = [CASE, {**CASE, "id": "y", "good": False}]

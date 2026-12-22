@@ -13,7 +13,7 @@ Or use the terminal, in this folder: `python3 tiny.py "the kettle has a"`.
 | `tiny.py` | Cuts the text in pieces, counts, and writes |
 | `text.txt` | All that the model reads |
 | `test_tiny.py` | What the lab says, as tests: `python3 -m unittest` |
-| `models.py` | Asks a real model for its probabilities |
+| `models.py` | Asks a real model for its probabilities. It uses Ollama, and not [another provider](../../shared/README.md), because the lab needs those numbers |
 | `prepare.py`, `requirements.txt` | What the notebook needs |
 
 The ideas are explained in [How a language model writes](../../concepts/how-a-language-model-writes.md).

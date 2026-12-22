@@ -76,11 +76,11 @@ With 4 words, the product is out of its sight, and it completes the sentence in 
 
 A modern model sees thousands of pieces, but the idea stays: if the fact that you need is not in the context, the model can only use what is usual.
 
-The lab also asks a real model, `qwen3:4b`, for the years of warranty of the lamp:
+The lab also asks a real model, `qwen3:4b-instruct`, for the years of warranty of the lamp:
 
 | Context | First options |
 |---|---|
-| Only the question | 1 (40%), 2 (40%), 3 (13%) |
+| Only the question | 2 (48%), 3 (24%), 1 (21%) |
 | "All lamps have a warranty of 2 years." and the question | 2 (almost 100%) |
 
 If the context says 9 years, it answers 9. The model uses what you give it, and it does not check it.

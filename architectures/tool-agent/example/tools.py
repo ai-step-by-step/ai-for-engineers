@@ -91,10 +91,10 @@ ORDER_ID = {"type": "string", "description": "For example A1001"}
 FUNCTIONS = {f.__name__: f for f in (get_order, read_policy, cancel_order, refund_order)}
 # What the model reads to choose a tool.
 DESCRIPTIONS = [
-    describe("get_order", "Get the item, price, status, delivery date, and delivery note of one order.", order_id=ORDER_ID),
-    describe("read_policy", "Read a policy of the store.", topic={"type": "string", "enum": list(POLICIES)}),
+    describe("get_order", "Get the details of one order that are not in the list: what the customer paid, the delivery date, and the delivery note.", order_id=ORDER_ID),
+    describe("read_policy", "Read a policy of the store, to answer a question about its rules. It does not return or refund anything.", topic={"type": "string", "enum": list(POLICIES)}),
     describe("cancel_order", "Cancel an order in processing. Use it only if the customer asks to cancel.", order_id=ORDER_ID),
-    describe("refund_order", "Ask for the refund of a delivered order. Use it only if the customer asks for a refund or a return.", order_id=ORDER_ID),
+    describe("refund_order", "Return a delivered item and refund it. Use it as soon as the customer asks for a return or for the money back: it checks the rules and asks a person to approve. Do not use it if the customer only asks a question.", order_id=ORDER_ID),
 ]
 
 

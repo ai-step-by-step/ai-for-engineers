@@ -62,7 +62,8 @@ def ingest(db, folder=HERE / "documents"):
         db.execute("DELETE FROM documents WHERE name = ?", [name])
     changed = 0
     for name, path in paths.items():
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        # Vectors from two models cannot be compared, so another model also means indexing again.
+        digest = hashlib.sha256(models.embed_model().encode() + path.read_bytes()).hexdigest()
         if known.get(name) == digest:
             continue
         meta, sections = read_document(path)

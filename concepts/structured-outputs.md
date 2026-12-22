@@ -40,7 +40,7 @@ last_reviewed: 2026-12-22
 | **Evidence** | Does each value appear in the source? | Code |
 | **Meaning** | Is it the right value for this field? | Code, if there is a rule. If not, a person |
 
-In the example, the model wrote the order number `4471` in the field of the invoice number. It had the right type, and it **was** in the text. Only a rule about how each supplier numbers its invoices detected it.
+In the example, one model wrote the order number `4471` in the field of the invoice number. It had the right type, and it **was** in the text. Only a rule about how each supplier numbers its invoices detected it.
 
 </details>
 
@@ -64,7 +64,7 @@ There are two common ways, and it is important to know which one you have:
 - **While it writes:** the system allows only the words that keep the text valid [[1]](#references). The shape is guaranteed, unless the answer is cut by a limit.
 - **In the instructions:** you ask for JSON and hope. Validate it, because it can fail.
 
-A strict format can also reduce the quality of tasks that need reasoning [[2]](#references). One option is to let the model reason first, and apply the schema only to the final answer. The example does this.
+A strict format can also reduce the quality of tasks that need reasoning [[2]](#references). One option is to let the model reason first, and apply the schema only to the final answer. For copying data, as in the example, a model that answers directly was enough, with the checks in code.
 
 </details>
 
@@ -75,15 +75,15 @@ We gave the model its record and the reasons of the checks, and asked it to corr
 
 | The check found | After asking again |
 |-----------------|--------------------|
-| A currency that the text does not say | It wrote null. Better |
-| The number of the order, instead of the invoice | It found the right one. Better |
-| A missing total | The same: it was not in the text |
-| "A dozen", read as 12 | The same: it was right |
-| The lines add up to 444, and the invoice says 484 | It changed the total to **444**. Worse |
+| A currency that the text does not say | It wrote null, which is right. It also changed a quantity from 10 to **0** |
+| A date with two readings | The same date. It changed a quantity from 14 to **0** |
+| "A dozen", read as 12 | It deleted the quantities, which were right |
+| A missing total | Still missing: it was not in the text. It changed the date, which was right |
+| The lines add up to 444, and the invoice says 484 | The same. The mistake is in the invoice |
 
-In the last one, the record now agrees with itself, and it no longer says what the invoice says. The error of the supplier is hidden, and it should have reached a person.
+It repaired one value and damaged four records, because it writes the complete record again. In the last invoice, another model changed the total to 444. The record agreed with itself, and it no longer said what the invoice says.
 
-Asking again can help when the model copied badly. If the document may be the problem, send it to a person. In both cases, check the new record against the text too.
+Asking again can help when the model copied badly. Ask only for the field that failed, or run every check on the new record. If the document may be the problem, send it to a person.
 
 </details>
 

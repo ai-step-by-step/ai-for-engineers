@@ -1,7 +1,7 @@
 ---
 area: ai-agents
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Designing tools for a model
@@ -39,11 +39,14 @@ last_reviewed: 2026-12-21
 | "You paid $72", in a store that uses euros | The result said `"paid": 72` | `"paid": "72 euros"` |
 | "You can return the kettle", 48 days after delivery | The list showed the state, not the days | `days_since_delivery`, counted in code |
 | "Refunded 500 euros", when it was 18, because the customer had asked for 500 | The tool only said `"Refunded"` | `"Refunded 18 euros to the original payment method"` |
+| "You can return it within 30 days", when the customer asked for the return | With another model, the description did not say when to use the tool | "Use it **as soon as** the customer asks for a return or for the money back" |
 | "What is your order number?", when it could look for it | It had to choose a tool to see the orders, and sometimes it did not | The orders of the customer are in the context from the start |
 
 The answers with the wrong currency and with 500 euros **passed their tests**. We found them by reading; see [Evaluating an agent](evaluating-an-agent.md).
 
 We tried first to correct the last one with a better description of the tool. It repaired some tasks and broke others that had worked. Giving the data removed the choice.
+
+The descriptions are written for a model. When we changed the model, the same agent went from 14 to 9 tasks of 14, and clearer descriptions took it to 13.
 
 </details>
 
@@ -52,7 +55,9 @@ We tried first to correct the last one with a better description of the tool. It
 
 ```python
 describe("refund_order",
-         "Ask for the refund of a delivered order. Use it only if the customer asks for a refund or a return.",
+         "Return a delivered item and refund it. "
+         "Use it as soon as the customer asks for a return or for the money back. "
+         "Do not use it if the customer only asks a question.",
          order_id={"type": "string", "description": "For example A1001"})
 ```
 

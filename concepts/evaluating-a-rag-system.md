@@ -1,14 +1,14 @@
 ---
 area: evaluation
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Evaluating a RAG system
 
 ![Animated diagram. Test questions are written first: with an answer, without an answer, and restricted. The search is tested alone and finds 17 of 17 passages. The answers are tested next and 12 of 17 pass, because some contain only a citation. After the fixes, 17 of 17 pass. Twelve new questions pass too, but reading them shows one misleading answer.](assets/evaluating.svg)
 
-*The numbers come from the [basic RAG example](../architectures/basic-rag/example/README.md). [View without animation](assets/evaluating-static.svg).*
+*The numbers come from the [basic RAG example](../architectures/basic-rag/example/README.md), with its first model. [View without animation](assets/evaluating-static.svg).*
 
 **In short:** write questions with the answers you expect, test the search and the answer separately, and read what fails. A score tells you that something changed; reading tells you what.
 
@@ -34,21 +34,23 @@ last_reviewed: 2026-12-21
 <details>
 <summary><b>What happened in the example</b></summary>
 
-The same 17 questions with an answer, before and after the fixes:
+The same 17 questions with an answer, before and after the fixes, with two models:
 
-| Test | First version | After the fixes |
-|------|---------------|-----------------|
-| The search found the right passage | 17 of 17 | 17 of 17 |
-| The answer had the right fact and source | 12 of 17 | 17 of 17 |
+| Test | First model: before | After | Second model: before | After |
+|------|---|---|---|---|
+| The search found the right passage | 17 | 17 | 17 | 17 |
+| The answer had the right fact and source | 12 | 17 | 15 | 16 |
 
-The search was fine, so the fault was in the answer. The traces showed two causes:
+The search was fine, so the fault was in the answer. Each model failed in its own way:
 
-- **Four answers were only `[1]`.** The code checked that the citation was real, but not that there was an answer next to it.
-- **One answer said "I could not find this"** with the right passage in front of it.
+- **The first one wrote only `[1]`** in four answers. The code checked that the citation was real, but not that there was an answer next to it.
+- **The second one contradicted itself:** "Yes, you pay for shipping... Therefore, shipping is free". That answer **passed**, because it had the right fact and a real source.
 
 The fixes were a clearer instruction, "write one or two full sentences", and a check in code that rejects an answer with no words.
 
-Then 12 new questions passed too. Reading them showed a problem that the checks missed:
+**Why we changed the model:** the first one, `qwen3:4b`, reasons before it answers. The second one, `qwen3:4b-instruct`, answers directly, about 5 times faster on our computer. It lost one question: the documents list the countries where the store delivers, and it does not conclude that Germany is not one of them. A change of model is a change like any other: run every question again.
+
+Then 12 new questions passed too, with both models. Reading them showed a problem that the checks missed:
 
 > **Customer:** What is the longest return period an agent can approve?
 >
@@ -56,7 +58,7 @@ Then 12 new questions passed too. Reading them showed a problem that the checks 
 
 The real limit is in a staff document, so the system was right not to reveal it. But it presented the public limit as if it answered the question. The check only looked for a leak, and there was none.
 
-These are small sets, run with one model on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/basic-rag/example/evaluate.ipynb).
+These are small sets, run with small models on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/basic-rag/example/evaluate.ipynb).
 
 </details>
 

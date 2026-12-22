@@ -1,7 +1,7 @@
 ---
 area: generative-ai
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Prompting, RAG, or fine-tuning: how to decide
@@ -45,12 +45,13 @@ The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 shor
 
 | What the model received | Answers with the right fact |
 |-------------------------|-----------------------------|
-| Only the question | 8 of 17 |
-| All the documents that the user may read | 17 of 17 |
-| The 3 passages found by the search (RAG) | 17 of 17 |
+| Only the question | 7 of 17 |
+| All the documents that the user may read | 14 of 17 |
+| The 3 passages found by the search (RAG) | 16 of 17 |
 
-- **Without documents, it guessed.** Asked "Do you deliver to Germany?", it answered "Yes, we deliver to Germany!". The store does not. Some of the 8 correct answers are lucky too: 30 days to return an item is a common policy.
-- **With all the documents, RAG added nothing here.** With so little text, sending it all is simpler. RAG becomes useful when the documents do not fit, or when sending them all is too slow or costly.
+- **Without documents, it guessed.** Asked "Do you deliver to Germany?", it answered "Yes, we deliver to Germany!". The store does not. Some of the 7 correct answers are lucky too: 30 days to return an item is a common policy.
+- **With all the documents, a small model missed two more.** Once it said that it could not find a fact that was there. The difference is small, and with a larger model there may be none: with a model that reasons before it answers, both got 17 of 17. With so little text, sending it all is simpler. RAG becomes useful when the documents do not fit, or when sending them all is too slow or costly.
+- **One question failed in the three:** the documents list the countries where the store delivers, and the model did not conclude that Germany is not one of them. More text does not repair that.
 - **Fine-tuning was not tested**, so this example says nothing about it.
 
 Try some of the questions in the [notebook](../architectures/basic-rag/example/evaluate.ipynb), or run them all with `python3 compare.py`.
@@ -94,7 +95,7 @@ There are also practical reasons: a fact inside the model is hard to correct, to
 
 It depends on the model. As a reference, Anthropic suggested in 2024 including the whole knowledge base in the prompt if it is smaller than about 200,000 tokens, around 500 pages [[2]](#references). Models can also miss details in a long context [[3]](#references), so test with your own questions.
 
-A context that is too small may cut your text without an error. The example sets the size in `models.py` for that reason.
+A context that is too small may cut your text without an error. The example sets the size in [with_ollama.py](../shared/with_ollama.py) for that reason.
 
 </details>
 

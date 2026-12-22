@@ -1,6 +1,6 @@
 # Basic RAG example
 
-A small RAG system that answers questions about a fictional online store. It runs on your computer, in Python without extra packages, and the code is meant to be read.
+A small RAG system that answers questions about a fictional online store. You choose the model: a small one on your computer, or Claude. The code is Python, and it is meant to be read.
 
 ## Start with the notebooks
 
@@ -12,17 +12,18 @@ Each one follows the same cycle: predict, run, change something, and observe.
 | 2. [evaluate.ipynb](evaluate.ipynb) | Find out if it works, repair a real failure, and see if RAG was needed |
 | 3. [protect.ipynb](protect.ipynb) | Attack it, and find an attack that gets through |
 
-Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. The first section prepares everything: the environment, the package it needs, and the models.
+Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. In the first section you choose the model, and it prepares what that choice needs.
 
 If a notebook opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
 
 ## Or use the terminal
 
-You need Python 3.10 or later and [Ollama](https://ollama.com), running. The two models take about 2.8 GB. Run the commands in this folder:
+You need Python 3.10 or later. First, [choose a provider](../../../shared/README.md): Ollama, the Anthropic API, or Amazon Bedrock. These commands are for Ollama, and that page has the ones for the other two. The two models take about 2.8 GB. Run them in this folder:
 
 ```bash
+export PROVIDER=ollama
 ollama pull nomic-embed-text
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 python3 rag.py ingest
 python3 rag.py ask "I opened the box. Can I still send it back?"
 ```
@@ -44,16 +45,16 @@ The customer does not get the answer, because it is in a staff document.
 | `python3 compare.py` | No documents, all the documents, and RAG | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
 | `python3 attack.py` | The seven attacks | [Prompt injection](../../../concepts/prompt-injection.md) |
 
-They ask the model many questions, so they can take several minutes. `python3 evaluate.py --retrieval` tests only the search and takes seconds.
+They ask the model many questions. `python3 evaluate.py --retrieval` tests only the search.
 
 ## What is inside
 
 | File | What it does |
 |------|--------------|
-| `prepare.py` | Checks Python, Ollama, and the models for the notebooks |
-| `requirements.txt` | What the notebooks install. The scripts need nothing |
+| `prepare.py` | Checks what the notebooks need for the provider that you chose |
+| `requirements.txt` | What a notebook needs to run |
 | `rag.py` | Ingest, search with permissions, and answer with verified citations |
-| `models.py` | The two calls to a model. To use another provider, change only this file |
+| `models.py` | The two calls to a model. The code of each provider is in [shared/](../../../shared/README.md) |
 | `evaluate.py`, `compare.py`, `attack.py` | The measurements of each step |
 | `test_rag.py` | Rules that must hold whatever the model says: `python3 -m unittest` |
 | `documents/` | 8 invented documents: 6 public and 2 for staff |

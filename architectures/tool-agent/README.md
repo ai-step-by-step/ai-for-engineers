@@ -1,7 +1,7 @@
 ---
 area: ai-agents
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Reference architecture: agent with tools
@@ -111,7 +111,7 @@ OWASP calls the main risk *excessive agency*: more functions, permissions, or au
 - **Limit what exists.** A tool that is not there cannot be misused. `refund_order` has no amount, so nobody can convince the model to change it.
 - **Check in the tool, not in the prompt.** The owner, the state, and the deadline are verified in code each time.
 - **Do not confirm what someone cannot see.** The example gives the same error for an order of another customer and for one that does not exist.
-- **Treat results as untrusted.** A delivery note can contain instructions. See [Prompt injection](../../concepts/prompt-injection.md).
+- **Treat results as untrusted.** A delivery note can contain instructions. In the example, one made the model say that it had cancelled an order. Nothing was cancelled, but the customer read a false answer. See [Prompt injection](../../concepts/prompt-injection.md).
 - **Ask the user to confirm, outside the model.** Rules stop what is forbidden, not an allowed action that nobody asked for. A button cannot be written by an attacker.
 - **Test with a model that obeys the attacker.** The unit tests of the example replace the model with one that asks for forbidden things.
 

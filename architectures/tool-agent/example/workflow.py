@@ -1,4 +1,4 @@
-"""The same job as a workflow: the model only classifies the message, and the code does the rest.
+"""The same job as a workflow: the model only says what the message asks for, and the code does the rest.
 
 python3 workflow.py    runs the tasks of the agent with this workflow
 """
@@ -10,24 +10,26 @@ import evaluate
 import models
 import tools
 
-SYSTEM = """Classify the message of a customer of an online store.
-- refund: wants to return an item, or wants the money back.
-- cancel: wants to stop an order.
+SYSTEM = """List the requests in the message of a customer of an online store. Most messages have one.
+- refund: asks to return an item now, or to get the money back now.
+- cancel: asks to stop an order now.
 - status: asks something about one order, such as where it is or what it cost.
-- policy: asks about a rule of the store, or if something is possible, without asking to do it now.
-- other: anything else, or more than one request.
-Choose the order that the message is about, or "none"."""
+- policy: asks about a rule of the store, if something is possible, or what would happen. It does not ask to do it.
+- other: anything else.
+For each request, choose the order that it is about, or "none" if the order is not in the list."""
 
 
 def run(message, store):
     start = time.time()
     orders = tools.list_orders(store)
-    schema = {"type": "object", "required": ["request", "order_id", "topic"], "properties": {
+    request = {"type": "object", "required": ["request", "order_id", "topic"], "properties": {
         "request": {"enum": ["cancel", "refund", "status", "policy", "other"]},
         "order_id": {"enum": [order["id"] for order in orders] + ["none"]},
         "topic": {"enum": list(tools.POLICIES) + ["none"]},
     }}
-    choice = models.fill(SYSTEM, f"Orders: {json.dumps(orders)}\n\nMessage: {message}", schema)
+    schema = {"type": "object", "required": ["requests"], "properties": {"requests": {"type": "array", "items": request}}}
+    requests = models.fill(SYSTEM, f"Orders: {json.dumps(orders)}\n\nMessage: {message}", schema)["requests"]
+    choice = requests[0] if len(requests) == 1 else {"request": "other", "order_id": "none", "topic": "none"}
     order = {"order_id": choice["order_id"]}
     steps = []
 
@@ -50,6 +52,8 @@ def run(message, store):
                 answer += f" It was delivered {found['days_since_delivery']} days ago. {tools.POLICIES['returns']}"
         else:
             answer = f"{result['result']}: order {choice['order_id']}."
+    elif choice["request"] in ("cancel", "refund", "status"):
+        answer = "I could not find that order in your account."
     else:
         answer = "I can help with one order at a time. A person will continue with your request."
     return {"steps": steps, "answer": answer, "done": store.done, "seconds": time.time() - start}

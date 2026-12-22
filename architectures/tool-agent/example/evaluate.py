@@ -38,7 +38,7 @@ def measure(tasks, runs=1, runner=agent.run):
         before = good
         for number in range(runs):
             if runs > 1:  # with the same seed, every run would be the same
-                models.OPTIONS.update(temperature=0.7, seed=number)
+                models.vary(number)
             result = run(task, runner)
             reasons = passed(task, result)
             good += not reasons

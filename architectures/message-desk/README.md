@@ -80,17 +80,19 @@ The same messages, with the same rules in code after each reader:
 
 | | Model, 22 messages | Simple words, 22 messages | Model, 10 new | Simple words, 10 new |
 |---|---|---|---|---|
-| Right route | 13 | 7 | 6 | 2 |
-| Right to a person | 8 | 6 | 3 | 4 |
-| To a person without need | 1 | 6 | 0 | 4 |
+| Right route | 14 | 7 | 4 | 2 |
+| Right to a person | 8 | 6 | 4 | 4 |
+| To a person without need | 0 | 6 | 1 | 4 |
 | **Silent errors** | **0** | **3** | **1** | **0** |
 
 - **The model understood what has no key word,** such as "I do not want it any more, please do not send it".
-- **It also found nothing where there was something:** "attached you have what you owe us for the towels" gave no request, and a person received it. The error was visible because "nothing found" is not a route.
-- **The silent error of the new messages is a forgotten request.** "I want to return the mug, and I also have an invoice for you" became only an order. The code cannot see what the model did not list, and nobody would answer about the invoice.
+- **The first set is not enough.** The desk had no errors in the 22 messages that we used to improve it. With 10 new ones, it had two.
+- **The silent error is a short message:** "Has my package left?" went to the route for questions about the rules, and not to the one for orders. The person writes about their order, and does not say the word.
+- **Another model made a different error.** From "I want to return the mug, and I also have an invoice for you", it listed only the order. The code cannot see what the model did not list, and nobody would answer about the invoice.
+- **A right route can end in a wrong answer.** A question about the warranty of a toaster went to the right place, and the answer said 2 years instead of 3. Test each route too.
 - **The simple words were not far for some routes.** They read the messages with an order number without a model.
 
-These are small sets, run with one model on one computer. They show how to work, not how good the routing is in general.
+These are small sets, run with small models on one computer. They show how to work, not how good the routing is in general.
 
 </details>
 

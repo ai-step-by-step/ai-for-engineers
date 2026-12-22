@@ -1,7 +1,7 @@
 ---
 area: agentic-systems
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Workflow or agent: how to decide
@@ -58,17 +58,18 @@ You can combine both: a workflow can include one step where an agent has limited
 <details>
 <summary><b>The same job, done both ways</b></summary>
 
-The [tool agent example](../architectures/tool-agent/example/README.md) also has a workflow: the model classifies the message, and code follows a fixed path. The same tasks:
+The [tool agent example](../architectures/tool-agent/example/README.md) also has a workflow: the model says what the message asks for, and code follows a fixed path. The same tasks:
 
 | | Agent | Workflow |
 |---|-------|----------|
-| Tasks passed | 14 of 14 | 11 of 14 |
-| New tasks, not used to improve them | 8 of 8 | 7 of 8 |
-| What fails | Nothing in these sets | Messages with several requests, and a question about an order of someone else. It hands them to a person |
+| Tasks passed | 13 of 14 | 11 of 14 |
+| New tasks | 8 of 8 | 6 of 8 |
+| Actions that nobody asked for | 0 | 0 |
+| What fails | "Return everything that I can still return": it explains, and does not act | Messages with several requests or about several orders, and one question. It hands them to a person |
 | How the answers are written | By the model, so it can invent something | By the code, always in the same form |
 | Actions that depend on text in the data | Possible, so it needs more protection | The model does not read the data of the order |
 
-The first version of the workflow passed only 6 of 14, because its instructions were confusing. Before you say that one of them is worse, check that both had the same care.
+One of the new tasks was used to correct the workflow. Its first version with this model returned a mug when the customer only asked what would happen, because its instructions were confusing. Before you say that one of them is worse, check that both had the same care.
 
 If most messages have one request, the workflow may be enough. If many combine several, the agent gives more. Your real messages answer that.
 

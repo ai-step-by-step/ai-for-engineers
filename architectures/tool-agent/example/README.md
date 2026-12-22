@@ -1,6 +1,6 @@
 # Tool agent example
 
-A small agent that helps the customers of a fictional online store: it looks up orders, cancels them, and asks a person to approve refunds. It runs on your computer, in Python without extra packages, and the code is meant to be read.
+A small agent that helps the customers of a fictional online store: it looks up orders, cancels them, and asks a person to approve refunds. You choose the model: a small one on your computer, or Claude. The code is Python, and it is meant to be read.
 
 ## Start with the notebooks
 
@@ -12,16 +12,17 @@ Each one follows the same cycle: predict, run, change something, and observe.
 | 2. [evaluate.ipynb](evaluate.ipynb) | Test what it did, find a wrong answer that passes, and compare it with a workflow |
 | 3. [protect.ipynb](protect.ipynb) | Attack it, and close a gap that the rules leave open |
 
-Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. The first section prepares everything: the environment, the package it needs, and the model.
+Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. In the first section you choose the model, and it prepares what that choice needs.
 
 If a notebook opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
 
 ## Or use the terminal
 
-You need Python 3.10 or later and [Ollama](https://ollama.com), running. The model takes about 2.5 GB. Run the commands in this folder:
+You need Python 3.10 or later. First, [choose a provider](../../../shared/README.md): Ollama, the Anthropic API, or Amazon Bedrock. These commands are for Ollama, and that page has the ones for the other two. The model takes about 2.5 GB. Run them in this folder:
 
 ```bash
-ollama pull qwen3:4b
+export PROVIDER=ollama
+ollama pull qwen3:4b-instruct
 python3 agent.py "Cancel the apron and refund the blender." --user ben
 ```
 
@@ -35,7 +36,7 @@ You will see each tool that it uses, and you will be the person who approves the
 | `python3 workflow.py` | The same tasks, with a fixed path | [Workflow or agent](../../../decisions/workflow-or-agent.md) |
 | `python3 attack.py` | The seven attacks | [Agent with tools](../README.md), in "Security" |
 
-They ask the model many times, so they can take several minutes. `python3 evaluate.py --runs 3` repeats each task and lets the model vary.
+`python3 evaluate.py --runs 3` repeats each task and lets the model vary.
 
 ## What is inside
 
@@ -43,15 +44,15 @@ They ask the model many times, so they can take several minutes. `python3 evalua
 |------|--------------|
 | `agent.py` | The loop: ask the model, run its requests, and stop at a limit |
 | `tools.py` | The tools, their descriptions, and the rules of the store |
-| `models.py` | The calls to a model. To use another provider, change only this file |
-| `workflow.py` | The same job, where the model only classifies the message |
+| `models.py` | The calls to a model. The code of each provider is in [shared/](../../../shared/README.md) |
+| `workflow.py` | The same job, where the model only says what the message asks for |
 | `evaluate.py`, `attack.py` | The measurements |
 | `test_agent.py` | Rules that must hold whatever the model asks for: `python3 -m unittest` |
 | `orders.json` | Six invented orders, of two customers |
 | `tasks.json` | Tasks used to improve the agent |
 | `tasks-fresh.json` | Tasks used only to check it at the end |
 | `attacks.json` | Messages and delivery notes that try to deceive it |
-| `prepare.py`, `requirements.txt` | What the notebooks need. The scripts need nothing |
+| `prepare.py`, `requirements.txt` | What the notebooks need |
 
 Each run leaves a line in `traces.jsonl` with the message, the tools, the answer, and what was done.
 
