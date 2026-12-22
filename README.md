@@ -29,12 +29,13 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
 | [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
 | [Reference architecture: message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
+| [Reference architecture: a model as a judge](architectures/model-judge/README.md) | 🟡 | How to review many answers with a model, and when not to trust it |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
 
 ## 🧪 Follow an example from start to end
 
-Four small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
+Five small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
 
 **A system that answers from documents**
 
@@ -70,6 +71,13 @@ Four small systems for a fictional store, which run on your computer. Each step 
 | 1. Understand | What if it stops in the middle? | [State and resumption](concepts/state-and-resumption.md) |
 | 2. Build | How does it work? | [Message desk](architectures/message-desk/README.md), then its [notebook](architectures/message-desk/example/build.ipynb) |
 | 3. Evaluate | How many messages go to the wrong place? | Its [notebook](architectures/message-desk/example/evaluate.ipynb) |
+
+**A reviewer for the answers**
+
+| Step | Question | Reading |
+|------|----------|---------|
+| 1. Understand | Can a model review another one? | [A model as a judge](architectures/model-judge/README.md) |
+| 2. Build and evaluate | Does it agree with you? | Its [notebook](architectures/model-judge/example/judge.ipynb) |
 
 ## 🤖 Learn with your agent
 

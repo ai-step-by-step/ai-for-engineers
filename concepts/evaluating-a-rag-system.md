@@ -89,7 +89,7 @@ These are small sets, run with one model on one computer. They show how to work,
 | Method | Good for | Watch for |
 |--------|----------|-----------|
 | **Key facts**, compared in code | Numbers, dates, names | It rejects correct answers with other words. In the example, "next business day" failed because the test expected "1 business day". It can also pass an answer that contradicts itself. A fact that is already in the question proves nothing |
-| **Another model as a judge** | Open answers | It has known biases, such as preferring longer answers [[1]](#references). Compare it with human judgment first |
+| **Another model as a judge** | Open answers | It has known biases, such as preferring longer answers [[1]](#references). Compare it with human judgment first: see [A model as a judge](../architectures/model-judge/README.md) |
 | **A person** | Setting the standard and finding new failures | It is slow, so use it on samples |
 
 If a check rejects a good answer, correct the check. Read the answer first, so that you do not lower the standard just to pass.
