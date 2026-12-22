@@ -2,9 +2,15 @@
 
 A small RAG system that answers questions about a fictional online store. It runs on your computer, in Python without extra packages, and the code is meant to be read.
 
-## Run it
+## Start with the notebook
 
-You need Python 3 (tested with 3.13) and [Ollama](https://ollama.com), running. The two models take about 2.8 GB.
+Open [build.ipynb](build.ipynb) in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. Its first section prepares everything: the environment, the package it needs, and the models.
+
+If it opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
+
+## Or use the terminal
+
+You need Python 3.10 or later and [Ollama](https://ollama.com), running. The two models take about 2.8 GB. Run the commands in this folder:
 
 ```bash
 ollama pull nomic-embed-text
@@ -26,7 +32,7 @@ The customer does not get the answer, because it is in a staff document.
 
 | Step | Run | Learn |
 |------|-----|-------|
-| 1. Build | Read `rag.py` from top to bottom | [Basic RAG](../README.md) |
+| 1. Build | [build.ipynb](build.ipynb), a notebook to run and break the system step by step | [Basic RAG](../README.md) |
 | 2. Evaluate | `python3 evaluate.py` | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
 | 3. Decide | `python3 compare.py` | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
 | 4. Protect | `python3 attack.py` | [Prompt injection](../../../concepts/prompt-injection.md) |
@@ -37,6 +43,8 @@ Steps 2 to 4 ask the model many questions, so they can take several minutes. `py
 
 | File | What it does |
 |------|--------------|
+| `build.ipynb` | The guided exercise, with its saved results. It prepares its own environment |
+| `requirements.txt` | What the notebook installs. The scripts need nothing |
 | `rag.py` | Ingest, search with permissions, and answer with verified citations |
 | `models.py` | The two calls to a model. To use another provider, change only this file |
 | `evaluate.py`, `compare.py`, `attack.py` | The measurements of each step |

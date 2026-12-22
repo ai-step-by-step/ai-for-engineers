@@ -35,7 +35,7 @@ A small RAG system for a fictional store, which runs on your computer. Each step
 
 | Step | Question | Reading |
 |------|----------|---------|
-| 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md) and its [example](architectures/basic-rag/example/README.md) |
+| 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md), then [try it in a notebook](architectures/basic-rag/example/build.ipynb) |
 | 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | 3. Decide | Did I need it? | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | 4. Protect | What if someone attacks it? | [Prompt injection](concepts/prompt-injection.md) |

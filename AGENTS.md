@@ -13,7 +13,7 @@ This repository teaches people to design AI systems. When someone points you her
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | Protect a system that reads untrusted text | [Prompt injection](concepts/prompt-injection.md) |
-| Learn with code that runs | [Basic RAG example](architectures/basic-rag/example/README.md) |
+| Learn with code that runs | [Basic RAG example](architectures/basic-rag/example/README.md) and its [notebook](architectures/basic-rag/example/build.ipynb) |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
 
 Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.
