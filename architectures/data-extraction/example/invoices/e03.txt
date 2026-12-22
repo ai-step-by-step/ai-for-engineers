@@ -1,0 +1,8 @@
+Cobalt Tools - Rechnung / Invoice CT-0415
+Datum / Date: 15.11.2026
+
+Pos  Artikel / Item        Menge / Qty   Preis / Price
+1    Chef knife            50            21,90
+2    Sharpening stone      12            13,00
+
+Gesamt / Total: 1.251,00 EUR

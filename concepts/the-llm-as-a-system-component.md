@@ -87,7 +87,7 @@ Answer these for each model call, or give them to your coding agent along with y
 
 </details>
 
-**Keep reading:** [Thinking like an AI architect](thinking-like-an-ai-architect.md) · [Basic RAG](../architectures/basic-rag/README.md) · [Workflow or agent](../decisions/workflow-or-agent.md)
+**Keep reading:** [Thinking like an AI architect](thinking-like-an-ai-architect.md) · [Basic RAG](../architectures/basic-rag/README.md) · [Structured outputs](structured-outputs.md) · [Workflow or agent](../decisions/workflow-or-agent.md)
 
 ## References
 

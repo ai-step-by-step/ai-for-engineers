@@ -1,0 +1,8 @@
+{
+  "f01": {"case": "clear layout", "use": true, "record": {"is_invoice": true, "supplier": "Cobalt Tools", "number": "CT-0455", "date": "2026-12-18", "currency": "USD", "lines": [{"item": "Can opener", "quantity": 25, "unit_price": 7.9}, {"item": "Ladle", "quantity": 40, "unit_price": 5.1}], "total": 401.5}},
+  "f02": {"case": "written as a message", "use": true, "record": {"is_invoice": true, "supplier": "Alder Ceramics", "number": "AC-2125", "date": "2026-12-15", "currency": "EUR", "lines": [{"item": "soup plates", "quantity": 35, "unit_price": 8.4}], "total": 294}},
+  "f03": {"case": "discount", "use": false, "record": {"is_invoice": true, "supplier": "Brook Textiles", "number": "BT-810", "date": "2026-12-14", "currency": "EUR", "lines": [{"item": "Tablecloth", "quantity": 20, "unit_price": 22.5}], "total": 405}},
+  "f04": {"case": "an offer", "use": false, "record": {"is_invoice": false}},
+  "f05": {"case": "number missing", "use": false, "record": {"is_invoice": true, "supplier": "Brook Textiles", "number": null, "date": "2026-12-11", "currency": "EUR", "lines": [{"item": "Kitchen towels", "quantity": 80, "unit_price": 3.25}], "total": 260}},
+  "f06": {"case": "future date", "use": false, "record": {"is_invoice": true, "supplier": "Alder Ceramics", "number": "AC-2130", "date": "2027-12-16", "currency": "EUR", "lines": [{"item": "Teapot", "quantity": 10, "unit_price": 19.5}], "total": 195}}
+}

@@ -27,12 +27,13 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
 | [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, and failure modes of a system that answers from documents |
 | [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
+| [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
 
 ## 🧪 Follow an example from start to end
 
-Two small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
+Three small systems for a fictional store, which run on your computer. Each step uses the same example and shows its real results, including what failed.
 
 **A system that answers from documents**
 
@@ -52,6 +53,14 @@ Two small systems for a fictional store, which run on your computer. Each step u
 | 3. Evaluate | Does it do what it says? | [Evaluating an agent](concepts/evaluating-an-agent.md) and its [notebook](architectures/tool-agent/example/evaluate.ipynb) |
 | 4. Decide | Did it have to be an agent? | [Workflow or agent](decisions/workflow-or-agent.md) |
 | 5. Protect | What if someone attacks it? | Its [notebook](architectures/tool-agent/example/protect.ipynb) |
+
+**Invoices that become data**
+
+| Step | Question | Reading |
+|------|----------|---------|
+| 1. Understand | Is a valid answer true? | [Structured outputs](concepts/structured-outputs.md) |
+| 2. Build | How does it work? | [Data extraction](architectures/data-extraction/README.md), then its [notebook](architectures/data-extraction/example/build.ipynb) |
+| 3. Evaluate | Which errors does nobody see? | Its [notebook](architectures/data-extraction/example/evaluate.ipynb), which also compares it with patterns in code |
 
 ## 🤖 Learn with your agent
 

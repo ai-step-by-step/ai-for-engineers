@@ -1,0 +1,8 @@
+INVOICE BT-810
+Brook Textiles
+Date: 2026-12-14
+
+Tablecloth    20 x 22.50 EUR
+Discount for the season: 45.00 EUR
+
+TOTAL: 405.00 EUR
