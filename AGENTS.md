@@ -10,6 +10,10 @@ This repository teaches people to design AI systems. When someone points you her
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
 | Choose how much autonomy to give a model | [Workflow or agent](decisions/workflow-or-agent.md) |
 | Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
+| Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
+| Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
+| Protect a system that reads untrusted text | [Prompt injection](concepts/prompt-injection.md) |
+| Learn with code that runs | [Basic RAG example](architectures/basic-rag/example/README.md) |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
 
 Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.

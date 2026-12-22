@@ -14,20 +14,20 @@ last_reviewed: 2026-12-21
 
 **Use this when** answers must come from private or changing documents that do not fit comfortably in the model's context.
 
-**Build it with your agent:** ask it to follow [AGENTS.md](AGENTS.md). It asks for your decisions, builds in small steps, tests the result, and explains it.
+**Try it:** the [example](example/README.md) runs on your computer. **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
 
 ## What to get right
 
 - **Retrieval first:** much of the quality depends on finding the right passage.
-- **Permissions before the model:** once a passage reaches the model, it can appear in the answer [[5]](#references).
-- **Two separate tests:** did it find the passage, and did it answer from it [[4]](#references)?
+- **Permissions before the model:** once a passage reaches the model, it can appear in the answer [[4]](#references).
+- **Two separate tests:** did it find the passage, and did it answer from it? See [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
 - **A way to say "I don't know":** include questions your documents cannot answer.
 
 ## When NOT to use this architecture
 
 | Situation | Consider first |
 |-----------|----------------|
-| The documents are few and fit in the model's context | Send them directly |
+| The documents are few and fit in the model's context | [Send them directly](../../decisions/prompting-rag-or-fine-tuning.md) |
 | The answer is a record or a total | A database query or an API |
 | The question depends on relationships between many entities | A knowledge graph |
 | Users only need to find a document | A search engine |
@@ -66,7 +66,7 @@ There are two separate flows. **Ingestion** prepares the documents ahead of time
 
 | Component | What it does | What to watch |
 |-----------|--------------|---------------|
-| **Extraction** | Turns documents into clean text | Lost tables, headings, and scanned pages |
+| **Extraction** | Turns documents into clean text | Lost headings and scanned pages, and tables that a small model misreads: writing each row as "column: value" can help |
 | **Chunking** | Splits text into passages | Passages that lose their meaning when separated |
 | **Embeddings and index** | Represent meaning, so you can search by similarity | Metadata for permissions, source, and date |
 | **Retrieval** | Finds candidate passages for the question | Permission filters apply here, before the model |
@@ -106,24 +106,10 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 </details>
 
 <details>
-<summary><b>Evaluate retrieval and generation separately</b></summary>
-
-A single score hides which half failed. Start with real questions and their expected answers.
-
-| Part | Question | If it fails |
-|------|----------|-------------|
-| Retrieval | Is the right passage among the results? | Fix ingestion, chunking, or search |
-| Generation | Is the answer supported by the passages, and does it address the question? | Fix instructions, context, or model |
-
-Include questions that your documents cannot answer. The expected result is that the system says so.
-
-</details>
-
-<details>
 <summary><b>Security</b></summary>
 
-- **Filter by permission at retrieval time.** Once a passage reaches the model, it can appear in the answer [[5]](#references).
-- **Treat documents as untrusted.** They can contain instructions aimed at the model [[6]](#references).
+- **Filter by permission at retrieval time.** Once a passage reaches the model, it can appear in the answer [[4]](#references).
+- **Treat documents as untrusted.** They can contain instructions aimed at the model, or false facts [[5]](#references). See [Prompt injection](../../concepts/prompt-injection.md), with attacks on the example.
 - **Remove access everywhere.** When a document is deleted or restricted, update the index too.
 - **Check where data goes.** Confirm that each external service is allowed to process it.
 
@@ -153,13 +139,12 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [The LLM as a system component](../../concepts/the-llm-as-a-system-component.md) · [Workflow or agent](../../decisions/workflow-or-agent.md) · [Thinking like an AI architect](../../concepts/thinking-like-an-ai-architect.md)
+**Keep reading:** [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md) · [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md) · [Prompt injection](../../concepts/prompt-injection.md)
 
 ## References
 
 1. Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). The original method also trains the model; the architecture here uses an existing one.
 2. Thakur et al., [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663). Reports that BM25, a keyword method, is a robust baseline.
 3. Liu et al., [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172). The effect varies by model and task.
-4. Es et al., [Ragas: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/abs/2309.15217).
-5. OWASP, [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
-6. OWASP, [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+4. OWASP, [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
+5. OWASP, [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).

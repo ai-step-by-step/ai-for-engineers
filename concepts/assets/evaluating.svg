@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Evaluate a RAG system</title><desc id="dd">A set of questions with expected answers is written first. The search is tested alone and finds 17 of 17 passages. The answers are tested next: 12 of 17 pass, because some contain only a citation. After the fixes, 17 of 17 pass. Twelve new questions also pass, but reading them shows one misleading answer.</desc><style>@keyframes s0{0%{opacity:1}16.36%{opacity:1}17.64%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 27.5s linear infinite}@keyframes s1{0%{opacity:0}16.36%{opacity:0}17.64%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 27.5s linear infinite}@keyframes s2{0%{opacity:0}16.36%{opacity:0}17.64%{opacity:1}30.91%{opacity:1}32.18%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 27.5s linear infinite}@keyframes s3{0%{opacity:0}30.91%{opacity:0}32.18%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 27.5s linear infinite}@keyframes s4{0%{opacity:0}30.91%{opacity:0}32.18%{opacity:1}45.45%{opacity:1}46.73%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 27.5s linear infinite}@keyframes s5{0%{opacity:0}45.45%{opacity:0}46.73%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 27.5s linear infinite}@keyframes s6{0%{opacity:0}45.45%{opacity:0}46.73%{opacity:1}63.64%{opacity:1}64.91%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 27.5s linear infinite}@keyframes s7{0%{opacity:0}63.64%{opacity:0}64.91%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 27.5s linear infinite}@keyframes s8{0%{opacity:0}63.64%{opacity:0}64.91%{opacity:1}80.00%{opacity:1}81.27%{opacity:0}100%{opacity:0}}.s8{opacity:0;animation:s8 27.5s linear infinite}@keyframes s9{0%{opacity:0}80.00%{opacity:0}81.27%{opacity:1}100%{opacity:1}}.s9{opacity:1;animation:s9 27.5s linear infinite}@keyframes s10{0%{opacity:1}30.91%{opacity:1}32.18%{opacity:0}100%{opacity:0}}.s10{opacity:0;animation:s10 27.5s linear infinite}@keyframes s11{0%{opacity:0}30.91%{opacity:0}32.18%{opacity:1}63.64%{opacity:1}64.91%{opacity:0}100%{opacity:0}}.s11{opacity:0;animation:s11 27.5s linear infinite}@keyframes s12{0%{opacity:0}30.91%{opacity:0}32.18%{opacity:1}45.45%{opacity:1}46.73%{opacity:0}63.64%{opacity:0}64.91%{opacity:1}80.00%{opacity:1}81.27%{opacity:0}100%{opacity:0}}.s12{opacity:0;animation:s12 27.5s linear infinite}@keyframes s13{0%{opacity:0}45.45%{opacity:0}46.73%{opacity:1}63.64%{opacity:1}64.91%{opacity:0}80.00%{opacity:0}81.27%{opacity:1}100%{opacity:1}}.s13{opacity:1;animation:s13 27.5s linear infinite}@keyframes k0{0%{opacity:0}1.82%{opacity:0}2.91%{opacity:1}15.27%{opacity:1}16.36%{opacity:0}100%{opacity:0}}.k0{opacity:0;animation:k0 27.5s linear infinite}@keyframes k1{0%{opacity:0}5.82%{opacity:0}6.91%{opacity:1}15.27%{opacity:1}16.36%{opacity:0}100%{opacity:0}}.k1{opacity:0;animation:k1 27.5s linear infinite}@keyframes k2{0%{opacity:0}9.82%{opacity:0}10.91%{opacity:1}15.27%{opacity:1}16.36%{opacity:0}100%{opacity:0}}.k2{opacity:0;animation:k2 27.5s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="560" fill="#0a2540"/>
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">Write the questions first</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">Real ones, with the answer and the source you expect.</text>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">Test the search alone</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">Is the right passage among the results?</text>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">Then test the answer</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">Does it state the right fact and cite its source?</text>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">Read the failures</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">The search was fine. Some answers were only a citation.</text>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s8">Fix, then measure again</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s8">Ask for full sentences, and reject empty answers in code.</text>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s9"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s9">Ask questions it has not seen</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s9">They passed, but one answer was still misleading.</text>
+<text x="28" y="146" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Test questions</text>
+<rect x="28" y="162" width="224" height="76" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="140" y="195" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">With an answer</text>
+<text x="140" y="218" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">17 questions</text>
+<g class="k0"><rect x="28" y="162" width="6" height="76" rx="8" fill="#8fd3ff"/></g>
+<rect x="268" y="162" width="224" height="76" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="380" y="195" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Without an answer</text>
+<text x="380" y="218" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">4 questions</text>
+<g class="k1"><rect x="268" y="162" width="6" height="76" rx="8" fill="#8fd3ff"/></g>
+<rect x="508" y="162" width="224" height="76" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="620" y="195" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Restricted</text>
+<text x="620" y="218" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">2 questions</text>
+<g class="k2"><rect x="508" y="162" width="6" height="76" rx="8" fill="#8fd3ff"/></g>
+<rect x="28" y="262" width="704" height="84" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="48" y="298" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Search</text>
+<text x="48" y="324" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">Right passage found?</text>
+<rect x="330" y="292" width="260" height="24" rx="4" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="712" y="311" font-size="20" font-weight="700" fill="#c9e4f7" text-anchor="end" class="s0">...</text>
+<rect x="330" y="292" width="260" height="24" rx="4" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="712" y="311" font-size="20" font-weight="700" fill="#fff" text-anchor="end" class="s1">17 of 17</text>
+<rect x="28" y="358" width="704" height="84" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="48" y="394" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Answers</text>
+<text x="48" y="420" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start">Right fact and source?</text>
+<rect x="330" y="388" width="260" height="24" rx="4" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="712" y="407" font-size="20" font-weight="700" fill="#c9e4f7" text-anchor="end" class="s10">...</text>
+<rect x="330" y="388" width="183.529" height="24" rx="4" fill="#ff5c8a" stroke="none" stroke-width="0" class="s11"/>
+<text x="712" y="407" font-size="20" font-weight="700" fill="#fff" text-anchor="end" class="s11">12 of 17</text>
+<rect x="330" y="388" width="260" height="24" rx="4" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="712" y="407" font-size="20" font-weight="700" fill="#fff" text-anchor="end" class="s7">17 of 17</text>
+<rect x="28" y="262" width="704" height="84" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s2"/>
+<rect x="28" y="358" width="704" height="84" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s12"/>
+<rect x="28" y="462" width="704" height="74" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="462" width="704" height="74" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s13"/>
+<text x="48" y="493" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start" class="s6">&quot;How long do I have to return something?&quot;</text>
+<text x="48" y="520" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s6">Answer shown: &quot;[1]&quot;</text>
+<text x="48" y="493" font-size="17" font-weight="400" fill="#0a2540" text-anchor="start" class="s9">12 of 12 new questions pass the checks.</text>
+<text x="48" y="520" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s9">Reading them still finds a misleading answer.</text>
+</svg>

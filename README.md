@@ -25,9 +25,20 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) | 🟢 | Seven questions to answer before you build an AI system |
 | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
 | [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
-| [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, failure modes, and evaluation of a RAG system |
+| [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, and failure modes of a system that answers from documents |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
+
+## 🧪 Follow one example from start to end
+
+A small RAG system for a fictional store, which runs on your computer. Each step uses the same example and shows its real results, including what failed.
+
+| Step | Question | Reading |
+|------|----------|---------|
+| 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md) and its [example](architectures/basic-rag/example/README.md) |
+| 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
+| 3. Decide | Did I need it? | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
+| 4. Protect | What if someone attacks it? | [Prompt injection](concepts/prompt-injection.md) |
 
 ## 🤖 Learn with your agent
 

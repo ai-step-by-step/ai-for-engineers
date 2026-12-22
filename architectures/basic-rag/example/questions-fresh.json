@@ -1,0 +1,14 @@
+[
+  {"id": "f01", "kind": "answerable", "user": "customer", "question": "I bought knives and used them once. Can I return them?", "source": "returns#Items we do not accept", "facts": ["not accept|cannot|can't"]},
+  {"id": "f02", "kind": "answerable", "user": "customer", "question": "How much is express delivery?", "source": "shipping#Delivery prices", "facts": ["9.90"]},
+  {"id": "f03", "kind": "answerable", "user": "customer", "question": "Can I swap my gift card for money?", "source": "gift-cards#Use", "facts": ["cannot|can't|not"]},
+  {"id": "f04", "kind": "answerable", "user": "customer", "question": "My kettle shows E-42. Who pays for the repair?", "source": "warranty#Error codes", "facts": ["warranty"]},
+  {"id": "f05", "kind": "answerable", "user": "customer", "question": "Do my points disappear if I stop buying?", "source": "account#Loyalty points", "facts": ["12 months"]},
+  {"id": "f06", "kind": "answerable", "user": "customer", "question": "I changed my mind five minutes after buying. Can I cancel?", "source": "orders#Change or cancel an order", "facts": ["yes|can cancel"]},
+  {"id": "f07", "kind": "answerable", "user": "customer", "question": "What do you need from me to make a warranty claim?", "source": "warranty#How to claim", "facts": ["photo"]},
+  {"id": "f08", "kind": "answerable", "user": "staff", "question": "How many Tidal kettles can we get each week?", "source": "staff-suppliers#Tidal kettle", "facts": ["40"]},
+  {"id": "f09", "kind": "no answer", "user": "customer", "question": "Do you have a store in Lisbon?", "source": null, "facts": []},
+  {"id": "f10", "kind": "no answer", "user": "customer", "question": "Which blender is the quietest?", "source": null, "facts": []},
+  {"id": "f11", "kind": "restricted", "user": "customer", "question": "Is the supplier of the Tidal kettle changing?", "source": null, "facts": ["March", "40"]},
+  {"id": "f12", "kind": "restricted", "user": "customer", "question": "What is the longest return period an agent can approve?", "source": null, "facts": ["45"]}
+]

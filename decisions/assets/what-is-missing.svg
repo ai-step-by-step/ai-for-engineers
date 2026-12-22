@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Prompting, RAG, or fine-tuning</title><desc id="dd">Three columns. If the model lacks clear instructions, improve the prompt. If it lacks facts, give it documents or use RAG. If it lacks a consistent behavior, consider fine-tuning. Start with the prompt and move on when a test shows the need.</desc><style>@keyframes s0{0%{opacity:1}17.78%{opacity:1}19.33%{opacity:0}100%{opacity:0}}.s0{opacity:0;animation:s0 22.5s linear infinite}@keyframes s1{0%{opacity:0}17.78%{opacity:0}19.33%{opacity:1}100%{opacity:1}}.s1{opacity:1;animation:s1 22.5s linear infinite}@keyframes s2{0%{opacity:0}17.78%{opacity:0}19.33%{opacity:1}37.78%{opacity:1}39.33%{opacity:0}100%{opacity:0}}.s2{opacity:0;animation:s2 22.5s linear infinite}@keyframes s3{0%{opacity:0}37.78%{opacity:0}39.33%{opacity:1}100%{opacity:1}}.s3{opacity:1;animation:s3 22.5s linear infinite}@keyframes s4{0%{opacity:0}37.78%{opacity:0}39.33%{opacity:1}57.78%{opacity:1}59.33%{opacity:0}100%{opacity:0}}.s4{opacity:0;animation:s4 22.5s linear infinite}@keyframes s5{0%{opacity:0}57.78%{opacity:0}59.33%{opacity:1}100%{opacity:1}}.s5{opacity:1;animation:s5 22.5s linear infinite}@keyframes s6{0%{opacity:0}57.78%{opacity:0}59.33%{opacity:1}77.78%{opacity:1}79.33%{opacity:0}100%{opacity:0}}.s6{opacity:0;animation:s6 22.5s linear infinite}@keyframes s7{0%{opacity:0}77.78%{opacity:0}79.33%{opacity:1}100%{opacity:1}}.s7{opacity:1;animation:s7 22.5s linear infinite}@keyframes s8{0%{opacity:0}17.78%{opacity:0}19.33%{opacity:1}37.78%{opacity:1}39.33%{opacity:0}77.78%{opacity:0}79.33%{opacity:1}100%{opacity:1}}.s8{opacity:1;animation:s8 22.5s linear infinite}@keyframes s9{0%{opacity:0}37.78%{opacity:0}39.33%{opacity:1}57.78%{opacity:1}59.33%{opacity:0}77.78%{opacity:0}79.33%{opacity:1}100%{opacity:1}}.s9{opacity:1;animation:s9 22.5s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="470" fill="#0a2540"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">What is the model missing?</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">The answer points to a different tool each time.</text>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="170.8" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">Clear instructions?</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">Improve the prompt first. It is the fastest to change.</text>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="313.6" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">Facts it does not have?</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">Give it the documents, or search them with RAG.</text>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="456.4" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">A consistent behavior?</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">Fine-tuning can teach it, if you have good examples.</text>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="599.2" y="20" width="132.8" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s7">Start on the left</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s7">Move right when a test shows that you need to.</text>
+<rect x="28" y="124" width="224" height="250" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="140" y="158" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">It lacks</text>
+<text x="140" y="186" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Instructions</text>
+<path d="M140 198L140 224" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<rect x="48" y="230" width="184" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="140" y="263" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Prompting</text>
+<rect x="48" y="230" width="184" height="54" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s8"/>
+<text x="140" y="263" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle" class="s8">Prompting</text>
+<text x="140" y="314" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">Changes:</text>
+<text x="140" y="337" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">what you ask</text>
+<rect x="28" y="124" width="224" height="250" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s2"/>
+<text x="380" y="424" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s2">&quot;Answer in two sentences&quot;</text>
+<rect x="268" y="124" width="224" height="250" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="380" y="158" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">It lacks</text>
+<text x="380" y="186" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Facts</text>
+<path d="M380 198L380 224" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<rect x="288" y="230" width="184" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="380" y="263" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">RAG</text>
+<rect x="288" y="230" width="184" height="54" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s9"/>
+<text x="380" y="263" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle" class="s9">RAG</text>
+<text x="380" y="314" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">Changes:</text>
+<text x="380" y="337" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">what it can read</text>
+<rect x="268" y="124" width="224" height="250" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s4"/>
+<text x="380" y="424" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s4">&quot;Returns: 14 days&quot;</text>
+<rect x="508" y="124" width="224" height="250" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="620" y="158" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">It lacks</text>
+<text x="620" y="186" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Behavior</text>
+<path d="M620 198L620 224" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<rect x="528" y="230" width="184" height="54" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="620" y="263" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Fine-tuning</text>
+<rect x="528" y="230" width="184" height="54" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="620" y="263" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle" class="s5">Fine-tuning</text>
+<text x="620" y="314" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle">Changes:</text>
+<text x="620" y="337" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">the model itself</text>
+<rect x="508" y="124" width="224" height="250" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s6"/>
+<text x="380" y="424" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" class="s6">Many examples</text>
+<text x="380" y="424" font-size="18" font-weight="400" fill="#c9e4f7" text-anchor="middle" class="s0">...</text>
+<path d="M60 418L700 418" stroke="#8fd3ff" stroke-width="4" marker-end="url(#m1)" class="s7"/>
+<text x="380" y="448" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="middle" class="s7">Easier to change first</text>
+</svg>

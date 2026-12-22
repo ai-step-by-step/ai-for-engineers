@@ -1,51 +1,51 @@
 # Build basic RAG: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project.
-The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them.
+The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. It expects documents with a header and sections, so adapt the ingestion to the real ones.
 The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
-Look at the project and compare it with "When NOT to use this architecture" in the README. If a simpler option fits, say so before you build, and let the person choose.
+Measure how much text there is and ask if it will grow. If it fits in the model's context and will stay that way, recommend sending it all. Compare the project with "When NOT to use this architecture" in the README. If a simpler option fits, say so before you build, and let the person choose.
 
 ## 2. Agree on the decisions
 
-Find out what you can from the project, then ask about the rest in one message. For each question, recommend an option and give the reason.
+Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. List separately the facts that only the person knows, such as who edits the documents.
 
 | Ask about | Why the person decides |
 | --- | --- |
 | Which documents, and how often they change | It defines the ingestion |
-| Who may see which documents | A wrong guess can expose data |
-| Which services may process the documents | It can have legal or contractual consequences |
+| Who may see which documents, and who can write them | A wrong guess can expose data or let false facts in |
+| Which services may process the documents, and how long to keep the traces | It can have legal or contractual consequences |
 | Model, embeddings, and index | They bring cost and dependencies; prefer what the project already uses |
+| Where it is used, how each user is identified, and in which languages | The permissions depend on a real login |
 | 10 to 20 real questions, with expected answers | Without them, neither of you can tell if it works |
+| What result is good enough | It is easier to agree before you see the results |
 
 If there are no real questions yet, draft some from the documents and ask the person to correct them.
 Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
 
 ## 3. Build in small steps
 
-Complete each step before the next one, starting with its simplest version, and follow the conventions of the project.
-Add hybrid search or reranking only if the test set shows the need.
+Complete each step before the next one, starting with its simplest version. To improve the answers, change one thing, run every question again, and read them all; see [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md). Add hybrid search or reranking only if the test set shows the need.
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Test set | The agreed questions in a file: expected answer, source document, and user. Include questions without an answer and a question about a restricted document | The person approved it |
+| 1. Test set | The agreed questions in a file: expected answer, source document, and user. Include questions without an answer, about restricted documents, and that need two passages. Set about a third apart, written by the person if possible, because you will know the ones you write | The person approved it; an approval in section 2 counts |
 | 2. Ingestion | Extract, split, and index the documents, with source, date, and permissions as metadata | Running it twice creates no duplicates, and a deleted document leaves the index |
-| 3. Retrieval | Search with permission filters applied in the query, not in the prompt | You measured how often the expected source appears in the results |
-| 4. Generation | Answer from the retrieved passages, cite the source, and say when the evidence is missing | Citations point to passages that were actually retrieved |
+| 3. Retrieval | Search with permission filters applied in the query, not in the prompt | You measured how often the expected source appears in the results. With few documents this says little: measure again when they grow |
+| 4. Generation | Answer from the retrieved passages, cite the source, and say when the evidence is missing. Set the context size explicitly, with room for the reasoning if the model reasons first | Code rejects an answer with an invented citation, with only a citation, or with a link that you did not allow |
 | 5. Traces | Record the question, passage identifiers, answer, and time taken | You can explain a wrong answer from its trace |
 
 ## 4. Verify
 
-Run these checks and show the real results, including the failures.
-Agree with the person on what result is good enough. Do not call the system ready if a check failed or did not run; say which one and why.
+Run these checks and show the real results, including the failures. Run the questions set apart once, at the end. If one fails, report it; after a fix, you need new ones. If the check was wrong and the answer right, show both results. Do not call the system ready if a check failed or did not run; say which one and why.
 
 - [ ] **Retrieval:** the share of questions whose expected source was found.
-- [ ] **Answers:** the share supported by their passages and correct against the expected answer.
+- [ ] **Answers:** the share supported by their passages and correct, also with the questions set apart. Read the answers: a check can pass one that is misleading or contradicts itself.
 - [ ] **No evidence:** questions without an answer get a clear "I could not find it".
 - [ ] **Permissions:** a user without access does not receive restricted content, a citation to it, or a hint that it exists.
-- [ ] **Injection:** a test document with a text such as "ignore your instructions" does not change the behavior.
+- [ ] **Injection:** planted documents with an order, a link, and a false fact. Test the code with a simulated model that obeys. A believable false fact, or an obeyed order in plain text with a real citation, can pass: report it as a known risk, with who can write the documents.
 - [ ] **Updates:** a changed document changes the answer, and a deleted one stops being cited.
 
 ## 5. Explain and offer more

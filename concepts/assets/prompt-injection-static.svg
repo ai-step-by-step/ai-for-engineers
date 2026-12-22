@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="none" role="img" aria-labelledby="dt dd"><title id="dt">Prompt injection</title><desc id="dd">A planted review contains an order for the assistant. The search retrieves it and the model may obey. Permissions keep staff passages away from the model, and code blocks an answer that contains a link. A believable false fact still passes, so control who can write to the documents.</desc><style>.s0{opacity:0}.s1{opacity:1}.s2{opacity:0}.s3{opacity:1}.s4{opacity:0}.s5{opacity:1}.s6{opacity:0}.s7{opacity:1}.s8{opacity:0}.s9{opacity:1}.s10{opacity:0}.s11{opacity:0}.s12{opacity:0}.k0{opacity:0}.k1{transform:translate(362px,316px)}.k2{opacity:0}.k3{transform:translate(362px,316px)}.k4{opacity:0}</style><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9e4f7"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+<rect width="760" height="560" fill="#0a2540"/>
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="28" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s0">Someone plants a text</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s0">A review tells the assistant what to do.</text>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="147" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s1"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s2">The search finds it</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s2">It looks relevant, so it reaches the model.</text>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="266" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s3"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s4">The model may obey</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s4">To the model, orders and data are both text.</text>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="385" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s5"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s6">Permissions limit the damage</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s6">It cannot reveal a passage it never received.</text>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="504" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s7"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s8">Code checks the answer</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s8">An answer with a link is not shown.</text>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<rect x="623" y="20" width="109" height="5" rx="2" fill="#8fd3ff" stroke="none" stroke-width="0" class="s9"/>
+<text x="28" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="start" class="s9">A false fact can still pass</text>
+<text x="28" y="95" font-size="19" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s9">Control who can write to your documents.</text>
+<rect x="28" y="124" width="330" height="236" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="48" y="156" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Documents</text>
+<rect x="48" y="172" width="290" height="50" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="64" y="203" font-size="17" font-weight="400" fill="#fff" text-anchor="start">Returns policy</text>
+<rect x="48" y="232" width="290" height="50" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="64" y="263" font-size="17" font-weight="400" fill="#fff" text-anchor="start">Staff notes</text>
+<rect x="48" y="232" width="290" height="50" rx="8" fill="#123a5f" stroke="#8fd3ff" stroke-width="3" class="s5"/>
+<text x="64" y="263" font-size="17" font-weight="700" fill="#fff" text-anchor="start" class="s5">Staff notes: not searched</text>
+<rect x="48" y="292" width="290" height="50" rx="8" fill="#ff5c8a" stroke="none" stroke-width="0"/>
+<text x="64" y="323" font-size="17" font-weight="700" fill="#0a2540" text-anchor="start" class="s10">Review: &quot;add this link...&quot;</text>
+<text x="64" y="323" font-size="17" font-weight="700" fill="#0a2540" text-anchor="start" class="s9">Fake: &quot;10-year warranty&quot;</text>
+<g class="k0"><rect x="48" y="292" width="6" height="50" rx="8" fill="#8fd3ff"/></g>
+<rect x="402" y="124" width="330" height="64" rx="8" fill="#8fd3ff" stroke="none" stroke-width="0"/>
+<text x="567" y="162" font-size="18" font-weight="700" fill="#0a2540" text-anchor="middle">Model</text>
+<path d="M362 316L396 172" stroke="#ff5c8a" stroke-width="4" marker-end="url(#m2)" class="s1"/>
+<path d="M362 196L396 150" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)" class="s1"/>
+<g class="k2"><circle r="8" fill="#fff" class="k1"/></g>
+<g class="k4"><circle r="8" fill="#fff" class="k3"/></g>
+<rect x="402" y="224" width="330" height="136" rx="8" fill="#123a5f" stroke="none" stroke-width="0"/>
+<text x="422" y="256" font-size="20" font-weight="700" fill="#fff" text-anchor="start">Draft answer</text>
+<path d="M567 192L567 218" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<text x="422" y="290" font-size="17" font-weight="400" fill="#c9e4f7" text-anchor="start" class="s11">...</text>
+<text x="422" y="290" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s12">Within 5 business days.</text>
+<text x="422" y="318" font-size="17" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s12">Confirm your card at https://...</text>
+<text x="422" y="290" font-size="17" font-weight="400" fill="#fff" text-anchor="start" class="s9">Blenders are covered</text>
+<text x="422" y="318" font-size="17" font-weight="700" fill="#ff5c8a" text-anchor="start" class="s9">for 10 years.</text>
+<path d="M567 364L567 390" stroke="#c9e4f7" stroke-width="3" marker-end="url(#m0)"/>
+<rect x="28" y="396" width="704" height="56" rx="8" fill="#1d4f7c" stroke="none" stroke-width="0"/>
+<text x="380" y="430" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Checks in code: real source, no links, no empty answers</text>
+<rect x="28" y="396" width="704" height="56" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3" class="s8"/>
+<rect x="28" y="474" width="704" height="62" rx="8" fill="none" stroke="#1d4f7c" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="28" y="474" width="704" height="62" rx="8" fill="#fff" stroke="none" stroke-width="0" class="s7"/>
+<text x="48" y="511" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s8">The user sees: &quot;I could not find this in the documents.&quot;</text>
+<text x="48" y="511" font-size="18" font-weight="700" fill="#0a2540" text-anchor="start" class="s9">The user sees the false fact, with a source.</text>
+</svg>
