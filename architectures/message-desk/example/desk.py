@@ -120,6 +120,8 @@ def work(db):
             while advance(db, id):
                 pass
         except Exception as error:  # one broken job must not stop the others
+            if models.unreachable(error):  # but without a model they would all break: stop, and each one stays in its step
+                raise
             save(db, id, "person", f"error: {error}")
 
 
@@ -137,7 +139,21 @@ def approve(db, id, yes):
     if status_of(db, id) != "approval":
         raise ValueError("This job does not wait for an approval")
     # The saved plan is what the person saw. The model is not asked again: it could propose something else.
-    save(db, id, "planned" if yes else "done", "approved by a person" if yes else "not approved by a person")
+    # After a "no", somebody still has to answer the sender.
+    save(db, id, "planned" if yes else "person", "approved by a person" if yes else "not approved: answer the sender")
+
+
+def close(db, id):
+    """The person took care of it outside the desk."""
+    if status_of(db, id) != "person":
+        raise ValueError("This job does not wait for a person")
+    save(db, id, "done", "closed by a person")
+
+
+def newer(db, id):
+    """The later messages of the same sender. One of them can say "forget my last message"."""
+    return [other for (other,) in db.execute(
+        "SELECT id FROM jobs WHERE sender = (SELECT sender FROM jobs WHERE id = ?) AND rowid > (SELECT rowid FROM jobs WHERE id = ?)", (id, id))]
 
 
 def status_of(db, id):
@@ -152,7 +168,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
     for name, arguments in {"receive": ["id", "sender", "text"], "work": [], "list": [], "history": ["id"],
-                            "choose": ["id", "route"], "approve": ["id"], "reject": ["id"]}.items():
+                            "choose": ["id", "route"], "approve": ["id"], "reject": ["id"], "close": ["id"]}.items():
         command = commands.add_parser(name)
         for argument in arguments:
             command.add_argument(argument, choices=list(handlers.PLAN) if argument == "route" else None)
@@ -164,6 +180,8 @@ if __name__ == "__main__":
         choose(db, args.id, args.route)
     elif args.command in ("approve", "reject"):
         approve(db, args.id, args.command == "approve")
+    elif args.command == "close":
+        close(db, args.id)
     elif args.command == "history":
         for status, detail in history(db, args.id):
             print(f"{status:10} {detail}")
@@ -171,4 +189,5 @@ if __name__ == "__main__":
         work(db)
     if args.command in ("work", "list"):
         for row in db.execute("SELECT id, status, COALESCE(route, '-'), detail FROM jobs"):
-            print("{:6} {:10} {:10} {}".format(*row))
+            later = newer(db, row[0]) if row[1] == "approval" else []
+            print("{:6} {:10} {:10} {}".format(*row) + (f"   READ FIRST, same sender: {', '.join(later)}" if later else ""))

@@ -35,7 +35,8 @@ The first `work` stops and waits for the approval. You can close the terminal th
 
 | Command | Measures |
 |---------|----------|
-| `python3 evaluate.py` | The route of the 22 messages used to improve the desk. |
+| `python3 evaluate.py` | The route of the 22 messages used to improve the desk |
+| `python3 evaluate.py --complete` | The same messages, from the text to the action |
 | `python3 evaluate.py --messages messages-fresh.json` | The 10 messages used only to check it |
 | `python3 evaluate.py --rules` | The same with simple words and no model. It is immediate |
 
@@ -49,9 +50,9 @@ The results are explained in [Message desk](../README.md), in "What happened in 
 | `handlers.py` | The plan and the action of each route |
 | `models.py` | The call to a model. The code of each provider is in [shared/](../../../shared/README.md) |
 | `rules.py` | The route with simple words |
-| `evaluate.py` | Compares each route with the expected one |
+| `evaluate.py` | Compares each route, or each complete job, with the expected one |
 | `test_desk.py` | Rules that must hold whatever the model writes: `python3 -m unittest` |
-| `messages.json`, `messages-fresh.json` | Invented messages, with their route or "person" |
+| `messages.json`, `messages-fresh.json` | Invented messages, with their route or "person", and how the job must end |
 | `prepare.py`, `requirements.txt` | What the notebooks need |
 
 ## Try to change it

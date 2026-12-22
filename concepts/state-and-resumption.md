@@ -63,6 +63,7 @@ def act(db, key, plan):
 - **In your own database,** save the change and its key in the same transaction: all of it happens, or nothing does [[1]](#references).
 - **In another service,** such as a payment, send it your key. Many services accept one, and return the first result if it arrives again [[2]](#references).
 - **If the other service has no keys,** ask it if the action was done before you repeat it. If you cannot know, send the job to a person.
+- **Look for your own action first, and check the rules after.** In the other order, your own action looks like a duplicate of someone else.
 
 The key comes from the request, such as the id of the message. If the key comes from the time or from the model, each attempt has a different one and it protects nothing.
 
@@ -78,6 +79,8 @@ A person reads "refund 18 euros for A1001" and approves it. If the code then ask
 Save the plan as data, show that data to the person, and act with that same data. The model proposes one time, and the code acts one time.
 
 Checking the rules again is different: they come from code, and the world may have changed. In the example, two messages ask for the same refund and both are approved. The second one finds that the order was already refunded, and goes to a person.
+
+The code cannot see every change. If the sender writes "forget my last message", the saved plan is still correct for the rules. Show the later messages of the same sender next to the plan, before somebody approves it.
 
 </details>
 

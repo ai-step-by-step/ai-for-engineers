@@ -68,6 +68,11 @@ def tool_results(turn, calls, results):
     return code().tool_results(turn, calls, results)
 
 
+def unreachable(error):
+    """True if no model answered, so that trying again later can work. A wrong request is another thing."""
+    return type(error).__name__ in ("URLError", "ConnectionRefusedError", "ConnectionResetError", "APIConnectionError", "APITimeoutError")
+
+
 def vary(number):
     """Let the next answers be different, to repeat a measurement. Claude already varies, and has no setting for it."""
     if provider() == "ollama":

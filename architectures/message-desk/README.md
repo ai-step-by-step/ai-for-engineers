@@ -18,7 +18,7 @@ last_reviewed: 2026-12-22
 
 ## What to get right
 
-- **Measure the route alone.** An error there spoils everything that comes after.
+- **Measure the route alone,** because an error there spoils everything that comes after. Then measure the complete job.
 - **"I do not know" is a route.** It goes to a person, with the reason.
 - **Look for several requests** in one message, so that none is forgotten.
 - **Separate the plan from the action,** and save both: see [State and resumption](../../concepts/state-and-resumption.md).
@@ -67,7 +67,7 @@ The cylinders are saved steps. After a stop, each job continues from its last on
 | **Router** | The model lists the requests, and the code chooses | Routes that overlap, and messages with two requests |
 | **Routes** | A plan by the model and an action by code | Each one can grow into a complete application |
 | **State** | The status of each job and its history | The status and its history are saved together |
-| **Person** | Chooses a route, or approves a plan | What waits for days without anyone looking |
+| **Person** | Chooses a route, or approves a plan | What waits for days without anyone looking, and what is urgent and looks normal |
 
 Each route can use another architecture of this handbook: [basic RAG](../basic-rag/README.md) for the questions, the [agent with tools](../tool-agent/README.md) for the orders, and [data extraction](../data-extraction/README.md) for the invoices. The desk only needs to know that each one returns a plan.
 
@@ -89,8 +89,10 @@ The same messages, with the same rules in code after each reader:
 - **The first set is not enough.** The desk had no errors in the 22 messages that we used to improve it. With 10 new ones, it had two.
 - **The silent error is a short message:** "Has my package left?" went to the route for questions about the rules, and not to the one for orders. The person writes about their order, and does not say the word.
 - **Another model made a different error.** From "I want to return the mug, and I also have an invoice for you", it listed only the order. The code cannot see what the model did not list, and nobody would answer about the invoice.
-- **A right route can end in a wrong answer.** A question about the warranty of a toaster went to the right place, and the answer said 2 years instead of 3. Test each route too.
+- **A right route can end badly.** The 22 routes were right, and 2 of the complete jobs were not. The answer about the warranty of a toaster said 2 years instead of 3, and a customer who waits for a refund read that the order is delivered. Nobody would see it, so measure the complete job too.
 - **The simple words were not far for some routes.** They read the messages with an order number without a model.
+
+**With another project,** an agent followed our guide for the messages of a company that rents flats. With 11 new messages, no action was wrong or repeated, and 7 were completely right. It understood a leak as a heating fault, two urgent messages looked normal, and a notice that the tenant had withdrawn could still be approved. The [guide](AGENTS.md) now asks about these cases.
 
 These are small sets, run with small models on one computer. They show how to work, not how good the routing is in general.
 
@@ -120,6 +122,7 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 | **Forgotten request** | The customer writes again | Show in the answer what the desk understood, so that the customer can see what is missing |
 | **Repeated action** | Two refunds | The [key of the action](../../concepts/state-and-resumption.md), and the rule for two messages about the same thing |
 | **Right route, wrong person** | An action for the sender, and the message was about a neighbour | The plan: who is it about, and is it the sender? |
+| **Withdrawn request** | The sender wrote "forget it", and the first plan was approved | Show the later messages of the sender next to each plan that waits |
 | **Lost job** | Nobody answered | Jobs that did not change their status for a long time |
 | **Everything goes to a person** | The desk saves no work | The reason that appears most often |
 

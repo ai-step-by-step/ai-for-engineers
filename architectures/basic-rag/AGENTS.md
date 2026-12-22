@@ -10,7 +10,7 @@ Measure how much text there is and ask if it will grow. If it fits comfortably i
 
 ## 2. Agree on the decisions
 
-Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. List separately the facts that only the person knows, such as who edits the documents.
+Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. "OK to all" does not cover the model or the facts: they need their own answer. List separately the facts that only the person knows, such as who edits the documents.
 
 | Ask about | Why the person decides |
 | --- | --- |

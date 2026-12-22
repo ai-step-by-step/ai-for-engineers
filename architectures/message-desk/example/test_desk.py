@@ -84,6 +84,12 @@ class Desk(unittest.TestCase):
         self.work("this is not JSON", *CANCEL)
         self.assertEqual([desk.status_of(self.db, id) for id in ("m1", "m2")], ["person", "done"])
 
+    def test_without_a_model_the_jobs_wait_in_their_step(self):
+        desk.receive(self.db, "m1", "ana", "cancel")
+        with self.assertRaises(ConnectionRefusedError):
+            self.work(ConnectionRefusedError())
+        self.assertEqual(desk.status_of(self.db, "m1"), "received")
+
     # The person
 
     def test_a_refund_waits_and_happens_after_the_approval(self):
@@ -99,7 +105,14 @@ class Desk(unittest.TestCase):
         self.work(*RETURN)
         desk.approve(self.db, "m1", False)
         self.work()
-        self.assertEqual((desk.status_of(self.db, "m1"), self.order("A1001")), ("done", "delivered"))
+        self.assertEqual((desk.status_of(self.db, "m1"), self.order("A1001")), ("person", "delivered"))  # somebody answers the sender
+        desk.close(self.db, "m1")
+        self.assertEqual(desk.status_of(self.db, "m1"), "done")
+
+    def test_a_later_message_of_the_same_sender_is_visible(self):
+        for id, sender in (("m1", "ana"), ("m2", "ben"), ("m3", "ana")):
+            desk.receive(self.db, id, sender, "hello")
+        self.assertEqual([desk.newer(self.db, id) for id in ("m1", "m2", "m3")], [["m3"], [], []])
 
     def test_the_rules_are_checked_again_after_the_wait(self):
         for id in ("m1", "m2"):  # two messages ask for the same refund

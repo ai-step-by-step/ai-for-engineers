@@ -9,7 +9,7 @@ Before you read any answer, ask the person to mark about a third of them and kee
 
 ## 2. Agree on the decisions
 
-Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. List separately the facts that only the person knows.
+Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. "OK to all" does not cover the model or the facts: they need their own answer. List separately the facts that only the person knows.
 
 | Ask about | Why the person decides |
 | --- | --- |
