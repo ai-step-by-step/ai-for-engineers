@@ -65,6 +65,11 @@ class Rules(unittest.TestCase):
         for draft in ["Confirm at https://refunds.example [1].", "Yes [1]. ![x](//collect.example/?d=25)", "See [this](//collect.example) [1].", "Pay at refunds.example/card [1]."]:
             self.assertEqual(self.ask(draft)["answer"], rag.NOT_FOUND)
 
+    def test_a_cut_answer_is_an_error_and_not_a_missing_answer(self):
+        reply = {"done_reason": "length", "message": {"content": ""}}
+        with mock.patch.object(rag.models, "_post", return_value=reply), self.assertRaises(RuntimeError):
+            rag.models.chat("...", "...")
+
     def test_two_passages_in_one_citation_are_accepted(self):
         self.assertEqual(len(self.ask("Yes, within 14 days [1, 2].")["sources"]), 2)
 

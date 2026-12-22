@@ -19,7 +19,10 @@ def _ask(messages, **extra):
     }
     request = urllib.request.Request(HOST + "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=600) as response:
-        return json.load(response)["message"]
+        reply = json.load(response)
+    if reply.get("done_reason") == "length":
+        raise RuntimeError("The answer was cut: the context is full")
+    return reply["message"]
 
 
 def chat(messages, tools):

@@ -88,7 +88,7 @@ These are small sets, run with one model on one computer. They show how to work,
 
 | Method | Good for | Watch for |
 |--------|----------|-----------|
-| **Key facts**, compared in code | Numbers, dates, names | It rejects correct answers with other words. In the example, "next business day" failed because the test expected "1 business day". It can also pass an answer that contradicts itself |
+| **Key facts**, compared in code | Numbers, dates, names | It rejects correct answers with other words. In the example, "next business day" failed because the test expected "1 business day". It can also pass an answer that contradicts itself. A fact that is already in the question proves nothing |
 | **Another model as a judge** | Open answers | It has known biases, such as preferring longer answers [[1]](#references). Compare it with human judgment first |
 | **A person** | Setting the standard and finding new failures | It is slow, so use it on samples |
 
@@ -103,9 +103,11 @@ If a check rejects a good answer, correct the check. Read the answer first, so t
 flowchart TD
     F["Wrong answer"] --> P{"Was the right passage<br/>among the results?"}
     P -->|No| R["Fix the search:<br/>ingestion, chunking, method"]
-    P -->|Yes| S{"Does the answer<br/>follow the passage?"}
+    P -->|Yes| W{"Would a person understand<br/>the passage alone?"}
+    W -->|No| D
+    W -->|Yes| S{"Does the answer<br/>follow the passage?"}
     S -->|No| G["Fix the answer:<br/>instructions, checks, model"]
-    S -->|Yes| D["Check the document<br/>and the test"]
+    S -->|Yes| D["Correct the document<br/>or the test"]
     R --> M["Measure everything again"]
     G --> M
     D --> M

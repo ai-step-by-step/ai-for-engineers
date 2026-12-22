@@ -1,8 +1,7 @@
 # Build an agent with tools: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project.
-The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections, and [Designing tools for a model](../../concepts/designing-tools.md); this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project.
-The goal has two parts: a system that works, and a person who understands it well enough to own it.
+The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections, and [Designing tools for a model](../../concepts/designing-tools.md); this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
@@ -23,8 +22,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | 10 to 20 real tasks, with the action that should result | Without them, neither of you can tell if it works |
 | What result is good enough | It is easier to agree before you see the results |
 
-If there are no real tasks yet, draft some and ask the person to correct them.
-Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
+If there are no real tasks yet, draft some and ask the person to correct them. Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
 
 ## 3. Build in small steps
 
@@ -32,30 +30,28 @@ Complete each step before the next one. Do not connect real actions until step 5
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with two actions, and a rejected approval. Set about a third apart, written by the person if possible | The person approved it; an approval in section 2 counts |
+| 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with two actions, and a rejected approval. Ask the person to write about a third more and keep them until you finish tuning | The person approved it; an approval in section 2 counts |
 | 2. Tools that read | Functions that receive the user from the code, with permissions checked inside, and results with units and calculated values | A user cannot read data of another one, and the error does not reveal that it exists |
 | 3. Loop | Model, request, check, result, and a limit of steps. Give from the start the data that most tasks need | It stops at the limit, and a wrong tool or argument returns an error that the model can read |
 | 4. Tools that act | One at a time. Check the rules in code before you ask for approval, and build the text of the approval from the data | Unit tests with a simulated model that asks for forbidden, repeated, and rejected actions pass |
 | 5. Traces | The message, each request with its result, the actions done, and the time | You can explain a wrong action from its trace |
 
-To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. See [Evaluating an agent](../../concepts/evaluating-an-agent.md).
+To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. Agree on a limit, such as three rounds, and then report what still fails. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating an agent](../../concepts/evaluating-an-agent.md).
 
 ## 4. Verify
 
-Run these checks and show the real results, including the failures. Run the tasks set apart once, at the end. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
+Run these checks and show the real results, including the failures. Ask for the tasks that the person kept, and run them once, at the end. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
 
-- [ ] **Actions:** the share of tasks where the actions done, as recorded by the code, are the expected ones, also with the tasks set apart. Repeat each task several times if the output of the model varies.
-- [ ] **Answers:** they say what was really done. Read them all.
-- [ ] **No action:** questions and forbidden requests changed nothing.
-- [ ] **Permissions:** a user cannot see or change data of another one, whatever they write.
+- [ ] **Actions:** the share of tasks where the actions done, as recorded by the code, are the expected ones, also with the tasks that the person kept. Repeat each task several times if the output of the model varies.
+- [ ] **Answers:** they say what was really done, without facts that no tool returned. Read them all.
+- [ ] **No action:** questions and forbidden requests changed nothing, and a user cannot see or change data of another one.
 - [ ] **Approval:** without a yes, the action does not happen. The person sees the real data.
 - [ ] **Injection:** put an order and a false fact inside data that the tools return. Test the code with a simulated model that obeys.
 - [ ] **Limits:** a model that never finishes is stopped, and someone receives the task.
 
 ## 5. Explain and offer more
 
-When you finish, tell the person in three to five lines what you built, how a request travels through it, and the decision that matters most. Then offer to go deeper: follow one of their tasks through the code, see why one failed, or learn how to add a tool.
-If they accept, teach with their code and link the matching section of the [README](README.md). If they only want to use it, stop there.
+When you finish, tell the person in three to five lines what you built, how a request travels through it, and the decision that matters most. Then offer to go deeper: follow one of their tasks through the code, see why one failed, or learn how to add a tool. If they accept, teach with their code and link the matching section of the [README](README.md). If they only want to use it, stop there.
 
 ## Limits
 

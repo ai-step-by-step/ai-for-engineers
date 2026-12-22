@@ -31,4 +31,7 @@ def chat(system, user):
         "options": {"temperature": 0, "seed": 1, "num_ctx": 8192},
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
     }
-    return _post("/api/chat", body)["message"]["content"].strip()
+    reply = _post("/api/chat", body)
+    if reply.get("done_reason") == "length":
+        raise RuntimeError("The answer was cut: the context is full")  # an error, not "I could not find it"
+    return reply["message"]["content"].strip()
