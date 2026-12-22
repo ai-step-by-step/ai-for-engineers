@@ -21,7 +21,7 @@ last_reviewed: 2026-12-22
 - **Rules in the code:** the model can ask for anything, so each tool checks if it is allowed.
 - **Few tools, with few arguments:** see [Designing tools for a model](../../concepts/designing-tools.md).
 - **A person approves what cannot be undone,** and sees facts from the data, not from the model.
-- **Measure what it did,** not what it says: see [Evaluating an agent](../../concepts/evaluating-an-agent.md).
+- **Show and measure what it did,** not what it says: see [Evaluating an agent](../../concepts/evaluating-an-agent.md).
 
 ## When NOT to use this architecture
 
@@ -97,7 +97,7 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 | **It asks instead of looking** | "What is your order number?" | The description of the tool, or data to give from the start |
 | **It explains instead of acting** | The task is correct in words, and nothing was done | Instructions, and a test that checks the action |
 | **It acts when it should not** | An action after a question | Instructions, approval, and rules in the tool |
-| **It says that it did something** | The answer and the record of actions differ | Show or check the record, not only the answer |
+| **It says that it did or undid something** | The answer and the record of actions differ | Show the user the record of the complete conversation, not only the answer |
 | **It repeats** | The same tool with the same arguments | The error message: does it say what is possible? |
 | **It reaches the limit** | No answer | The trace, before you raise the limit |
 

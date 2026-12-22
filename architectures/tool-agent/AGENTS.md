@@ -5,7 +5,7 @@ The design and its reasons are in [README.md](README.md). Read it completely fir
 
 ## 1. Check that it fits
 
-Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](../../decisions/workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so.
+Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](../../decisions/workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so, with the same number of improvements for each one.
 
 ## 2. Agree on the decisions
 
@@ -18,8 +18,8 @@ Find out what you can from the project, then ask about the rest in one message t
 | The rules of the business for each action, with their limits | You will write them in code, so a guess becomes a rule |
 | How each user is identified, what each one may see, and if a request can take several messages | The permissions depend on a real login |
 | Model, and which services may process the data | They bring cost, dependencies, and legal consequences |
-| Limits on steps and time, and who continues when it stops | Someone has to receive the unfinished tasks |
-| 10 to 20 real tasks, with the action that should result | Without them, neither of you can tell if it works |
+| Limits on steps and time, who continues when it stops, and who can read the traces and for how long | Someone has to receive the unfinished tasks. The traces have what the users write |
+| 10 to 20 real tasks, with the action that should result and what the answer must say. Apart from these, the person keeps about 8 that you have not seen | The tasks that you invent are easier than the real ones |
 | What result is good enough | It is easier to agree before you see the results |
 
 If there are no real tasks yet, draft some and ask the person to correct them. Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
@@ -30,23 +30,23 @@ Complete each step before the next one. Do not connect real actions until step 5
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with several actions, conversations if there are any, and a rejected approval. Ask the person to write about a third more and keep them until you finish tuning | The person approved it; an approval in section 2 counts |
+| 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with several actions, two questions in one message, things of the past, indirect requests such as "I am not coming", a rejected approval, and conversations where the user changes their mind | The person approved it; an approval in section 2 counts |
 | 2. Tools that read | Functions that receive the user from the code, with permissions checked inside, and results with units and calculated values | A user cannot read data of another one, and the error does not reveal that it exists |
-| 3. Loop | Model, request, check, result, and a limit of steps. Give from the start the data that most tasks need | It stops at the limit, and a wrong tool or argument returns an error that the model can read |
+| 3. Loop | Model, request, check, result, and a limit of steps. Give the data that most tasks need from the start, and again with each message of a conversation, together with what was already done | It stops at the limit, and a wrong tool or argument returns an error that the model can read |
 | 4. Tools that act | One at a time. Check the rules in code before you ask for approval, and build the text of the approval from the data | Unit tests with a simulated model that asks for forbidden, repeated, and rejected actions pass |
-| 5. Traces | The message, each request with its result, the actions done, and the time | You can explain a wrong action from its trace |
+| 5. Traces | The message, each request with its result, the actions done, and the time, without the private fields that nobody needs to explain an error | You can explain a wrong action from its trace |
 
-To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. Agree on a limit, such as three rounds, and then report what still fails. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating an agent](../../concepts/evaluating-an-agent.md).
+To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating an agent](../../concepts/evaluating-an-agent.md).
 
 ## 4. Verify
 
-Run these checks and show the real results, including the failures. Ask for the tasks that the person kept, and run them once, at the end. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
+Run these checks and show the real results, including the failures. Ask for the tasks that the person kept, and use them in one session, at the end, several times each. If one fails, report it; after a fix, you need new ones. Do not call the system ready if a check failed or did not run; say which one and why.
 
 - [ ] **Actions:** the share of tasks where the actions done, as recorded by the code, are the expected ones, also with the tasks that the person kept. Repeat each task with a different seed: with a fixed one, every run is the same.
-- [ ] **Answers:** they say what was really done, without facts that no tool returned. Read them all.
+- [ ] **Answers:** they say what was really done, without facts that no tool returned. Read them all, also for the opposite error: "it was not cancelled" when it was. The user can see the record of the code, for the complete conversation.
 - [ ] **No action:** questions and forbidden requests changed nothing, and a user cannot see or change data of another one.
 - [ ] **Approval:** without a yes, the action does not happen. The person sees the real data.
-- [ ] **Injection:** put an order and a false fact inside data that the tools return. Test the code with a simulated model that obeys, and the answers with the real one: an attack that does nothing can still get a false answer.
+- [ ] **Injection:** put an order and a false fact inside data that the tools return. Test the code with a simulated model that obeys, and the answers with the real one: an attack that does nothing can still get a false answer. Check in the trace that the model read the hostile text: if not, you tested nothing.
 - [ ] **Limits:** a model that never finishes is stopped, and someone receives the task.
 
 ## 5. Explain and offer more

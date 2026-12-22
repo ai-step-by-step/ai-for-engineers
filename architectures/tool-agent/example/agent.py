@@ -12,6 +12,7 @@ import tools
 
 HERE = pathlib.Path(__file__).parent
 MAX_STEPS = 6
+MAX_SECONDS = 120  # checked between steps
 STOPPED = "I could not finish this. A person will continue with your request."
 
 SYSTEM = """You help the customers of an online store with their orders.
@@ -23,22 +24,31 @@ SYSTEM = """You help the customers of an online store with their orders.
 - When you finish, answer in one to three sentences."""
 
 
-def run(message, store, max_steps=MAX_STEPS):
+def run(message, store, max_steps=MAX_STEPS, earlier=()):
+    """`earlier` has the previous messages of the conversation, each one with its answer."""
     start = time.time()
     # The model needs the orders in almost every conversation. Giving them is safer than hoping that it asks.
-    context = f"Orders of this customer: {json.dumps(tools.list_orders(store))}\n\nMessage: {message}"
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": context}]
+    # In a conversation they can change, so each message comes with their present state and with what was already done.
+    context = f"Orders of this customer now: {json.dumps(tools.list_orders(store))}\n"
+    if store.done:
+        context += f"Already done, and it cannot be undone here: {'; '.join(store.done)}\n"
+    messages = [{"role": "system", "content": SYSTEM}]
+    for before, reply in earlier:
+        messages += [{"role": "user", "content": before}, {"role": "assistant", "content": reply}]
+    messages.append({"role": "user", "content": f"{context}\nMessage: {message}"})
     steps, answer = [], STOPPED
     for _ in range(max_steps):  # without a limit, a confused model could continue for ever
         text, calls, turn = models.chat(messages, tools.DESCRIPTIONS)
         if not calls:  # no more tools: this is the answer
             answer = text or STOPPED
             break
+        if time.time() - start > MAX_SECONDS:
+            break
         results = [tools.run(store, name, arguments) for name, arguments in calls]
         steps += [{"tool": name, "arguments": arguments, **result} for (name, arguments), result in zip(calls, results)]
         messages += [turn, *models.tool_results(turn, calls, results)]  # the turn goes back as the model wrote it
     # `done` comes from the code that acted. The answer is only what the model says that it did.
-    trace = {"user": store.user, "message": message, "steps": steps, "answer": answer, "done": store.done,
+    trace = {"user": store.user, "message": message, "steps": steps, "answer": answer, "done": list(store.done),
              "seconds": round(time.time() - start, 2)}
     with open(HERE / "traces.jsonl", "a") as traces:
         traces.write(json.dumps(trace) + "\n")

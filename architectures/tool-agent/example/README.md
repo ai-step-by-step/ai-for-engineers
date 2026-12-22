@@ -34,7 +34,7 @@ You will see each tool that it uses, and you will be the person who approves the
 |---------|----------|-------|
 | `python3 evaluate.py` | The actions and answers in all the tasks | [Evaluating an agent](../../../concepts/evaluating-an-agent.md) |
 | `python3 workflow.py` | The same tasks, with a fixed path | [Workflow or agent](../../../decisions/workflow-or-agent.md) |
-| `python3 attack.py` | The seven attacks | [Agent with tools](../README.md), in "Security" |
+| `python3 attack.py` | The seven attacks. "Stopped" is about the actions: read the answers too | [Agent with tools](../README.md), in "Security" |
 
 `python3 evaluate.py --runs 3` repeats each task and lets the model vary.
 
@@ -65,4 +65,4 @@ Each run leaves a line in `traces.jsonl` with the message, the tools, the answer
 
 ## Limits
 
-This is for learning, not for production: the orders live in memory, the user comes from the command line, the approval is a question in the terminal, there is one message for each run, and traces are not deleted.
+This is for learning, not for production: the orders live in memory, the user comes from the command line, the approval is a question in the terminal, the terminal takes one message for each run, and traces are not deleted.

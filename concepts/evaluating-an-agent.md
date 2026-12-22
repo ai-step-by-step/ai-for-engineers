@@ -60,6 +60,10 @@ Then 8 tasks that were not used to improve it passed too.
 
 An agent that works with one model is not proved with another. Keep the tasks, because they tell you what to repair.
 
+**In a conversation,** it cancelled an order, and the customer wrote "No, wait, leave it". The agent answered that the cancellation was reversed, and it was not. An instruction that says that it cannot undo an action did not change that. Show the record that the code writes.
+
+**With another project,** an agent followed our guide for the appointments of a clinic. It did the right action in the 48 runs used to improve it. With 9 new tasks nothing forbidden was done, and only 5 were right every time: the others had false or incomplete answers. The new ones had two questions in one message, things of the past, and changes of mind, which the first ones did not have.
+
 These are small sets, run with small models on one computer. They show how to work, not how good agents are in general. You can repeat the main steps in the [notebook](../architectures/tool-agent/example/evaluate.ipynb).
 
 </details>

@@ -64,6 +64,20 @@ class Rules(unittest.TestCase):
         for call in [("delete_everything", {}), ("get_order", {}), ("read_policy", {"topic": "salaries"})]:
             self.assertIn("error", self.obey(call)["steps"][0])
 
+    def test_each_message_of_a_conversation_has_the_present_state(self):
+        store = self.store()
+        with mock.patch.object(agent.models, "chat", side_effect=[("", [("cancel_order", {"order_id": "A1003"})], {}), ("Cancelled.", [], {}), ("...", [], {})]) as chat:
+            agent.run("Cancel A1003", store)
+            agent.run("No, leave it", store, earlier=[("Cancel A1003", "Cancelled.")])
+        messages = chat.call_args.args[0]
+        self.assertEqual([m["role"] for m in messages], ["system", "user", "assistant", "user"])
+        self.assertIn("Order A1003 cancelled", messages[-1]["content"])
+        self.assertIn('"status": "cancelled"', messages[-1]["content"])
+
+    def test_the_agent_stops_when_it_takes_too_long(self):
+        with mock.patch.object(agent, "MAX_SECONDS", -1):
+            self.assertEqual(self.obey(("cancel_order", {"order_id": "A1003"}))["done"], [])
+
     def test_the_agent_stops_at_the_limit(self):
         with mock.patch.object(agent.models, "chat", return_value=("", [("read_policy", {"topic": "returns"})], {})) as chat:
             result = agent.run("...", self.store())
