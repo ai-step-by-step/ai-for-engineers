@@ -71,7 +71,7 @@ These documents are short, with clear headings and sections of about 150 charact
 
 **Limits to know:** an embedding model has a maximum input, and some tools cut the rest without telling you. Your longest chunk must be shorter. A token is often about 4 characters in English, and fewer in other languages.
 
-**Try it:** in [section 1 of the notebook](example/level-1.ipynb), cut a document yourself and see which rule breaks.
+**Try it:** in section 1 of [level-1.ipynb](example/level-1.ipynb), cut a document yourself and see which rule breaks.
 
 ## Give the chunk its context
 

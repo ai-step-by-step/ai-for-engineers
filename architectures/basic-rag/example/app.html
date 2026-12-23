@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ask the store</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;font:17px/1.5 system-ui}body{max-width:42rem;margin:auto;padding:1rem}
+article{border-top:1px solid;padding:.8rem 0}.asked{font-weight:600}small{opacity:.75;display:block}
+form{display:flex;gap:.5rem}#question{flex:1}input,button{font:inherit;padding:.5rem .7rem}article form{margin-top:.5rem}article input{flex:1}
+</style></head><body>
+<h1>Ask the store</h1><p>Try "Can I return an opened item?", and then "And if it has my name on it?".</p>
+<main id="talk" aria-live="polite"></main>
+<form id="ask"><input id="question" aria-label="Your question" required maxlength="1000" autocomplete="off"><button>Ask</button></form>
+<script>
+let conversation
+const add = (parent, tag, text = '', props = {}) => parent.appendChild(Object.assign(document.createElement(tag), {textContent: text, ...props}))  // textContent: an answer is never HTML
+const post = (path, data) => fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+ask.onsubmit = async event => {
+  event.preventDefault()
+  const asked = question.value, turn = add(talk, 'article'), button = ask.querySelector('button')
+  add(turn, 'div', asked, {className: 'asked'}); question.value = ''; button.disabled = true
+  const answer = add(turn, 'div', '…')
+  try {
+    const result = await post('/ask', {question: asked, conversation})
+    conversation = result.conversation; answer.textContent = result.answer
+    if (result.sources.length) add(turn, 'small', 'Source: ' + result.sources.join(', '))
+    if (result.question !== asked) add(turn, 'small', 'Understood as: ' + result.question)
+    const wrong = add(turn, 'form'), comment = add(wrong, 'input', '', {placeholder: 'What is wrong? (optional)', ariaLabel: 'What is wrong?', maxLength: 500}); add(wrong, 'button', 'This is wrong')
+    wrong.onsubmit = async event => { event.preventDefault(); const {saved} = await post('/wrong', {id: result.id, comment: comment.value}); wrong.replaceWith(saved ? 'Thank you. A person will read it.' : 'It was not saved.') }
+  } catch { answer.textContent = 'The system did not answer. Is the model running?' }
+  button.disabled = false; question.focus()
+}
+question.focus()
+</script></body></html>

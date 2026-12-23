@@ -81,7 +81,7 @@ valid = (
 
 A second model can judge if each sentence follows from its chunk. It catches more, it adds time to each question, and it makes mistakes too. See [A model as a judge](../model-judge/README.md).
 
-**Try it:** in [section 5 of the notebook](example/level-1.ipynb), compare the model alone with the complete system.
+**Try it:** in section 5 of [level-1.ipynb](example/level-1.ipynb), compare the model alone with the complete system.
 
 ## If users write in another language
 

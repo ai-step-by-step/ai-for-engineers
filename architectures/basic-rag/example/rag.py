@@ -11,6 +11,7 @@ import pathlib
 import re
 import sqlite3
 import time
+import uuid
 
 import models
 
@@ -112,9 +113,10 @@ def numbers(text):
     return set(re.findall(r"\d+(?:[.,:]\d+)*", text))
 
 
-def answer(db, question, user, k=3):
+def answer(db, question, user, k=3, search=retrieve, **more):
+    """search is any function like retrieve(). more is saved in the trace, such as the words that the user wrote."""
     start = time.time()
-    passages = retrieve(db, question, user, k)
+    passages = search(db, question, user, k)
     context = "\n\n".join(f"[{i}] {p['text']}" for i, p in enumerate(passages, 1))
     draft = models.chat(SYSTEM, f"Passages:\n{context}\n\nQuestion: {question}")
     cited = {int(n) for group in re.findall(r"\[(\d+(?:, ?\d+)*)\]", draft) for n in group.split(",")}
@@ -130,6 +132,8 @@ def answer(db, question, user, k=3):
     )
     text = draft if valid else NOT_FOUND
     result = {
+        "id": uuid.uuid4().hex[:8],
+        "when": time.strftime("%Y-%m-%d %H:%M"),
         "question": question,
         "user": user,
         "answer": text,
@@ -137,6 +141,7 @@ def answer(db, question, user, k=3):
         "passages": [{"id": p["id"], "score": p["score"]} for p in passages],
         "draft": draft,
         "seconds": round(time.time() - start, 2),
+        **more,
     }
     # Traces can hold personal data. A real system deletes the old ones; this example keeps them.
     with open(HERE / "traces.jsonl", "a") as traces:

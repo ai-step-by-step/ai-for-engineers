@@ -91,7 +91,7 @@ You can do it only if you saved the trace: the question, the user, the ids and s
 | **Permission leak** | A user sees what they should not | The filter in the query |
 | **Planted text** | The answer has a link, or a false fact with a source | Who can write the documents |
 
-**Try it:** in [section 6 of the notebook](example/level-1.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
+**Try it:** in section 6 of [level-1.ipynb](example/level-1.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
 
 ## Architecture decision: how to evaluate?
 

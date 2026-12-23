@@ -9,3 +9,6 @@ traces.jsonl
 .ipynb_checkpoints/
 desk.db
 _site/
+reports.jsonl
+baseline.json
+catalog.db

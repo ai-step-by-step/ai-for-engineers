@@ -52,7 +52,7 @@ If the vectors are normalized to length 1, the division is not needed, and cosin
 
 **The value has no absolute meaning.** In our example, the farthest chunk still gets 0.33, and a good match gets about 0.7. Another model has another range. Compare scores only inside one search.
 
-**Try it:** in [section 2 of the notebook](example/level-1.ipynb), compare your own texts.
+**Try it:** in section 2 of [level-1.ipynb](example/level-1.ipynb), compare your own texts.
 
 ## Top k and thresholds
 
@@ -67,7 +67,7 @@ A **minimum score** looks like a good way to say "not found": if no chunk reache
 
 In this example no threshold works. "What are your store opening hours?" has no answer in the documents, and its best chunk gets **0.63**. "What does E-17 mean?" has its answer first, with **0.57**. So the example lets the model say "I could not find this", and checks the answer with code. If you use a threshold, set it with your own questions, some without an answer, and only to discard what is clearly far.
 
-**Try it:** in [section 4 of the notebook](example/level-1.ipynb), ask your question and look at the three closest chunks.
+**Try it:** in section 4 of [level-1.ipynb](example/level-1.ipynb), ask your question and look at the three closest chunks.
 
 ## Architecture decision: is one semantic search enough?
 

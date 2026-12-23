@@ -94,7 +94,7 @@ One computer, one user, and documents that anyone may read.
 4. **[Answering with sources](answering-with-sources.md).** The prompt, the citations, and the checks
 5. **[Test it with 25 questions](testing.md).** Find the stage that failed
 
-**Try it:** [the level 1 notebook](example/level-1.ipynb) builds and tests this prototype, step by step.
+**Try it:** the notebook [level-1.ipynb](example/level-1.ipynb) builds and tests this prototype, step by step.
 
 **Go to level 2 when** other people will use it, or the documents change.
 

@@ -3,9 +3,11 @@
 pip install -r site/requirements.txt
 python3 site/build.py            ->   _site/
 python3 site/build.py ../draft   ->   another folder
+
+Notebooks, scripts, and the other files are not web pages: their links open the file in the repository.
+FILES="vscode://file/<folder of the repository>/" makes a local copy whose links open the files in VS Code.
 """
-import html as escape
-import json
+import os
 import pathlib
 import re
 import shutil
@@ -16,7 +18,8 @@ from markdown_it import MarkdownIt
 SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
-# Each guide: its simulator, its levels, and its notebooks. A level has a name and its pages, in order.
+FILES = os.environ.get("FILES", "https://github.com/ai-systems-atlas/ai-for-engineers/blob/main/")
+# Each guide: its simulator, and its levels. A level has a name and its pages, in order. Its notebook is example/level-N.ipynb.
 GUIDES = {"architectures/basic-rag": {
     "simulator": "basic-rag",
     "levels": {
@@ -25,9 +28,8 @@ GUIDES = {"architectures/basic-rag": {
         "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
         "To choose": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
     },
-    "notebooks": ["example/level-1.ipynb", "example/level-2.ipynb", "example/level-3.ipynb"],
 }}
-PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), []) + g["notebooks"]}
+PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
 
 SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models"}
 
@@ -44,7 +46,7 @@ def slug(text):
 
 
 def web(name):
-    return re.sub(r"\.(md|ipynb)\b", ".html", name.replace("README.md", "index.html"))
+    return re.sub(r"\.md\b", ".html", name.replace("README.md", "index.html"))
 
 
 def link(match, folder):
@@ -52,10 +54,9 @@ def link(match, folder):
     if re.match(r"https?:|#", href):
         return match[0]
     target = (folder / href.split("#")[0]).resolve()
-    if target in PAGES and target.exists():
-        step = re.search(r"section (\d+)", match[2]) if target.suffix == ".ipynb" else None
-        return match[0].replace(href, web(href) + (f"#section-{step[1]}" if step else ""))
-    return f'<span class="elsewhere">{match[2]}</span>'  # the page is not part of this site yet
+    if not target.exists():
+        return match[2]
+    return match[0].replace(href, web(href) if target in PAGES else FILES + str(target.relative_to(ROOT)), 1)
 
 
 def table(html):
@@ -79,41 +80,22 @@ def render(text, folder):
     return re.sub(r"<table>.*?</table>", lambda m: table(m[0]), html, flags=re.S)
 
 
-def notebook(path):
-    """The cells and their saved results, to read. To run it, open the file in an editor."""
-    html = ""
-    for cell in json.loads(path.read_text())["cells"]:
-        source = "".join(cell["source"])
-        if cell["cell_type"] == "markdown":
-            html += render(source, path.parent)
-            continue
-        html += f'<pre class="cell"><code>{escape.escape(source)}</code></pre>'
-        saved = "".join("".join(o.get("text") or o.get("data", {}).get("text/plain", "")) for o in cell["outputs"])
-        if saved:
-            html += f'<pre class="saved"><code>{escape.escape(saved)}</code></pre>'
-    html = re.sub(r"<h2>(\d+)\.", r'</section><section id="section-\1"><h2 class="step">\1.', html)
-    note = f'<p class="try"><strong>Run it:</strong> open <code>{path.relative_to(ROOT)}</code> in VS Code. This page shows it with its saved results.</p>'
-    return sections(html.replace("</h1>", "</h1>" + note, 1))
-
-
 def write(guide, name, html, scripts=()):
     """Puts the menu of the levels around a page. A page that does not exist yet is not in the menu."""
-    out, menu, count = OUT / guide / web(name), "", 0
-    here = "../" * (len(pathlib.Path(name).parts) - 1)
+    menu, count = "", 0
     for level, names in GUIDES[guide]["levels"].items():
         steps = ""
         for n in names:
             count += 1
             if (ROOT / guide / n).exists():
                 words = re.search(r"^# (.*)", (ROOT / guide / n).read_text(), flags=re.M)[1]
-                steps += f'<a href="{here}{web(n)}" title="{words}" aria-label="{words}"' + (' aria-current="page"' if n == name else "") + f'>{count if level.startswith("Level") else SHORT[n]}</a>'
+                steps += f'<a href="{web(n)}" title="{words}" aria-label="{words}"' + (' aria-current="page"' if n == name else "") + f'>{count if level.startswith("Level") else SHORT[n]}</a>'
         book = f"example/level-{level[6]}.ipynb"
         if level.startswith("Level") and (ROOT / guide / book).exists():
-            steps += f'<a href="{here}{web(book)}"' + (' aria-current="page"' if book == name else "") + ' class="book">Notebook</a>'
+            steps += f'<a href="{FILES}{guide}/{book}" class="book" title="{book}">Notebook</a>'
         menu += f"<div><span>{level}</span>{steps}</div>"
-    up = "../" * (len(pathlib.Path(guide).parts) + len(pathlib.Path(name).parts) - 1)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(f'''<!DOCTYPE html>
+    up = "../" * len(pathlib.Path(guide).parts)
+    (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body><main><nav aria-label="Pages of this guide">{menu}</nav><section id="top">{html}</section></main>
 {"".join(f'<script src="{script}"></script>' for script in scripts)}</body></html>
@@ -145,8 +127,4 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
-        for name in g["notebooks"]:
-            if (ROOT / guide / name).exists():
-                write(guide, name, notebook(ROOT / guide / name))
-                built += 1
-    print("Built", built, "pages in", OUT)
+    print("Built", built, "pages in", OUT, "with links to files in", FILES)
