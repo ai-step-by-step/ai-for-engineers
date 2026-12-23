@@ -54,10 +54,11 @@
  "conflicts": [
   {"when": {"time": [1], "asks": [2]}, "name": "A fast answer, and a reranker", "why": "The reranker works before the first word appears. Try fewer candidates or a small cross-encoder, and measure if you still need it with 5 chunks."},
   {"when": {"time": [1], "steps": [1]}, "name": "A fast answer, and several searches", "why": "Each step waits for the one before. Run the searches at the same time when they do not depend on each other, or show what is happening."},
-  {"when": {"time": [1], "risk": [1]}, "name": "A fast answer, and serious consequences", "why": "To show the text while it is written, you show it before the check. Here the check wins: show the sources first, and the answer when it is complete."},
+  {"when": {"time": [1], "risk": [1]}, "name": "A fast answer, and serious consequences", "why": "If a person approves each answer, it cannot start in a second. Decide which answers wait for that person, and tell the user. For the others: to show the text while it is written, you show it before the check. Here the check wins: show the sources first, and the answer when it is complete."},
   {"when": {"money": [1], "steps": [1]}, "name": "A small budget, and several searches", "why": "Each question makes several calls. Send there only the questions that need it, and count how many they are."},
   {"when": {"money": [1], "asks": [2]}, "name": "A small budget, and a reranker", "why": "It is not always more: a reranker lets you send fewer chunks to the answer model. Measure both together."},
   {"when": {"size": [2], "private": [1]}, "name": "An approximate index, and permissions", "why": "The index looks for the closest chunks, and the filter removes the forbidden ones. A person who may read little can receive very few. Test with that person."},
+  {"when": {"changes": [0], "private": [1]}, "name": "An update each night, and permissions", "why": "A person who lost access this morning can still read until tonight. The documents can wait for the night, and the permissions cannot: update them apart, every few minutes, or ask the system that has them on each search."},
   {"when": {"changes": [1], "private": [1]}, "name": "Fast changes, and permissions", "why": "A new document can wait some minutes. A permission that is removed should not: give it its own way, before the queue."}
  ]
 }

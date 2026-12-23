@@ -64,7 +64,7 @@ python3 stages.py "What does E-71 mean on the Tidal K20?"
 | `python3 search.py meaning` | Cut by size, or where the meaning changes | [Types of chunks](../types-of-chunks.md#two-of-them-measured) |
 | `python3 search.py languages` | The same questions in English and Spanish | [What to use](../choosing-models.md) |
 | `python3 search.py answers` | Complete answers in Spanish, to read | [Answering with sources](../answering-with-sources.md#if-users-write-in-another-language) |
-| `python3 chat.py measure --answers` | Questions that depend on the conversation, as they are and completed | [A conversation with history](../conversation.md) |
+| `python3 chat.py measure --answers` | Questions that depend on the conversation: as they are, joined, and completed. `--between` makes the conversations longer | [A conversation with history](../conversation.md) |
 | `python3 improve.py compare` | What a change repaired, and what it broke. First, `python3 improve.py save` | [Improving it with real use](../improving.md) |
 | `python3 stages.py measure` | Four searches in the catalog, with a reranker. With `--answers`, if the answers are better too | [Search in stages](../search-in-stages.md) |
 | `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |

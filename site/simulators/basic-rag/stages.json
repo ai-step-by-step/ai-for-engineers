@@ -1,9 +1,9 @@
 [
  {"id": "tests/w11", "fix": ["yes", "depends"],
-  "why": "The chunk is among the candidates, in place 9, so the reranker can see it. This one read “egg whites”, understood meringue, and put it first. The keyword search found nothing: no word is the same.",
+  "why": "The chunk is among the candidates, in place 9, so the reranker can see it. This one read “egg whites”, understood meringue, and put it first. The keyword search did not find it, because no word is the same, and its wrong results pushed it down in the joined list.",
   "read": {"hybrid": "The fact never arrived, so “not found” is what we want here.", "reranked": "Right. The reranker repaired this answer."}},
  {"id": "tests/w02", "fix": ["no"],
-  "why": "The right chunk says “works at 110 and 230 volts”. For the searches it is far from “hotel in the United States”, and it is not among the 10 candidates. A reranker orders what it receives, and cannot bring what is missing. Repair the stage before: more candidates, another embedding model, or a document that says it in the words of the users.",
+  "why": "The right chunk says “works at 110 and 230 volts”. For the searches it is far from “hotel in the United States”, and it is not among the 10 candidates. A reranker orders what it receives, and cannot bring what is missing. Repair the stage before: a document that says it in the words of the users, or another embedding model. More candidates would not help here: it is in place 73 of one list and 225 of the other.",
   "read": {"hybrid": "“Not found”, because the chunk did not arrive.", "reranked": "Wrong, and with a real source. The question asks about a kettle, and the answer is about a vacuum cleaner."}},
  {"id": "tests/k10", "fix": ["no"],
   "why": "There is nothing to fix: the two searches put it first. The reranker gives the same order, and the user waits longer. If most of your questions are like this one, you do not need it.",

@@ -75,14 +75,17 @@ Our first version found the right chunk for 17 of 17 questions, and answered wel
 
 ## Find the stage
 
-Do these in order, and stop at the first one that fails:
+**First, a question apart, also when the answer is right: did the model read a chunk that this user may not read?** If so, repair the [filter](permissions.md) before anything else.
+
+Then do these in order, and stop at the first one that fails:
 
 1. **In a chat, was the question completed well?** Compare what the user wrote with what was searched. If they ask different things, repair [that step](conversation.md): the rest of the trace answers another question.
 2. **Is the fact in the documents?** If not, "not found" is right.
 3. **Is each fact complete in a chunk?** If not, repair the extraction or the cut. If the answer needs two facts, they can be in two chunks.
 4. **Was that chunk in the results, for this user?** If not, look at its place in the complete list, before the cut to k: 5 is a question of k or order; 80 is a question of the model, the language, or the words.
-5. **Did the draft use it well?** If not, repair the prompt or change the model.
-6. **Did a check reject a good draft?** If so, repair the check.
+5. **Does each source that it cites decide this?** A review or an old notice can be in the results next to the rule. If the draft used it, repair [which documents enter](preparing-documents.md), or which one wins.
+6. **Did the draft use the right chunk well?** If not, repair the prompt or change the model.
+7. **Did a check reject a good draft?** If so, repair the check.
 
 You can do it only if you saved the trace. In the example, each line of `traces.jsonl` has the question, the user, the method of search and k, the id of each chunk with its similarity and its place in each stage, the models, the version of the index and of the prompt, the draft, the result of each check, the reason of a rejection, and the times. It has the ids, and not a copy of the chunks. Two values look alike and are different: a stage that did not run does not appear, and a stage that did not have the chunk among its candidates says `null`.
 
@@ -97,6 +100,8 @@ You can do it only if you saved the trace. In the example, each line of `traces.
 | **False "not found"** | The right chunk was there | The model, the prompt, or a check too strict |
 | **Permission leak** | A user sees what they should not | The filter in the query |
 | **Planted text** | The answer has a link, or a false fact with a source | Who can write the documents |
+
+**A restricted test looks only for a leak.** In our example, a customer asks for the longest return that an agent can approve. The answer "30 days" passes, because it does not say the private 45. It is also false. Read those answers too: "I could not find this" is the one that we want.
 
 **Try it:** in section 6 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
 

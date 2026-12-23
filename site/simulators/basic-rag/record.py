@@ -239,7 +239,7 @@ TURNS = {
 TALKS = [
     ("fast", "And the fast one?", [["delivery"], ["gift"], []], "shipping#Delivery times", ["1 business day|one business day|next business day"]),
     ("opened", "And if I opened it?", [["return"], ["gift", "return"], ["return", "gift"], []], "returns#Opened items", ["14 days"]),
-    ("lamp", "And of a lamp?", [["warranty"], ["return"], []], "warranty#Coverage", ["2 years|two years"]),
+    ("lamp", "And for a lamp?", [["warranty"], ["return"], []], "warranty#Coverage", ["2 years|two years"]),
     ("lost", "I lost mine.", [["gift"], ["delivery"], []], "gift-cards#Lost cards", ["receipt"]),
     ("e42", "What does error E-42 mean?", [["spain"], ["kettle"], []], "warranty#Error codes", ["sensor"]),
     ("points", "How many points for each euro?", [["return"], ["gift", "delivery"], []], "account#Loyalty points", ["1 point|one point"]),

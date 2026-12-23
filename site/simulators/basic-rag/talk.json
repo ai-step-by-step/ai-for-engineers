@@ -11,9 +11,9 @@
    "why": "One more question in the middle, and joining everything fails: three topics in one text, and the draft was rejected by a check. The model that completes chose the right topic. The longer the conversation, the worse it is to join it all."}]},
  {"id": "lamp", "options": [
   {"before": "warranty", "facts": ["2 years|two years"], "never": ["blender is 2 years"], "source": "warranty#Coverage",
-   "why": "The three fail, each in its way. The model that completes did not add the topic, and left the question as it was. The joined text found the chunk, and the answer gives the blender the 2 years of the lamp: the store gives it 3. A test that only looks for “2 years” accepts it."},
+   "why": "The three fail, and not in the same place. The completed question is right, and its chunk is the first one: the small model did not see that a lamp is one of the “other products”. The joined text gives the lamp its 2 years, and also gives them to the blender, which has 3. A test that only looks for “2 years” accepts it."},
   {"before": "return", "facts": ["30 days"], "source": "returns#Return window",
-   "why": "The same last question, and another thing before it. Now the right answer is about returns, and the completed question says it. That is why you must save what was searched, and not only what the user wrote."}]},
+   "why": "The same last question, and another thing before it. Now the model that completes left the question as it was, so the search has no topic. Joining the two is what works: with one question before, it is the simplest repair, and in our measurements the best one. It also answers the old question again."}]},
  {"id": "lost", "options": [
   {"before": "gift", "facts": ["receipt"], "source": "gift-cards#Lost cards",
    "why": "Here completing it is what breaks it. The model repeated the old question, “How long is it valid for?”, and the answer is right for a question that nobody asked. The chunk with the answer only falls to place 2, so the search looks fine: read the completed question."}]},

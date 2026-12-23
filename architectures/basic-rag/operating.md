@@ -48,6 +48,21 @@ Our server keeps one model in memory, so after each answer it loads the embeddin
 
 The answer model takes most of the time. So a faster index would not be noticed here, and a shorter prompt or a smaller model would. Showing the text while it is written also feels faster, but then the user reads it before the code has checked it: choose one of the two. Measure each stage apart in yours: a slow search and a slow model need different repairs.
 
+## How much capacity do you need?
+
+Calculate it before you choose a model or a server. An example with invented numbers for the company, and the times of our laptop:
+
+| Step | Example |
+|------|---------|
+| **Questions in the busiest hour** | 2,000 people, and 1 of each 10 asks 3 questions: 600 |
+| **Questions for each second** | 600 / 3,600 = 0.17 on average. Plan for bursts, such as 5 times more: 0.8 |
+| **Answers at the same time** | 0.8 for each second, and 1.4 s for each one: about 1.2, so 2 at once |
+| **Text for each question** | 3 chunks, about 450 characters in our example, plus the instructions and the question. Count them with the tokenizer of your model |
+
+Then multiply the text by the questions of a day: that is what you compare with the limits of a provider, for each minute, and with your budget. The first number to change is usually the number and the size of the chunks, not the model.
+
+**A cache** saves an answer or an embedding to use it again. The embedding of a question is safe to share. An answer is not: its key needs the question, the groups of the user, and the versions of the index and of the prompt. Without the groups, one person reads the answer of another. Without the version of the index, a deleted document keeps answering. Start without a cache of answers, and add it only if your traces show that the same questions repeat.
+
 ## Who does what
 
 Separate the two programs from the first version, also if they run on the same computer:

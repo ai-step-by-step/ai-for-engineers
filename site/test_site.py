@@ -85,7 +85,7 @@ class BasicRag(unittest.TestCase):
     def test_a_version_that_reads_private_chunks_is_never_a_good_decision(self):
         for v in labs.improving():
             if v["changes"]["permissions"][1]:
-                self.assertNotIn("yes", v["good"], v["words"])
+                self.assertEqual(v["good"], "no", v["words"])
 
     def test_every_part_of_the_architecture_can_appear(self):
         found = labs.building()

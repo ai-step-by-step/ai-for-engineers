@@ -29,7 +29,7 @@ You will need it days later, when the documents and the model are different:
 | The draft, and what the user saw | Did the model fail, or did a check reject a good answer? |
 | The time, and the versions of the models, the prompt, and the index | What was different that day? |
 
-The example saves the first three and the time. Add the versions when more than one person makes changes.
+The example saves all of them. The versions matter most when more than one person makes changes.
 
 **A trace has personal data.** People write names, orders, and illnesses in a chat. Decide who can read the traces, and delete them on a date.
 
@@ -72,6 +72,8 @@ permissions   before: 43 of 43   now: 43 of 43
 **Give each test its own name.** The same question from a customer and from staff is two tests. Our first version saved them under the same text, so the second result covered the first one, and a leak to the customer would not have appeared.
 
 `improve.py compare` ends with an error if something broke, so an automatic check can stop the change. Run it when you change the prompt, the model, k, the cut, or the documents.
+
+**Is the difference more than chance?** Look only at the tests that changed. If the change did nothing, each of them is like a coin: repaired or broken. With 2 repaired and 0 broken, a coin does that 1 time in 4, so 20 and 22 of 25 prove little. With 5 and 0, it is 1 time in 32. If you are in doubt, add questions of that kind before you decide.
 
 A model can write another answer for the same question. If a test changes from one run to the next, run it several times before you decide.
 

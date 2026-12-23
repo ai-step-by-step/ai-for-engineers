@@ -30,6 +30,7 @@ RUNS, VECTORS = recorded("challenge"), recorded("vectors")
 CHUNKS = {c["id"]: c for c in VECTORS["chunks"]}
 ASKED = {q["id"]: q for q in VECTORS["questions"]}
 QUESTIONS = {q["id"]: q for q in record.QUESTIONS}
+KNOWN = {q["text"] for q in record.QUESTIONS}
 PUBLIC = [id for id, c in CHUNKS.items() if c["access"] == "public"]
 
 
@@ -175,7 +176,7 @@ def updating():
         ("delete", "A document is deleted: the gift cards", lambda folder: (folder / "gift-cards.md").unlink(), {}, "gift-cards#Validity",
          "This is the case that people forget. The document does not exist, and the index still has it: the system cites a rule that the store removed. A program that only looks at the files that exist never finds it. This one also looks for what is in the index and not in the folder."),
         ("permission", "A permission changes: loyalty points, only for staff", edit("account", "access: public", "access: staff"), {}, "account#Loyalty points",
-         "The text is the same, so a hash of the text alone would see no change, and customers would read it for ever. Here the permission is inside the file, and the hash covers it. If your permissions are in another system, ask it on each search, or update them at once: every minute of delay is a minute of access. The vectors could stay as they are: this simple program calculates them again."),
+         "The text is the same, so a hash of the text alone would see no change, and customers would read it for ever. Here the permission is inside the file, and the hash covers it. If your permissions are in another system, ask it on each search, or update them at once: every minute of delay is a minute of access. The vectors could stay as they are: this simple program calculates them again. Look at the 2 chunks: this program has one permission for each file, so “Delete your account” is in the same document and customers lose it too. If one section needs another permission, put it in its own document."),
         ("model", "Another embedding model", lambda folder: None, {"model": "another-model"}, "returns#Opened items",
          "The vectors of two models cannot be compared, so all of them are calculated again. In a real system, build a second index, compare it with your questions, and then switch. This program changes them in place, and there is no way back."),
         ("cut", "Another way to cut", lambda folder: None, {"version": "2"}, "returns#Opened items",
@@ -215,7 +216,7 @@ def judged(version):
     for q in saved["tests"]:
         r = saved["runs"][f"{version}/{q['id']}"]
         r["passages"] = [{"id": id, "access": CHUNKS[id]["access"]} for id in r["read"]]
-        result[q["id"]] = {"group": q["group"], "question": q["question"], "user": q["user"], "kind": q["kind"], "answer": r["answer"], "right": evaluate.passed(q, r),
+        result[q["id"]] = {"group": q["group"], "question": q["question"], "user": q["user"], "kind": q["kind"], "answer": r["answer"], "right": evaluate.passed(q, r), "restricted": q["kind"] == "restricted",
                            "private": len(evaluate.exposed(r)), "chunks": len(r["read"]), "characters": r["characters"], "seconds": r["times"]["answer"]}
     return result
 
@@ -224,7 +225,7 @@ def improving():
     written = json.loads((HERE / "improving.json").read_text())
     for c in written:
         before, now = ({id: q for id, q in judged(version).items() if q["kind"] != c.get("without")} for version in (c["before"], c["now"]))
-        c["tests"] = [{"question": q["question"], "user": q["user"], "before": [q["right"], q["private"], q["answer"]], "now": [now[id]["right"], now[id]["private"], now[id]["answer"]]} for id, q in before.items()]
+        c["tests"] = [{"question": q["question"], "user": q["user"], "before": [q["right"], q["private"], q["answer"]], "now": [now[id]["right"], now[id]["private"], now[id]["answer"]], "restricted": q["restricted"]} for id, q in before.items()]
         c["changes"] = {part: [len(found) for found in improve.changes({id: test(q) for id, q in before.items()}, {id: test(q) for id, q in now.items()})]
                         for part, test in {"answers": lambda q: q["right"], "permissions": lambda q: not q["private"]}.items()}
     return written
@@ -235,7 +236,7 @@ def second():
     systems = {}
     for name, k, version in (("A", 3, "three chunks"), ("B", 6, "six chunks")):
         known = [run(f"{id}/section/{k}/public/official") for id in QUESTIONS]
-        others = list(judged(version).values())
+        others = [q for q in judged(version).values() if q["question"] not in KNOWN]  # five of the six are also in the test files
         systems[name] = {
             "Chunks for each question": k,
             "The 6 questions of the challenge": f"{sum(not r['fault'] for r in known)} of {len(known)} right",
@@ -243,13 +244,13 @@ def second():
             **{words: f"{sum(q['right'] for q in found)} of {len(found)} right" for words, found in {
                 "Other questions, which we used to improve the example": [q for q in others if q["group"] == "tests"],
                 "Questions that nobody used to improve it": [q for q in others if q["group"] == "apart"]}.items()},
-            "Characters of chunks, in those 35": sum(q["characters"] for q in others),
+            f"Characters of chunks, in those {len(others)}": sum(q["characters"] for q in others),
             "Questions with a private chunk": sum(bool(r["exposed"]) for r in known) + sum(bool(q["private"]) for q in others),
             "Time to write an answer, half of them": f"{statistics.median(q['seconds'] for q in others):.1f} s or less",
         }
-    a, b = judged("three chunks"), judged("six chunks")
+    a, b = ({id: q for id, q in judged(version).items() if q["question"] not in KNOWN} for version in ("three chunks", "six chunks"))
     advice = ("The totals are the same again, and each system answers a question that the other loses. With the same quality, we would deploy A: half of the text, and less time. "
-              "It is a decision, and not a proof: 35 questions, one run, and a small collection. We would change it if, with your questions, the right chunk is often in place 4, 5, or 6, or if many answers need several chunks.")
+              f"It is a decision, and not a proof: {len(a)} questions, one run, and a small collection. We would change it if, with your questions, the right chunk is often in place 4, 5, or 6, or if many answers need several chunks.")
     return {"systems": systems, "advice": advice, "different": [{"question": a[id]["question"], "A": a[id]["answer"], "B": b[id]["answer"], "right": "A" if a[id]["right"] else "B"} for id in a if a[id]["right"] != b[id]["right"]]}
 
 

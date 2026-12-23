@@ -16,7 +16,7 @@ learn: "To complete a question with the conversation, and to see when that chang
 
 **Before you start:** read [Answering with sources](answering-with-sources.md).
 
-**In short:** in a chat, people write "and for a gift?". The search does not see the conversation, so it looks for those words and nothing else. Add one step before it: a model rewrites the question so that it is complete. The rest of the system stays the same.
+**In short:** in a chat, people write "and for a gift?". The search does not see the conversation, so it looks for those words and nothing else. Add one step before it that brings the topic back: join the question with the one before, or ask a model to complete it. The rest of the system stays the same.
 
 ## What fails without it
 
@@ -25,7 +25,7 @@ A user asks "How long does standard delivery take?", and then "And the fast one?
 | You search with | "And the fast one?" becomes | Problem |
 |-----------------|-----------------------------|---------|
 | **The question as it is** | And the fast one? | It has no topic |
-| **Joined with the one before** | How long does standard delivery take? And the fast one? | It finds the old topic again, also when the user changes the topic |
+| **Joined with the one before** | How long does standard delivery take? And the fast one? | It answers the old question again, and it only sees one turn back |
 | **Completed by a model** | And how long does fast delivery take? | One more call, and the model can change what the user asked |
 
 ## Complete the question
@@ -64,15 +64,28 @@ The completed question decides what is searched, so treat it as a draft too:
 
 ## What we measured
 
-20 second questions, and then 10 that we did not use to write the instructions. In 6 of the 30, the user changes the topic. The model is `qwen3:4b-instruct`:
+20 second questions, and then 10 that we did not use to write the instructions. In 6 of the 30, the user changes the topic. The model is `qwen3:4b-instruct`. "Right" means that the fact for the last question is there, with its source:
 
 | Search with | Right chunk first | In the first 3 | Right answers |
 |-------------|------------------:|---------------:|--------------:|
-| **As it is** | 12 of 20, and 4 of 10 | 15 of 20, and 6 of 10 | 11 of 20, and 5 of 10 |
-| **Joined** | 10 of 20, and 7 of 10 | 20 of 20, and 10 of 10 | Not measured |
-| **Completed** | 17 of 20, and 9 of 10 | 20 of 20, and 10 of 10 | 15 of 20, and 7 of 10 |
+| **As it is** | 16 of 30 | 21 of 30 | 16 of 30 |
+| **Joined with the one before** | 17 of 30 | 30 of 30 | **30 of 30** |
+| **Completed by a model** | 26 of 30 | 30 of 30 | 22 of 30 |
 
-The search found the chunk in the first 3 for all 20, and 5 of the answers were still wrong. Some questions changed, as in the table below. Others stayed incomplete, such as "And Germany?", and the small answer model did not know what to answer. It adds about 0.3 seconds. And it creates its own errors, which you see only if you read the completed questions:
+**The simplest way won, and we did not expect it.** But these conversations are short: 29 of the 30 have only one question before. So we took the 24 that need their history, and put a question about another topic in the middle:
+
+| Search with | In the first 3 | Right answers |
+|-------------|---------------:|--------------:|
+| **As it is** | 15 of 24 | 10 of 24 |
+| **Joined with the one before** | 11 of 24 | 3 of 24 |
+| **Joined with all of them** | 20 of 24 | 15 of 24 |
+| **Completed by a model** | 22 of 24 | **17 of 24** |
+
+Now the question before is not the one that has the topic, and joining it is worse than doing nothing.
+
+**What the numbers do not show.** We read the 30 answers of the joined questions. All of them repeat the answer to the old question before the new one, and one says something false about it: that a blender has 2 years of warranty, when the store gives 3. The completed questions answer only what was asked.
+
+Completing adds about 0.3 seconds, and it creates its own errors. You see them only if you read the completed questions:
 
 | The user wrote | The model completed | What happened |
 |----------------|---------------------|---------------|
@@ -80,7 +93,7 @@ The search found the chunk in the first 3 for all 20, and 5 of the answers were 
 | What are 100 worth? *(points)* | What are 100 **euros** worth? | Another question |
 | What does error E-42 mean? *(after asking about countries)* | What does error E-42 mean **for the delivery service?** | It mixed the old topic with the new one |
 
-Repeat it with `python3 chat.py measure --answers`.
+Repeat it with `python3 chat.py measure --answers`, and add `--between` for the longer conversations.
 
 <!-- web: talk -->
 
@@ -93,11 +106,11 @@ Repeat it with `python3 chat.py measure --answers`.
 | Option | Fits when | Trade-off | Change it when |
 |--------|-----------|-----------|---------------------|
 | **No history**, each question alone | A search box, or a form | People have to repeat the topic | Your traces have questions such as "and that one?" |
-| **Join the last question** | You need something simple, without another call | The old topic stays after the user changes it | The first place matters, or people change topic often |
-| **Complete the question** with a model | A chat | One more call on each turn, and its own errors | The questions need several searches |
+| **Join the last question** | Short conversations, with one more question about the same thing | It answers the old question again, and fails if the topic is two turns back | Your traces have longer conversations |
+| **Complete the question** with a model | Longer conversations, that go from one topic to another | One more call on each turn, and its own errors | The questions need several searches |
 | **All the conversation to an agent** that decides what to search | Questions with several steps | More calls, and a path that is harder to test. See [Workflow or agent](../../decisions/workflow-or-agent.md) | Most questions need one search |
 
-**A starting point:** complete the question with the last three turns, save both versions in the trace, and read them each week.
+**A starting point:** count how many questions your conversations have. If most have two, join the question with the one before: it needs no model. If they are longer, complete it with the last three turns. In both, save what the user wrote and what was searched, and read them each week. Our example completes, because it is a chat for longer conversations.
 
 **Signs in production:** the user repeats the question with more words, or the second answers of a conversation have more "not found" than the first ones.
 

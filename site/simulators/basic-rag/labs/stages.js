@@ -24,7 +24,7 @@ lab('stages', (box, { total, cases }) => {
     $('.why').className = 'why'; $('.why').textContent = 'Decide with the places that you see now.'; $('.changed').replaceChildren();
     answer.replaceChildren(...Object.entries({ yes: 'Yes', no: 'No', depends: 'It depends' }).map(([id, words]) => button(words, b => {
       press(answer, b); open = true; const good = c.fix.includes(id);
-      $('.why').className = `why ${good ? 'good' : 'bad'}`; $('.why').replaceChildren(el('b', { textContent: good ? 'Yes, that is it. ' : c.fix[0] === 'no' ? 'No, it cannot. ' : 'It can. ' }), c.why);
+      $('.why').className = `why ${good ? 'good' : 'bad'}`; $('.why').replaceChildren(el('b', { textContent: good ? 'Right. ' : c.fix[0] === 'no' ? 'No, it cannot. ' : 'It can. ' }), c.why);
       draw();
     })));
     pick($('[data-knob=rerank]'), [[true, 'With'], [false, 'Without']], v => { rerank = v; draw(); });
