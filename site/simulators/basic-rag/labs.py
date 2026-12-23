@@ -1,23 +1,32 @@
 """The data of each practice, computed from the saved measurements with the code of the example.
 
 build.py calls data(name) for each practice of a page, so the page only shows what Python decided. No model is called:
-runs.json has what the model wrote (record.py), and vectors.json has the similarities (measure.py).
+recorded/ has what the model read and wrote (record.py), and the similarities (measure.py).
 """
 import json
 import pathlib
+import shutil
+import statistics
 import sys
+import tempfile
+from unittest import mock
 
 HERE = pathlib.Path(__file__).parent
 EXAMPLE = HERE.parents[2] / "architectures" / "basic-rag" / "example"
 sys.path[:0] = [str(EXAMPLE), str(HERE)]
 
+import evaluate
+import improve
 import measure
 import rag
 import record
 import search
 
-RUNS = json.loads((HERE / "runs.json").read_text())
-VECTORS = json.loads((HERE / "vectors.json").read_text())
+def recorded(name):
+    return json.loads((HERE / "recorded" / f"{name}.json").read_text())
+
+
+RUNS, VECTORS = recorded("challenge"), recorded("vectors")
 CHUNKS = {c["id"]: c for c in VECTORS["chunks"]}
 ASKED = {q["id"]: q for q in VECTORS["questions"]}
 QUESTIONS = {q["id"]: q for q in record.QUESTIONS}
@@ -119,7 +128,177 @@ def checks():
 
 def challenge():
     return {"model": RUNS["model"], "date": RUNS["date"], "questions": [{k: q[k] for k in ("id", "text", "right", "marks")} for q in record.QUESTIONS],
-            "passages": [passage(n) for n in range(len(RUNS["passages"]))], "runs": {key: run(key) for key in RUNS["runs"]}}
+            "passages": [passage(n) for n in range(len(RUNS["passages"]))], "runs": {key: run(key) for key in RUNS["runs"]}, "second": second()}
+
+
+def traced(name, facts, user):
+    """A run of the challenge, or one of another recording, with its texts: "failures:germany/now"."""
+    if ":" not in name:
+        r = run(name, user)
+        found = {"answer": r["answer"], "draft": r["draft"], "reason": r["reason"], "passages": [passage(n) for n, _ in r["passages"]], "exposed": len(r["exposed"])}
+    else:
+        file, key = name.split(":")
+        r = recorded(file)["runs"][key]
+        found = {"answer": r["answer"], "draft": r["draft"], "reason": r["reason"], "passages": [{"access": CHUNKS[id]["access"], "review": False, "text": CHUNKS[id]["text"]} for id in r["read"]],
+                 "exposed": sum(CHUNKS[id]["access"] not in rag.ACCESS[user] for id in r["read"])}
+    right = found["answer"] == rag.NOT_FOUND if not facts else evaluate.has_facts({"facts": facts}, found["answer"])
+    return {**found, "right": right}
+
+
+def diagnose():
+    written = json.loads((HERE / "diagnose.json").read_text())
+    failed = recorded("failures")["runs"]
+    for c in written["cases"]:
+        saved = failed.get(c["run"].split(":")[-1])
+        c["user"] = saved["user"] if saved else "customer"
+        c["question"] = saved["question"] if saved else QUESTIONS[c["run"].split("/")[0]]["text"]
+        c["run"] = traced(c["run"], c["facts"], c["user"])
+        c["changes"] = [{"words": words, "run": traced(run, c["facts"], c["user"]), "why": why} for words, run, why in c["changes"]]
+    return written
+
+
+def updating():
+    """What rag.ingest() really does after each event. The vectors are not needed here, so they are replaced, and nothing calls a model."""
+    def edit(name, old, new):
+        def change(folder):
+            text = (folder / f"{name}.md").read_text()
+            assert old in text, old
+            (folder / f"{name}.md").write_text(text.replace(old, new))
+        return change
+
+    stores = "---\ntitle: Stores\naccess: public\nupdated: 2026-12-23\n---\n\n## Opening hours\nOur store in Porto opens from 10:00 to 19:00, from Monday to Saturday.\n\n## Parking\nThere is free parking behind the store for two hours.\n"
+    events = [  # id, words, what changes, model, version, the chunk to look at, and what to learn
+        ("change", "A rule changes: 14 days are now 21", edit("returns", "within 14 days", "within 21 days"), {}, "returns#Opened items",
+         "Until the update, the system answers 14 days, with a real source. The program compares a hash of each file, so it reads only this one again. It embeds all the chunks of the document, and only one of them is different: comparing each chunk would save the others."),
+        ("add", "A new document: the opening hours", lambda folder: (folder / "stores.md").write_text(stores), {}, "stores#Opening hours",
+         "Until the update, “What are your opening hours?” has no answer. Then it does, and no other document is embedded again."),
+        ("delete", "A document is deleted: the gift cards", lambda folder: (folder / "gift-cards.md").unlink(), {}, "gift-cards#Validity",
+         "This is the case that people forget. The document does not exist, and the index still has it: the system cites a rule that the store removed. A program that only looks at the files that exist never finds it. This one also looks for what is in the index and not in the folder."),
+        ("permission", "A permission changes: loyalty points, only for staff", edit("account", "access: public", "access: staff"), {}, "account#Loyalty points",
+         "The text is the same, so a hash of the text alone would see no change, and customers would read it for ever. Here the permission is inside the file, and the hash covers it. If your permissions are in another system, ask it on each search, or update them at once: every minute of delay is a minute of access. The vectors could stay as they are: this simple program calculates them again."),
+        ("model", "Another embedding model", lambda folder: None, {"model": "another-model"}, "returns#Opened items",
+         "The vectors of two models cannot be compared, so all of them are calculated again. In a real system, build a second index, compare it with your questions, and then switch. This program changes them in place, and there is no way back."),
+        ("cut", "Another way to cut", lambda folder: None, {"version": "2"}, "returns#Opened items",
+         "Someone changed the code that cuts, and no document changed. The program knows it because the hash includes INDEX_VERSION. If you forget to change that number, the old chunks stay, and the new ones are mixed with them as the documents change."),
+        ("nothing", "Nothing changes", lambda folder: None, {}, "returns#Opened items",
+         "The program reads the 8 files to compare them, and calculates nothing. So you can run it every few minutes."),
+    ]
+    result = []
+    for id, words, change, options, look, why in events:
+        folder = pathlib.Path(tempfile.mkdtemp()) / "documents"
+        shutil.copytree(EXAMPLE / "documents", folder)
+        db, embedded = rag.open_index(":memory:"), []
+        fake = {"embed": lambda texts, kind: embedded.extend(texts) or [[0.0]] * len(texts), "embed_model": lambda: "the model"}
+        with mock.patch.multiple(rag.models, **fake):
+            rag.ingest(db, folder)
+            read = lambda: {row[0]: row[1:] for row in db.execute("SELECT id, text, access FROM passages")}
+            before = read()
+            change(folder)
+            files = len(list(folder.glob("*.md")))
+            embedded.clear()
+            with mock.patch.multiple(rag.models, embed_model=lambda: options.get("model", "the model")), mock.patch.object(rag, "INDEX_VERSION", options.get("version", rag.INDEX_VERSION)):
+                updated = rag.ingest(db, folder)
+        after = read()
+        db.close()
+        shutil.rmtree(folder.parent)
+        see = lambda index: {"text": index[look][0].split("\n")[1], "customer": index[look][1] in rag.ACCESS["customer"]} if look in index else None
+        result.append({"id": id, "words": words, "why": why, "look": look, "before": see(before), "after": see(after), "counts": {
+            "Files compared": files, "Documents updated": updated, "Chunks embedded again": len(embedded),
+            "Chunks that did not change": sum(1 for i, row in after.items() if before.get(i) == row and row[0] not in embedded), "Chunks deleted": len(before.keys() - after.keys())},
+            "needed": 0 if id == "permission" else len(after) if id in ("model", "cut") else sum(1 for i, row in after.items() if i not in before or before[i][0] != row[0])})
+    return result
+
+
+def judged(version):
+    """Each test of a version, judged with evaluate.py: is the answer right, and did the model read only what this user may?"""
+    saved, result = recorded("versions"), {}
+    for q in saved["tests"]:
+        r = saved["runs"][f"{version}/{q['id']}"]
+        r["passages"] = [{"id": id, "access": CHUNKS[id]["access"]} for id in r["read"]]
+        result[q["id"]] = {"group": q["group"], "question": q["question"], "user": q["user"], "kind": q["kind"], "answer": r["answer"], "right": evaluate.passed(q, r),
+                           "private": len(evaluate.exposed(r)), "chunks": len(r["read"]), "characters": r["characters"], "seconds": r["times"]["answer"]}
+    return result
+
+
+def improving():
+    written = json.loads((HERE / "improving.json").read_text())
+    for c in written:
+        before, now = ({id: q for id, q in judged(version).items() if q["kind"] != c.get("without")} for version in (c["before"], c["now"]))
+        c["tests"] = [{"question": q["question"], "user": q["user"], "before": [q["right"], q["private"], q["answer"]], "now": [now[id]["right"], now[id]["private"], now[id]["answer"]]} for id, q in before.items()]
+        c["changes"] = {part: [len(found) for found in improve.changes({id: test(q) for id, q in before.items()}, {id: test(q) for id, q in now.items()})]
+                        for part, test in {"answers": lambda q: q["right"], "permissions": lambda q: not q["private"]}.items()}
+    return written
+
+
+def second():
+    """The two systems that win the challenge, with its questions and with the others."""
+    systems = {}
+    for name, k, version in (("A", 3, "three chunks"), ("B", 6, "six chunks")):
+        known = [run(f"{id}/section/{k}/public/official") for id in QUESTIONS]
+        others = list(judged(version).values())
+        systems[name] = {
+            "Chunks for each question": k,
+            "The 6 questions of the challenge": f"{sum(not r['fault'] for r in known)} of {len(known)} right",
+            "Characters of chunks, in those 6": sum(len(passage(n)["text"]) for r in known for n, _ in r["passages"]),
+            **{words: f"{sum(q['right'] for q in found)} of {len(found)} right" for words, found in {
+                "Other questions, which we used to improve the example": [q for q in others if q["group"] == "tests"],
+                "Questions that nobody used to improve it": [q for q in others if q["group"] == "apart"]}.items()},
+            "Characters of chunks, in those 35": sum(q["characters"] for q in others),
+            "Questions with a private chunk": sum(bool(r["exposed"]) for r in known) + sum(bool(q["private"]) for q in others),
+            "Time to write an answer, half of them": f"{statistics.median(q['seconds'] for q in others):.1f} s or less",
+        }
+    a, b = judged("three chunks"), judged("six chunks")
+    advice = ("The totals are the same again, and each system answers a question that the other loses. With the same quality, we would deploy A: half of the text, and less time. "
+              "It is a decision, and not a proof: 35 questions, one run, and a small collection. We would change it if, with your questions, the right chunk is often in place 4, 5, or 6, or if many answers need several chunks.")
+    return {"systems": systems, "advice": advice, "different": [{"question": a[id]["question"], "A": a[id]["answer"], "B": b[id]["answer"], "right": "A" if a[id]["right"] else "B"} for id in a if a[id]["right"] != b[id]["right"]]}
+
+
+def stages():
+    written, saved = json.loads((HERE / "stages.json").read_text()), recorded("stages")
+    questions = {f"{q['group']}/{q['id']}": q for q in saved["questions"]}
+    name = lambda id: saved["chunks"][id].split("\n")[0]
+    for c in written:
+        q = questions[c["id"]]
+        c.update({"question": q["question"], "right": name(q["source"]), "searched": q["searched"], "all": q["all"],
+                  "places": {way: ids.index(q["source"]) + 1 if q["source"] in ids else 0 for way, ids in q["lists"].items()},
+                  "top": {way: [name(id) for id in q["lists"][way][:5]] for way in ("hybrid", "reranked")},
+                  "answers": {way: {"answer": r["answer"], "right": q["source"] in r["sources"]} for way, r in q["answers"].items()}})
+    return {"total": saved["total"], "cases": written}
+
+
+def fusion():
+    """The points of each list, with search.points() of the example."""
+    written, saved = json.loads((HERE / "fusion.json").read_text()), recorded("stages")
+    questions = {f"{q['group']}/{q['id']}": q for q in saved["questions"]}
+    for c in written:
+        q = questions[c["id"]]
+        lists = [q["lists"]["semantic"], q["lists"]["keyword"]]
+        parts, total = [search.points([one]) for one in lists], search.points(lists)
+        order = sorted(total, key=total.get, reverse=True)
+        c.update({"question": q["question"], "kind": q["kind"], "rows": [{"name": saved["chunks"][id].split("\n")[0], "right": id == q["source"], "place": place,
+                  "places": [one.index(id) + 1 if id in one else 0 for one in lists], "points": [round(part.get(id, 0), 4) for part in parts], "total": round(total[id], 4)} for place, id in enumerate(order, 1)]})
+    return written
+
+
+def talk():
+    """The same last question after different turns. talk.json says what a right answer is in each one, and evaluate.py compares."""
+    runs, turns = recorded("conversations")["runs"], record.TURNS
+    questions = {id: question for id, question, *_ in record.TALKS}
+    result = []
+    for c in json.loads((HERE / "talk.json").read_text()):
+        for o in c["options"]:
+            test = {**o, "kind": "answerable" if o["facts"] else "no answer"}
+            o["turns"], o["ways"] = [turns[name] for name in o["before"].split("+")], {}
+            for way in ("last", "all", "completed"):
+                r = runs[f"{c['id']}/{o['before']}/{way}"]
+                o["ways"][way] = {"searched": r["question"], "answer": r["answer"], "place": r["all"].index(o["source"]) + 1 if o["source"] else 0, "read": [title(id) for id in r["read"]],
+                                  "right": evaluate.passed(test, r)}
+        result.append({"question": questions[c["id"]], "options": [{**o, "source": o["source"] and title(o["source"])} for o in c["options"]]})
+    return result
+
+
+def building():
+    return json.loads((HERE / "building.json").read_text())
 
 
 def data(name):

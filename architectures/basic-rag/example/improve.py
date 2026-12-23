@@ -77,13 +77,17 @@ def run(db, k):
     return {"answers": answers, "permissions": permissions}
 
 
+def changes(old, new):
+    """The tests that a change repaired, and the ones that it broke. A total can hide both."""
+    return [q for q in new if new[q] and not old.get(q, True)], [q for q in new if not new[q] and old.get(q, False)]
+
+
 def compare(before, now):
     """False if something that worked is broken now, also when the total is better."""
     safe = True
     for part, new in now.items():
         old = before[part]
-        repaired = [q for q in new if new[q] and not old.get(q, True)]
-        broken = [q for q in new if not new[q] and old.get(q, False)]
+        repaired, broken = changes(old, new)
         print(f"{part}   before: {sum(old.values())} of {len(old)}   now: {sum(new.values())} of {len(new)}")
         for name, list_ in (("repaired", repaired), ("BROKEN", broken)):
             print(f"  {name}: {len(list_)}", *list_, sep="\n    ")

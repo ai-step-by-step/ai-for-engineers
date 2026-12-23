@@ -75,6 +75,8 @@ permissions   before: 43 of 43   now: 43 of 43
 
 A model can write another answer for the same question. If a test changes from one run to the next, run it several times before you decide.
 
+<!-- web: improving -->
+
 **Try it:** in section 4 of [level-2-chat.ipynb](example/level-2-chat.ipynb), report an answer, find its stage, and see a change that breaks another question.
 
 ## The architecture of level 2

@@ -1,0 +1,13 @@
+<div class="lab" id="updating"><h3>What must be updated?</h3>
+<p>The store has 8 documents, cut into 22 chunks. <b>Do:</b> choose what happens, guess the work, and then run the update. <b>Look at:</b> what a customer can still find before the update, and how many chunks are embedded again. The counts come from running <code>ingest()</code> of our example.</p>
+<div class="pick" role="group" aria-label="What happens"></div>
+<h4 class="ask-count"></h4><div class="pick answer" role="group" aria-label="Your guess"></div>
+<p class="verdict" aria-live="polite"></p>
+<div class="versus"></div>
+<dl class="numbers counts"></dl><p class="why"></p>
+<!-- build
+code: rag.py ingest
+notebook: level-2-chat 1
+change: One sentence of a document in the copy, and then the name of the file.
+see: How many documents `ingest()` says that it updated, and if the old name is still cited.
+--></div>

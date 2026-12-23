@@ -22,6 +22,8 @@ The system answers from the index, not from your documents.
 | **A permission changes** | Update the metadata, soon. The text did not change, so a hash of the text does not see it | A person who left the project still reads it |
 | **The embedding model or the cut changes** | Build a second index, compare, and switch | Mixed vectors, and no way back |
 
+<!-- web: updating -->
+
 A hash avoids work: if nothing changed, skip the document. This is what `ingest()` does in [rag.py](example/rag.py):
 
 ```python

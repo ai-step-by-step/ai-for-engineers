@@ -82,6 +82,10 @@ The search found the chunk in the first 3 for all 20, and 5 of the answers were 
 
 Repeat it with `python3 chat.py measure --answers`.
 
+<!-- web: talk -->
+
+**When not to complete a question:** if it is the first one, if it is already clear alone, or if it is a code or an exact name, which a model can change. Each call that you do not make is also an error that cannot happen.
+
 **Try it:** in section 2 of [level-2-chat.ipynb](example/level-2-chat.ipynb), have a conversation and look at each completed question.
 
 ## Architecture decision: what to do with the history?

@@ -55,6 +55,18 @@ The last row is the danger: a fast search that finds nothing, without an error, 
 
 **Try it:** in section 1 of [level-3-company.ipynb](example/level-3-company.ipynb), remove the filter and see a customer read what is for staff.
 
+## Architecture decision: where do the permissions live?
+
+| Option | Fits when | Trade-off | Change it when |
+|--------|-----------|-----------|---------------------|
+| **Groups in each chunk**, and a filter in the query | Most cases: people change more often than the groups of a document | A copy of the permissions, which can be late | Permissions change all the time, or depend on more than groups |
+| **One index for each customer or department** | Each person belongs to only one, and mixing them would be serious | Many indexes to update, and documents for all are repeated | People need documents of several |
+| **Ask the source system** about each result, after the filter | A permission that was removed must stop at once | One more call in each search, and the search stops if that system stops | The time of that call is what users notice |
+
+**A starting point:** groups in each chunk, taken from the login, and a fast way for the permissions that are removed.
+
+**Signs in production:** searches that return fewer than k for some groups and not for others, a different number of documents for a group in the source and in the index, or any trace with a chunk that its user may not read. The last one must be 0, also when the answer was right.
+
 ## Ask your agent
 
 ```text

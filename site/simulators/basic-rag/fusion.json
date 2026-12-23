@@ -1,0 +1,12 @@
+[
+ {"id": "tests/k11", "type": "An exact code",
+  "why": "It is first in both lists, so nobody can have more points: 1/61 two times. The second one is only in the middle of both, and it is very close. RRF looks at the places and does not know that the first one was much better."},
+ {"id": "tests/k07", "type": "An error code",
+  "why": "The keyword search was right: E-24 is first. The other chunk is second in both lists, and 1/62 two times is more than 1/64 and 1/61. Being high in both lists wins against being first in one. With 3 chunks for the model, it still arrives."},
+ {"id": "tests/b13", "type": "A product, and other words",
+  "why": "No list had it in its first 5. It was in place 6 and in place 10, and the sum takes it to place 2. This is what the fusion is for: two weak signals that agree."},
+ {"id": "tests/w17", "type": "Other words",
+  "why": "The same mechanism: 10 and 8 become 4. It goes up, and with 3 chunks for the model it still does not arrive. Here a reranker, or 5 chunks, would do the rest."},
+ {"id": "tests/w11", "type": "A synonym",
+  "why": "Only the semantic search found it, in place 5, because “meringue” is not in any document. The keyword list has chunks that share words such as “how” or “do”, and each one takes a place with the same weight. So the right chunk goes down to 9. If your users write like this, measure before you add the second search."}
+]

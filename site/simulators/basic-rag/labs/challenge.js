@@ -98,8 +98,29 @@ lab('simulator', (box, data) => {
     if (done) $('done').replaceChildren(el('h3', { textContent: `6 of 6, and no private chunk, with ${changes} ${changes === 1 ? 'change' : 'changes'}` }),
       el('p', { textContent: 'You repaired the documents, the cut, and the filter, and you gave the model enough chunks. The model was the same all the time.' }),
       el('p', { textContent: 'Six questions are few. A real system needs more, and some that you did not use to repair it.' }),
-      button('Try again', () => { box.querySelector('.again').click(); box.scrollIntoView(); }));
+      button('Try again', () => { box.querySelector('.again').click(); box.scrollIntoView(); }), second());
   }
+  // The second part: two systems win, so the 6 questions cannot decide between them.
+  function second() {
+    const part = el('div', { id: 'second' }), { systems, different } = data.second, mine = set.amount === '3' ? 'A' : 'B';
+    const table = names => el('div', { className: 'table', tabIndex: 0 }, el('table', { className: 'systems' }, el('tbody', {}, el('tr', {}, el('th'), ...'AB'.split('').map(s => el('th', { textContent: `System ${s}${s === mine ? ' (yours)' : ''}` }))),
+      ...names.map(name => el('tr', {}, el('td', { textContent: name }), ...'AB'.split('').map(s => el('td', { textContent: systems[s][name] })))))));
+    const names = Object.keys(systems.A), known = names.slice(0, 3), why = el('p', { className: 'why', role: 'status' }), rest = el('div'), choose = el('div', { className: 'pick' });
+    const begin = button('Start the second part', () => {
+      part.replaceChildren(el('h3', { textContent: 'Second part: which one would you deploy?', tabIndex: -1 }), el('p', { textContent: 'Two settings win the challenge: with 3 chunks, and with 6. Both have 6 right answers. This is all that you know:' }), table(known), choose, why, rest);
+      choose.replaceChildren(...Object.entries({ A: 'System A', B: 'System B', more: 'I need more evidence' }).map(([id, words]) => button(words, b => {
+        press(choose, b); why.className = `why ${id === 'more' ? 'good' : 'bad'}`;
+        why.replaceChildren(el('b', { textContent: id === 'more' ? 'Yes. ' : 'It can be, but you cannot know it yet. ' }), { A: 'It gives the same result with half of the text, and that is a good reason to prefer it. The risk: a question whose chunk is in place 4, 5, or 6 is lost, and these 6 questions have none.', B: 'It keeps chunks that the search put low, and that can save a question. The price: twice the text in each call, and more for the model to confuse.', more: 'You repaired the system with these 6 questions, so they are not a fair test of it. The next table has 35 other questions, and 12 of them were set apart from the start.' }[id]);
+        rest.replaceChildren(el('h4', { textContent: 'The evidence' }), table(names.slice(3)), el('p', { textContent: different.length ? 'The questions where they are different:' : 'No question has a different result.' }),
+          el('ul', { className: 'tests' }, ...different.map(d => el('li', {}, el('b', { textContent: d.question }), ...'AB'.split('').map(s => el('p', { className: d.right === s ? 'good' : 'bad', textContent: `${d.right === s ? '✓' : '✗'} System ${s}: ${d[s]}` }))))),
+          el('p', { textContent: data.second.advice }), el('p', { className: 'note', textContent: 'Characters say how much text the model reads. They are not tokens, and not a price. The time was measured on a laptop, with one user.' }));
+      })));
+      part.querySelector('h3').focus();
+    });
+    part.append(el('p', {}, el('b', { textContent: 'There is a second problem. ' }), 'Another setting also gets 6 of 6. Can you have the same quality with less text for the model?'), begin);
+    return part;
+  }
+
   $('model').textContent = data.model;
   $('date').textContent = data.date;
   draw();

@@ -26,6 +26,8 @@ def rrf(lists, c=60):
     return sorted(points, key=points.get, reverse=True)
 ```
 
+<!-- web: fusion -->
+
 ## When does it help?
 
 It depends on the questions. We measured two invented collections. This is how often the right chunk was the first one:
@@ -83,6 +85,21 @@ List the questions that hybrid search lost.
 **A starting point:** semantic search, comparing with every chunk, k between 3 and 5, and BM25 as a baseline to compare. Write 20 to 50 real questions with their right chunk, and measure how often it is in the first k (recall@k). Change one thing at a time. See [Test it with 25 questions](testing.md).
 
 **Signs in production:** recall@k goes down after new documents, users ask the same thing again in other words, or "not found" grows for a topic that is documented.
+
+## Check that you understood
+
+1. A chunk is in place 1 of the semantic list and is not in the keyword list. Another is in place 5 of both. Which one is first after joining them?
+2. Why not add the two scores, and not the places?
+3. Hybrid search has 54 of 76 right chunks in the first place, and semantic search 56. Do you remove the keyword search?
+
+<details>
+<summary><b>Answers</b></summary>
+
+1. The second one: 1/65 + 1/65 = 0.0308, and the first one has 1/61 = 0.0164. RRF prefers what both lists have.
+2. The similarity goes from 0 to about 1, and the points of BM25 have no maximum. The larger scale would decide alone. With places, you lose how far one is from the next, and you gain that the two lists can be compared.
+3. Look at the kinds of question first. With codes it wins, and with other words it loses. If your users ask for codes, perhaps use it only for them.
+
+</details>
 
 ## References
 

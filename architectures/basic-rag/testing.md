@@ -100,6 +100,8 @@ You can do it only if you saved the trace. In the example, each line of `traces.
 
 **Try it:** in section 6 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
 
+<!-- web: diagnose -->
+
 ## Architecture decision: how to evaluate?
 
 | Option | Fits when | Trade-off | Change it when |
@@ -109,6 +111,8 @@ You can do it only if you saved the trace. In the example, each line of `traces.
 | **A person** | To set the standard, and to find new failures | Slow | Use it on samples, not on everything |
 
 **A starting point:** recall@k and facts in code for each change, and a person who reads 20 answers before each release.
+
+**Signs in production:** all the tests pass and users complain, or a question of a user has no similar one in your tests. The test set is old: add real questions.
 
 ## Ask your agent
 

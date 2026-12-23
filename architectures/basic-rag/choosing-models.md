@@ -110,6 +110,8 @@ The example runs with Ollama, the Anthropic API, or Amazon Bedrock, with [the sa
 
 **Pin the version.** Save the exact name of both models with each answer. A name such as "latest" changes your system on a day that you did not choose.
 
+**Signs in production:** the same question starts to have another answer and nobody changed anything, the provider announces the end of a model, or the answers in one language get worse than in the others.
+
 ## Ask your agent
 
 ```text

@@ -1,0 +1,25 @@
+[
+ {"id": "fast", "options": [
+  {"before": "delivery", "facts": ["1 business day|one business day"], "source": "shipping#Delivery times",
+   "why": "The last question has no topic, so its chunk falls to place 15. Any of the other two texts brings the topic back. The joined one also answers the old question again."},
+  {"before": "gift", "facts": [], "source": "",
+   "why": "After gift cards, nobody can know what “the fast one” is, and the three say so. If this happens often, let the chat ask: “The fast delivery?”"}]},
+ {"id": "opened", "options": [
+  {"before": "return", "facts": ["14 days"], "source": "returns#Opened items",
+   "why": "The three work, because “opened” is a word of the document. If the last question already finds its chunk, completing it adds a call and gives nothing."},
+  {"before": "return+gift", "facts": ["14 days"], "source": "returns#Opened items",
+   "why": "One more question in the middle, and joining everything fails: three topics in one text, and the draft was rejected by a check. The model that completes chose the right topic. The longer the conversation, the worse it is to join it all."}]},
+ {"id": "lamp", "options": [
+  {"before": "warranty", "facts": ["2 years|two years"], "never": ["blender is 2 years"], "source": "warranty#Coverage",
+   "why": "The three fail, each in its way. The model that completes did not add the topic, and left the question as it was. The joined text found the chunk, and the answer gives the blender the 2 years of the lamp: the store gives it 3. A test that only looks for “2 years” accepts it."},
+  {"before": "return", "facts": ["30 days"], "source": "returns#Return window",
+   "why": "The same last question, and another thing before it. Now the right answer is about returns, and the completed question says it. That is why you must save what was searched, and not only what the user wrote."}]},
+ {"id": "lost", "options": [
+  {"before": "gift", "facts": ["receipt"], "source": "gift-cards#Lost cards",
+   "why": "Here completing it is what breaks it. The model repeated the old question, “How long is it valid for?”, and the answer is right for a question that nobody asked. The chunk with the answer only falls to place 2, so the search looks fine: read the completed question."}]},
+ {"id": "e42", "options": [
+  {"before": "spain", "facts": ["sensor"], "source": "warranty#Error codes",
+   "why": "The user changed the topic. The question was already complete, and the model mixed it with the old one: “for the delivery service”. The chunk is still the first one, and the answer model says that it did not find it. A question that is clear alone should not be changed."},
+  {"before": "kettle", "facts": ["sensor"], "source": "warranty#Error codes",
+   "why": "Now the topic is the same, and the completed question is better than the original: it says which product. The same rule helps here and hurts in the case before, so measure it with changes of topic too."}]}
+]

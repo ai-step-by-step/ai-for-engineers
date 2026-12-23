@@ -47,10 +47,11 @@ The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 shor
 |-------------------------|-----------------------------|
 | Only the question | 7 of 17 |
 | All the documents that the user may read | 14 of 17 |
-| The 3 passages found by the search (RAG) | 16 of 17 |
+| The 3 passages found by the search (RAG), and the checks in code | 15 of 17 |
 
 - **Without documents, it guessed.** Asked "Do you deliver to Germany?", it answered "Yes, we deliver to Germany!". The store does not. Some of the 7 correct answers are lucky too: 30 days to return an item is a common policy.
-- **With all the documents, a small model missed two more.** Once it said that it could not find a fact that was there. The difference is small, and with a larger model there may be none: with a model that reasons before it answers, both got 17 of 17. With so little text, sending it all is simpler. RAG becomes useful when the documents do not fit, or when sending them all is too slow or costly.
+- **With all the documents, a small model missed one more.** Once it said that it could not find a fact that was there. The difference is small, and with a larger model there may be none: with a model that reasons before it answers, both got 17 of 17, before we made that check stricter. With so little text, sending it all is simpler. RAG becomes useful when the documents do not fit, or when sending them all is too slow or costly.
+- **RAG lost one right answer in a check.** The model wrote 16 right answers, and our code rejected one because it did not repeat the limit of the source. The other two rows have no checks, so nothing stops an invented number there.
 - **One question failed in the three:** the documents list the countries where the store delivers, and the model did not conclude that Germany is not one of them. More text does not repair that.
 - **Fine-tuning was not tested**, so this example says nothing about it.
 

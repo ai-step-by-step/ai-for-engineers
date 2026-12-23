@@ -68,10 +68,10 @@ Then the question that matters: **are the answers better?** The answer model rec
 | The model reads | 1 chunk | 3 chunks | 5 chunks |
 |-----------------|--------:|---------:|---------:|
 | Semantic | 49 | 59 | 62 |
-| Hybrid (RRF) | 51 | 56 | 61 |
-| Hybrid, and reranked | **62** | **62** | 64 |
+| Hybrid (RRF) | 51 | 56 | 60 |
+| Hybrid, and reranked | **62** | **62** | 63 |
 
-With one chunk, reranking repairs many answers. With five, the difference is of two, and with the 25 questions set apart it was even worse than semantic search: 22 and 24. **So here a reranker buys shorter prompts, more than better answers.** It is worth it if your chunks are long, if more text confuses your model, or if the right chunk is often after place 5.
+With one chunk, reranking repairs many answers. With five, the difference with semantic search is of one, and with the 25 questions set apart it was even worse than semantic search: 22 and 24. **So here a reranker buys shorter prompts, more than better answers.** It is worth it if your chunks are long, if more text confuses your model, or if the right chunk is often after place 5.
 
 Last, we changed one thing at a time, and looked at the first place in the 51 questions:
 
@@ -89,6 +89,8 @@ What it teaches:
 In your collection the results can be different: ours is small, invented, and made with many similar products on purpose. Repeat it with `python3 stages.py measure`, and `--answers`, `--first 10`, `--only-semantic`, or `--cross-encoder`.
 
 *Embedding the question takes most of the 0.3 seconds, because our server loads the model each time. With the model in memory, it is 0.02. The cross-encoder is `ms-marco-MiniLM-L6-v2`, on the processor of a laptop.*
+
+<!-- web: stages -->
 
 **Try it:** in section 2 of [level-3-company.ipynb](example/level-3-company.ipynb), follow a question through the four stages, and see which one lost its chunk.
 

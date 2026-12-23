@@ -1,6 +1,6 @@
 """Measures the pieces and the vectors that the lessons of the page show: python3 site/simulators/basic-rag/measure.py
 
-It needs PROVIDER, and calls only the embedding model. It writes vectors.json, and labs.py turns it into the data of each practice.
+It needs PROVIDER, and calls only the embedding model. It writes recorded/vectors.json, and labs.py turns it into the data of each practice.
 """
 import json
 import pathlib
@@ -80,7 +80,7 @@ def main():
             cuts[f"{size}/{share}"] = {"count": len(found), "document": titles[best[0]], "piece": best[1], "text": best[2], "score": round(score, 3)}
     data = {"model": models.embed_model(), "numbers": len(vectors[0]), "chunks": chunks, "questions": questions,
             "pairs": {"texts": PAIRS, "near": [[round(rag.similarity(a, b), 2) for b in pairs] for a in pairs]}, "cuts": cuts, "returns": plain["returns"]}
-    (HERE / "vectors.json").write_text(lines(data))
+    (HERE / "recorded" / "vectors.json").write_text(lines(data))
     print(len(chunks), "chunks and", len(questions), "questions")
 
 

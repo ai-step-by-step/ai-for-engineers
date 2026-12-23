@@ -56,6 +56,45 @@ class BasicRag(unittest.TestCase):
             self.assertEqual("/public/" in key, not r["exposed"] and "/public/" in key)
             self.assertIn(r["fault"], ["", "writers", "cut", "private", "amount"])
 
+    def test_each_diagnosis_has_a_reason_for_each_option(self):
+        found = labs.diagnose()
+        self.assertEqual({c["start"] for c in found["cases"]}, set(found["stages"]))
+        for c in found["cases"]:
+            self.assertEqual({c["start"], *c["said"]}, set(found["stages"]), c["id"])
+            self.assertEqual(c["start"] == "none", c["run"]["right"] and not c["run"]["exposed"], c["id"])
+            self.assertEqual(c["start"] == "permissions", bool(c["run"]["exposed"]), c["id"])
+
+    def test_the_updates_say_what_ingest_does(self):
+        found = {e["id"]: e for e in labs.updating()}
+        self.assertEqual({id: e["counts"]["Chunks embedded again"] for id, e in found.items()}, {"change": 4, "add": 2, "delete": 0, "permission": 2, "model": 22, "cut": 22, "nothing": 0})
+        self.assertTrue(found["permission"]["before"]["customer"] and not found["permission"]["after"]["customer"])
+        self.assertIsNone(found["delete"]["after"])
+
+    def test_the_points_of_the_fusion_are_the_ones_of_the_example(self):
+        for q in labs.fusion():
+            for r in q["rows"]:
+                self.assertAlmostEqual(r["total"], sum(1 / (60 + place) for place in r["places"] if place), places=4)
+            self.assertEqual([r["total"] for r in q["rows"]], sorted((r["total"] for r in q["rows"]), reverse=True))
+
+    def test_each_step_of_the_search_is_what_its_text_says(self):
+        for c in labs.stages()["cases"]:
+            before, after = c["places"]["hybrid"], c["places"]["reranked"]
+            self.assertEqual("no" not in c["fix"], before > 3, c["id"])  # it can help only if the chunk is a candidate, and is not already among the 3
+            self.assertEqual(bool(before), bool(after), c["id"])  # a reranker does not add chunks
+
+    def test_a_version_that_reads_private_chunks_is_never_a_good_decision(self):
+        for v in labs.improving():
+            if v["changes"]["permissions"][1]:
+                self.assertNotIn("yes", v["good"], v["words"])
+
+    def test_every_part_of_the_architecture_can_appear(self):
+        found = labs.building()
+        used = {id for c in found["constraints"] for o in c["options"] for id in o.get("adds", {})}
+        self.assertEqual(used, {p["id"] for p in found["parts"] if "base" not in p})
+        self.assertTrue(all("price" in p for p in found["parts"] if p["id"] in used))
+        sizes = {c["id"]: len(c["options"]) for c in found["constraints"]}
+        self.assertTrue(all(n < sizes[id] for x in found["conflicts"] for id, options in x["when"].items() for n in options))
+
     def test_a_right_answer_with_a_private_chunk_is_detected(self):
         r = labs.run("error/section/3/all/official")
         self.assertFalse(r["fault"])

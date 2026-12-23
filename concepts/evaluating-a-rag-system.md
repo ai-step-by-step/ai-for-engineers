@@ -60,6 +60,8 @@ The real limit is in a staff document, so the system was right not to reveal it.
 
 **With another project,** an agent followed our guide for the documents of a library, with the second model. The search found the passage for the 9 new questions that needed one, and nothing restricted was shown. Only 7 of the 12 answers were fully right, and the automatic check had accepted 10. It changed numbers while copying ("11:0"), it said "I could not find this" with the right passage in front, and it gave a rule without applying it to the case. The example now rejects a number that its source does not have.
 
+**Each rule has a price.** Later we made that check stricter: a number that only the user wrote is not a proof. It stops "you have 90 days" when only the question says 90. It also rejects one right answer, so with it the second model has 15 of 17, and not 16.
+
 These are small sets, run with small models on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/basic-rag/example/level-1-prototype.ipynb).
 
 </details>

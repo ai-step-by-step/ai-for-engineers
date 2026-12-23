@@ -30,6 +30,10 @@ learn: "What a system for a company adds, and which requirement asks for each pa
 | **Alerts about quality, not only errors** | "Not found" goes from 10% to 30%, and all the responses are 200 OK | A silent failure |
 | **Retention and deletion** | Traces have questions of people, and pieces of documents. Decide who reads them too: a trace of an HR question is an HR document | You keep what you promised to delete, or a developer reads salaries |
 
+**The example of this guide is for learning.** It has SQLite in a file, one process, and users that you write by hand, without a login. Do not put it in front of a company. Take from it what does not depend on the size: the four stages, the filter before the search, the checks, the traces, and the tests.
+
+<!-- web: building -->
+
 ## Where the time goes
 
 Measured in our example, with small models on a laptop, for one user:
@@ -64,6 +68,10 @@ The border between search and answers pays for itself: you test the search witho
 | **Build it**, with your database and a model API | You need control of the cut, the permissions, or the checks | You maintain it | Most of your time goes to extraction and connectors |
 | **A framework** | You want connectors and usual patterns ready | Its abstractions hide the prompt and the query, and change often | You fight with it to change one step |
 | **A managed RAG service** | Usual documents, a small team, and a cloud that you already use | Less control, and it is harder to see why an answer failed | You cannot repair a failure that matters |
+
+**A starting point:** build the first version with your database and a model API, even if you buy later. With your own questions and measurements, you can compare the products.
+
+**Signs in production:** nobody can say why an answer failed, each repair waits for a provider, or the team spends more time on connectors than on answers.
 
 Whichever you choose, ask for three things: see the exact chunks and scores of an answer, filter by the permissions of each user, and take your questions and documents with you.
 
