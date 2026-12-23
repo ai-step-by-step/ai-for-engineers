@@ -90,7 +90,7 @@ The last seven ask the answer model many questions. The other experiments of `se
 | `documents/` | 8 invented documents: 6 public and 2 for staff |
 | `catalog/` | 36 invented documents: 30 products with similar names and codes, and 6 service notes for staff |
 | `questions.json`, `conversations.json`, `catalog-questions.json` | Questions used to improve the system |
-| The same names with `-fresh` | Questions used only to check it at the end |
+| The same names with `-fresh` | Questions that we did not use to improve the answers. `search.py` uses both files to compare the searches and the cuts |
 | `embedding_types.py` | Dense, sparse, and multi-vector embeddings from one model. It needs more packages and a download of about 2 GB |
 | `pgvector.sql` | Exact and approximate search with permissions, in PostgreSQL. The commands are inside |
 | `questions-es.json` | The same questions in Spanish, for `search.py languages` |

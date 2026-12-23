@@ -120,7 +120,7 @@ Write the test for this question. Do not repair anything yet.
 
 ## Check that you understood
 
-1. A change goes from 36 to 38 of 42. Do you publish it?
+1. A change goes from 36 to 38 of 43. Do you publish it?
 2. Nobody has used the button in a month. Is the system right?
 3. A report says that the answer is wrong, and the draft was right. Where do you look?
 

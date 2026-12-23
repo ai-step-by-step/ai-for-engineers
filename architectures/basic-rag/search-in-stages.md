@@ -15,7 +15,7 @@ last_reviewed: 2026-12-23
 
 **Before you start:** read [Keyword and hybrid search](hybrid-search.md) and [Permissions for each user](permissions.md).
 
-**In short:** a fast search finds candidates, and a slower model reads them again and puts the best ones first. In our catalog, it took the right chunk to the first place in 69 of 76 questions, from 56 with the best simple search. But when the answer model could read five chunks, the answers were almost the same with it and without it. So measure the answers, and not only the order.
+**In short:** a fast search finds candidates, and a slower model reads them again and puts the best ones first. In our catalog, it took the right chunk to the first place in 69 of 76 questions, from 56 with the best simple search. But when the answer model could read five chunks, almost the same number of answers cited the right chunk, with it and without it. So measure the answers, and not only the order.
 
 ## Four stages
 
@@ -62,7 +62,7 @@ The invented [catalog](example/catalog/) has 30 products with similar names and 
 | Hybrid, and `qwen3:4b-instruct` orders 50 | **45 of 51, and 24 of 25** | **48, and 24** | 3.4 |
 | Hybrid, and a small cross-encoder orders 50 | 35 of 51, and 21 of 25 | 41, and 24 | 0.4 |
 
-Then the question that matters: **are the answers better?** The answer model received the best 1, 3, or 5 chunks of each search, and we counted the answers that cite the right one. The reranker ordered 10 candidates. These are the 76 questions together:
+Then the question that matters: **are the answers better?** The answer model received the best 1, 3, or 5 chunks of each search, and we counted the answers that cite the right one. Here each search gives 10 candidates, and not 50, so the order of the hybrid one changes a little. These are the 76 questions together:
 
 | The model reads | 1 chunk | 3 chunks | 5 chunks |
 |-----------------|--------:|---------:|---------:|
