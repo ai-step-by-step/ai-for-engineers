@@ -38,7 +38,9 @@ def stage(trace, source, understood=True):
         return "documents: nobody wrote it" if trace["answer"] == rag.NOT_FOUND else "answer: it should say that it did not find it"
     if source not in [p["id"] for p in trace["passages"]]:
         return "search: the right chunk did not arrive"
-    return "checks: the draft was rejected" if trace["answer"] != trace["draft"] and rag.NOT_FOUND not in trace["draft"] else "answer: the chunk was there"
+    if trace["answer"] != trace["draft"] and rag.NOT_FOUND not in trace["draft"]:
+        return f"checks: the draft was rejected. It failed: {trace.get('reason', 'look at the draft')}"
+    return "answer: the chunk was there"
 
 
 def show_reports():
@@ -49,28 +51,44 @@ def show_reports():
             print(r["trace"], "its trace was deleted\n")
             continue
         print(f"{t['id']}  {t['when']}  {r['comment']}\n  asked:    {t.get('asked', t['question'])}\n  searched: {t['question']}")
-        print("  found:   ", ", ".join(f"{p['id']} {p['score']}" for p in t["passages"]))
-        print(f"  draft:    {t['draft']}\n  answer:   {t['answer']}\n")
+        print(f"  method:   {t.get('search', {}).get('method', 'not saved')}")  # the traces of the first versions do not have it
+        for p in t["passages"]:
+            print("  found:   ", p["id"], p["score"], p.get("places", ""))
+        print(f"  draft:    {t['draft']}")
+        if t.get("reason"):
+            print(f"  rejected, it failed: {t['reason']}")
+        print(f"  answer:   {t['answer']}\n")
 
 
 def run(db, k):
-    """Each test, and if it passed. The questions of a conversation are completed as in the chat."""
-    results = {}
+    """Two results for each test: if the answer is right, and if the model read only what this user may.
+    The questions of a conversation are completed as in the chat."""
+    answers, permissions = {}, {}
+
+    def save(name, q, result):
+        answers[name] = evaluate.passed(q, result)
+        permissions[name] = not evaluate.exposed(result)
+
     for q in json.loads((rag.HERE / "questions.json").read_text()):
-        results[f"{q['question']} ({q['user']})"] = evaluate.passed(q, rag.answer(db, q["question"], q["user"], k))
+        save(f"{q['question']} ({q['user']})", q, rag.answer(db, q["question"], q["user"], k))
     for c in json.loads((rag.HERE / "conversations.json").read_text()):
         result = chat.reply(db, list(c["history"]), c["question"], "customer", k=k)
-        results[f"{c['history'][-1]['question']} > {c['question']}"] = evaluate.passed({**c, "kind": "answerable"}, result)
-    return results
+        save(f"{c['history'][-1]['question']} > {c['question']}", {**c, "kind": "answerable"}, result)
+    return {"answers": answers, "permissions": permissions}
 
 
 def compare(before, now):
-    repaired = [q for q in now if now[q] and not before.get(q, True)]
-    broken = [q for q in now if not now[q] and before.get(q, False)]
-    print(f"before: {sum(before.values())} of {len(before)}   now: {sum(now.values())} of {len(now)}")
-    for name, list_ in (("repaired", repaired), ("BROKEN", broken)):
-        print(f"{name}: {len(list_)}", *list_, sep="\n  ")
-    return not broken
+    """False if something that worked is broken now, also when the total is better."""
+    safe = True
+    for part, new in now.items():
+        old = before[part]
+        repaired = [q for q in new if new[q] and not old.get(q, True)]
+        broken = [q for q in new if not new[q] and old.get(q, False)]
+        print(f"{part}   before: {sum(old.values())} of {len(old)}   now: {sum(new.values())} of {len(new)}")
+        for name, list_ in (("repaired", repaired), ("BROKEN", broken)):
+            print(f"  {name}: {len(list_)}", *list_, sep="\n    ")
+        safe = safe and not broken
+    return safe
 
 
 if __name__ == "__main__":
@@ -89,6 +107,6 @@ if __name__ == "__main__":
     now = run(db, args.k)
     if args.command == "save":
         baseline.write_text(json.dumps(now, indent=1))
-        print(f"{sum(now.values())} of {len(now)} tests pass. Saved.")
+        print(*(f"{part}: {sum(result.values())} of {len(result)}" for part, result in now.items()), "Saved.", sep="\n")
     elif not compare(json.loads(baseline.read_text()), now):
         raise SystemExit(1)  # so that an automatic check stops the change

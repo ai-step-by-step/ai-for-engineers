@@ -1,0 +1,6 @@
+<div class="lab" id="search"><h3>Search the 19 public chunks</h3>
+<p><b>Do:</b> choose a question, a search, and k. In semantic search, move the minimum score too: the other two give points of another scale, so that limit does not apply to them. <b>Look at:</b> where the chunk with the answer is, and whether it reaches the model.</p>
+<div class="pick" role="group" aria-label="Question"></div>
+<div class="knobs"><fieldset><legend>Search</legend><div data-knob="mode"></div></fieldset><fieldset><legend>k</legend><div data-knob="k"></div></fieldset><label class="range">Minimum score: <output>0.00</output><input type="range" min="0" max="0.8" step="0.01" value="0"></label></div>
+<p class="verdict" aria-live="polite"></p><p class="changed"></p><ol class="bars"></ol>
+<p class="why"><b>Try this:</b> look for one minimum score that keeps the answer to every question and leaves out all the chunks for the opening hours. There is none: E-17 has its right chunk at 0.57, and the opening hours have a wrong one at 0.63. Then ask about the mug with the three searches, and look at the place of its chunk.</p></div>

@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / "shared"))
 
 import providers
-from providers import embed, embed_model
+from providers import chat_model, embed, embed_model
 
 
 def chat(system, user):

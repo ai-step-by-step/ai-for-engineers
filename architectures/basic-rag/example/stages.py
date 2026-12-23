@@ -34,8 +34,8 @@ def catalog(path=rag.HERE / "catalog.db"):
 
 def allowed_chunks(db, user):
     marks = ",".join("?" * len(rag.ACCESS[user]))
-    rows = db.execute(f"SELECT id, text, vector FROM passages WHERE access IN ({marks})", rag.ACCESS[user])
-    return [{"id": id, "text": text, "vector": json.loads(vector)} for id, text, vector in rows]
+    rows = db.execute(f"SELECT id, access, text, vector FROM passages WHERE access IN ({marks})", rag.ACCESS[user])
+    return [{"id": id, "access": access, "text": text, "vector": json.loads(vector)} for id, access, text, vector in rows]
 
 
 # Stage 4. Rerank: a slower model reads the question and the candidates together
@@ -60,19 +60,30 @@ def with_cross_encoder(question, texts, name="cross-encoder/ms-marco-MiniLM-L6-v
     return sorted(range(len(texts)), key=lambda i: -scores[i])
 
 
-def retrieve(db, question, user, k=5, first=50, rerank=with_answer_model):
+def retrieve(*args, **options):
+    return traced(*args, **options)[0]
+
+
+def traced(db, question, user, k=5, first=50, rerank=with_answer_model):
+    """The best k, and the details of the search for the trace: rag.answer(..., search=stages.traced)."""
+    start = time.time()
     chunks = allowed_chunks(db, user)                                       # 1. filter
     query = models.embed([question], "query")[0]
     lists = {"semantic": search.semantic(query, chunks)[:first],            # 2. several searches
              "keyword": search.keyword(question, chunks)[:first]}
     lists["hybrid"] = search.rrf(lists.values())[:first]                    # 3. one list, by position
     candidates = lists["hybrid"]
+    fused = time.time()
     order = rerank(question, [chunks[i]["text"] for i in candidates]) if rerank else []
     best = [candidates[n] for n in order]                                   # 4. read the candidates again
     best += [i for i in candidates if i not in best]                        # if the reranker gives fewer, keep the order of before
-    # The place in each stage goes to the trace: it says which one lost the right chunk.
-    return [{"id": chunks[i]["id"], "text": chunks[i]["text"], "score": place,
-             "places": {name: found.index(i) + 1 if i in found else 0 for name, found in lists.items()}} for place, i in enumerate(best[:k], 1)]
+    if rerank:
+        lists["reranked"] = best
+    # The place in each stage says which one lost the right chunk. None: this stage did not have it among its candidates.
+    # A stage that did not run has no place at all.
+    found = [{"id": chunks[i]["id"], "access": chunks[i]["access"], "text": chunks[i]["text"], "score": round(rag.similarity(query, chunks[i]["vector"]), 3),
+              "places": {name: ids.index(i) + 1 if i in ids else None for name, ids in lists.items()}} for i in best[:k]]
+    return found, {"method": ", ".join(lists), "first": first, "candidates": len(candidates), "times": {"search": round(fused - start, 2), "rerank": round(time.time() - fused, 2)}}
 
 
 def measure(db, questions, first, rerank, only_semantic=False):
@@ -135,4 +146,4 @@ if __name__ == "__main__":
         measure(catalog(), json.loads(args.questions.read_text()), args.first, rerank, args.only_semantic)
     else:
         for p in retrieve(catalog(), args.question, args.user, first=args.first, rerank=rerank):
-            print(p["score"], p["id"], p["places"])
+            print(p["id"], p["places"])

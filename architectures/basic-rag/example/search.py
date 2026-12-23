@@ -55,13 +55,18 @@ def keyword(question, chunks):
     return [i for i, _ in keyword_scores(question, chunks)]
 
 
-def rrf(lists, c=60):
+def points(lists, c=60):
     """Reciprocal rank fusion: join lists by position, because their scores have different scales."""
-    points = collections.defaultdict(float)
+    total = collections.defaultdict(float)
     for ranking in lists:
         for place, i in enumerate(ranking, 1):
-            points[i] += 1 / (c + place)
-    return sorted(points, key=points.get, reverse=True)
+            total[i] += 1 / (c + place)
+    return total
+
+
+def rrf(lists, c=60):
+    total = points(lists, c)
+    return sorted(total, key=total.get, reverse=True)
 
 
 def places(chunks, questions, queries):

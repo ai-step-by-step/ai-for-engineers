@@ -51,7 +51,7 @@ Start with 25. Take them from real users if you can: the ones that you write use
 |--------|--------------------------|-----------|
 | **recall@k** | In how many questions is the right chunk in the first k? | Choose the cut, the model, and k |
 | **MRR** | How high is it? The mean of 1 / place | Decide on a reranker |
-| **Permission leaks** | How many forbidden chunks appeared? | It must be 0, always |
+| **Permission leaks** | How many chunks did the model read that this user may not? | It must be 0, always, also when the answer is right |
 
 It is fast and it always gives the same result, so run it with each change. In our example the search finds 25 of 25 in the first 3. That says that these documents are easy, not that the system is good.
 
@@ -64,9 +64,13 @@ It is fast and it always gives the same result, so run it with each change. In o
 | **False "not found"** | The chunk was there |
 | **Right "not found"** | It must not go down when you repair the previous one |
 
-Our first version found the right chunk for 17 of 17 questions, and answered well only 12. A better search would not repair it: the prompt did not ask for full sentences, and in four of the five failures the model wrote only a citation. With that line and a check in code, it answered 17. Then we changed the model for another one of the same size, and it was 16, with a different failure. So a new model needs all the tests again. The numbers and the method: [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
+Our first version found the right chunk for 17 of 17 questions, and answered well only 12. A better search would not repair it: the prompt did not ask for full sentences, and in four of the five failures the model wrote only a citation. With that line and a check in code, it answered 17. Then we changed the model for another one of the same size, and it was 16, with a different failure. Last, we made a check stricter, and it is 15: the check also rejects one right answer. So a new model or a new rule needs all the tests again. The numbers and the method: [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
 
-**Read the answers, also the ones that pass.** An automatic check looks for "14 days", and accepts an answer that has it and is false in the rest.
+**Test the test.** Our first program looked for the text "14 days" inside the answer, so "114 days" was right too, and "3" was in "13 years". Now it compares whole numbers with their unit, and accepts "3-year", "3 years", and "three years". It changed none of the results that we had, and we know it because we compared them again: a test that is wrong can hide for months.
+
+**Read the answers, also the ones that pass.** The check finds "14 days", and accepts an answer that has it and is false in the rest.
+
+**What the model read is another test.** An answer can be right after the model read a chunk that this user may not. Nobody sees it in the answer, so count it apart. In our example it is 0.
 
 ## Find the stage
 
@@ -75,11 +79,11 @@ Do these in order, and stop at the first one that fails:
 1. **In a chat, was the question completed well?** Compare what the user wrote with what was searched. If they ask different things, repair [that step](conversation.md): the rest of the trace answers another question.
 2. **Is the fact in the documents?** If not, "not found" is right.
 3. **Is each fact complete in a chunk?** If not, repair the extraction or the cut. If the answer needs two facts, they can be in two chunks.
-4. **Was that chunk in the results, for this user?** If not, look at its place: 5 is a question of k or order; 80 is a question of the model, the language, or the words.
+4. **Was that chunk in the results, for this user?** If not, look at its place in the complete list, before the cut to k: 5 is a question of k or order; 80 is a question of the model, the language, or the words.
 5. **Did the draft use it well?** If not, repair the prompt or change the model.
 6. **Did a check reject a good draft?** If so, repair the check.
 
-You can do it only if you saved the trace: the question, the user, the ids and scores of the chunks, the draft, the final answer, and the versions of the models and the index.
+You can do it only if you saved the trace. In the example, each line of `traces.jsonl` has the question, the user, the method of search and k, the id of each chunk with its similarity and its place in each stage, the models, the version of the index and of the prompt, the draft, the result of each check, the reason of a rejection, and the times. It has the ids, and not a copy of the chunks. Two values look alike and are different: a stage that did not run does not appear, and a stage that did not have the chunk among its candidates says `null`.
 
 | Failure | What you see | Where to look first |
 |---------|--------------|---------------------|

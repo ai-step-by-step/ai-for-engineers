@@ -78,7 +78,7 @@ The checks in code are limits, not a proof. They reject an invented source or a 
 
 From outside, most failures look alike: an answer that sounds right. The chunk was cut in two, the search did not find it, the index was old, the model changed a number, or a document had a hidden order. The [table of failures](testing.md#find-the-stage) says where to look for each one.
 
-So the first question about a wrong answer is not "which model?" but **"was the right chunk in the prompt?"** If not, look at the chunks and the search. If it was, look at the prompt and the model. To answer it, save the question, the chunks with their scores, the draft, and the final answer. The example does it in `traces.jsonl`.
+So the first question about a wrong answer is not "which model?" but **"was the right chunk in the prompt?"** If not, look at the chunks and the search. If it was, look at the prompt and the model. To answer it, save the question, the chunks with their scores, the draft, the final answer, and the check that rejected it. The example does it in `traces.jsonl`.
 
 ## Ask your agent
 

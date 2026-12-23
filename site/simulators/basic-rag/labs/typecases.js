@@ -1,0 +1,1 @@
+lab('typecases', cases);

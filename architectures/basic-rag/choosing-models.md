@@ -83,7 +83,7 @@ PROVIDER=ollama EMBED_MODEL=bge-m3 python3 search.py languages
 
 ## The answer model
 
-Its work here is narrow: read a few chunks and write some sentences. In our example `qwen3:4b-instruct`, a model of 4 billion parameters on a laptop, answered 16 of 17 questions right. The one that failed asked for a deduction: the documents list the countries with delivery, and it did not conclude that Germany is not one of them.
+Its work here is narrow: read a few chunks and write some sentences. In our example `qwen3:4b-instruct`, a model of 4 billion parameters on a laptop, answered 16 of 17 questions right, and our checks rejected one of the 16. The one that failed asked for a deduction: the documents list the countries with delivery, and it did not conclude that Germany is not one of them.
 
 | Check | How |
 |-------|-----|

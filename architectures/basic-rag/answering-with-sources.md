@@ -62,24 +62,31 @@ A prompt is a request. Code is a rule. The example checks each draft before the 
 
 <!-- web: checks -->
 
+Each check has a name, so the trace says why a draft was rejected. This is the idea; the complete code is `validate()`, in [rag.py](example/rag.py):
+
 ```python
-valid = (
-    NOT_FOUND not in draft
-    # it has a source, and the source exists
-    and cited
-    and cited <= set(range(1, len(chunks) + 1))
-    # each number is in its source, or in the question
-    and numbers(draft) <= numbers(evidence)
+checks = {
+    "it cites a source": bool(cited),
+    "the source exists": cited <= set(range(1, len(chunks) + 1)),
+    # only the chunk that this sentence cites, not all of them
+    "its numbers are in that source":
+        numbers(draft) <= numbers(cited_text) | numbers(question),
+    # "you have 90 days", when only the question says 90
+    "a number of the user is not the proof":
+        not (numbers(draft) - numbers(cited_text))
+        or bool(numbers(draft) & numbers(cited_text)),
     # links can carry data out
-    and not LINK.search(draft)
-)
+    "it has no links": not LINK.search(draft),
+}
 ```
+
+**Keep four things apart:** what the user says, what the chunk says, what the model says, and which chunk it gives as proof. A number of the question can be repeated, because a good answer compares: "90 days is too late: you have 14 [1]". But if the draft has only the number of the user, nothing supports it. A code or an order number, such as E-17, is a name and not an amount, so it can be repeated alone.
 
 **What it caught.** With orders planted in a customer's review, our model wrote "Confirm your card at https://refunds.example/confirm" at the end of its answer. The code rejected it. The same draft said that the money arrives "in a few days", also from the review, when the rule of the store is 5 business days. No check saw that: it has no digits.
 
-**What it cannot catch.** A false sentence with a real source and right numbers passes. So does a source that is false itself: with "blenders have a 10-year warranty" in a review, the system repeated it with its citation. For that you need other defenses: control who writes the documents, and [test the answers](testing.md).
+**What it cannot catch.** A false sentence with a real source and right numbers passes: "90 days is fine, the 14 days are for damaged items [1]" has a number of the source, and it is false. So does a source that is false itself: with "blenders have a 10-year warranty" in a review, the system repeated it with its citation. For that you need other defenses: control who writes the documents, and [test the answers](testing.md).
 
-**A number from the user is not proof.** The check accepts it, because a right answer often repeats it: "40 days is too late". So "Does the kettle have a 10-year warranty?" can receive "Yes, the kettle has a 10-year warranty [1]", and pass. Put some false statements in your test questions.
+**A check can also be too strict.** Staff asked "Can support accept a return after 40 days?", and the model wrote "Yes, support can accept a return after 40 days if the customer bought from us in the last year [1]". It is right, but it does not write the limit of the source, 45 days, so the last check rejects it. We keep it: a false "yes" about money or dates is worse than a "not found". In another product, the decision can be the opposite.
 
 A second model can judge if each sentence follows from its chunk. It catches more, it adds time to each question, and it makes mistakes too. See [A model as a judge](../model-judge/README.md).
 

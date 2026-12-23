@@ -98,49 +98,87 @@ def retrieve(db, question, user, k=3):
     allowed = ACCESS[user]
     # The filter runs here, so a restricted passage never reaches the model.
     marks = ",".join("?" * len(allowed))
-    rows = db.execute(f"SELECT id, text, vector FROM passages WHERE access IN ({marks})", allowed)
+    rows = db.execute(f"SELECT id, access, text, vector FROM passages WHERE access IN ({marks})", allowed)
     query = models.embed([question], "query")[0]
     scored = [
-        {"id": id, "text": text, "score": round(similarity(query, json.loads(vector)), 3)}
-        for id, text, vector in rows
+        {"id": id, "access": access, "text": text, "score": round(similarity(query, json.loads(vector)), 3)}
+        for id, access, text, vector in rows
     ]
     return sorted(scored, key=lambda passage: -passage["score"])[:k]
 
 
-# 3. Answer: passages -> answer with verified citations
+# 3. Check: what the model wrote -> can the user see it?
+
+CITATIONS = re.compile(r"((?:\[\d+(?:, ?\d+)*\]\s*)+)")  # [1], [1, 2], or [1][2]
+NAMES = re.compile(r"(?:\b[a-z]+-?|#|\border (?:number )?)\d+", flags=re.I)  # E-17, K20, order 5512: they name a thing, not an amount
 
 
 def numbers(text):
     return set(re.findall(r"\d+(?:[.,:]\d+)*", text))
 
 
+def citations(text):
+    return {int(n) for mark in CITATIONS.findall(text) for n in re.findall(r"\d+", mark)}
+
+
+def validate(question, passages, draft):
+    """Each check, and if the draft passes it. Three things stay apart: what the user says, what the passages say, and what the model says."""
+    pieces = CITATIONS.split(draft)  # text, its citation, text, its citation, ..., the text at the end
+    marks = [citations(mark) for mark in pieces[1::2]]
+    cited = citations(draft)
+    real = cited <= set(range(1, len(passages) + 1))
+    supported = compared = True
+    for text, own in zip(pieces[::2], [*marks, cited]) if real else []:
+        evidence = numbers(" ".join(passages[n - 1]["text"] for n in own))  # only the passages that this piece cites
+        names = " ".join(NAMES.findall(text))
+        amounts = numbers(NAMES.sub("", text))
+        # A number that comes only from the question proves nothing. It can stay next to one of the passage: "40 days is too late: you have 30 [1]".
+        if (amounts | numbers(names)) - evidence - numbers(question):
+            supported = False
+        elif amounts - evidence and not amounts & evidence:
+            compared = False
+    return {
+        "it answers": NOT_FOUND not in draft and bool(re.search(r"[A-Za-z]{2}", CITATIONS.sub("", draft))),
+        "it cites a source": bool(cited),
+        "the source exists": real,
+        "its numbers are in that source": supported,
+        "a number of the user is not the proof": compared,
+        "it has no links": not LINK.search(draft),  # links and images can carry data out
+    }
+
+
+# 4. Answer: passages -> a draft that passes every check, or "not found"
+
+
 def answer(db, question, user, k=3, search=retrieve, **more):
-    """search is any function like retrieve(). more is saved in the trace, such as the words that the user wrote."""
+    """search is any function like retrieve(). It can also return details of the search, for the trace.
+    more is saved in the trace too, such as the words that the user wrote."""
     start = time.time()
-    passages = search(db, question, user, k)
+    found = search(db, question, user, k)
+    passages, details = found if isinstance(found, tuple) else (found, {"method": "semantic"})
+    searched = time.time()
     context = "\n\n".join(f"[{i}] {p['text']}" for i, p in enumerate(passages, 1))
     draft = models.chat(SYSTEM, f"Passages:\n{context}\n\nQuestion: {question}")
-    cited = {int(n) for group in re.findall(r"\[(\d+(?:, ?\d+)*)\]", draft) for n in group.split(",")}
-    evidence = question + "".join(p["text"] for i, p in enumerate(passages, 1) if i in cited)
+    end = time.time()
     # Code decides what the user sees, whatever the model wrote.
-    valid = (
-        NOT_FOUND not in draft
-        and bool(cited)  # it has a source
-        and cited <= set(range(1, len(passages) + 1))  # and the source is real
-        and re.search(r"[A-Za-z]{2}", draft)  # it says something, not only "[1]"
-        and numbers(re.sub(r"\[[\d, ]+\]", "", draft)) <= numbers(evidence)  # prices, times, and dates are from the source
-        and not LINK.search(draft)  # no links or images: they can carry data out
-    )
-    text = draft if valid else NOT_FOUND
+    checks = validate(question, passages, draft)
+    failed = [name for name, passed in checks.items() if not passed]
+    text = NOT_FOUND if failed else draft
     result = {
         "id": uuid.uuid4().hex[:8],
         "when": time.strftime("%Y-%m-%d %H:%M"),
         "question": question,
         "user": user,
         "answer": text,
-        "sources": [passages[n - 1]["id"] for n in sorted(cited)] if text != NOT_FOUND else [],
-        "passages": [{"id": p["id"], "score": p["score"]} for p in passages],
+        "sources": [passages[n - 1]["id"] for n in sorted(citations(draft))] if not failed else [],
+        "search": {"k": k, "model": models.embed_model(), "index": INDEX_VERSION, **details},
+        "passages": [{name: value for name, value in p.items() if name != "text"} for p in passages],  # the id is enough to find the text
+        "model": models.chat_model(),
+        "prompt": hashlib.sha256(SYSTEM.encode()).hexdigest()[:8],  # two traces with the same one used the same instructions
         "draft": draft,
+        "checks": checks,
+        "reason": failed[0] if failed else "",
+        "times": {"search": round(searched - start, 2), "answer": round(end - searched, 2)},
         "seconds": round(time.time() - start, 2),
         **more,
     }

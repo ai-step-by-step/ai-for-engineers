@@ -86,7 +86,7 @@ The last seven ask the answer model many questions. The other experiments of `se
 | `stages.py` | Filter, two searches, one list, and a reranker |
 | `models.py` | The two calls to a model. The code of each provider is in [shared/](../../../shared/README.md) |
 | `search.py`, `evaluate.py`, `compare.py`, `attack.py` | The measurements of each step |
-| `test_rag.py` | Rules that must hold whatever the model says: `python3 -m unittest` |
+| `test_rag.py` | Rules that must hold whatever the model says. It needs no model and no provider: `python3 -m unittest` |
 | `documents/` | 8 invented documents: 6 public and 2 for staff |
 | `catalog/` | 36 invented documents: 30 products with similar names and codes, and 6 service notes for staff |
 | `questions.json`, `conversations.json`, `catalog-questions.json` | Questions used to improve the system |
@@ -96,7 +96,7 @@ The last seven ask the answer model many questions. The other experiments of `se
 | `questions-es.json` | The same questions in Spanish, for `search.py languages` |
 | `attacks/` | Planted documents and malicious questions |
 
-Each answer leaves a line in `traces.jsonl` with the question, the passages, and what the model wrote.
+Each answer leaves a line in `traces.jsonl`: the question, how it searched, the id and the place of each passage, what the model wrote, which checks it passed, and the times. The traces of older versions still work in `improve.py`.
 
 ## Try to change it
 

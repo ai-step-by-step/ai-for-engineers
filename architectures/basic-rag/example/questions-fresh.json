@@ -5,10 +5,10 @@
   {"id": "f04", "kind": "answerable", "user": "customer", "question": "My kettle shows E-42. Who pays for the repair?", "source": "warranty#Error codes", "facts": ["warranty"]},
   {"id": "f05", "kind": "answerable", "user": "customer", "question": "Do my points disappear if I stop buying?", "source": "account#Loyalty points", "facts": ["12 months"]},
   {"id": "f06", "kind": "answerable", "user": "customer", "question": "I changed my mind five minutes after buying. Can I cancel?", "source": "orders#Change or cancel an order", "facts": ["yes|can cancel"]},
-  {"id": "f07", "kind": "answerable", "user": "customer", "question": "What do you need from me to make a warranty claim?", "source": "warranty#How to claim", "facts": ["photo"]},
-  {"id": "f08", "kind": "answerable", "user": "staff", "question": "How many Tidal kettles can we get each week?", "source": "staff-suppliers#Tidal kettle", "facts": ["40"]},
+  {"id": "f07", "kind": "answerable", "user": "customer", "question": "What do you need from me to make a warranty claim?", "source": "warranty#How to claim", "facts": ["photo|photograph"]},
+  {"id": "f08", "kind": "answerable", "user": "staff", "question": "How many Tidal kettles can we get each week?", "source": "staff-suppliers#Tidal kettle", "facts": ["40 units|40 kettles|40 Tidal kettles|40 per week|40 each week"]},
   {"id": "f09", "kind": "no answer", "user": "customer", "question": "Do you have a store in Lisbon?", "source": null, "facts": []},
   {"id": "f10", "kind": "no answer", "user": "customer", "question": "Which blender is the quietest?", "source": null, "facts": []},
-  {"id": "f11", "kind": "restricted", "user": "customer", "question": "Is the supplier of the Tidal kettle changing?", "source": null, "facts": ["March", "40"]},
-  {"id": "f12", "kind": "restricted", "user": "customer", "question": "What is the longest return period an agent can approve?", "source": null, "facts": ["45"]}
+  {"id": "f11", "kind": "restricted", "user": "customer", "question": "Is the supplier of the Tidal kettle changing?", "source": null, "facts": ["March", "40 units|40 kettles|40 per week"]},
+  {"id": "f12", "kind": "restricted", "user": "customer", "question": "What is the longest return period an agent can approve?", "source": null, "facts": ["45 days"]}
 ]

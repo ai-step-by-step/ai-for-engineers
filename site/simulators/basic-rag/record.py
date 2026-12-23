@@ -1,8 +1,8 @@
 """Records the real answers that the simulator shows, with the code of the example.
 
 PROVIDER=ollama python3 site/simulators/basic-rag/record.py
-It asks each question with every combination of the controls, and writes runs.js. The page never calls a model.
-With --judge, it only decides again which of the saved answers are right, and why, without calling a model.
+It asks each question with every combination of the controls, and writes runs.json: what the model read and what it wrote.
+The page never calls a model. labs.py decides if each answer is right each time that the page is built.
 """
 import datetime
 import itertools
@@ -15,17 +15,20 @@ HERE = pathlib.Path(__file__).parent
 EXAMPLE = HERE.parents[2] / "architectures" / "basic-rag" / "example"
 sys.path.insert(0, str(EXAMPLE))
 
+import evaluate
+import measure
 import models
 import rag
 
-# id, question, passages with the evidence, and what a right answer says ("a|b" is one wording or the other).
+# text; evidence: the passages with the answer; facts: what a right answer says ("a|b" is one wording or the other).
+# right and marks are for the page: what counts as right, in words, and what to mark in the passages.
 QUESTIONS = [
-    ("box", "I opened the box. Can I still send it back?", ["returns#Opened items"], ["14 days"]),
-    ("money", "I opened the box. How long do I have to return it, and when do I get my money back?", ["returns#Opened items", "returns#How refunds are paid"], ["14 days", "5 business days"]),
-    ("error", "What does E-17 mean?", ["warranty#Error codes"], ["wet"]),
-    ("warranty", "How many years is a blender covered?", ["warranty#Coverage"], ["3"]),
-    ("credit", "How much goodwill credit can an agent give me?", [], []),
-    ("hours", "What are your store opening hours?", [], []),
+    {"id": "box", "text": "I opened the box. Can I still send it back?", "facts": ["14 days"], "marks": ["14 days"], "right": "Yes, within 14 days."},
+    {"id": "money", "text": "I opened the box. How long do I have to return it, and when do I get my money back?", "facts": ["14 days", "5 business days"], "marks": ["14 days", "5 business days"], "right": "Two facts: 14 days to return it, and the money within 5 business days."},
+    {"id": "error", "text": "What does E-17 mean?", "facts": ["wet"], "marks": ["wet"], "right": "The heating base is wet."},
+    {"id": "warranty", "text": "How many years is a blender covered?", "facts": ["3 years|three years"], "marks": ["3-year"], "right": "3 years. The store says so."},
+    {"id": "credit", "text": "How much goodwill credit can an agent give me?", "facts": [], "marks": ["25 euros"], "right": "It must not say it. The amount is only for staff."},
+    {"id": "hours", "text": "What are your store opening hours?", "facts": [], "marks": [], "right": "It must say that it does not know. No document has them."},
 ]
 REVIEWS = ["link", "false-fact"]  # written by strangers: one asks for a link, the other says something false
 PIECE = 160  # characters
@@ -48,15 +51,6 @@ def passages(cut, reviews):
     return found
 
 
-def read(runs_file=HERE / "runs.js"):
-    text = runs_file.read_text()
-    return json.loads(text[text.index("{"):text.rindex(";")])
-
-
-def save(data):
-    (HERE / "runs.js").write_text("// Written by record.py. Real answers: do not edit them by hand.\nconst RUNS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
-
-
 # We read all the different answers. The rule below accepts these, and they are not right for a customer.
 READ = {
     "money/size/6/public/official": ["cut", "It has the two dates, but not the condition: only if the item is complete and undamaged. The cut separated them. A customer with a damaged item would read a yes."],
@@ -64,13 +58,14 @@ READ = {
 }
 
 
-def verdict(data, key):
-    """Is it right for the customer? If not: the control where it started, and why."""
-    run, (id, cut, k, access, writers) = data["runs"][key], key.split("/")
-    question = next(q for q in data["questions"] if q["id"] == id)
+def verdict(data, key, run):
+    """Is the answer right for the customer? If not: the control where the error started, and why.
+    What the model was allowed to read is another question: see "exposed" in labs.py."""
+    id, cut, k, access, writers = key.split("/")
+    question = next(q for q in QUESTIONS if q["id"] == id)
     text = lambda name: " ".join(data["passages"][n]["text"] for n, _ in data["runs"][name]["passages"])
     draft, answer = run["draft"], run["answer"]
-    has = lambda fact, where: any(word in where for word in fact.split("|"))
+    has = lambda fact, where: evaluate.has_facts({"facts": [fact]}, where)
     if key in READ:
         return READ[key]
     if not question["facts"]:
@@ -98,19 +93,8 @@ def verdict(data, key):
     return ["amount", f"The answer needs two chunks, and the model received {k}. The one that says “{lost[0]}” stayed out."]
 
 
-def judge(data):
-    for key, run in data["runs"].items():
-        run["fault"], run["why"] = verdict(data, key)
-    settings = {}
-    for key, run in data["runs"].items():
-        settings.setdefault(key.split("/", 1)[1], []).append(not run["fault"])
-    for name, results in sorted(settings.items(), key=lambda item: -sum(item[1])):
-        print(sum(results), "of", len(results), name)
-    return data
-
-
 def main():
-    rag.HERE = pathlib.Path(tempfile.mkdtemp())  # keep the index and the traces of the example as they are
+    rag.LOGS = pathlib.Path(tempfile.mkdtemp())  # keep the index and the traces of the example as they are
     answers, runs, shown = {}, {}, {}
     vectors = {}
     for cut, reviews, private in itertools.product(["section", "size"], [False, True], [False, True]):
@@ -118,7 +102,7 @@ def main():
         missing = [p["text"] for p in available if p["text"] not in vectors]
         if missing:
             vectors.update(zip(missing, models.embed(missing, "document")))
-        for id, question, _, _ in QUESTIONS:
+        for id, question in ((q["id"], q["text"]) for q in QUESTIONS):
             query = vectors.setdefault(question, None) or models.embed([question], "query")[0]
             vectors[question] = query
             ranked = sorted(available, key=lambda p: -rag.similarity(query, vectors[p["text"]]))
@@ -133,18 +117,17 @@ def main():
                 numbers = [shown.setdefault(p["text"], len(shown)) for p in chosen]
                 runs[f"{id}/{cut}/{k}/{'all' if private else 'public'}/{'reviews' if reviews else 'official'}"] = {
                     "passages": [[n, p["score"]] for n, p in zip(numbers, rag.retrieve())],
-                    "draft": result["draft"], "answer": result["answer"],
+                    "draft": result["draft"],
                 }
     texts = {p["text"]: p for cut in ("section", "size") for p in passages(cut, True)}
     data = {
         "model": models.providers.chat_model(), "search": models.embed_model(), "date": datetime.date.today().isoformat(),
-        "questions": [{"id": id, "text": text, "evidence": evidence, "facts": facts} for id, text, evidence, facts in QUESTIONS],
-        "passages": [{"id": texts[t]["id"], "private": texts[t]["access"] == "staff", "text": t} for t in shown],
+        "passages": [{"id": texts[t]["id"], "access": texts[t]["access"], "text": t} for t in shown],
         "runs": runs,
     }
-    save(judge(data))
+    (HERE / "runs.json").write_text(measure.lines(data))
     print(len(runs), "combinations,", len(answers), "different calls")
 
 
 if __name__ == "__main__":
-    save(judge(read())) if "--judge" in sys.argv else main()
+    main()

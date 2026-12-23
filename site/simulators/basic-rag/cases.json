@@ -1,0 +1,48 @@
+{
+ "cutcases": {
+  "options": ["By section", "By size", "No cut", "Small to search, large to read"],
+  "cases": [
+   {"text": "A wiki of 3,000 pages. People wrote them with clear headings, and most sections have one or two paragraphs.", "right": 0, "reasons": [
+    "The headings already say where each idea ends. Put a maximum size for the few long sections.",
+    "It works, but it ignores the headings that people already wrote. A size can cut an idea in the middle.",
+    "A page has many topics. Its vector is a mix of all of them, and the model reads much more than it needs.",
+    "The sections are already short, so a smaller piece gains little, and you keep two indexes in step."]},
+   {"text": "400 recorded calls, as text. No headings, and the topic changes in the middle.", "right": 1, "reasons": [
+    "There are no headings, so there are no sections to follow.",
+    "There is no structure to use. Cut at the end of a turn, with some overlap, and put who speaks in each chunk.",
+    "The topic changes inside a call. One vector for the complete call says little about any of them.",
+    "It can come later, if the pieces lack context. First you need a way to cut, and measure it."]},
+   {"text": "900 questions with their answers. Each one has about 80 words.", "right": 2, "reasons": [
+    "An item has no sections inside: it is already one idea.",
+    "A size can separate a question from its answer, or join two different ones.",
+    "Each item is already one idea. Cutting it would separate the question from its answer.",
+    "The large text and the small one would be nearly the same 80 words."]},
+   {"text": "Long technical sections. Users ask for one value, but the value has conditions two paragraphs below. By section, the right one appears in place 12.", "right": 3, "reasons": [
+    "It is what they have now, and the right one is in place 12: the vector of a long section is weak.",
+    "A small piece is easier to find, but it loses the conditions that are two paragraphs below.",
+    "A complete document is even longer than a section, so its vector is weaker.",
+    "A long section gives a weak vector, and a small piece loses the conditions. Search the piece, and give the section."]}
+  ]
+ },
+ "typecases": {
+  "options": ["Dense", "Dense and keyword or sparse", "Multimodal"],
+  "cases": [
+   {"text": "Employees ask in their own words about vacations and expenses. All the documents are text.", "right": 0, "reasons": [
+    "The words of the question and the document differ, and the meaning is the same. Nothing asks for a second search yet.",
+    "It can help later. Nothing in the case has codes or exact names, so measure the dense one alone first.",
+    "There are no images to read. You would operate a larger model without a need."]},
+   {"text": "A catalog of 40,000 parts. Some users write “AX-2209-B”, and others “the valve that leaks”.", "right": 1, "reasons": [
+    "It understands “the valve that leaks”, but it can confuse two codes that look the same.",
+    "You have both kinds of question. A dense one can confuse two similar codes, and the words alone do not know what “leaks” means. Measure the two lists together.",
+    "The case says nothing about images. The codes and the names are text."]},
+   {"text": "Manuals where the answer is in the diagrams: which cable goes to which connector.", "right": 2, "reasons": [
+    "It reads the text around the diagram. The answer is in the drawing.",
+    "Two ways to search the text do not help when the answer is not in the text.",
+    "Text extraction loses the diagram. Embed the image of the page, with an answer model that also reads images."]},
+   {"text": "Documents in English, questions in Spanish. Only text, without codes.", "right": 0, "reasons": [
+    "A dense and multilingual one. The two languages share few words, so a list by words would add noise: ours found 6 of 25.",
+    "The two languages share few words, so the list by words adds noise: ours found 6 of 25.",
+    "The language is the problem, not the format. A multilingual dense one is enough."]}
+  ]
+ }
+}

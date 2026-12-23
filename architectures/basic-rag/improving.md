@@ -55,12 +55,18 @@ The example has a small chat with this button: `python3 app.py`, in [example/](e
 A total hides what happened: "36 to 38" can be 4 repaired and 2 broken. So compare question by question. We changed the number of chunks from 3 to 1, to make the prompt shorter:
 
 ```text
-before: 37 of 43   now: 35 of 43
-repaired: 0
-BROKEN: 2
-  I was not home when the parcel came. What happens now? (customer)
-  How long do I have to return something? > How do I get the money?
+answers   before: 36 of 43   now: 35 of 43
+  repaired: 1
+    Can support accept a return after 40 days? (staff)
+  BROKEN: 2
+    I was not home when the parcel came. What happens now? (customer)
+    How long do I have to return something? > How do I get the money?
+permissions   before: 43 of 43   now: 43 of 43
+  repaired: 0
+  BROKEN: 0
 ```
+
+**Two results for each test:** if the answer is right, and if the model read only what that user may. A change that wins two answers and gives one private chunk to the model is not better.
 
 **Give each test its own name.** The same question from a customer and from staff is two tests. Our first version saved them under the same text, so the second result covered the first one, and a leak to the customer would not have appeared.
 

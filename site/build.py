@@ -7,6 +7,8 @@ python3 site/build.py ../draft   ->   another folder
 Notebooks, scripts, and the other files are not web pages: their links open the file in the repository.
 FILES="vscode://file/<folder of the repository>/" makes a local copy whose links open the files in VS Code.
 """
+import importlib.util
+import json
 import os
 import pathlib
 import re
@@ -39,6 +41,17 @@ ICONS = {
     "private": '<rect x="16" y="28" width="32" height="26" rx="3"/><path d="M22 28v-7a10 10 0 0 1 20 0v7M32 38v7"/>',
     "amount": '<rect x="8" y="10" width="36" height="24"/><path d="M14 40h36V18M20 46h36V24"/>',
 }
+
+
+def load(simulator):
+    """The program that computes the data of the practices of a guide."""
+    spec = importlib.util.spec_from_file_location(simulator, SITE / "simulators" / simulator / "labs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+DATA = {g["simulator"]: load(g["simulator"]) for g in GUIDES.values()}
 
 
 def slug(text):
@@ -104,24 +117,37 @@ def write(guide, name, html, scripts=()):
 ''')
 
 
+def practice(source, name):
+    """The box of a practice, and its script: the data that Python computed, and the code that shows it."""
+    box = (source / "labs" / f"{name}.html").read_text()
+    box = re.sub(r"\{\{(\w+)\}\}", lambda m: f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS[m[1]]}</svg>', box)
+    id = re.search(r'id="(\w+)"', box)[1]
+    data = json.dumps(DATA[source.name].data(name), ensure_ascii=False, separators=(",", ":"))
+    return box, f"// Written by build.py\nDATA.{id} = {data};\n\n" + (source / "labs" / f"{name}.js").read_text()
+
+
 def page(guide, simulator, name):
     folder, source = ROOT / guide, SITE / "simulators" / simulator
     text = re.sub(r"\A---\n.*?\n---\n", "", (folder / name).read_text(), flags=re.S)
     html = sections(render(text, folder))
-    labs = dict(re.findall(r"<!-- (\w+) -->\n(.*?)(?=\n<!-- |\Z)", (source / "labs.html").read_text(), flags=re.S))
-    labs["challenge"] = re.sub(r"\{\{(\w+)\}\}", lambda m: f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS[m[1]]}</svg>', (source / "simulator.html").read_text())
-    scripts = ["runs.js", "vectors.js", "labs.js"] + ["simulator.js"] * ("web: challenge" in html)
-    html = re.sub(r"<!-- web: (\w+) -->", lambda m: labs[m[1]], html)
-    for script in scripts:
-        shutil.copy(source / script, OUT / guide)
-    write(guide, name, html, scripts)
+    scripts = []
+
+    def insert(match):
+        box, script = practice(source, match[1])
+        (OUT / guide / f"{match[1]}.js").write_text(script)
+        scripts.append(f"{match[1]}.js")
+        return box
+
+    html = re.sub(r"<!-- web: (\w+) -->", insert, html)
+    write(guide, name, html, ["../" * len(pathlib.Path(guide).parts) + "lab.js", *scripts] if scripts else [])
 
 
 if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     shutil.copy(SITE / "style.css", OUT)
-    shutil.copy(SITE / "copy.js", OUT)
+    for script in ("copy.js", "lab.js"):
+        shutil.copy(SITE / script, OUT)
     shutil.copytree(SITE / "fonts", OUT / "fonts")
     built = 0
     for guide, g in GUIDES.items():

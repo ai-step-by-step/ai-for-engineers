@@ -55,7 +55,7 @@ def reply(db, history, question, user):
 
 The completed question decides what is searched, so treat it as a draft too:
 
-- **Numbers.** Our check of the answer accepts a number if it is in the question or in a cited chunk. A number that the model invents while it completes the question would pass as evidence. So the code accepts only numbers that are in the conversation. If there is another one, it uses the question as it was.
+- **Numbers.** Our check lets the answer repeat a number of the question. A number that the model invents while it completes the question would look like something that the user said. So the code accepts only numbers that are in the conversation. If there is another one, it uses the question as it was.
 - **Size.** One line, and less than 300 characters. If the model answers in place of completing, it often writes more.
 - **Show it.** Our chat writes "Understood as: ..." under the answer. The user sees the error before you do.
 
