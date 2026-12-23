@@ -19,6 +19,8 @@ NOT_FOUND = "I could not find this in the documents."
 # What each kind of user may read. In a real system this comes from the login.
 ACCESS = {"customer": ["public"], "staff": ["public", "staff"]}
 
+INDEX_VERSION = "1"  # change it when you change the cut, so that all the documents are indexed again
+
 LINK = re.compile(r"//|!\[|\]\(|\b[\w-]{2,}\.[a-z]{2,}\b")  # also "shop.example", without https
 
 SYSTEM = f"""Answer the question using only the passages.
@@ -65,7 +67,8 @@ def ingest(db, folder=HERE / "documents"):
     changed = 0
     for name, path in paths.items():
         # Vectors from two models cannot be compared, so another model also means indexing again.
-        digest = hashlib.sha256(models.embed_model().encode() + path.read_bytes()).hexdigest()
+        # Here the permission is inside the file. If yours is in another system, add it to the hash.
+        digest = hashlib.sha256(f"{INDEX_VERSION} {models.embed_model()} ".encode() + path.read_bytes()).hexdigest()
         if known.get(name) == digest:
             continue
         meta, sections = read_document(path)

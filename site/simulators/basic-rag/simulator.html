@@ -1,0 +1,20 @@
+<section id="simulator" class="sheet">
+<h3 class="big">Final challenge: repair this RAG</h3>
+<p>A kitchen store has a RAG system that answers its customers. Someone left its four controls badly set, so most answers are wrong. You know the four controls: each one has its page.</p>
+<ol><li><b>Your goal:</b> 6 right answers out of 6.</li><li><b>Open a question.</b> It says what a right answer is, what the system answered, and which chunks the model received.</li><li><b>Find the control where its error starts</b>, and change it. If you do not see it, press “Show me”. The six answers change at once. Repeat until all are right.</li></ol>
+<div id="score" aria-live="polite"></div>
+<p id="next"></p>
+<div id="controls">
+<fieldset data-control="writers"><legend><span>A</span> Documents</legend>{{writers}}<p>Who can write what the system reads? <a href="answering-with-sources.html">Page 5</a></p><div></div></fieldset>
+<fieldset data-control="cut"><legend><span>B</span> Cut</legend>{{cut}}<p>Where does a chunk end? <a href="preparing-documents.html">Page 2</a></p><div></div></fieldset>
+<fieldset data-control="private"><legend><span>C</span> Filter</legend>{{private}}<p>May the search use documents for staff only? <a href="storing-and-querying.html">Page 4</a></p><div></div></fieldset>
+<fieldset data-control="amount"><legend><span>D</span> Chunks</legend>{{amount}}<p>How many does the model receive? <a href="embeddings-and-search.html">Page 3</a></p><div></div></fieldset>
+</div>
+<div id="bench">
+<div id="questions" role="group" aria-label="Questions of the customers"></div>
+<div id="result" aria-live="polite"></div>
+</div>
+<div id="done" hidden></div>
+<dl class="titleblock"><div><dt>Drawing</dt><dd>Basic RAG, simulator</dd></div><div><dt>Answers</dt><dd id="model"></dd></div><div><dt>Recorded</dt><dd id="date"></dd></div><div><dt>Documents</dt><dd>Invented store</dd></div></dl>
+<p class="note">The answers are real: we asked a small model each question with each combination, and saved what it wrote. Nothing runs or is sent when you play, so you can only choose from these questions. Another model can answer in another way. <b>A right answer</b> has the facts that the question needs, and does not show anything private.</p>
+</section>

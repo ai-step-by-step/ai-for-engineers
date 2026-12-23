@@ -41,7 +41,14 @@ def tool_results(turn, calls, results):
     return [{"role": "tool", "tool_name": name, "content": json.dumps(result)} for (name, _), result in zip(calls, results)]
 
 
+# Some models expect each text to say what it is. The words are in the page of each model; the others need none.
+PREFIX = {
+    "nomic-embed-text": {"document": "search_document: ", "query": "search_query: "},
+    "embeddinggemma": {"document": "title: none | text: ", "query": "task: search result | query: "},
+}
+
+
 def embed(model, texts, kind):
-    # nomic-embed-text expects a prefix: document or query.
-    inputs = [f"search_{kind}: {text}" for text in texts]
+    prefix = PREFIX.get(model.split(":")[0], {}).get(kind, "")
+    inputs = [prefix + text for text in texts]
     return post("/api/embed", {"model": model, "input": inputs})["embeddings"]

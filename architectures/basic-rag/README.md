@@ -4,149 +4,106 @@ level: intermediate
 last_reviewed: 2026-12-21
 ---
 
-# Reference architecture: basic RAG
+# How RAG works, and when to use it
 
-![Animated diagram. Documents are split into passages and indexed. A question arrives, the system searches the index, removes a passage the user may not see, and sends the rest to the model, which answers and cites its source. When no passage is relevant, the system says so.](assets/basic-rag.svg)
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/blueprint-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/blueprint-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/blueprint-dark.svg">
+  <img src="assets/blueprint-light.svg" width="100%" alt="Technical drawing of basic RAG in four steps. 1, cut: the documents are divided into chunks, one for each rule. 2, filter: a private chunk is left out before the search. 3, search: the question finds the chunk about opened items. 4, answer: a robot answers “Yes, within 14 days”, with its source. In red, where each step fails: a cut in the middle of a rule, a private chunk gets in, the right chunk stays out, and a number changes.">
+</picture>
 
-*The documents and the answer are invented for illustration. [View without animation](assets/basic-rag-static.svg).*
+**Before you start:** you can read Python, and you know what [tokens](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-a-token.md), [embeddings](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-embedding.md), and [RAG](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-rag.md) are. If not, those three short lessons of AI Made Simple are enough.
 
-**In short:** retrieval-augmented generation (RAG) finds passages in your documents and gives them to the model, so it can answer from them and cite them [[1]](#references). If the right passage is not found, a better model will not supply it.
+**In short:** retrieval-augmented generation (RAG) separates knowledge from the model. You keep the knowledge in an index that you control, retrieve a few relevant chunks for each question, and the model answers from them and cites them [[1]](#references). The quality has a limit: what the search does not find, the model cannot use.
 
-**Use this when** answers must come from private or changing documents that do not fit comfortably in the model's context.
+## What you gain, and what you take on
 
-**Try it:** follow the [notebooks](example/README.md#start-with-the-notebooks), or run the [example](example/README.md) on your computer. **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
+| You gain | You take on |
+|----------|-------------|
+| Knowledge that changes without training a model | An ingestion pipeline that keeps the index in sync, deletions included |
+| Answers that a person can check in the source | A second place where the system can fail: the search |
+| Permissions for each document | Applying them in the search, because the model does not know who asks |
+| Short prompts, although the collection is large | Losing what stayed out of the prompt |
 
-## What to get right
+## The system: two programs and one index
 
-- **Retrieval first:** much of the quality depends on finding the right passage.
-- **Permissions before the model:** once a passage reaches the model, it can appear in the answer [[4]](#references).
-- **Two separate tests:** did it find the passage, and did it answer from it? See [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
-- **A way to say "I don't know":** include questions your documents cannot answer.
+**Indexing** runs when a document changes. **Querying** runs on each question. They run at different times, fail in different ways, and scale separately. Two things join them: the index, and the embedding model, which must be the same.
 
-## When NOT to use this architecture
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/system-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/system-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/system-dark.svg">
+  <img src="assets/system-light.svg" width="100%" alt="Two lines. Once, and again when a document changes: documents, chunks, embedding model, index. On each question: question, the same embedding model, search in the index, prompt, answer model, checks in code.">
+</picture>
 
-| Situation | Consider first |
-|-----------|----------------|
-| The documents are few and fit in the model's context | [Send them directly](../../decisions/prompting-rag-or-fine-tuning.md) |
-| The answer is a record or a total | A database query or an API |
-| The question depends on relationships between many entities | A knowledge graph |
-| Users only need to find a document | A search engine |
+| Stage | In the example | Decides |
+|-------|----------------|---------|
+| Extract and chunk | `read_document()` in [rag.py](example/rag.py) | What can be found. A fact cut in two is not in any chunk |
+| Embed and store | `ingest()` | What "similar" means, and which filters are possible later |
+| Retrieve | `retrieve()` | What the model gets to read |
+| Generate and check | `answer()` | What the user sees |
 
-## Go deeper
+This is the complete query side, without the details. (The code of the example calls a chunk a *passage*.)
 
-<details>
-<summary><b>Full diagram</b></summary>
-
-```mermaid
-flowchart TB
-    subgraph Ingestion["Ingestion (offline)"]
-        D["Documents"] --> L["Cleaning and<br/>extraction"]
-        L --> C["Chunking"]
-        C --> E1["Embeddings"]
-        E1 --> V[("Vector index<br/>+ metadata")]
-    end
-    subgraph Query["Query (online)"]
-        U["User question"] --> E2["Question<br/>embedding"]
-        E2 --> R["Top-k retrieval<br/>+ permission filters"]
-        V --> R
-        R --> RR["Reranking<br/>(optional)"]
-        RR --> P["Context<br/>assembly"]
-        P --> M["Language model"]
-        M --> A["Answer<br/>with citations"]
-    end
-    A --> O["Traces, metrics,<br/>and feedback"]
+```python
+def answer(question, user, k=3):
+    query = embed([question], "query")[0]
+    # permissions first, and then the k closest
+    allowed = [c for c in index if c["access"] in ACCESS[user]]
+    allowed.sort(key=lambda c: -similarity(query, c["vector"]))
+    chunks = allowed[:k]
+    draft = chat(RULES, format(chunks) + question)
+    # code checks the source, the numbers, and the links
+    return draft if passes(draft, chunks) else NOT_FOUND
 ```
 
-There are two separate flows. **Ingestion** prepares the documents ahead of time, and **query** answers each question.
+The checks in code are limits, not a proof. They reject an invented source or a changed number, and they accept a false sentence that has a real source. See [Answering with sources](answering-with-sources.md).
 
-</details>
+<!-- web: trace -->
 
-<details>
-<summary><b>Components</b></summary>
+## Architecture decision: do you need RAG?
 
-| Component | What it does | What to watch |
-|-----------|--------------|---------------|
-| **Extraction** | Turns documents into clean text | Lost headings and scanned pages, and tables that a small model misreads: writing each row as "column: value" can help |
-| **Chunking** | Splits text into passages | Passages that lose their meaning when separated |
-| **Embeddings and index** | Represent meaning, so you can search by similarity | Metadata for permissions, source, and date |
-| **Retrieval** | Finds candidate passages for the question | Permission filters apply here, before the model |
-| **Reranking** (optional) | Reorders the candidates more precisely | Added latency and cost |
-| **Generation** | Answers from the passages and cites them | Allow "I don't know" when the evidence is missing |
-| **Traces** | Record the question, passages, and answer | Sensitive data in the logs |
+| Option | Fits when | Trade-off | Change it when |
+|--------|-----------|-----------|---------------------|
+| **All the documents in the prompt** | They fit in the context, and everyone may read all of them. Anthropic suggests it below about 200,000 tokens [[3]](#references) | You send everything on each question, although some providers can cache the repeated part. Details in the middle of a long context can be missed [[2]](#references) | The collection grows, answers get slow, or users have different permissions |
+| **RAG**, one search for each question | Many or changing documents, and the answer is in a few chunks | You operate an index, and an answer depends on one search | Many questions need several searches, or evidence from many documents |
+| **Agentic retrieval**: the model decides what to search, and how many times | Questions with several steps, or several sources | More calls and latency, and a path that is harder to test | Most questions need only one search. Go back to simple RAG |
+| **SQL or an API** | The answer is a record, a total, or a current state | It needs structured data | Users also ask about free text. Then combine them |
+| **Fine-tuning** | You need another behavior or format | It does not give reliable facts, or citations | What was missing was a fact. Then use RAG |
 
-</details>
+**A starting point:** put all the documents in the prompt, if they fit, and measure. Move to RAG for a reason that you can name: size, latency, permissions, or citations. See [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md).
 
-<details>
-<summary><b>Key decisions</b></summary>
+## Where it fails
 
-Record the ones that matter in an [ADR](../../templates/adr.md).
+From outside, most failures look alike: an answer that sounds right. The chunk was cut in two, the search did not find it, the index was old, the model changed a number, or a document had a hidden order. The [table of failures](evaluating-and-fixing.md#find-the-stage) says where to look for each one.
 
-| Decision | Common options | How to choose |
-|----------|----------------|---------------|
-| Chunking | Fixed size, document structure, semantic | Start with the document's own structure if it has a clear one |
-| Search | Vector, keyword, or **hybrid** | Keyword search helps with codes and names, and is a solid baseline to compare against [[2]](#references) |
-| Vector store | Extension of your current database, or a dedicated service | Volume, filters, and what your team already operates |
-| Reranking | With or without | Add it if the right passage is found but ranked too low |
-| Number of passages | Few or many | More passages can add noise, and details in a long context can be missed [[3]](#references) |
+So the first question about a wrong answer is not "which model?" but **"was the right chunk in the prompt?"** If not, look at the chunks and the search. If it was, look at the prompt and the model. To answer it, save the question, the chunks with their scores, the draft, and the final answer. The example does it in `traces.jsonl`.
 
-</details>
+## The path
 
-<details>
-<summary><b>How it fails, and where to look first</b></summary>
+Each page answers one question, and ends with an architecture decision:
 
-| Failure | What you see | Where to look first |
-|---------|--------------|---------------------|
-| **Wrong retrieval** | A fluent answer about the wrong thing | Search method and chunking |
-| **Split passage** | An incomplete answer | Chunk boundaries |
-| **Stale index** | An answer that used to be correct | Ingestion schedule and deletions |
-| **Unsupported answer** | Claims that are not in the passages | Instructions, citations, faithfulness checks |
-| **Changed number** | "11:0" or "-30 days", with a real citation | A check in code: each number of the answer is in its source |
-| **False "I could not find it"** | The passage was there | Count these apart. Then the model, the instructions, or a clearer document |
-| **Permission leak** | A user sees content they should not | Filters at retrieval time |
-| **Injected instructions** | The model follows text inside a document | Handling of untrusted content |
+1. **How RAG works, and when to use it.** You are here
+2. **[Preparing documents](preparing-documents.md).** Where to cut, and what to save with each chunk
+3. **[Embeddings and semantic search](embeddings-and-search.md).** How the right chunk is found
+4. **[Storing and querying](storing-and-querying.md).** Indexes, updates, and permissions
+5. **[Answering with sources](answering-with-sources.md).** The prompt, the citations, and the checks
+6. **[What to use](choosing-models.md).** How to choose the two models
+7. **[Architecture](architecture.md).** From a prototype to production
+8. **[Evaluating and fixing it](evaluating-and-fixing.md).** Finding the stage that failed
 
-</details>
-
-<details>
-<summary><b>Security</b></summary>
-
-- **Filter by permission at retrieval time.** Once a passage reaches the model, it can appear in the answer [[4]](#references).
-- **Treat documents as untrusted.** They can contain instructions aimed at the model, or false facts [[5]](#references). See [Prompt injection](../../concepts/prompt-injection.md), with attacks on the example.
-- **Remove access everywhere.** When a document is deleted or restricted, update the index too.
-- **Check where data goes.** Confirm that each external service is allowed to process it.
-
-</details>
-
-<details>
-<summary><b>How it can grow</b></summary>
-
-Let the evaluation decide the next step:
-
-1. **Hybrid search**, if exact terms are missed.
-2. **Reranking**, if the right passage is found but ranked low.
-3. **Agentic retrieval**, where the model decides what to search for and when, if questions need several searches. See [Workflow or agent](../../decisions/workflow-or-agent.md).
-
-</details>
-
-<details>
-<summary><b>Questions for your design, or for your agent</b></summary>
-
-Answer these, or give them to your coding agent along with your project:
-
-1. For a wrong answer, can you tell whether retrieval or generation failed?
-2. At which point in the code are permissions applied?
-3. How long does a changed or deleted document take to be reflected in the answers?
-4. What does the system do when no passage is relevant?
-5. Which question would keyword search answer better than your current search?
-
-</details>
-
-**Keep reading:** [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md) · [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md) · [Prompt injection](../../concepts/prompt-injection.md)
+- **Run it:** follow the [notebooks](example/README.md#start-with-the-notebooks), or run the [example](example/README.md) on your computer.
+- **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
 
 ## References
 
 1. Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). The original method also trains the model; the architecture here uses an existing one.
-2. Thakur et al., [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663). Reports that BM25, a keyword method, is a robust baseline.
-3. Liu et al., [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172). The effect varies by model and task.
-4. OWASP, [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
-5. OWASP, [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+2. Liu et al., [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172). The effect varies by model and task.
+3. Anthropic, [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval). It is a guide figure from 2024, not a limit.
+
+*The answers and scores come from our example: an invented store, 19 public chunks, `nomic-embed-text` for the search, and `qwen3:4b-instruct` for the answers. The recommendations without a source are ours.*
+
+---
+
+**Page 1 of 8.** Next: [Preparing documents](preparing-documents.md)

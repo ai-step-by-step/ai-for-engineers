@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 import rag
+import search
 
 DOCUMENTS = rag.HERE / "documents"
 
@@ -98,6 +99,16 @@ class Rules(unittest.TestCase):
     def test_answer_with_a_real_citation_is_shown(self):
         result = self.ask("Yes, within 14 days [1].")
         self.assertEqual(result["sources"], ["returns#Opened items"])
+
+
+    def test_keyword_search_joins_the_forms_of_a_word_and_finds_codes(self):
+        chunks = [{"text": "Error E-17 means wet."}, {"text": "Error E-42 means broken."}, {"text": "Items are returned."}]
+        self.assertEqual(search.keyword("What is E-42?", chunks)[0], 1)
+        self.assertEqual(search.keyword("return", chunks), [2])
+        self.assertEqual(search.keyword("kettle", chunks), [])
+
+    def test_hybrid_search_rewards_being_in_both_lists(self):
+        self.assertEqual(search.rrf([[1, 2], [3, 2]])[0], 2)
 
 
 if __name__ == "__main__":

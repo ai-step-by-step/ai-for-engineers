@@ -26,7 +26,7 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [How a language model writes](concepts/how-a-language-model-writes.md) | 🟢 | Why a model writes so well and can still be wrong, with a [small one that you can read](labs/tiny-language-model/lab.ipynb) |
 | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
 | [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
-| [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | Components, decisions, and failure modes of a system that answers from documents |
+| [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | A system that answers from documents, in eight pages: chunks, embeddings, search, answers, models, architecture, and evaluation |
 | [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
 | [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
 | [Reference architecture: message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
@@ -43,7 +43,7 @@ Five small systems for a fictional store. [You choose the model](shared/README.m
 
 | Step | Question | Reading |
 |------|----------|---------|
-| 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md), then its [notebook](architectures/basic-rag/example/build.ipynb) |
+| 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md), then its notebooks to [build](architectures/basic-rag/example/build.ipynb) and [search](architectures/basic-rag/example/search.ipynb) |
 | 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) and its [notebook](architectures/basic-rag/example/evaluate.ipynb) |
 | 3. Decide | Did I need it? | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | 4. Protect | What if someone attacks it? | [Prompt injection](concepts/prompt-injection.md) and its [notebook](architectures/basic-rag/example/protect.ipynb) |

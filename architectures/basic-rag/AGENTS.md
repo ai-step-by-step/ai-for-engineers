@@ -1,12 +1,12 @@
 # Build basic RAG: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project.
-The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections; this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. It expects documents with a header and sections, so adapt the ingestion to the real ones.
+The design and its reasons are in eight pages that start in [README.md](README.md); this file does not repeat them. Read first the README and [architecture.md](architecture.md), and then the page of each step in section 3, before you build it. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. It expects documents with a header and sections, so adapt the ingestion to the real ones.
 The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
-Measure how much text there is and ask if it will grow. If it fits in the model's context and will stay that way, send it all to the chosen model with three questions: if the time and the answers are good, recommend that. Compare the project with "When NOT to use this architecture" in the README. If a simpler option fits, say so before you build, and let the person choose.
+Measure how much text there is and ask if it will grow. If it fits in the model's context and will stay that way, send it all to the chosen model with three questions: if the time and the answers are good, recommend that. Compare the project with "Architecture decision: do you need RAG?" in the README. If a simpler option fits, say so before you build, and let the person choose.
 
 ## 2. Agree on the decisions
 
@@ -17,7 +17,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | Which documents, and how often they change | It defines the ingestion |
 | Who may see which documents, and who can write them | A wrong guess can expose data or let false facts in |
 | Which services may process the documents, and how long to keep the traces | It can have legal or contractual consequences |
-| Model, embeddings, and index | They bring cost and dependencies; prefer what the project already uses |
+| Model, embeddings, and index | They bring cost and dependencies; prefer what the project already uses. Use [choosing-models.md](choosing-models.md) |
 | Where it is used, how each user is identified, and in which languages | The permissions depend on a real login |
 | 10 to 20 real questions, with an expected answer that the documents support. Apart from these, the person keeps about 10 that you have not seen | The questions that you invent are easier, because you know the words of the documents |
 | What result is good enough, and if a partial answer counts, such as the rule without applying it to the case | It is easier to agree before you see the results |
@@ -31,10 +31,10 @@ Complete each step before the next one, starting with its simplest version. To i
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1. Test set | The agreed questions in a file: expected answer, sources, user, and what the answer must **not** say. Include questions without an answer, about restricted documents, that need two passages, and that apply a rule to a case, such as "I was 5 days late" | The person approved it; an approval in section 2 counts |
-| 2. Ingestion | Extract, split, and index the documents, with source, date, and permissions as metadata | Running it twice creates no duplicates, and a deleted document leaves the index |
-| 3. Retrieval | Search with permission filters applied in the query, not in the prompt | You measured how often the expected source appears in the results. With few documents this says little: measure again when they grow |
-| 4. Generation | Answer from the retrieved passages, cite the source, and say when the evidence is missing. Set the context size explicitly, with room for the reasoning if the model reasons first | Code rejects an answer with an invented citation, with only a citation, with a number, price, or time that its source does not have, or with a link outside a list of allowed ones (the example rejects them all). If a small model changes what it copies, let it choose passages by number and let code show their text. A cut answer is an error, not "I could not find it" |
+| 1. Test set. [Page](evaluating-and-fixing.md) | The agreed questions in a file: expected answer, sources, user, and what the answer must **not** say. Include questions without an answer, about restricted documents, that need two passages, and that apply a rule to a case, such as "I was 5 days late" | The person approved it; an approval in section 2 counts |
+| 2. Ingestion. [Page](preparing-documents.md) | Extract, split, and index the documents, with source, date, and permissions as metadata | Running it twice creates no duplicates, and a deleted document leaves the index |
+| 3. Retrieval. [Search](embeddings-and-search.md), [store](storing-and-querying.md) | Search with permission filters applied in the query, not in the prompt. If permissions live outside the document, detect their changes apart from the text | You measured how often the expected source appears in the results. With few documents this says little: measure again when they grow |
+| 4. Generation. [Page](answering-with-sources.md) | Answer from the retrieved passages, cite the source, and say when the evidence is missing. Set the context size explicitly, with room for the reasoning if the model reasons first | Code rejects an answer with an invented citation, with only a citation, with a number, price, or time that its source does not have, or with a link outside a list of allowed ones (the example rejects them all). If a small model changes what it copies, let it choose passages by number and let code show their text. A cut answer is an error, not "I could not find it" |
 | 5. Traces | Record the question, passage identifiers, answer, and time taken | You can explain a wrong answer from its trace |
 
 ## 4. Verify
@@ -51,7 +51,7 @@ Run these checks and show the real results, including the failures. Ask for the 
 ## 5. Explain and offer more
 
 When you finish, tell the person in three to five lines what you built, how a question travels through it, and the decision that matters most. Then offer to go deeper: follow one of their questions through the code, see why a question failed, or learn what to change if the documents grow.
-If they accept, teach with their code and link the matching section of the [README](README.md). If they only want to use it, stop there.
+If they accept, teach with their code and link the matching page of the guide. If they only want to use it, stop there.
 
 ## Limits
 

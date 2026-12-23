@@ -9,10 +9,11 @@ Each one follows the same cycle: predict, run, change something, and observe.
 | Notebook | You will |
 |----------|----------|
 | 1. [build.ipynb](build.ipynb) | Follow a question from the documents to the answer, and break the system on purpose |
-| 2. [evaluate.ipynb](evaluate.ipynb) | Find out if it works, repair a real failure, and see if RAG was needed |
-| 3. [protect.ipynb](protect.ipynb) | Attack it, and find an attack that gets through |
+| 2. [search.ipynb](search.ipynb) | Cut documents, compare vectors, and measure three kinds of search |
+| 3. [evaluate.ipynb](evaluate.ipynb) | Find out if it works, repair a real failure, and see if RAG was needed |
+| 4. [protect.ipynb](protect.ipynb) | Attack it, and find an attack that gets through |
 
-Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. In the first section you choose the model, and it prepares what that choice needs.
+Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. The ideas behind them are in the [eight pages of the guide](../README.md). In the first section you choose the model, and it prepares what that choice needs.
 
 If a notebook opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
 
@@ -41,11 +42,15 @@ The customer does not get the answer, because it is in a staff document.
 
 | Command | Measures | Learn |
 |---------|----------|-------|
+| `python3 search.py methods` | Semantic, keyword, and hybrid search | [Embeddings and semantic search](../embeddings-and-search.md) |
+| `python3 search.py cuts` | Eight ways to cut | [Preparing documents](../preparing-documents.md) |
+| `python3 search.py languages` | The same questions in English and Spanish | [What to use](../choosing-models.md) |
+| `python3 search.py answers` | Complete answers in Spanish, to read | [Answering with sources](../answering-with-sources.md#if-users-write-in-another-language) |
 | `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
 | `python3 compare.py` | No documents, all the documents, and RAG | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
 | `python3 attack.py` | The seven attacks | [Prompt injection](../../../concepts/prompt-injection.md) |
 
-They ask the model many questions. `python3 evaluate.py --retrieval` tests only the search.
+The last four ask the answer model many questions. The other experiments of `search.py`, and `evaluate.py --retrieval`, use only the search.
 
 ## What is inside
 
@@ -55,11 +60,13 @@ They ask the model many questions. `python3 evaluate.py --retrieval` tests only 
 | `requirements.txt` | What a notebook needs to run |
 | `rag.py` | Ingest, search with permissions, and answer with verified citations |
 | `models.py` | The two calls to a model. The code of each provider is in [shared/](../../../shared/README.md) |
-| `evaluate.py`, `compare.py`, `attack.py` | The measurements of each step |
+| `search.py`, `evaluate.py`, `compare.py`, `attack.py` | The measurements of each step |
 | `test_rag.py` | Rules that must hold whatever the model says: `python3 -m unittest` |
 | `documents/` | 8 invented documents: 6 public and 2 for staff |
 | `questions.json` | Questions used to improve the system |
 | `questions-fresh.json` | Questions used only to check it at the end |
+| `pgvector.sql` | Exact and approximate search with permissions, in PostgreSQL. The commands are inside |
+| `questions-es.json` | The same questions in Spanish, for `search.py languages` |
 | `attacks/` | Planted documents and malicious questions |
 
 Each answer leaves a line in `traces.jsonl` with the question, the passages, and what the model wrote.
