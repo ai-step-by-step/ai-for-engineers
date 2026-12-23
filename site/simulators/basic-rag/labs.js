@@ -105,6 +105,39 @@
     ready = true; draw();
   }
 
+  const CASES = {   // The options, and for each case: the text, the right option, and why. All the cases are invented.
+    cutcases: [['By section', 'By size', 'No cut', 'Small to search, large to read'], [
+      ['A wiki of 3,000 pages. People wrote them with clear headings, and most sections have one or two paragraphs.', 0, 'The headings already say where each idea ends. Put a maximum size for the few long sections.'],
+      ['400 recorded calls, as text. No headings, and the topic changes in the middle.', 1, 'There is no structure to use. Cut at the end of a turn, with some overlap, and put who speaks in each chunk.'],
+      ['900 questions with their answers. Each one has about 80 words.', 2, 'Each item is already one idea. Cutting it would separate the question from its answer.'],
+      ['Long technical sections. Users ask for one value, but the value has conditions two paragraphs below. By section, the right one appears in place 12.', 3, 'A long section gives a weak vector, and a small piece loses the conditions. Search the piece, and give the section.'],
+    ]],
+    typecases: [['Dense', 'Dense and keyword or sparse', 'Multimodal'], [
+      ['Employees ask in their own words about vacations and expenses. All the documents are text.', 0, 'The words of the question and the document differ, and the meaning is the same. Nothing asks for a second search yet.'],
+      ['A catalog of 40,000 parts. Some users write “AX-2209-B”, and others “the valve that leaks”.', 1, 'You have both kinds of question. A dense one can confuse two similar codes, and the words alone do not know what “leaks” means. Measure the two lists together.'],
+      ['Manuals where the answer is in the diagrams: which cable goes to which connector.', 2, 'Text extraction loses the diagram. Embed the image of the page, with an answer model that also reads images.'],
+      ['Documents in English, questions in Spanish. Only text, without codes.', 0, 'A dense and multilingual one. The two languages share few words, so a list by words would add noise: ours found 6 of 25.'],
+    ]],
+  };
+  for (const [id, [options, cases]] of Object.entries(CASES)) {
+    const box = document.getElementById(id);
+    if (!box) continue;
+    const show = box.querySelector('.answer'), why = box.querySelector('.why');
+    pick(box.querySelector('.pick'), cases.map((_, i) => `Case ${i + 1}`), n => {
+      const [words, right, reason] = cases[n];
+      box.querySelector('blockquote').textContent = words; why.className = 'why'; why.textContent = 'Choose one.';
+      show.replaceChildren(...options.map((name, i) => {
+        const b = el('button', { type: 'button', textContent: name });
+        b.addEventListener('click', () => {
+          [...show.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+          why.className = `why ${i === right ? 'good' : 'bad'}`;
+          why.replaceChildren(el('b', { textContent: i === right ? 'Right. ' : `Not the best start: ${options[right]}. ` }), reason);
+        });
+        return b;
+      }));
+    });
+  }
+
   const checks = document.getElementById('checks');
   if (checks) {
     const OWN = ['Opened items', 'Return window'].map(t => chunks.find(c => title(c) === t).text);

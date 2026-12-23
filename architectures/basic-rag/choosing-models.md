@@ -19,7 +19,18 @@ last_reviewed: 2026-12-22
 
 ## The embedding model
 
-Discard first with the facts of each model's page, and then measure the ones that remain.
+First, the type. Most projects need a **dense** one for text, and the rest of this page is about them. Look for another only if you have one of these reasons, and read [when to use each type](embeddings-and-search.md#types-of-embeddings):
+
+| Your reason | Look for | Examples |
+|-------------|----------|----------|
+| Exact codes and names fail | BM25 first, and then a sparse model | BGE-M3, SPLADE |
+| Dense finds the topic and not the detail | A reranker first, and then a multi-vector model | BGE-M3, ColBERT |
+| The answer is in images or in the layout | A multimodal model | Cohere `embed-v5.0-pro`, Google `gemini-embedding-2`, Voyage `voyage-multimodal-3.5`, ColPali |
+| The collection is only code, law, or finance | A specialized model, compared with a general one | Voyage `voyage-code-4`, `voyage-law-2`, `voyage-finance-2` |
+
+The same model can be served in one place with less than it can do: with Ollama, BGE-M3 gives only the dense vector.
+
+Then discard with the facts of each model's page, and then measure the ones that remain.
 
 | Question | Why it can discard a model |
 |----------|----------------------------|
@@ -115,7 +126,7 @@ The example runs with Ollama, the Anthropic API, or Amazon Bedrock, with [the sa
 
 ## References
 
-1. Pages of the makers: [BGE-M3](https://huggingface.co/BAAI/bge-m3), [Cohere](https://docs.cohere.com/docs/cohere-embed), [EmbeddingGemma](https://ai.google.dev/gemma/docs/embeddinggemma/model_card), [Google](https://ai.google.dev/gemini-api/docs/embeddings), [Nomic](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), [OpenAI](https://developers.openai.com/api/docs/guides/embeddings), [Qwen](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), [Amazon Titan](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html), [Voyage AI](https://docs.voyageai.com/docs/embeddings).
+1. Pages of the makers: [BGE-M3](https://huggingface.co/BAAI/bge-m3), [Cohere](https://docs.cohere.com/docs/cohere-embed), [EmbeddingGemma](https://ai.google.dev/gemma/docs/embeddinggemma/model_card), [Google](https://ai.google.dev/gemini-api/docs/embeddings), [Nomic](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), [OpenAI](https://developers.openai.com/api/docs/guides/embeddings), [Qwen](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), [Amazon Titan](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html), [Voyage AI](https://docs.voyageai.com/docs/embeddings) and its [multimodal models](https://docs.voyageai.com/docs/multimodal-embeddings).
 
 ---
 

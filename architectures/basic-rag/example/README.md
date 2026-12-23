@@ -44,6 +44,8 @@ The customer does not get the answer, because it is in a staff document.
 |---------|----------|-------|
 | `python3 search.py methods` | Semantic, keyword, and hybrid search | [Embeddings and semantic search](../embeddings-and-search.md) |
 | `python3 search.py cuts` | Eight ways to cut | [Preparing documents](../preparing-documents.md) |
+| `python3 search.py parents` | Search a sentence, and give the model its section | [Preparing documents](../preparing-documents.md#two-more-tests) |
+| `python3 search.py meaning` | Cut by size, or where the meaning changes | [Preparing documents](../preparing-documents.md#two-more-tests) |
 | `python3 search.py languages` | The same questions in English and Spanish | [What to use](../choosing-models.md) |
 | `python3 search.py answers` | Complete answers in Spanish, to read | [Answering with sources](../answering-with-sources.md#if-users-write-in-another-language) |
 | `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
@@ -65,6 +67,7 @@ The last four ask the answer model many questions. The other experiments of `sea
 | `documents/` | 8 invented documents: 6 public and 2 for staff |
 | `questions.json` | Questions used to improve the system |
 | `questions-fresh.json` | Questions used only to check it at the end |
+| `embedding_types.py` | Dense, sparse, and multi-vector embeddings from one model. It needs more packages and a download of about 2 GB |
 | `pgvector.sql` | Exact and approximate search with permissions, in PostgreSQL. The commands are inside |
 | `questions-es.json` | The same questions in Spanish, for `search.py languages` |
 | `attacks/` | Planted documents and malicious questions |

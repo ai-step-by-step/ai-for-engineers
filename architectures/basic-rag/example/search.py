@@ -2,6 +2,8 @@
 
 python3 search.py methods   semantic, keyword, and hybrid
 python3 search.py cuts      by section, with and without the title, and by size, with and without overlap
+python3 search.py parents   search a sentence, and give the model that sentence, its neighbors, or its whole section
+python3 search.py meaning   one long text without headings, cut by size or where the meaning changes
 python3 search.py numbers   all the numbers of each vector, or only the first ones
 python3 search.py languages the same questions in English and in Spanish. Set EMBED_MODEL to try another model
 python3 search.py answers   complete answers in Spanish, with and without asking for the language. It uses the answer model
@@ -122,6 +124,65 @@ def cuts():
         print(f"{label:<16}{len(chunks):>5}{sum(c == 1 for c in covered):>7} of {len(covered)}{sum(covered) / len(covered):>8.0%}{read / len(covered):>12.0f}")
 
 
+def sentences():
+    """Each sentence of the documents, with its section, and the questions with their vectors."""
+    chunks, questions = load()
+    found = [{"id": c["id"], "access": c["access"], "title": c["text"].split("\n")[0], "text": s}
+             for c in chunks for s in re.split(r"(?<=[.!?])\s+", c["text"].split("\n", 1)[1])]
+    return found, questions, models.embed([q["question"] for q in questions], "query")
+
+
+def report(name, pieces, given, all_sentences, questions, queries):
+    """pieces: the sentences in each vector. given: the sentences that the model reads if that piece is found."""
+    for p, vector in zip(pieces, models.embed([p["text"] for p in pieces], "document")):
+        p["vector"] = vector
+    complete = read = 0
+    for q, query in zip(questions, queries):
+        allowed = [p for p in pieces if p["access"] in rag.ACCESS[q["user"]]]
+        seen = {n for i in semantic(query, allowed)[:K] for n in given(allowed[i])}
+        complete += all(n in seen for n, s in enumerate(all_sentences) if s["id"] == q["source"])
+        read += sum(len(all_sentences[n]["text"]) for n in seen)
+    print(f"{name:<44}{len(pieces):>4} vectors  complete {complete} of {len(questions)}  {read / len(questions):>5.0f} characters read")
+
+
+def parents():
+    """A small piece is easy to find, and a large one is easy to understand. They do not have to be the same."""
+    every, questions, queries = sentences()
+    section = lambda n: [m for m, s in enumerate(every) if s["id"] == every[n]["id"]]
+    small = [{"access": s["access"], "text": f"{s['title']}\n{s['text']}", "n": n} for n, s in enumerate(every)]
+    large = [{"access": every[n]["access"], "text": every[n]["title"] + "\n" + " ".join(every[m]["text"] for m in section(n)), "n": n} for n in range(len(every)) if section(n)[0] == n]
+    report("search sections, give the section", large, lambda p: section(p["n"]), every, questions, queries)
+    report("search sentences, give the sentence", small, lambda p: [p["n"]], every, questions, queries)
+    report("search sentences, give one more on each side", small, lambda p: [m for m in section(p["n"]) if abs(m - p["n"]) < 2], every, questions, queries)
+    report("search sentences, give their section", small, lambda p: section(p["n"]), every, questions, queries)
+
+
+def meaning():
+    """The best case for cutting by meaning: many topics in one text, and nothing that says where each one starts."""
+    every, questions, queries = sentences()
+    vectors = models.embed([s["text"] for s in every], "document")
+    joins = [n for n in range(1, len(every)) if every[n]["access"] == every[n - 1]["access"]]
+    must = {n for n in range(1, len(every)) if n not in joins}
+    real = {n for n in joins if every[n]["id"] != every[n - 1]["id"]}
+    different = sorted(joins, key=lambda n: rag.similarity(vectors[n - 1], vectors[n]))[:len(real)]
+
+    def by_size(limit):
+        borders, length = set(must), 0
+        for n, s in enumerate(every):
+            if n in must or length and length + len(s["text"]) > limit:
+                borders.add(n)
+                length = 0
+            length += len(s["text"])
+        return borders
+
+    limit = min(range(60, 400), key=lambda size: abs(len(by_size(size)) - len(real | must)))
+    for name, borders in (("where each topic really ends", real | must), (f"by size, up to {limit} characters", by_size(limit)), ("where the meaning changes most", must | set(different))):
+        starts = [0, *sorted(borders), len(every)]
+        pieces = [{"access": every[a]["access"], "text": " ".join(s["text"] for s in every[a:b]), "span": range(a, b)} for a, b in zip(starts, starts[1:]) if a < b]
+        report(name, pieces, lambda p: p["span"], every, questions, queries)
+        print(f"{'':<44}it cuts at {len(borders & real)} of the {len(real)} changes of topic")
+
+
 def numbers():
     """Only for models trained for it: their first numbers keep most of the meaning."""
     chunks, questions = load()
@@ -181,5 +242,5 @@ def speed():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("experiment", choices=["methods", "cuts", "numbers", "languages", "answers", "speed"])
+    parser.add_argument("experiment", choices=["methods", "cuts", "parents", "meaning", "numbers", "languages", "answers", "speed"])
     globals()[parser.parse_args().experiment]()

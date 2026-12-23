@@ -99,6 +99,52 @@ The question says "engraved", and the document says "personalized". The keyword 
 
 If you use it, the permission filter must be in **both** searches.
 
+## Types of embeddings
+
+Up to here, one chunk was one vector. That is the most common type, and there are others. The first difference is what one text becomes:
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/types-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/types-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/types-dark.svg">
+  <img src="assets/types-light.svg" width="100%" alt="Three types. Dense: one vector for the text, compared by direction. Sparse: a weight for each word, compared by the words in common. Multi-vector: one vector for each token, where each token of the question looks for its closest one.">
+</picture>
+
+| Type | Use it when | Do not use it when | What it costs |
+|------|-------------|--------------------|---------------|
+| **Dense** | Users ask in their own words, or in another language. It is the place to start | Exact codes and names decide the answer, and nothing else searches them | One vector for each chunk |
+| **Sparse** | The exact word matters: codes, names, technical terms. Usually next to a dense one | Users and documents use different words or languages | Little space, and an engine that supports it |
+| **Multi-vector**, or late interaction | Dense finds the topic but not the detail, and a reranker is too slow for you | A dense one already passes your test | Many vectors for each chunk, and an engine that supports it |
+
+Sparse has two families. Some models give a weight only to the words that the text has. Others, such as SPLADE, also add related words that it does not have [[5]](#references). The idea of multi-vector comes from ColBERT [[6]](#references).
+
+**What we measured.** BGE-M3 gives the three types, so the model is the same and only the type changes. The documents are in English:
+
+| Type | English, first place | English, first 3 | Spanish, first place | Spanish, first 3 | Bytes for each chunk |
+|------|---------------------:|-----------------:|---------------------:|-----------------:|---------------------:|
+| Dense | 25 of 25 | 25 of 25 | 25 of 25 | 25 of 25 | 4,096 |
+| Sparse, only words that it has | 15 of 25 | 19 of 25 | 5 of 25 | 6 of 25 | About 210 |
+| Multi-vector | 25 of 25 | 25 of 25 | 24 of 25 | 24 of 25 | About 145,000, not compressed |
+| Dense and sparse, with RRF | 20 of 25 | 23 of 25 | 11 of 25 | 20 of 25 | About 4,300 |
+
+- **Here dense is enough.** Multi-vector used 35 times more space and found nothing more. Real engines compress it, and it can win in a harder collection.
+- **Sparse failed for a reason that you can see.** "Can I still send it back?" and "Opened items can be returned" have almost no word in common.
+- **Joining two lists does not always help.** If one is much worse, it takes the other down.
+
+Our questions use the words of a customer, so they favor dense. A catalog with thousands of codes would favor sparse. Repeat it with [embedding_types.py](example/embedding_types.py), which downloads the model.
+
+Two more differences are independent of the type:
+
+| Choose | Use it when | Be careful with |
+|--------|-------------|-----------------|
+| **A specialized model**: code, law, finance | Your collection is only of that subject, and it wins against a general one with your questions | Mixed collections, and languages that it does not know |
+| **A multimodal model**: text and images in the same space | The answer is in a diagram, a photo, or a page whose layout matters | It gives you the page, not its text: the answer model must also read images |
+| **A shorter vector** | Memory is a problem, and the model was trained for it | [How much you lose](#how-much-space-the-vectors-take) |
+
+With scanned pages there are two ways: extract the text, or embed the image of each page. A study with documents full of tables and figures got better results with the image, using multi-vector [[7]](#references). We did not measure it. For documents that are only text, extract the text.
+
+<!-- web: typecases -->
+
 ## Reranking
 
 An embedding is made without seeing the question, so it loses details. A **reranker** reads the question and one candidate together, and gives a score. It is more precise, and too slow for the whole collection. So the usual design has two steps: retrieve many (for example 50) with vectors, and rerank to keep a few. Add it when the right chunk is found but too low. If it is not in the 50, a reranker cannot help.
@@ -150,8 +196,11 @@ The maker of this model lists sizes down to 64, and below it the first place get
 2. Thakur et al., [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663).
 3. Cormack, Clarke, and Büttcher, [Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods](https://doi.org/10.1145/1571941.1572114).
 4. Anthropic, [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval).
+5. Formal, Piwowarski, and Clinchant, [SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking](https://arxiv.org/abs/2107.05720).
+6. Khattab and Zaharia, [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://arxiv.org/abs/2004.12832).
+7. Faysse et al., [ColPali: Efficient Document Retrieval with Vision Language Models](https://arxiv.org/abs/2407.01449).
 
-*The scores come from our example: an invented store, 19 public chunks, and `nomic-embed-text`. The recommendations without a source are ours: a place to start, not a rule.*
+*The scores come from our example: an invented store, 19 public chunks, and `nomic-embed-text`, except the comparison of types, with `BAAI/bge-m3`. The recommendations without a source are ours: a place to start, not a rule.*
 
 ---
 

@@ -144,6 +144,10 @@ MORE = {
         (0, 0): ("Extract", ["a file becomes", "clean text"], ""), (1, 0): ("Cut", ["at the end of a section,", "not of N characters"], ""),
         (2, 0): ("Add context", ["“Returns policy.", "Opened items” + text"], ""), (3, 0): ("Add metadata", ["source, date, and", "who may read it"], "found")},
         row((0, 0), (1, 0), (2, 0), (3, 0))),
+    "types": ("One text becomes one vector, a weight for each word, or a vector for each token.", ["One text becomes", "Search"], {
+        (0, 0): ("Dense", ["one vector", "of 1,024 numbers"], "found"), (1, 0): ("Sparse", ["a weight for", "each word"], "found"), (2, 0): ("Multi-vector", ["one vector for", "each token"], "found"),
+        (0, 1): ("By meaning", ["do they point the", "same way?"], ""), (1, 1): ("By words", ["the ones that both", "have, by weight"], ""), (2, 1): ("Token by token", ["each one looks for", "its closest"], "")},
+        (((0, 0), (0, 1)), ((1, 0), (1, 1)), ((2, 0), (2, 1)))),
     "storing": ("Filter and then search gives 3 chunks. Search and then filter gives 2.", ["Filter, then search", "Search, then filter"], {
         (0, 0): ("22 chunks", ["3 are only for staff"], ""), (1, 0): ("Filter", ["19 that a customer", "may read"], "found"), (2, 0): ("3 closest", ["of the 19"], ""), (3, 0): ("To the model", ["3 chunks"], "model"),
         (0, 1): ("22 chunks", ["3 are only for staff"], ""), (1, 1): ("3 closest", ["1 of them is", "for staff"], ""), (2, 1): ("Filter", ["removes that one"], "found"), (3, 1): ("To the model", ["2 chunks"], "model")},
