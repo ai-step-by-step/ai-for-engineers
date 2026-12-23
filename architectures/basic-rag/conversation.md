@@ -79,9 +79,9 @@ The completed question decides what is searched, so treat it as a draft too:
 | **As it is** | 15 of 24 | 10 of 24 |
 | **Joined with the one before** | 11 of 24 | 3 of 24 |
 | **Joined with all of them** | 20 of 24 | 15 of 24 |
-| **Completed by a model** | 22 of 24 | **17 of 24** |
+| **Completed by a model** | 22 of 24 | 17 of 24 |
 
-Now the question before is not the one that has the topic, and joining it is worse than doing nothing.
+Now the question before does not have the topic, so joining only that one is worse than doing nothing. Joining all of them and completing are close: 15 and 17 in one run can be [chance](improving.md#compare-before-each-change).
 
 **What the numbers do not show.** We read the 30 answers of the joined questions. All of them repeat the answer to the old question before the new one, and one says something false about it: that a blender has 2 years of warranty, when the store gives 3. The completed questions answer only what was asked.
 
@@ -106,11 +106,11 @@ Repeat it with `python3 chat.py measure --answers`, and add `--between` for the 
 | Option | Fits when | Trade-off | Change it when |
 |--------|-----------|-----------|---------------------|
 | **No history**, each question alone | A search box, or a form | People have to repeat the topic | Your traces have questions such as "and that one?" |
-| **Join the last question** | Short conversations, with one more question about the same thing | It answers the old question again, and fails if the topic is two turns back | Your traces have longer conversations |
-| **Complete the question** with a model | Longer conversations, that go from one topic to another | One more call on each turn, and its own errors | The questions need several searches |
+| **Join the question before** | Short conversations, with one more question about the same thing | It answers the old question again, and fails if the topic is two turns back | Your traces have longer conversations |
+| **Complete the question** with a model | Longer conversations, where the user wants one short answer | One more call on each turn, its own errors, and only a small advantage over joining all of them in our test | The questions need several searches |
 | **All the conversation to an agent** that decides what to search | Questions with several steps | More calls, and a path that is harder to test. See [Workflow or agent](../../decisions/workflow-or-agent.md) | Most questions need one search |
 
-**A starting point:** count how many questions your conversations have. If most have two, join the question with the one before: it needs no model. If they are longer, complete it with the last three turns. In both, save what the user wrote and what was searched, and read them each week. Our example completes, because it is a chat for longer conversations.
+**A starting point:** count how many questions your conversations have. If most have two, join the question with the one before: it needs no model. If they are longer, compare joining all of them and completing it, with your own conversations. In both, save what the user wrote and what was searched, and read them each week. Our example completes: its answers are shorter, because they do not repeat the old ones.
 
 **Signs in production:** the user repeats the question with more words, or the second answers of a conversation have more "not found" than the first ones.
 

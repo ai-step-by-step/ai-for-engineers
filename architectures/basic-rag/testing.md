@@ -87,6 +87,8 @@ Then do these in order, and stop at the first one that fails:
 6. **Did the draft use the right chunk well?** If not, repair the prompt or change the model.
 7. **Did a check reject a good draft?** If so, repair the check.
 
+In the example, `improve.py stage` helps with the question, the search, the checks, and the draft. It does not look at permissions or at who wrote a source: a person does that, with the trace.
+
 You can do it only if you saved the trace. In the example, each line of `traces.jsonl` has the question, the user, the method of search and k, the id of each chunk with its similarity and its place in each stage, the models, the version of the index and of the prompt, the draft, the result of each check, the reason of a rejection, and the times. It has the ids, and not a copy of the chunks. Two values look alike and are different: a stage that did not run does not appear, and a stage that did not have the chunk among its candidates says `null`.
 
 | Failure | What you see | Where to look first |

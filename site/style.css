@@ -102,5 +102,5 @@ hr{border:0;border-top:2px solid var(--line);margin:32px 0 16px}
 #second{border-top:2px solid var(--line);margin-top:20px}#second .pick{margin:14px 0}#second .pick button{font-weight:400;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);padding:9px 14px}#second .pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .lab,#simulator{overflow-wrap:anywhere}
 #result blockquote{color:var(--ink)}
-#second .systems{min-width:0}#second .systems td,#second .systems th{overflow-wrap:normal;padding:8px}#second .table{overflow-x:auto}
+#second .systems{min-width:0}#second .systems td,#second .systems th{overflow-wrap:normal;padding:6px}#second .table{overflow-x:auto}
 #second .systems{width:100%;table-layout:fixed}#second .systems tr>:first-child{width:44%}

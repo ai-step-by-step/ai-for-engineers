@@ -251,7 +251,7 @@ def second():
     a, b = ({id: q for id, q in judged(version).items() if q["question"] not in KNOWN} for version in ("three chunks", "six chunks"))
     advice = ("The totals are the same again, and each system answers a question that the other loses. With the same quality, we would deploy A: half of the text, and less time. "
               f"It is a decision, and not a proof: {len(a)} questions, one run, and a small collection. We would change it if, with your questions, the right chunk is often in place 4, 5, or 6, or if many answers need several chunks.")
-    return {"systems": systems, "advice": advice, "different": [{"question": a[id]["question"], "A": a[id]["answer"], "B": b[id]["answer"], "right": "A" if a[id]["right"] else "B"} for id in a if a[id]["right"] != b[id]["right"]]}
+    return {"systems": systems, "advice": advice, "different": [{"question": a[id]["question"], "user": a[id]["user"], "A": a[id]["answer"], "B": b[id]["answer"], "right": "A" if a[id]["right"] else "B"} for id in a if a[id]["right"] != b[id]["right"]]}
 
 
 def stages():
