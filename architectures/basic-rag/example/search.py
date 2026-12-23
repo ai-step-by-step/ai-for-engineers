@@ -157,10 +157,12 @@ def answers():
     queries = models.embed(asked, "query")
     for name, line in (("The prompt of the example", ""), ("With one more line", "- Write in the language of the question.\n")):
         print(f"\n{name}")
+        rules = rag.SYSTEM.replace("- After each", line + "- After each")
         for q, text, query in zip(questions, asked, queries):
             allowed = [c for c in chunks if c["access"] in rag.ACCESS[q["user"]]]
             found = "\n\n".join(f"[{n}] {allowed[i]['text']}" for n, i in enumerate(semantic(query, allowed)[:K], 1))
-            print(f"  {text}\n    {models.chat(rag.SYSTEM.replace('- After each', line + '- After each'), f'Passages:\n{found}\n\nQuestion: {text}')}")
+            draft = models.chat(rules, f"Passages:\n{found}\n\nQuestion: {text}")
+            print(f"  {text}\n    {draft}")
 
 
 def speed():
