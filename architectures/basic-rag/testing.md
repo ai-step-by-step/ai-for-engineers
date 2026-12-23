@@ -1,10 +1,10 @@
 ---
 area: evaluation
 level: intermediate
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
-# Evaluating and fixing it
+# Test it with 25 questions
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/evaluating-tall-dark.svg">
@@ -13,7 +13,7 @@ last_reviewed: 2026-12-22
   <img src="assets/evaluating-light.svg" width="100%" alt="From a wrong answer to its repair. Was the right chunk among the results? If not, repair the cut or the search. If yes, does the answer follow it? If not, repair the prompt, the checks, or the model. If yes, repair the document or the test. Then run all the questions again.">
 </picture>
 
-**Before you start:** read the other pages of the path, or at least [How RAG works](README.md).
+**Before you start:** read the pages before this one, or at least [How RAG works](README.md).
 
 **In short:** measure the search and the answer apart, with fixed questions that have a known source. When an answer is wrong, find the stage before you change anything. Then change one thing, and run all the questions again.
 
@@ -91,6 +91,8 @@ You can do it only if you saved the trace: the question, the user, the ids and s
 | **Permission leak** | A user sees what they should not | The filter in the query |
 | **Planted text** | The answer has a link, or a false fact with a source | Who can write the documents |
 
+**Try it:** in [section 6 of the notebook](example/level-1.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
+
 ## Architecture decision: how to evaluate?
 
 | Option | Fits when | Trade-off | Change it when |
@@ -100,12 +102,6 @@ You can do it only if you saved the trace: the question, the user, the ids and s
 | **A person** | To set the standard, and to find new failures | Slow | Use it on samples, not on everything |
 
 **A starting point:** recall@k and facts in code for each change, and a person who reads 20 answers before each release.
-
-## Final challenge
-
-<!-- web: challenge -->
-
-In the [evaluate notebook](example/evaluate.ipynb), you find and repair a real failure of the example, in code.
 
 ## Check that you understood
 
@@ -122,10 +118,18 @@ In the [evaluate notebook](example/evaluate.ipynb), you find and repair a real f
 
 </details>
 
+## Is your prototype ready?
+
+- The search finds the right chunk for your questions, and you know which ones fail.
+- Someone who knows the subject has read the answers, also the ones that pass.
+- You used documents that anyone in the test may read.
+
+If all three are true, the idea works with your documents. **Go to level 2 when** other people will use it, or the documents change. **Go directly to [permissions](permissions.md) when** not everyone may read the same documents.
+
 ## References
 
 1. Zheng et al., [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685).
 
 ---
 
-**Page 8 of 8.** Previous: [Architecture](architecture.md)
+**Level 1.** Previous: [Answering with sources](answering-with-sources.md) · Next: [Storing and updating the documents](storing-and-updating.md), the start of level 2

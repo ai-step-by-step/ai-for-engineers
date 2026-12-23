@@ -13,7 +13,7 @@ Each one follows the same cycle: predict, run, change something, and observe.
 | 3. [evaluate.ipynb](evaluate.ipynb) | Find out if it works, repair a real failure, and see if RAG was needed |
 | 4. [protect.ipynb](protect.ipynb) | Attack it, and find an attack that gets through |
 
-Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. The ideas behind them are in the [eight pages of the guide](../README.md). In the first section you choose the model, and it prepares what that choice needs.
+Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. The ideas behind them are in the [pages of the guide](../README.md#the-path). In the first section you choose the model, and it prepares what that choice needs.
 
 If a notebook opens as text, with `"cells": [`, run **Reopen Editor With...** from the Command Palette and choose **Jupyter Notebook**.
 
@@ -44,8 +44,8 @@ The customer does not get the answer, because it is in a staff document.
 |---------|----------|-------|
 | `python3 search.py methods` | Semantic, keyword, and hybrid search | [Embeddings and semantic search](../embeddings-and-search.md) |
 | `python3 search.py cuts` | Eight ways to cut | [Preparing documents](../preparing-documents.md) |
-| `python3 search.py parents` | Search a sentence, and give the model its section | [Preparing documents](../preparing-documents.md#two-more-tests) |
-| `python3 search.py meaning` | Cut by size, or where the meaning changes | [Preparing documents](../preparing-documents.md#two-more-tests) |
+| `python3 search.py parents` | Search a sentence, and give the model its section | [Preparing documents](../types-of-chunks.md#two-of-them-measured) |
+| `python3 search.py meaning` | Cut by size, or where the meaning changes | [Preparing documents](../types-of-chunks.md#two-of-them-measured) |
 | `python3 search.py languages` | The same questions in English and Spanish | [What to use](../choosing-models.md) |
 | `python3 search.py answers` | Complete answers in Spanish, to read | [Answering with sources](../answering-with-sources.md#if-users-write-in-another-language) |
 | `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |

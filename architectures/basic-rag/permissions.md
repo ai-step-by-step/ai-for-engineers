@@ -1,0 +1,78 @@
+---
+area: security
+level: advanced
+last_reviewed: 2026-12-23
+---
+
+# Permissions for each user
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/storing-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/storing-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/storing-dark.svg">
+  <img src="assets/storing-light.svg" width="100%" alt="Two orders for the same search. Filter first and then take the 3 closest: the model receives 3 chunks. Take the 3 closest and then filter: it receives fewer.">
+</picture>
+
+**Before you start:** read [Storing and updating](storing-and-updating.md).
+
+**In short:** apply the permissions inside the query, with the groups that come from the login. What the search does not return, the model cannot reveal. Then test with a user who may read very little, because that is where a fast index fails without an error.
+
+## Filter inside the query
+
+The user may read some chunks and not others. There are two orders:
+
+```sql
+-- Right: only what this user may read takes part in the search
+SELECT id, text FROM chunks
+WHERE access && :groups_of_the_user    -- two lists with a group in common
+ORDER BY embedding <=> :question LIMIT 3;
+```
+
+`access` is a list of groups, and so is the other side: each user has the group `public` and their own.
+
+The other order is to take the 3 closest, and then remove the forbidden ones in your code. In our example, a customer asks "When will I get my money back?", and the second closest chunk is for staff. Filter first, and the model gets 3 chunks. Filter later, and it gets 2.
+
+<!-- web: filter -->
+
+Filtering later is not only wasteful. The user receives fewer chunks, or none, and the right one was perhaps in place 4. And in the time between the search and the filter, forbidden text is in your process, your logs, and perhaps your traces.
+
+**Be careful:** a `WHERE` in the query does not always mean that the filter runs first. With an approximate index, a database can walk the index first and filter later. We asked for 5 chunks among 60,000, with PostgreSQL 17 and pgvector 1.0:
+
+| Search | A person who may read everything | A person who may read only the 1% of HR |
+|--------|---------------------------------:|----------------------------------------:|
+| Exact | 223 ms, 5 chunks | 7 ms, 5 chunks |
+| Approximate (HNSW), with iterative scans | 3 ms, 5 chunks | 49 ms, 5 chunks |
+| Approximate, without them | 2 ms, 5 chunks | 2 ms, **0.5 chunks** on average |
+
+Look at the first row too: when the filter leaves few chunks, exact search is fast. An index on the groups (`USING gin (access)`) lets PostgreSQL go directly to those chunks: from 7 ms to 2 ms for HR. So begin with that index and exact search. Partitions need one value for each row, so they work for a customer or a language, and not for a list of groups.
+
+The last row is the danger: a fast search that finds nothing, for the person with the fewest permissions, without an error. Iterative scans continue until there are enough, or until a limit: 20,000 rows by default, and an amount of memory [[1]](#references). So a very small group can still receive too few. pgvector uses them by default since version 1.0. Before, you had to enable them. The vectors are random, so take the pattern and not the times. You can repeat it with [pgvector.sql](example/pgvector.sql).
+
+**In hybrid search, both searches need the filter.** A keyword index without permissions is the same leak through another door.
+
+**Where do the groups come from?** From the login, never from the question or from the model. And if a permission changes in the source, the index has to know: until then, it applies the old one. If a group contains other groups, resolve them at the login, so that the query compares simple lists.
+
+## Check that you understood
+
+1. An HR document can be read by 5 people of 200. You take the 10 closest chunks and then filter. Whose answers get worse?
+2. Why not give the model all the chunks, and ask it not to reveal the private ones?
+3. A person leaves a group at 9:00. When do they stop reading its documents?
+
+<details>
+<summary><b>Answers</b></summary>
+
+1. Those of the other 195, when a question is close to HR chunks that take places in the first 10. No error appears.
+2. Because an instruction is a request. A question written with care, or an error of the model, reveals them. What does not enter the prompt cannot leave it.
+3. When the login and the index know it. If both are updated at night, the next day. Permissions that are removed need a faster way than the texts.
+
+</details>
+
+## References
+
+1. pgvector, [Filtering](https://github.com/pgvector/pgvector#filtering), and the questions about fewer results in the same page.
+
+Risks of this stage, with more detail: OWASP, [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
+
+---
+
+**Level 3.** Previous: [Keyword and hybrid search](hybrid-search.md) · Next: [Operating it: audit, scale, and failures](operating.md)

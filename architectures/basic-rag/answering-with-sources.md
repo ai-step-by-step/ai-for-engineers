@@ -1,7 +1,7 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 # Answering with sources
@@ -54,7 +54,7 @@ More chunks give the model more chances to find the fact, and more text that is 
 
 - Order the chunks by closeness, and remove the ones that repeat.
 - Reserve room for the answer, and for the reasoning if the model reasons first. Set the size of the context yourself: some local servers cut the prompt without an error.
-- If the question depends on the conversation ("and for a gift?"), rewrite it as a complete question before the search. The search does not see the history.
+- If the question depends on the conversation ("and for a gift?"), the search does not know it. In a chat, you need [one more step](conversation.md).
 
 ## Check the draft
 
@@ -77,9 +77,11 @@ valid = (
 
 **What it caught.** With orders planted in a customer's review, our model wrote "Confirm your card at https://refunds.example/confirm" at the end of its answer. The code rejected it. The same draft said that the money arrives "in a few days", also from the review, when the rule of the store is 5 business days. No check saw that: it has no digits.
 
-**What it cannot catch.** A false sentence with a real source and right numbers passes. So does a source that is false itself: with "blenders have a 10-year warranty" in a review, the system repeated it with its citation. For that you need other defenses: control who writes the documents, and [evaluate the answers](evaluating-and-fixing.md).
+**What it cannot catch.** A false sentence with a real source and right numbers passes. So does a source that is false itself: with "blenders have a 10-year warranty" in a review, the system repeated it with its citation. For that you need other defenses: control who writes the documents, and [test the answers](testing.md).
 
 A second model can judge if each sentence follows from its chunk. It catches more, it adds time to each question, and it makes mistakes too. See [A model as a judge](../model-judge/README.md).
+
+**Try it:** in [section 5 of the notebook](example/level-1.ipynb), compare the model alone with the complete system.
 
 ## If users write in another language
 
@@ -140,4 +142,4 @@ A system that always says "not found" makes no errors and is useless. Look at bo
 
 ---
 
-**Page 5 of 8.** Previous: [Storing and querying](storing-and-querying.md) · Next: [What to use](choosing-models.md)
+**Level 1.** Previous: [Embeddings and semantic search](embeddings-and-search.md) · Next: [Test it with 25 questions](testing.md)

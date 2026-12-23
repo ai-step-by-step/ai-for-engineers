@@ -1,7 +1,7 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 # What to use: choosing the models
@@ -19,7 +19,7 @@ last_reviewed: 2026-12-22
 
 ## The embedding model
 
-First, the type. Most projects need a **dense** one for text, and the rest of this page is about them. Look for another only if you have one of these reasons, and read [when to use each type](embeddings-and-search.md#types-of-embeddings):
+First, the type. Most projects need a **dense** one for text, and the rest of this page is about them. Look for another only if you have one of these reasons, and read [when to use each type](types-of-embeddings.md):
 
 | Your reason | Look for | Examples |
 |-------------|----------|----------|
@@ -130,4 +130,4 @@ The example runs with Ollama, the Anthropic API, or Amazon Bedrock, with [the sa
 
 ---
 
-**Page 6 of 8.** Previous: [Answering with sources](answering-with-sources.md) · Next: [Architecture](architecture.md)
+**Reference for all levels.** Back to [the path](README.md#the-path)

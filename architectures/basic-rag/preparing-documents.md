@@ -1,7 +1,7 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 # Preparing documents: from files to chunks
@@ -43,33 +43,9 @@ Also remove what must not be found: drafts, old versions, and copies. Two versio
 
 **Overlap** repeats the end of a chunk at the start of the next. It is insurance against a cut in the wrong place, paid with repeated text.
 
+For your documents, look at [Types of chunks](types-of-chunks.md): which one to use for contracts, transcripts, tables, or code, and with which size.
+
 <!-- web: chunks -->
-
-## Which cut for your documents
-
-Find your document, start there, and change it when a test says so. These are recommendations, not measurements: the sizes in the second table have a source, and the rest is our advice.
-
-| Your documents | Start with | Be careful with |
-|----------------|------------|-----------------|
-| **Policies, manuals, wikis** | By section, and cut again the long ones | A condition or an exception in the next section |
-| **Questions with answers, product pages, tickets** | No cut: one item, one chunk | Items that are longer than the input of the model |
-| **Contracts, laws** | By clause, with its number and title inside | Definitions, and clauses that depend on another one |
-| **Transcripts, calls, chats** | By size, at the end of a turn, with overlap | Who speaks, and when: put it in each chunk |
-| **Articles and reports without headings** | By size, at the end of a paragraph. Compare with by meaning | Topics that are mixed in one chunk |
-| **Tables** | One row, or a few, with the headers in each chunk | Sums and filters: that is a question for a database, not for a search |
-| **Source code** | By function or class, with the path of the file | A function that is not clear without its class |
-| **Slides and scanned pages** | One page, one chunk | Text recognition fails with diagrams: see [multimodal embeddings](embeddings-and-search.md#types-of-embeddings) |
-
-If you cut by size, the sources do not agree, so test both:
-
-| Starting point | Overlap | Source |
-|---------------:|--------:|--------|
-| 512 tokens | 128 tokens | Microsoft, for its search service [[3]](#references) |
-| 200 tokens | None | A study by Chroma, with several collections [[1]](#references) |
-
-Then move in one direction. **Smaller**, if the questions ask for one fact and the right chunk appears too low. **Larger**, if the chunk arrives but the answer is incomplete.
-
-<!-- web: cutcases -->
 
 ## What we measured
 
@@ -93,32 +69,9 @@ Then move in one direction. **Smaller**, if the questions ask for one fact and t
 
 These documents are short, with clear headings and sections of about 150 characters, so this result favors structure and says nothing about long sections. Run it with yours: `python3 search.py cuts`, in [example/](example/README.md). In a larger study, chunks of about 200 tokens without overlap did well, and the usual large ones, of 800 with an overlap of 400, did worse [[1]](#references).
 
-### Two more tests
-
-**Small to search, large to read.** We searched each sentence, and then changed only what the model reads. The characters here do not count the titles:
-
-| The search finds | The model reads | Complete | Characters read |
-|------------------|-----------------|---------:|----------------:|
-| A section | The section | 25 of 25 | 356 |
-| A sentence | The sentence | 18 of 25 | 181 |
-| A sentence | One more on each side | 25 of 25 | 246 |
-| A sentence | Its section | **25 of 25** | **257** |
-
-It reads less because two sentences of the same section give one section. The sentence alone was found, and it was not enough. Some services offer this as *hierarchical* or *parent* chunks [[4]](#references).
-
-**By meaning.** We gave it its best case: all the documents joined in long texts, without headings. The three cuts give 22 chunks:
-
-| Cut | Complete | Characters read |
-|-----|---------:|----------------:|
-| Where each topic really ends | 25 of 25 | 355 |
-| By size, at the end of a sentence | 20 of 25 | 360 |
-| Where the meaning changes most | 17 of 25 | 591 |
-
-It cut at only 8 of the 19 changes of topic: two sentences of one rule can look less alike than two rules about returns. We used the simplest version and very short sections, so do not discard it for long texts. But a study with several collections also found that its gains are not consistent, and do not justify the extra work [[5]](#references).
-
-Repeat them with `python3 search.py parents` and `python3 search.py meaning`.
-
 **Limits to know:** an embedding model has a maximum input, and some tools cut the rest without telling you. Your longest chunk must be shorter. A token is often about 4 characters in English, and fewer in other languages.
+
+**Try it:** in [section 1 of the notebook](example/level-1.ipynb), cut a document yourself and see which rule breaks.
 
 ## Give the chunk its context
 
@@ -128,7 +81,7 @@ Repeat them with `python3 search.py parents` and `python3 search.py meaning`.
 text = f"{meta['title']}. {heading}\n{body}"
 ```
 
-In our example it did not change the result, because each section is clear alone: 25 of 25, with and without. It matters more when sections depend on their document, such as "Exceptions" or "Step 3". A stronger version asks a model to write one or two sentences of context for each chunk [[2]](#references). Another one, *late chunking*, gives the complete document to the embedding model and cuts later, so each vector knows the text around it. It needs a model with a long input, and access to the vectors of each token [[6]](#references). Use either of them only if the title is not enough in your test.
+In our example it did not change the result, because each section is clear alone: 25 of 25, with and without. It matters more when sections depend on their document, such as "Exceptions" or "Step 3". A stronger version asks a model to write one or two sentences of context for each chunk [[2]](#references). Another one, *late chunking*, gives the complete document to the embedding model and cuts later, so each vector knows the text around it. It needs a model with a long input, and access to the vectors of each token [[3]](#references). Use either of them only if the title is not enough in your test.
 
 ## Save the metadata
 
@@ -177,11 +130,8 @@ If a document has no access data, stop and give an error. The example does: a do
 
 1. Smith and Troynikov, [Evaluating Chunking Strategies for Retrieval](https://research.trychroma.com/evaluating-chunking). Published by Chroma, which makes a vector database.
 2. Anthropic, [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval).
-3. Microsoft, [Chunk large documents for vector search](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents).
-4. Amazon, [How content chunking works for knowledge bases](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html).
-5. Qu, Tu, and Bao, [Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070)
-6. Günther et al., [Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models](https://arxiv.org/abs/2409.04701).
+3. Günther et al., [Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models](https://arxiv.org/abs/2409.04701).
 
 ---
 
-**Page 2 of 8.** Previous: [How RAG works](README.md) · Next: [Embeddings and semantic search](embeddings-and-search.md)
+**Level 1.** Previous: [How RAG works, and when to use it](README.md) · Next: [Embeddings and semantic search](embeddings-and-search.md)

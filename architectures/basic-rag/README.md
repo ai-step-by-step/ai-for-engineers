@@ -1,7 +1,7 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-23
 ---
 
 # How RAG works, and when to use it
@@ -58,7 +58,7 @@ def answer(question, user, k=3):
     return draft if passes(draft, chunks) else NOT_FOUND
 ```
 
-The checks in code are limits, not a proof. They reject an invented source or a changed number, and they accept a false sentence that has a real source. See [Answering with sources](answering-with-sources.md). If a chunk can belong to several groups, compare two lists, as in [Storing and querying](storing-and-querying.md#permissions-go-inside-the-query).
+The checks in code are limits, not a proof. They reject an invented source or a changed number, and they accept a false sentence that has a real source. See [Answering with sources](answering-with-sources.md). If a chunk can belong to several groups, compare two lists, as in [Permissions for each user](permissions.md).
 
 <!-- web: trace -->
 
@@ -76,25 +76,49 @@ The checks in code are limits, not a proof. They reject an invented source or a 
 
 ## Where it fails
 
-From outside, most failures look alike: an answer that sounds right. The chunk was cut in two, the search did not find it, the index was old, the model changed a number, or a document had a hidden order. The [table of failures](evaluating-and-fixing.md#find-the-stage) says where to look for each one.
+From outside, most failures look alike: an answer that sounds right. The chunk was cut in two, the search did not find it, the index was old, the model changed a number, or a document had a hidden order. The [table of failures](testing.md#find-the-stage) says where to look for each one.
 
 So the first question about a wrong answer is not "which model?" but **"was the right chunk in the prompt?"** If not, look at the chunks and the search. If it was, look at the prompt and the model. To answer it, save the question, the chunks with their scores, the draft, and the final answer. The example does it in `traces.jsonl`.
 
 ## The path
 
-Each page answers one question, and ends with an architecture decision:
+The same example grows in three levels. Each one explains only what it adds, and has a notebook where you can try it.
+
+### Level 1: a prototype
+
+One computer, one user, and documents that anyone may read.
 
 1. **How RAG works, and when to use it.** You are here
 2. **[Preparing documents](preparing-documents.md).** Where to cut, and what to save with each chunk
 3. **[Embeddings and semantic search](embeddings-and-search.md).** How the right chunk is found
-4. **[Storing and querying](storing-and-querying.md).** Indexes, updates, and permissions
-5. **[Answering with sources](answering-with-sources.md).** The prompt, the citations, and the checks
-6. **[What to use](choosing-models.md).** How to choose the two models
-7. **[Architecture](architecture.md).** From a prototype to production
-8. **[Evaluating and fixing it](evaluating-and-fixing.md).** Finding the stage that failed
+4. **[Answering with sources](answering-with-sources.md).** The prompt, the citations, and the checks
+5. **[Test it with 25 questions](testing.md).** Find the stage that failed
 
-- **Run it:** follow the [notebooks](example/README.md#start-with-the-notebooks), or run the [example](example/README.md) on your computer.
-- **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
+**Try it:** [the level 1 notebook](example/level-1.ipynb) builds and tests this prototype, step by step.
+
+**Go to level 2 when** other people will use it, or the documents change.
+
+### Level 2: a chat for real users
+
+6. **[Storing and updating the documents](storing-and-updating.md).** So that an answer is not old
+7. **[A conversation with history](conversation.md).** "And for a gift?"
+8. **[Keyword and hybrid search](hybrid-search.md).** Codes, names, and synonyms
+9. **[Improving it with real use](improving.md).** Traces, a button for "this is wrong", and tests before each change
+
+**Go to level 3 when** not everyone may read the same, or there are several sources and teams. If that is true from the first day, read [Permissions for each user](permissions.md) before you build level 1.
+
+### Level 3: a company
+
+10. **[Permissions for each user](permissions.md).** What the search may not return
+11. **[Search in stages](search-in-stages.md).** Several searches, one list, and a reranker
+12. **[Operating it](operating.md).** Audit, scale, and failures
+13. **[A complete decision, and the final challenge](final-challenge.md)**
+
+### To choose, at any level
+
+- **[Types of chunks](types-of-chunks.md)**, **[types of embeddings](types-of-embeddings.md)**, and **[the two models](choosing-models.md)**: which one, and when.
+
+**Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
 
 ## References
 
@@ -106,4 +130,4 @@ Each page answers one question, and ends with an architecture decision:
 
 ---
 
-**Page 1 of 8.** Next: [Preparing documents](preparing-documents.md)
+**Level 1.** Next: [Preparing documents: from files to chunks](preparing-documents.md)
