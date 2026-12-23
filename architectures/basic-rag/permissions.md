@@ -38,7 +38,7 @@ Filtering later is not only wasteful. The user receives fewer chunks, or none, a
 
 **Be careful:** a `WHERE` in the query does not always mean that the filter runs first. With an approximate index, a database can walk the index first and filter later. We asked for 5 chunks among 60,000, with PostgreSQL 17 and pgvector 1.0:
 
-| Search | A person who may read everything | A person who may read only the 1% of HR |
+| Search | A person who may read everything | A search only in the documents of HR, 1% of the total |
 |--------|---------------------------------:|----------------------------------------:|
 | Exact | 223 ms, 5 chunks | 7 ms, 5 chunks |
 | Approximate (HNSW), with iterative scans | 3 ms, 5 chunks | 49 ms, 5 chunks |
@@ -46,7 +46,7 @@ Filtering later is not only wasteful. The user receives fewer chunks, or none, a
 
 Look at the first row too: when the filter leaves few chunks, exact search is fast. An index on the groups (`USING gin (access)`) lets PostgreSQL go directly to those chunks: from 7 ms to 2 ms for HR. So begin with that index and exact search. Partitions need one value for each row, so they work for a customer or a language, and not for a list of groups.
 
-The last row is the danger: a fast search that finds nothing, for the person with the fewest permissions, without an error. Iterative scans continue until there are enough, or until a limit: 20,000 rows by default, and an amount of memory [[1]](#references). So a very small group can still receive too few. pgvector uses them by default since version 1.0. Before, you had to enable them. The vectors are random, so take the pattern and not the times. You can repeat it with [pgvector.sql](example/pgvector.sql).
+The last row is the danger: a fast search that finds nothing, without an error, for a person who may read very little. In our design each person also reads what is `public`, so they would receive public chunks, and the ones of HR would be missing. Iterative scans continue until there are enough, or until a limit: 20,000 rows by default, and an amount of memory [[1]](#references). So a very small group can still receive too few. pgvector uses them by default since version 1.0. Before, you had to enable them. The vectors are random, so take the pattern and not the times. You can repeat it with [pgvector.sql](example/pgvector.sql).
 
 **In hybrid search, both searches need the filter.** A keyword index without permissions is the same leak through another door.
 
@@ -60,6 +60,7 @@ The last row is the danger: a fast search that finds nothing, for the person wit
 Read architectures/basic-rag/permissions.md in github.com/ai-systems-atlas/ai-for-engineers.
 In the test copy of my system in [folder], act as the user with the fewest permissions.
 Try to reach a text that they may not read: by meaning, by words, in the traces, and in the caches.
+Then remove the filter in the copy, and show me that the same tests find the leak.
 Show me each query with its filter, and each result. Do not use real data or the production system.
 ```
 

@@ -15,7 +15,7 @@ last_reviewed: 2026-12-23
 
 **Before you start:** read [Keyword and hybrid search](hybrid-search.md) and [Permissions for each user](permissions.md).
 
-**In short:** a fast search finds candidates, and a slower model reads them again and puts the best ones first. In our catalog, it took the right chunk to the first place in 69 of 76 questions, from 54 with hybrid search alone. It needed between 1.5 and 3 more seconds. With another reranker, fast and small, it was only 56.
+**In short:** a fast search finds candidates, and a slower model reads them again and puts the best ones first. In our catalog, it took the right chunk to the first place in 69 of 76 questions, from 56 with the best simple search. But when the answer model could read five chunks, the answers were almost the same with it and without it. So measure the answers, and not only the order.
 
 ## Four stages
 
@@ -62,7 +62,17 @@ The invented [catalog](example/catalog/) has 30 products with similar names and 
 | Hybrid, and `qwen3:4b-instruct` orders 50 | **45 of 51, and 24 of 25** | **48, and 24** | 3.4 |
 | Hybrid, and a small cross-encoder orders 50 | 35 of 51, and 21 of 25 | 41, and 24 | 0.4 |
 
-Then we changed one thing at a time, with the 51 questions:
+Then the question that matters: **are the answers better?** The answer model received the best 1, 3, or 5 chunks of each search, and we counted the answers that cite the right one. The reranker ordered 10 candidates. These are the 76 questions together:
+
+| The model reads | 1 chunk | 3 chunks | 5 chunks |
+|-----------------|--------:|---------:|---------:|
+| Semantic | 49 | 59 | 62 |
+| Hybrid (RRF) | 51 | 56 | 61 |
+| Hybrid, and reranked | **62** | **62** | 64 |
+
+With one chunk, reranking repairs many answers. With five, the difference is of two, and with the 25 questions set apart it was even worse than semantic search: 22 and 24. **So here a reranker buys shorter prompts, more than better answers.** It is worth it if your chunks are long, if more text confuses your model, or if the right chunk is often after place 5.
+
+Last, we changed one thing at a time, and looked at the first place in the 51 questions:
 
 | Change | Right chunk first | Seconds |
 |--------|------------------:|--------:|
@@ -71,11 +81,11 @@ Then we changed one thing at a time, with the 51 questions:
 
 What it teaches:
 
-- **The reranker made the difference, and not the number of searches.** With only the semantic search before it, the result was almost the same.
+- **The reranker changed the order, and not the number of searches.** With only the semantic search before it, the result was almost the same.
 - **More candidates were not better here.** With 10, the same result in half of the time. The right number depends on how low your right chunks fall: look at the column "in 50" of the script.
-- **A reranker is not good only for being a reranker.** The cross-encoder put the 22 questions with codes in the first place, and did worse than semantic search with questions in other words. It learned from web searches, and our catalog is another kind of text.
+- **Two rerankers can give very different results.** The cross-encoder put the 22 questions with codes in the first place, and did worse than semantic search with questions in other words. It learned from web searches, and our catalog is another kind of text.
 
-In your collection the results can be different: ours is small, invented, and made with many similar products on purpose. Repeat it with `python3 stages.py measure`, and `--first 10`, `--only-semantic`, or `--cross-encoder`.
+In your collection the results can be different: ours is small, invented, and made with many similar products on purpose. Repeat it with `python3 stages.py measure`, and `--answers`, `--first 10`, `--only-semantic`, or `--cross-encoder`.
 
 *Embedding the question takes most of the 0.3 seconds, because our server loads the model each time. With the model in memory, it is 0.02. The cross-encoder is `ms-marco-MiniLM-L6-v2`, on the processor of a laptop.*
 
@@ -90,7 +100,7 @@ In your collection the results can be different: ours is small, invented, and ma
 | **Search and rerank** | The right chunk is among the candidates, and the order fails | More time for each question, and one more model to test | It is not among the candidates: then repair the cut or the search |
 | **A larger k**, without a reranker | The answer model works well with 10 chunks | Longer prompts, and more text that does not help | It uses the wrong chunk |
 
-**A starting point:** measure how often the right chunk is in the first 5 and in the first 50. If the second number is much higher, a reranker has something to repair. Try it with 10 candidates first.
+**A starting point:** measure how often the right chunk is in the first 5 and in the first 50. If they are close, first try to give the model five chunks and not three: it is simpler. If the second number is much higher, a reranker has something to repair. Try it with 10 candidates, and compare the answers.
 
 **Signs in production:** the reranker changes nothing in most questions (remove it), or the slowest 5% of the answers wait for it (fewer candidates, and a time limit: if it does not answer, use the order of before).
 
@@ -99,7 +109,7 @@ In your collection the results can be different: ours is small, invented, and ma
 ```text
 Read architectures/basic-rag/search-in-stages.md in github.com/ai-systems-atlas/ai-for-engineers.
 With my questions in [file], tell me how many have the right chunk in the first 1, 5, 10, and 50.
-If 50 is much better than 5, try a reranker with 10 candidates. Compare the right chunks, the right answers, and the time.
+If more than 1 of each 10 questions has its chunk between 6 and 50, try a reranker with 10 candidates. Compare the answers that cite the right chunk, and the complete time, with my search of today with 5 chunks.
 If it is not better, say so, and leave my system as it was.
 ```
 

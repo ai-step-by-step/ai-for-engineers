@@ -15,7 +15,7 @@ import rag
 
 
 def lines(name):
-    path = rag.HERE / name
+    path = rag.LOGS / name
     return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
 
@@ -24,18 +24,20 @@ def report(trace_id, comment="", user=None):
     trace = next((t for t in lines("traces.jsonl") if t.get("id") == trace_id), None)
     if not trace or user and trace["user"] != user:  # nobody reports, or tests, the answers of another person
         return False
-    with open(rag.HERE / "reports.jsonl", "a") as file:
+    with open(rag.LOGS / "reports.jsonl", "a") as file:
         file.write(json.dumps({"trace": trace_id, "comment": comment[:500], "when": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
     return True
 
 
-def stage(trace, source):
-    """Where to look, once a person says which chunk has the answer. None: no document has it."""
+def stage(trace, source, understood=True):
+    """Where to look, once a person says two things: which chunk has the answer (None: no document has it),
+    and if the completed question asks the same as the user. Code cannot know them."""
+    if not understood:
+        return "question: it was completed wrong, so the rest answered another thing"
     if source is None:
         return "documents: nobody wrote it" if trace["answer"] == rag.NOT_FOUND else "answer: it should say that it did not find it"
     if source not in [p["id"] for p in trace["passages"]]:
-        changed = trace.get("asked", trace["question"]) != trace["question"]
-        return "search: the right chunk did not arrive" + (", and the question was completed: read it" if changed else "")
+        return "search: the right chunk did not arrive"
     return "checks: the draft was rejected" if trace["answer"] != trace["draft"] and rag.NOT_FOUND not in trace["draft"] else "answer: the chunk was there"
 
 
@@ -55,7 +57,7 @@ def run(db, k):
     """Each test, and if it passed. The questions of a conversation are completed as in the chat."""
     results = {}
     for q in json.loads((rag.HERE / "questions.json").read_text()):
-        results[q["question"]] = evaluate.passed(q, rag.answer(db, q["question"], q["user"], k))
+        results[f"{q['question']} ({q['user']})"] = evaluate.passed(q, rag.answer(db, q["question"], q["user"], k))
     for c in json.loads((rag.HERE / "conversations.json").read_text()):
         result = chat.reply(db, list(c["history"]), c["question"], "customer", k=k)
         results[f"{c['history'][-1]['question']} > {c['question']}"] = evaluate.passed({**c, "kind": "answerable"}, result)

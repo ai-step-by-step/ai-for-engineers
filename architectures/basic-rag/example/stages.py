@@ -5,6 +5,7 @@ python3 stages.py measure                     semantic, keyword, hybrid, and rer
 python3 stages.py measure --questions catalog-questions-fresh.json
 python3 stages.py measure --first 10          the reranker reads 10 and not 50
 python3 stages.py measure --only-semantic     the reranker reads the result of one search, and not of two
+python3 stages.py measure --answers           does the answer cite the right chunk? With one, three, and five chunks
 python3 stages.py measure --cross-encoder     with a model made for this. First: pip install torch transformers
 It searches in catalog/, an invented collection of 258 chunks with similar names and codes.
 """
@@ -105,17 +106,32 @@ def measure(db, questions, first, rerank, only_semantic=False):
         print(f"{kind:<12}", *(f"{name} {sum(places[i] == 1 for i in rows)}" for name, places in ways.items()), f"of {len(rows)}", sep="  ")
 
 
+def measure_answers(db, questions, first):
+    """The model answers with the best k of each search. We count the answers that cite the right chunk."""
+    ways = {"semantic": lambda q: rag.retrieve(db, q["question"], q["user"], 5),
+            "hybrid": lambda q: retrieve(db, q["question"], q["user"], 5, first, rerank=None),
+            "reranked": lambda q: retrieve(db, q["question"], q["user"], 5, first)}
+    print(f"\nanswers that cite the right chunk, of {len(questions)}\n{'chunks for the model':<22}{1:>6}{3:>6}{5:>6}")
+    for name, find in ways.items():
+        found = [find(q) for q in questions]
+        right = [sum(q["source"] in rag.answer(db, q["question"], q["user"], k, search=lambda *_: f[:k])["sources"] for q, f in zip(questions, found)) for k in (1, 3, 5)]
+        print(f"{name:<22}", *(f"{n:>5}" for n in right))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
     parser.add_argument("--user", choices=rag.ACCESS, default="customer")
     parser.add_argument("--first", type=int, default=50)
     parser.add_argument("--only-semantic", action="store_true")
+    parser.add_argument("--answers", action="store_true")
     parser.add_argument("--cross-encoder", action="store_true")
     parser.add_argument("--questions", type=pathlib.Path, default=rag.HERE / "catalog-questions.json")
     args = parser.parse_args()
     rerank = with_cross_encoder if args.cross_encoder else with_answer_model
-    if args.question == "measure":
+    if args.question == "measure" and args.answers:
+        measure_answers(catalog(), json.loads(args.questions.read_text()), args.first)
+    elif args.question == "measure":
         measure(catalog(), json.loads(args.questions.read_text()), args.first, rerank, args.only_semantic)
     else:
         for p in retrieve(catalog(), args.question, args.user, first=args.first, rerank=rerank):

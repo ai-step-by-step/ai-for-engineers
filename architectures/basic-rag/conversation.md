@@ -29,7 +29,7 @@ A user asks "How long does standard delivery take?", and then "And the fast one?
 
 ## Complete the question
 
-The model receives the last turns and the new question, and writes only a question. These are the instructions of [chat.py](example/chat.py):
+The model receives the last turns and the new question, and writes only a question. This is the main part of the instructions. [chat.py](example/chat.py) has all of them, with an example from another topic:
 
 ```text
 Rewrite the last question so that a person who did not read the conversation can understand it.
@@ -71,7 +71,7 @@ The completed question decides what is searched, so treat it as a draft too:
 | **Joined** | 10 of 20, and 7 of 10 | 20 of 20, and 10 of 10 | Not measured |
 | **Completed** | 17 of 20, and 9 of 10 | 20 of 20, and 10 of 10 | 15 of 20, and 7 of 10 |
 
-It adds about 0.3 seconds. And it creates its own errors, which you see only if you read the completed questions:
+The search found the chunk in the first 3 for all 20, and 5 of the answers were still wrong. Some questions changed, as in the table below. Others stayed incomplete, such as "And Germany?", and the small answer model did not know what to answer. It adds about 0.3 seconds. And it creates its own errors, which you see only if you read the completed questions:
 
 | The user wrote | The model completed | What happened |
 |----------------|---------------------|---------------|
@@ -117,7 +117,7 @@ Mark the ones where the completed question asks something else.
 <summary><b>Answers</b></summary>
 
 1. Each fact needs a chunk from this search, and the prompt stays short. You lose requests about the conversation, such as "say it shorter".
-2. Yes: the user wrote it. What the code must reject is a number that nobody said.
+2. As a question, yes: the user wrote it, and what this step must reject is a number that nobody said. In the answer it proves nothing: see [what the checks cannot catch](answering-with-sources.md#check-the-draft).
 3. The question as the user wrote it, and the completed one. If the old topic is there, the model mixed them.
 
 </details>

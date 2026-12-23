@@ -79,6 +79,8 @@ valid = (
 
 **What it cannot catch.** A false sentence with a real source and right numbers passes. So does a source that is false itself: with "blenders have a 10-year warranty" in a review, the system repeated it with its citation. For that you need other defenses: control who writes the documents, and [test the answers](testing.md).
 
+**A number from the user is not proof.** The check accepts it, because a right answer often repeats it: "40 days is too late". So "Does the kettle have a 10-year warranty?" can receive "Yes, the kettle has a 10-year warranty [1]", and pass. Put some false statements in your test questions.
+
 A second model can judge if each sentence follows from its chunk. It catches more, it adds time to each question, and it makes mistakes too. See [A model as a judge](../model-judge/README.md).
 
 **Try it:** in section 5 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), compare the model alone with the complete system.
@@ -130,7 +132,7 @@ For each rule of that page, tell me if it is in the prompt, in the code, or miss
 Then write a false draft that would pass all my checks.
 ```
 
-**Check its work:** a rule that is only in the prompt is a request, not a limit. The false draft shows you what a person still has to review.
+**Check its work:** a rule that is only in the prompt is a request, not a limit. The false draft shows you what a person still has to review. Look for one that says "yes" to a false number of the question.
 
 ## Check that you understood
 

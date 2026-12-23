@@ -66,7 +66,7 @@ python3 stages.py "What does E-71 mean on the Tidal K20?"
 | `python3 search.py answers` | Complete answers in Spanish, to read | [Answering with sources](../answering-with-sources.md#if-users-write-in-another-language) |
 | `python3 chat.py measure --answers` | Questions that depend on the conversation, as they are and completed | [A conversation with history](../conversation.md) |
 | `python3 improve.py compare` | What a change repaired, and what it broke. First, `python3 improve.py save` | [Improving it with real use](../improving.md) |
-| `python3 stages.py measure` | Four searches in the catalog, with a reranker | [Search in stages](../search-in-stages.md) |
+| `python3 stages.py measure` | Four searches in the catalog, with a reranker. With `--answers`, if the answers are better too | [Search in stages](../search-in-stages.md) |
 | `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
 | `python3 compare.py` | No documents, all the documents, and RAG | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
 | `python3 attack.py` | The seven attacks | [Prompt injection](../../../concepts/prompt-injection.md) |

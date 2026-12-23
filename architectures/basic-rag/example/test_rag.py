@@ -27,7 +27,7 @@ class Store(unittest.TestCase):
         self.db = rag.open_index(self.temp / "index.db")
         self.addCleanup(self.db.close)
         rag.ingest(self.db, self.folder)
-        here = mock.patch.object(rag, "HERE", self.temp)  # keep test traces apart
+        here = mock.patch.object(rag, "LOGS", self.temp)  # keep test traces apart
         here.start()
         self.addCleanup(here.stop)
 
@@ -141,6 +141,21 @@ class Chat(Store):
         self.assertFalse(improve.report("invented", user="customer"))
         self.assertTrue(improve.report(trace, "wrong", user="customer"))
         self.assertEqual([r["trace"] for r in improve.lines("reports.jsonl")], [trace])
+
+    def test_a_question_misunderstood_is_found_before_the_answer(self):
+        trace = {"asked": "I lost mine.", "question": "How long is it valid?", "passages": [{"id": "a"}], "answer": "x", "draft": "x"}
+        self.assertTrue(improve.stage(trace, "a", understood=False).startswith("question"))
+        self.assertTrue(improve.stage(trace, "a").startswith("answer"))
+
+    def test_the_same_question_from_two_users_is_two_tests(self):
+        def answer(db, question, user, k=3, **more):
+            return {"user": user, "question": question}
+        fail = lambda q, result: result["user"] != "customer" or q["kind"] != "restricted"
+        with mock.patch.object(rag, "answer", answer), mock.patch.object(chat, "reply", lambda *a, **k: {"user": "customer"}), mock.patch.object(improve.evaluate, "passed", fail):
+            now = improve.run(self.db, 3)
+        cases = [json.loads((rag.HERE / f"{name}.json").read_text()) for name in ("questions", "conversations")]
+        self.assertEqual(len(now), sum(map(len, cases)))
+        self.assertEqual(list(now.values()).count(False), sum(q["kind"] == "restricted" for q in cases[0]))
 
     def test_a_better_total_does_not_hide_a_broken_question(self):
         self.assertFalse(improve.compare({"a": True, "b": False, "c": False}, {"a": False, "b": True, "c": True}))

@@ -63,7 +63,7 @@ For your documents, look at [Types of chunks](types-of-chunks.md): which one to 
 
 "Read" includes the title that each chunk carries, so three chunks of 160 can add up to more than 480.
 
-- **Structure won, and with less text.** It gave the complete section each time, and the model read a third of what it needed with chunks of 640 characters.
+- **Structure won, and with less text.** It gives the complete section each time by definition, because our unit is the section. What matters is that the model read a third of what it needed with chunks of 640 characters.
 - **Overlap helped small chunks.** With 160 characters, from 19 to 23 complete, and the model read the same amount.
 - **Larger chunks also work**, but the model reads three times more. With ten documents it does not matter. With a long context and many questions, it does.
 

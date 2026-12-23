@@ -35,7 +35,7 @@ Measured in our example, with small models on a laptop, for one user:
 
 | Stage | Typical time |
 |-------|-------------:|
-| Embed the question | About 300 ms, or 10 ms if the model is already in memory |
+| Embed the question | About 300 ms, or 10 to 20 ms if the model is already in memory |
 | Compare with 22 chunks, in plain Python | 1 ms |
 | Write the complete answer | 1.4 s |
 

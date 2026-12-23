@@ -13,7 +13,7 @@ last_reviewed: 2026-12-23
 ## The circle
 
 1. **A person reports an answer.** The report saves the id of its trace, and a comment.
-2. **You find the stage that failed,** with the trace.
+2. **You find the stage that failed,** with the trace: [find the stage](testing.md#find-the-stage).
 3. **The question enters the tests,** with its right source, before you repair anything.
 4. **You change one thing** and compare all the tests with the version of before.
 
@@ -55,12 +55,14 @@ The example has a small chat with this button: `python3 app.py`, in [example/](e
 A total hides what happened: "36 to 38" can be 4 repaired and 2 broken. So compare question by question. We changed the number of chunks from 3 to 1, to make the prompt shorter:
 
 ```text
-before: 36 of 42   now: 34 of 42
+before: 37 of 43   now: 35 of 43
 repaired: 0
 BROKEN: 2
-  I was not home when the parcel came. What happens now?
+  I was not home when the parcel came. What happens now? (customer)
   How long do I have to return something? > How do I get the money?
 ```
+
+**Give each test its own name.** The same question from a customer and from staff is two tests. Our first version saved them under the same text, so the second result covered the first one, and a leak to the customer would not have appeared.
 
 `improve.py compare` ends with an error if something broke, so an automatic check can stop the change. Run it when you change the prompt, the model, k, the cut, or the documents.
 
@@ -110,11 +112,11 @@ A model can write another answer for the same question. If a test changes from o
 ```text
 Read architectures/basic-rag/improving.md in github.com/ai-systems-atlas/ai-for-engineers.
 A user reported this answer: [paste its trace, without personal data].
-Follow "Find the stage" in testing.md, in the same folder. Tell me which stage failed, and which line of the trace shows it.
+Follow "Find the stage" in testing.md, in the same folder. First, compare what the user wrote with what was searched. Tell me which stage failed, and which line of the trace shows it.
 Write the test for this question. Do not repair anything yet.
 ```
 
-**Check its work:** the reason must be in the trace. If it proposes to change the prompt before it finds the stage, stop it.
+**Check its work:** read the two questions of the trace yourself: if they ask different things, the answer is not what failed. If it proposes to change the prompt before it finds the stage, stop it.
 
 ## Check that you understood
 

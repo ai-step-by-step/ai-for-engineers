@@ -64,7 +64,7 @@ It is fast and it always gives the same result, so run it with each change. In o
 | **False "not found"** | The chunk was there |
 | **Right "not found"** | It must not go down when you repair the previous one |
 
-With `qwen3:4b`, our first version had the right chunk for 17 of 17 questions, and answered well only 12. A better search would not repair it: the prompt did not ask for full sentences, and in four of the five failures the model wrote only a citation. With that line and a check in code, it answered 17 of 17. Another model of the same size, the one of the other pages, stays at 16: each model fails in its own way. The numbers and the method: [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
+Our first version found the right chunk for 17 of 17 questions, and answered well only 12. A better search would not repair it: the prompt did not ask for full sentences, and in four of the five failures the model wrote only a citation. With that line and a check in code, it answered 17. Then we changed the model for another one of the same size, and it was 16, with a different failure. So a new model needs all the tests again. The numbers and the method: [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
 
 **Read the answers, also the ones that pass.** An automatic check looks for "14 days", and accepts an answer that has it and is false in the rest.
 
@@ -72,16 +72,18 @@ With `qwen3:4b`, our first version had the right chunk for 17 of 17 questions, a
 
 Do these in order, and stop at the first one that fails:
 
-1. **Is the fact in the documents?** If not, "not found" is right.
-2. **Is each fact complete in a chunk?** If not, repair the extraction or the cut. If the answer needs two facts, they can be in two chunks.
-3. **Was that chunk in the results, for this user?** If not, look at its place: 5 is a question of k or order; 80 is a question of the model, the language, or the words.
-4. **Did the draft use it well?** If not, repair the prompt or change the model.
-5. **Did a check reject a good draft?** If so, repair the check.
+1. **In a chat, was the question completed well?** Compare what the user wrote with what was searched. If they ask different things, repair [that step](conversation.md): the rest of the trace answers another question.
+2. **Is the fact in the documents?** If not, "not found" is right.
+3. **Is each fact complete in a chunk?** If not, repair the extraction or the cut. If the answer needs two facts, they can be in two chunks.
+4. **Was that chunk in the results, for this user?** If not, look at its place: 5 is a question of k or order; 80 is a question of the model, the language, or the words.
+5. **Did the draft use it well?** If not, repair the prompt or change the model.
+6. **Did a check reject a good draft?** If so, repair the check.
 
 You can do it only if you saved the trace: the question, the user, the ids and scores of the chunks, the draft, the final answer, and the versions of the models and the index.
 
 | Failure | What you see | Where to look first |
 |---------|--------------|---------------------|
+| **Question changed** | A right answer to something that nobody asked | The completed question |
 | **Wrong retrieval** | A fluent answer about the wrong thing | Cut and search |
 | **Split chunk** | An incomplete answer | Borders of the chunks |
 | **Stale index** | An answer that used to be correct | Schedule and deletions |

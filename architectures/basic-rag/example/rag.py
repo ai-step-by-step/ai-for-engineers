@@ -16,6 +16,7 @@ import uuid
 import models
 
 HERE = pathlib.Path(__file__).parent
+LOGS = HERE  # where the traces and the reports go. A notebook uses its temporary folder
 NOT_FOUND = "I could not find this in the documents."
 # What each kind of user may read. In a real system this comes from the login.
 ACCESS = {"customer": ["public"], "staff": ["public", "staff"]}
@@ -144,7 +145,7 @@ def answer(db, question, user, k=3, search=retrieve, **more):
         **more,
     }
     # Traces can hold personal data. A real system deletes the old ones; this example keeps them.
-    with open(HERE / "traces.jsonl", "a") as traces:
+    with open(LOGS / "traces.jsonl", "a") as traces:
         traces.write(json.dumps(result) + "\n")
     return result
 
