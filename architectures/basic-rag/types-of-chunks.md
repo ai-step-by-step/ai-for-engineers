@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To choose a cut for your documents."
 ---
 
 # Types of chunks: which one, and when

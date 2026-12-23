@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "What a search by words adds, how two lists are joined, and when joining them makes the result worse."
 ---
 
 # Keyword and hybrid search

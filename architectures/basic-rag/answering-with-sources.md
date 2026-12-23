@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To write the prompt, to check a draft in code, and to know what no check can see."
 ---
 
 # Answering with sources

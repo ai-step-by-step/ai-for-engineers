@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To choose the two models of the system, and to test them with your questions."
 ---
 
 # What to use: choosing the models

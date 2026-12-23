@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To turn files into chunks that make sense alone, and to see when a cut breaks a rule."
 ---
 
 # Preparing documents: from files to chunks

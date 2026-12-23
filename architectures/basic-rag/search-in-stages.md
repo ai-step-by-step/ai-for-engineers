@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: advanced
 last_reviewed: 2026-12-23
+learn: "What each stage of a search can repair, and to decide with numbers if you need a reranker."
 ---
 
 # Search in stages, with a reranker

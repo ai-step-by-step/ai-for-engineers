@@ -2,6 +2,7 @@
 area: ai-architecture
 level: advanced
 last_reviewed: 2026-12-23
+learn: "To go from requirements to decisions, and to repair a system that someone left badly set."
 ---
 
 # A complete decision, and the final challenge

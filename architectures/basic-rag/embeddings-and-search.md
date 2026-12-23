@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "What a similarity score says and what it does not, and how to choose k."
 ---
 
 # Embeddings and semantic search

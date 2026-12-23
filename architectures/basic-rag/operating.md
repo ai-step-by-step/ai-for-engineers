@@ -2,6 +2,7 @@
 area: ai-architecture
 level: advanced
 last_reviewed: 2026-12-23
+learn: "What a system for a company adds, and which requirement asks for each part."
 ---
 
 # Operating it: audit, scale, and failures

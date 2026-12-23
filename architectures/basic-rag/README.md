@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "What each part of a RAG system does, when it is worth it, and where a wrong answer starts."
 ---
 
 # How RAG works, and when to use it

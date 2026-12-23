@@ -2,6 +2,7 @@
 area: evaluation
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To write a test set, to measure the search and the answers apart, and to find the stage that failed."
 ---
 
 # Test it with 25 questions

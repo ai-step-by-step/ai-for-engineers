@@ -3,4 +3,10 @@
 <div class="pick" role="group" aria-label="Question"></div>
 <div class="knobs"><fieldset><legend>The filter runs</legend><div data-knob="when"></div></fieldset><fieldset><legend>k</legend><div data-knob="k"></div></fieldset></div>
 <p class="verdict" aria-live="polite"></p><p class="changed"></p><ol class="bars"></ol>
-<p class="why"><b>Why:</b> if you filter later, the chunks that this user may not read take the places of others that they may read. With 3 private chunks of 22 you lose one or two places. In a company where a person may read 5% of the documents, you can lose nearly all of them.</p></div>
+<p class="why"><b>Why:</b> if you filter later, the chunks that this user may not read take the places of others that they may read. With 3 private chunks of 22 you lose one or two places. In a company where a person may read 5% of the documents, you can lose nearly all of them.</p>
+<!-- build
+code: rag.py retrieve
+notebook: level-3-company 1
+change: Remove the filter for a customer, and put it back.
+see: What the answer shows, and which test finds the leak.
+--></div>

@@ -2,6 +2,7 @@
 area: ai-evaluation
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To turn a report into a test, and to see what a better total hides."
 ---
 
 # Improving it with real use

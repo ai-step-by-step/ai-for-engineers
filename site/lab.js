@@ -2,7 +2,7 @@
 const DATA = {};
 const el = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
 const button = (words, click, className = '') => { const b = el('button', { type: 'button', textContent: words, className }); b.addEventListener('click', () => click(b)); return b; };
-const press = (box, chosen) => [...box.children].forEach(b => b.setAttribute('aria-pressed', b === chosen));
+const press = (box, chosen) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === chosen));
 
 // lab('search', (box, data) => { ... }) runs only in the page that has it. "Start again" puts everything as it was.
 function lab(id, play) {
@@ -68,3 +68,9 @@ function cases(box, { options, cases }) {
     })));
   });
 }
+
+// A link to a practice opens it: the practices above are drawn now, so the place changed.
+addEventListener('DOMContentLoaded', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.lab,#simulator')) target.scrollIntoView();
+});

@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To complete a question with the conversation, and to see when that changes what the user asked."
 ---
 
 # A conversation with history

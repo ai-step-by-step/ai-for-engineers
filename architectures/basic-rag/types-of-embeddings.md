@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "To choose between dense, sparse, multi-vector, and multimodal embeddings."
 ---
 
 # Types of embeddings: which one, and when

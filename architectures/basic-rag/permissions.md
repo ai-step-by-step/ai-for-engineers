@@ -2,6 +2,7 @@
 area: security
 level: advanced
 last_reviewed: 2026-12-23
+learn: "To filter inside the query, and to test that nobody reads what they should not."
 ---
 
 # Permissions for each user

@@ -2,6 +2,7 @@
 area: knowledge-systems
 level: intermediate
 last_reviewed: 2026-12-23
+learn: "Where to store the vectors, and what must happen when a document, a permission, or a model changes."
 ---
 
 # Storing and updating the documents

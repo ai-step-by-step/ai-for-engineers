@@ -18,4 +18,10 @@
 <div id="done" hidden></div>
 <dl class="titleblock"><div><dt>Drawing</dt><dd>Basic RAG, simulator</dd></div><div><dt>Answers</dt><dd id="model"></dd></div><div><dt>Recorded</dt><dd id="date"></dd></div><div><dt>Documents</dt><dd>Invented store</dd></div></dl>
 <p class="note">The answers are real: we asked a small model each question with each combination, and saved what it wrote. Nothing runs or is sent when you play, so you can only choose from these questions. Another model can answer in another way. <b>A right answer</b> has the facts that the question needs, and does not show anything private. <b>A private chunk</b> counts even if the answer does not use it.</p>
-</section>
+
+<!-- build
+code: evaluate.py exposed
+notebook: level-1-prototype 6
+change: `k`, from 3 to 1.
+see: Which question loses its chunk. Then run `python3 evaluate.py`, which counts the answers and the permissions apart.
+--></section>
