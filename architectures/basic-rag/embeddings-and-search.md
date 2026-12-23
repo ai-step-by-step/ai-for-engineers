@@ -20,7 +20,7 @@ learn: "What a similarity score says and what it does not, and how to choose k."
 
 ## What an embedding is
 
-An embedding model is usually a transformer without the part that writes text. It gives one vector for each token, and joins them into one for the whole text, for example with their mean. It is trained with pairs of texts, such as a question and its answer: the vectors of a pair move closer, and the others move apart.
+An embedding model reads a text and returns numbers, not words. Inside, it is usually a [transformer](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-does-a-transformer-do.md), the same kind of network that language models use. It gives one vector for each token, and joins them into one for the whole text, for example with their mean. It is trained with pairs of texts, such as a question and its answer: the vectors of a pair move closer, and the others move apart.
 
 That explains what to expect from it:
 
