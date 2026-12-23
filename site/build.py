@@ -19,14 +19,14 @@ SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
 FILES = os.environ.get("FILES", "https://github.com/ai-systems-atlas/ai-for-engineers/blob/main/")
-# Each guide: its simulator, and its levels. A level has a name and its pages, in order. Its notebook is example/level-N.ipynb.
+# Each guide: its simulator, and its levels. A level has a name and its pages, in order. Its notebook has the same name: example/level-1-prototype.ipynb.
 GUIDES = {"architectures/basic-rag": {
     "simulator": "basic-rag",
     "levels": {
         "Level 1: prototype": ["README.md", "preparing-documents.md", "embeddings-and-search.md", "answering-with-sources.md", "testing.md"],
         "Level 2: chat": ["storing-and-updating.md", "conversation.md", "hybrid-search.md", "improving.md"],
         "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
-        "To choose": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
+        "To choose and build": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
     },
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
@@ -90,15 +90,17 @@ def write(guide, name, html, scripts=()):
             if (ROOT / guide / n).exists():
                 words = re.search(r"^# (.*)", (ROOT / guide / n).read_text(), flags=re.M)[1]
                 steps += f'<a href="{web(n)}" title="{words}" aria-label="{words}"' + (' aria-current="page"' if n == name else "") + f'>{count if level.startswith("Level") else SHORT[n]}</a>'
-        book = f"example/level-{level[6]}.ipynb"
+        book = f"example/{slug(level)}.ipynb"
         if level.startswith("Level") and (ROOT / guide / book).exists():
             steps += f'<a href="{FILES}{guide}/{book}" class="book" title="{book}">Notebook</a>'
+        elif (ROOT / guide / "AGENTS.md").exists():
+            steps += f'<a href="{FILES}{guide}/AGENTS.md" class="book" title="Instructions for your agent">AGENTS.md</a>'
         menu += f"<div><span>{level}</span>{steps}</div>"
     up = "../" * len(pathlib.Path(guide).parts)
     (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body><main><nav aria-label="Pages of this guide">{menu}</nav><section id="top">{html}</section></main>
-{"".join(f'<script src="{script}"></script>' for script in scripts)}</body></html>
+{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", *scripts])}</body></html>
 ''')
 
 
@@ -119,6 +121,7 @@ if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     shutil.copy(SITE / "style.css", OUT)
+    shutil.copy(SITE / "copy.js", OUT)
     shutil.copytree(SITE / "fonts", OUT / "fonts")
     built = 0
     for guide, g in GUIDES.items():

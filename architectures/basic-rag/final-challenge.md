@@ -20,7 +20,7 @@ Choose what is true in your system:
 |-------------|----------|-----|
 | Users have different permissions | Groups from the login, in the query of both searches. Test with a user who may read little | [Permissions](permissions.md) |
 | Users ask in several languages | A multilingual embedding model, and test questions in each language | [Choosing models](choosing-models.md) |
-| Users search codes, names, or numbers | Hybrid search, if your test shows the need | [Hybrid search](hybrid-search.md) |
+| Users search codes, names, or numbers | Hybrid search or a reranker, if your test shows the need | [Hybrid search](hybrid-search.md), [search in stages](search-in-stages.md) |
 | A change must be seen in minutes | An event for each change, a queue, and an alert for the delay | [Storing and updating](storing-and-updating.md) |
 | Documents may not leave your systems | Both models on your computers, or in an approved cloud account | [Choosing models](choosing-models.md) |
 | A wrong answer has serious consequences | Checks in code, and a person who approves | [Answering with sources](answering-with-sources.md) |
@@ -44,11 +44,22 @@ Write each important choice in a page, with the [ADR template](../../templates/a
 
 The last line is the one that is usually missing. Without it, nobody knows when the decision stopped being right.
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/final-challenge.md in github.com/ai-systems-atlas/ai-for-engineers.
+Write the decision of my system in [folder], in the format of "A decision, complete".
+Take the facts from the code and the measurements. Ask me for the ones that you do not find: do not invent sizes, times, or limits.
+Write what we accept, and what would make us review it.
+```
+
+**Check its work:** read the last line first. If it has no number or event that you can observe, nobody will know when to review the decision.
+
 ## Final challenge
 
 <!-- web: challenge -->
 
-In the [evaluate notebook](example/evaluate.ipynb), you find and repair a real failure of the example, in code.
+In section 6 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), you find and repair a real failure of the example, in code.
 
 ---
 

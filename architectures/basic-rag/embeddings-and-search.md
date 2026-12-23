@@ -52,7 +52,7 @@ If the vectors are normalized to length 1, the division is not needed, and cosin
 
 **The value has no absolute meaning.** In our example, the farthest chunk still gets 0.33, and a good match gets about 0.7. Another model has another range. Compare scores only inside one search.
 
-**Try it:** in section 2 of [level-1.ipynb](example/level-1.ipynb), compare your own texts.
+**Try it:** in section 2 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), compare your own texts.
 
 ## Top k and thresholds
 
@@ -67,7 +67,7 @@ A **minimum score** looks like a good way to say "not found": if no chunk reache
 
 In this example no threshold works. "What are your store opening hours?" has no answer in the documents, and its best chunk gets **0.63**. "What does E-17 mean?" has its answer first, with **0.57**. So the example lets the model say "I could not find this", and checks the answer with code. If you use a threshold, set it with your own questions, some without an answer, and only to discard what is clearly far.
 
-**Try it:** in section 4 of [level-1.ipynb](example/level-1.ipynb), ask your question and look at the three closest chunks.
+**Try it:** in section 4 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), ask your question and look at the three closest chunks.
 
 ## Architecture decision: is one semantic search enough?
 
@@ -79,6 +79,17 @@ In this example no threshold works. "What are your store opening hours?" has no 
 **A starting point:** semantic search with a **dense** embedding model that knows the languages of your users, comparing with every chunk, and k between 3 and 5. [Choosing models](choosing-models.md) helps you to choose it, and [Types of embeddings](types-of-embeddings.md) says when to use another type.
 
 **Signs in production:** users ask the same thing again in other words, or "not found" grows for a topic that is documented.
+
+## Ask your agent
+
+```text
+Read architectures/basic-rag/embeddings-and-search.md in github.com/ai-systems-atlas/ai-for-engineers.
+Make a small test with chunks from [folder]: five questions with an answer, and two without.
+Run the search, and show me the scores of the first three chunks for each one.
+Then explain what it confused, with those results.
+```
+
+**Check its work:** the scores must come from a run, not from its memory: ask for the command. Look at the questions without an answer. Their scores can be high too.
 
 ## Check that you understood
 

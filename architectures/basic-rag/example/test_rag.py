@@ -9,13 +9,16 @@ import tempfile
 import unittest
 from unittest import mock
 
+import chat
+import improve
 import rag
 import search
+import stages
 
 DOCUMENTS = rag.HERE / "documents"
 
 
-class Rules(unittest.TestCase):
+class Store(unittest.TestCase):
     def setUp(self):
         self.temp = pathlib.Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.temp)
@@ -35,6 +38,8 @@ class Rules(unittest.TestCase):
         with mock.patch.object(rag.models, "chat", return_value=draft):
             return rag.answer(self.db, question, "customer")
 
+
+class Rules(Store):
     def test_ingesting_twice_changes_nothing(self):
         self.assertEqual(rag.ingest(self.db, self.folder), 0)
 
@@ -109,6 +114,53 @@ class Rules(unittest.TestCase):
 
     def test_hybrid_search_rewards_being_in_both_lists(self):
         self.assertEqual(search.rrf([[1, 2], [3, 2]])[0], 2)
+
+
+class Chat(Store):
+    HISTORY = [{"question": "Can I return an opened item?", "answer": "Within 14 days of delivery [1]."}]
+
+    def complete(self, text, question="And for 80 euros?"):
+        with mock.patch.object(chat.models, "chat", return_value=text):
+            return chat.complete(self.HISTORY, question)
+
+    def test_first_question_is_not_changed(self):
+        with mock.patch.object(chat.models, "chat", side_effect=AssertionError("no call is needed")):
+            self.assertEqual(chat.complete([], "Do you deliver?"), "Do you deliver?")
+
+    def test_completed_question_may_use_only_numbers_of_the_conversation(self):
+        self.assertEqual(self.complete("Can I return an item of 80 euros after 14 days?"), "Can I return an item of 80 euros after 14 days?")
+        self.assertEqual(self.complete("Can I return an item of 95 euros?"), "And for 80 euros?")
+
+    def test_an_answer_in_place_of_a_question_is_not_used(self):
+        for text in ("", "Yes.\nYou can.", "word " * 100):
+            self.assertEqual(self.complete(text), "And for 80 euros?")
+
+    def test_report_only_an_answer_of_the_same_user(self):
+        trace = self.ask("Yes, within 14 days [1].")["id"]
+        self.assertFalse(improve.report(trace, user="staff"))
+        self.assertFalse(improve.report("invented", user="customer"))
+        self.assertTrue(improve.report(trace, "wrong", user="customer"))
+        self.assertEqual([r["trace"] for r in improve.lines("reports.jsonl")], [trace])
+
+    def test_a_better_total_does_not_hide_a_broken_question(self):
+        self.assertFalse(improve.compare({"a": True, "b": False, "c": False}, {"a": False, "b": True, "c": True}))
+
+
+class Stages(Store):
+    def search(self, order, user="customer", **options):
+        reply = json.dumps({"best_first": order})
+        with mock.patch.object(stages.models.providers, "complete", return_value=reply) as call:
+            found = stages.retrieve(self.db, "How much goodwill credit can an agent give?", user, **options)
+        return found, call.call_args[0][0][1]["content"]
+
+    def test_the_reranker_never_reads_what_the_user_may_not(self):
+        self.assertNotIn("goodwill credit of up to", self.search([1])[1])
+        self.assertIn("goodwill credit of up to", self.search([1], "staff")[1])
+
+    def test_numbers_that_do_not_exist_or_repeat_are_ignored(self):
+        plain = [p["id"] for p in stages.retrieve(self.db, "How much goodwill credit can an agent give?", "customer", rerank=None)]
+        self.assertEqual([p["id"] for p in self.search([99, 0, -1])[0]], plain)
+        self.assertEqual([p["id"] for p in self.search([2, 2, 1])[0]], [plain[1], plain[0], *plain[2:]])
 
 
 if __name__ == "__main__":

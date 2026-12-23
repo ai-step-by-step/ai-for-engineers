@@ -36,6 +36,17 @@ Then move in one direction. **Smaller**, if the questions ask for one fact and t
 
 <!-- web: cutcases -->
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/types-of-chunks.md in github.com/ai-systems-atlas/ai-for-engineers.
+My documents are [kind], and this is one: [paste it, or its path].
+Propose two ways to cut it from that page, and tell me why. Show me the chunks of each one.
+Then compare them with my test questions in [file]: how many get their complete rule, and how much text the model reads.
+```
+
+**Check its work:** the best cut is not the one with more complete rules if the model has to read three times more text. Look at both numbers.
+
 ## Two of them, measured
 
 **Small to search, large to read.** We searched each sentence, and then changed only what the model reads. The characters here do not count the titles:

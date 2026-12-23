@@ -71,7 +71,7 @@ These documents are short, with clear headings and sections of about 150 charact
 
 **Limits to know:** an embedding model has a maximum input, and some tools cut the rest without telling you. Your longest chunk must be shorter. A token is often about 4 characters in English, and fewer in other languages.
 
-**Try it:** in section 1 of [level-1.ipynb](example/level-1.ipynb), cut a document yourself and see which rule breaks.
+**Try it:** in section 1 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), cut a document yourself and see which rule breaks.
 
 ## Give the chunk its context
 
@@ -110,6 +110,17 @@ If a document has no access data, stop and give an error. The example does: a do
 **A starting point:** by section, with the title inside, and a maximum of a few hundred tokens. Read 20 random chunks: if a person cannot understand one alone, the search cannot either.
 
 **Signs in production:** answers that are right but incomplete, the same document in all the results, or chunks that start in the middle of a sentence.
+
+## Ask your agent
+
+```text
+Read architectures/basic-rag/preparing-documents.md in github.com/ai-systems-atlas/ai-for-engineers.
+Take three documents from [folder]. Show me the text that you extract, and the chunks that you would make.
+Mark each rule that was cut in two, and each chunk that is not clear when it is read alone.
+Do not index anything yet.
+```
+
+**Check its work:** read five chunks without opening the document. If you do not know what one is about, the search will not know either.
 
 ## Check that you understood
 

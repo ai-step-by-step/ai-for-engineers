@@ -68,6 +68,17 @@ Whichever you choose, ask for three things: see the exact chunks and scores of a
 
 Large providers publish their own reference architectures. They are useful to compare components, with their products in each box: [AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/introduction.html), [Google Cloud](https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai), and [Microsoft Azure](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide).
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/operating.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read my system in [folder]. For each row of the table "What a system for a company adds", tell me if I have it, and in which file.
+For what is missing, tell me what a user would see if it fails tomorrow.
+Order them by the damage in my case. Do not build anything yet.
+```
+
+**Check its work:** each "yes" needs a file or a test. Choose the first one or two: a small internal tool does not need the complete table.
+
 ## Check that you understood
 
 1. Your prototype works. Someone proposes a vector database, a reranker, and an agent for the first release. What do you ask?
@@ -87,4 +98,4 @@ Large providers publish their own reference architectures. They are useful to co
 
 ---
 
-**Level 3.** Previous: [Permissions for each user](permissions.md) · Next: [A complete decision, and the final challenge](final-challenge.md)
+**Level 3.** Previous: [Search in stages, with a reranker](search-in-stages.md) · Next: [A complete decision, and the final challenge](final-challenge.md)

@@ -1,12 +1,12 @@
 # Build basic RAG: instructions for agents
 
-Use this file when someone asks you to build this architecture in their project.
+Use this file when someone asks you to build this architecture in their project, take it to another level, or find why it fails. If they ask only for an explanation or a review, answer that with their documents and code, and change nothing.
 The design and its reasons are in pages that start in [README.md](README.md), in three levels: a prototype, a chat, and a company. This file does not repeat them. Read first the README, agree on the level with the person, and then the page of each step in section 3, before you build it. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. It expects documents with a header and sections, so adapt the ingestion to the real ones.
 The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
-Measure how much text there is and ask if it will grow. If it fits in the model's context and will stay that way, send it all to the chosen model with three questions: if the time and the answers are good, recommend that. Compare the project with "Architecture decision: do you need RAG?" in the README. If a simpler option fits, say so before you build, and let the person choose.
+Measure how much text there is and ask if it will grow. If it fits in the model's context and will stay that way, send it all to the chosen model with three questions: if the time and the answers are good, recommend that. Compare the project with "Architecture decision: do you need RAG?" in the README. If a simpler option fits, say so before you build, and let the person choose. Then agree on the level, and build only that one. **Level 1:** one user, and documents that all may read: steps 1 to 5. **Level 2:** other people, or documents that change: automatic updates, [history](conversation.md), [reports](improving.md), and a comparison of the tests before each change. **Level 3:** different permissions, or many sources: [permissions](permissions.md) first, [search in stages](search-in-stages.md) if the tests ask for it, and [what operating it needs](operating.md). If the permissions differ from the first day, include them in level 1.
 
 ## 2. Agree on the decisions
 
@@ -27,7 +27,7 @@ Record the important choices with the [ADR template](../../templates/adr.md), in
 
 ## 3. Build in small steps
 
-Complete each step before the next one, starting with its simplest version. To improve the answers, change one thing, run every question again, and read them all. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md). Add hybrid search or reranking only if the test set shows the need.
+Complete each step before the next one, starting with its simplest version. To improve the answers, change one thing, run every question again, and read them all. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md). Add [hybrid search](hybrid-search.md) or [a reranker](search-in-stages.md) only if the test set shows the need. For a chat, complete each question that depends on the history before the search: see [conversation.md](conversation.md).
 
 | Step | Build | Done when |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Complete each step before the next one, starting with its simplest version. To i
 | 2. Ingestion. [Page](preparing-documents.md) | Extract, split, and index the documents, with source, date, and permissions as metadata | Running it twice creates no duplicates, and a deleted document leaves the index |
 | 3. Retrieval. [Search](embeddings-and-search.md), [store](storing-and-updating.md), [permissions](permissions.md) | Search with permission filters applied in the query, not in the prompt. If permissions live outside the document, detect their changes apart from the text | You measured how often the expected source appears in the results. With few documents this says little: measure again when they grow |
 | 4. Generation. [Page](answering-with-sources.md) | Answer from the retrieved passages, cite the source, and say when the evidence is missing. Set the context size explicitly, with room for the reasoning if the model reasons first | Code rejects an answer with an invented citation, with only a citation, with a number, price, or time that its source does not have, or with a link outside a list of allowed ones (the example rejects them all). If a small model changes what it copies, let it choose passages by number and let code show their text. A cut answer is an error, not "I could not find it" |
-| 5. Traces | Record the question, passage identifiers, answer, and time taken | You can explain a wrong answer from its trace |
+| 5. Traces. [Page](improving.md) | Record the question as written and as searched, passage identifiers, draft, answer, and time taken. With more users, add a way to report an answer | You can explain a wrong answer from its trace, and a change shows which questions it repaired and broke |
 
 ## 4. Verify
 

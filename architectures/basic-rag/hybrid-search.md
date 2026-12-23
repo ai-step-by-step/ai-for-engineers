@@ -8,7 +8,7 @@ last_reviewed: 2026-12-23
 
 **Before you start:** read [Embeddings and semantic search](embeddings-and-search.md).
 
-**In short:** keyword search finds exact words, codes, and names that an embedding can confuse. Hybrid search runs both and joins their lists by position. It helps when your users ask in both ways, and it can also make the result worse, so measure it with your questions.
+**In short:** keyword search finds exact words, codes, and names that an embedding can confuse. Hybrid search runs both and joins their lists by position. In our tests it was the best with codes, and worse than semantic search with questions in other words.
 
 ## Two searches, one list
 
@@ -25,24 +25,50 @@ def rrf(lists, c=60):
     return sorted(points, key=points.get, reverse=True)
 ```
 
-We ran 25 questions with a known answer. This is how often the right chunk was in the first places (recall@k):
+## When does it help?
 
-| Search | recall@1 | recall@3 | recall@5 |
-|--------|---------:|---------:|---------:|
-| Semantic | 24 of 25 | 25 of 25 | 25 of 25 |
-| Keyword (BM25) | 20 of 25 | 22 of 25 | 22 of 25 |
-| Hybrid (RRF) | 22 of 25 | 24 of 25 | 25 of 25 |
+It depends on the questions. We measured two invented collections. This is how often the right chunk was the first one:
 
-**Why was hybrid not better here?** RRF rewards being high in both lists. For "Can I return a mug with my name engraved on it?":
+| Questions | Semantic | Keyword (BM25) | Hybrid (RRF) |
+|-----------|---------:|---------------:|-------------:|
+| **Policies**, 22 chunks: 25 questions | 24 | 20 | 22 |
+| **Catalog**, 240 chunks: 22 with a code, such as "E-17" or "TK-1212" | 17 | 18 | **20** |
+| **Catalog:** 29 in other words, such as "the beep wakes the baby" | **17** | 6 | 13 |
+| **Catalog:** 25 with a product and other words, such as "How heavy is the Tidal K20?" | **22** | 11 | 21 |
+| **Catalog, all:** 76 questions | **56** | 35 | 54 |
+
+The catalog has 30 products with similar names (Tidal K2, K20) and codes that repeat with another meaning. So look at each row, and not only at the total:
+
+- **With codes, hybrid was the best.** An embedding finds the topic "error codes" and can confuse E-17 with E-42.
+- **With other words, hybrid was worse than semantic.** The keyword search found chunks that share "the" or "can", and RRF gave them the same weight as the good list.
+
+The differences are small sets of questions, so they show the mechanism, and not which search is better in general. **Do not choose hybrid because it sounds more complete: measure it.**
+
+**Why can a good chunk go down?** RRF rewards being high in both lists. For "Can I return a mug with my name engraved on it?", in the policies:
 
 | Chunk | Semantic | Keyword | Points |
 |-------|---------:|--------:|-------:|
 | Return window | 3 | 1 | 1/63 + 1/61 = 0.0323 |
 | Items we do not accept, **the right one** | 1 | 10 | 1/61 + 1/70 = 0.0307 |
 
-The question says "engraved", and the document says "personalized". The keyword list was wrong, and it took the right chunk from place 1 to 5. Do not read too much in the total: 24 against 22 of 25 can be chance. What the example shows is the mechanism, and that semantic search left little to improve here. In a large collection with codes and names, an embedding can find the topic "error codes" and miss the exact code [[3]](#references), and there the second list helps. **Do not choose it because it sounds more complete: measure it.** Repeat ours with `python3 search.py methods`, in [example/](example/README.md).
+The question says "engraved", and the document says "personalized". The keyword list was wrong, and it took the right chunk from place 1 to 5.
+
+If you need both kinds of question, there are two ways to continue: look for codes with a pattern and use the keyword search only for those questions, or let [a reranker](search-in-stages.md) read the joined list again.
+
+**Try it:** in section 3 of [level-2-chat.ipynb](example/level-2-chat.ipynb), compare the three searches with your own questions.
 
 If not everyone may read the same documents, the permission filter must be in **both** searches.
+
+## Ask your agent
+
+```text
+Read architectures/basic-rag/hybrid-search.md in github.com/ai-systems-atlas/ai-for-engineers.
+Compare semantic, keyword, and hybrid search with my questions in [file].
+Group them: with codes or names, in other words, and both. Show how many have the right chunk first, in each group.
+List the questions that hybrid search lost.
+```
+
+**Check its work:** look at how many questions each group has. A difference of one or two can be chance. If you have no questions with codes, you do not know yet if you need the second search.
 
 ## Architecture decision: which search?
 
@@ -51,7 +77,7 @@ If not everyone may read the same documents, the permission filter must be in **
 | **Keyword** | Users and documents use the same words, codes, or names | No synonyms, and it does not work across languages | Users ask in their own words, and the right chunk does not appear |
 | **Semantic** | Questions in natural language. Across languages, only with a multilingual model | Exact terms can be missed. It adds a model to operate, and indexing again when it changes | Questions with codes or names fail |
 | **Hybrid** | You have both kinds of question | Two indexes, and a fusion to adjust | The right chunk is in the first 50, but not in the first k |
-| **Hybrid or semantic, with a reranker** | The order matters, and you have time for another call | Latency on each question, and one more model | Questions need several searches |
+| **Hybrid or semantic, with a reranker** | The order matters, and you have time for another call | Latency on each question. See [Search in stages](search-in-stages.md) | Questions need several searches |
 
 **A starting point:** semantic search, comparing with every chunk, k between 3 and 5, and BM25 as a baseline to compare. Write 20 to 50 real questions with their right chunk, and measure how often it is in the first k (recall@k). Change one thing at a time. See [Test it with 25 questions](testing.md).
 
@@ -61,10 +87,9 @@ If not everyone may read the same documents, the permission filter must be in **
 
 1. Thakur et al., [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663).
 2. Cormack, Clarke, and Büttcher, [Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods](https://doi.org/10.1145/1571941.1572114).
-3. Anthropic, [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval).
 
-*The scores come from our example: an invented store, 19 public chunks, and `nomic-embed-text`. The recommendations without a source are ours: a place to start, not a rule.*
+*The scores come from our example, with `nomic-embed-text`. Repeat them with `python3 search.py methods` and `python3 stages.py measure`. The recommendations without a source are ours: a place to start, not a rule.*
 
 ---
 
-**Level 2.** Previous: [Storing and updating the documents](storing-and-updating.md) · Next: [Permissions for each user](permissions.md), the start of level 3
+**Level 2.** Previous: [A conversation with history](conversation.md) · Next: [Improving it with real use](improving.md)

@@ -91,7 +91,7 @@ You can do it only if you saved the trace: the question, the user, the ids and s
 | **Permission leak** | A user sees what they should not | The filter in the query |
 | **Planted text** | The answer has a link, or a false fact with a source | Who can write the documents |
 
-**Try it:** in section 6 of [level-1.ipynb](example/level-1.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
+**Try it:** in section 6 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), find a real failure of the example, repair it, and meet a right answer that the test rejects.
 
 ## Architecture decision: how to evaluate?
 
@@ -102,6 +102,17 @@ You can do it only if you saved the trace: the question, the user, the ids and s
 | **A person** | To set the standard, and to find new failures | Slow | Use it on samples, not on everything |
 
 **A starting point:** recall@k and facts in code for each change, and a person who reads 20 answers before each release.
+
+## Ask your agent
+
+```text
+Read architectures/basic-rag/testing.md in github.com/ai-systems-atlas/ai-for-engineers.
+Write 25 test questions from [folder], in the format of that page: the source chunk, the facts, and what must never appear.
+Use the words of a user, not the words of the document. Include five that no document answers.
+I will approve them before you use them.
+```
+
+**Check its work:** open the source of each question. Remove the ones that copy a sentence. Then write ten yourself, and do not show them to the agent until the end.
 
 ## Check that you understood
 

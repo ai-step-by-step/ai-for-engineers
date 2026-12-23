@@ -109,6 +109,17 @@ The example runs with Ollama, the Anthropic API, or Amazon Bedrock, with [the sa
 
 **Pin the version.** Save the exact name of both models with each answer. A name such as "latest" changes your system on a day that you did not choose.
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/choosing-models.md in github.com/ai-systems-atlas/ai-for-engineers.
+Find three embedding models for my case: [languages, length of the chunks, where they may run].
+Read the page of each maker today, and give me the link for the license, the languages, and the input size.
+Then test them with my questions in [file], and show me the right chunks and the time.
+```
+
+**Check its work:** open the links: the memory of a model about other models is often old. Decide with the test of your questions, not with a public ranking.
+
 ## Check that you understood
 
 1. Your retrieval finds the right chunk in 60% of the questions. Does a better answer model help?

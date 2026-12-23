@@ -54,7 +54,7 @@ The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 shor
 - **One question failed in the three:** the documents list the countries where the store delivers, and the model did not conclude that Germany is not one of them. More text does not repair that.
 - **Fine-tuning was not tested**, so this example says nothing about it.
 
-Try some of the questions in the [notebook](../architectures/basic-rag/example/evaluate.ipynb), or run them all with `python3 compare.py`.
+Try some of the questions in the [notebook](../architectures/basic-rag/example/level-1-prototype.ipynb), or run them all with `python3 compare.py`.
 
 </details>
 

@@ -6,7 +6,7 @@ python3 stages.py measure --questions catalog-questions-fresh.json
 python3 stages.py measure --first 10          the reranker reads 10 and not 50
 python3 stages.py measure --only-semantic     the reranker reads the result of one search, and not of two
 python3 stages.py measure --cross-encoder     with a model made for this. First: pip install torch transformers
-It searches in catalog/, an invented collection of 252 chunks with similar names and codes.
+It searches in catalog/, an invented collection of 258 chunks with similar names and codes.
 """
 import argparse
 import json

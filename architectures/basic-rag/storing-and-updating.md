@@ -35,6 +35,8 @@ if known.get(name) == digest:
 
 Decide how old an answer may be. "One night" lets you index once a day. "Five minutes" needs an event for each change, a queue, and retries.
 
+**Try it:** in section 1 of [level-2-chat.ipynb](example/level-2-chat.ipynb), change a document and see the system answer with the old one.
+
 ## Exact or approximate
 
 **Exact search** compares the question with every vector. It does not miss anything, and its time grows with the collection. We measured only the comparison, with NumPy on a laptop (Apple M1 Max) and random vectors of 768 numbers. You can repeat it with `python3 search.py speed`:
@@ -72,6 +74,17 @@ This is the floor, not what your database takes. **PostgreSQL took about 220 ms 
 
 **Signs in production:** searches that return fewer than k, a p95 time that grows with the collection, or a difference between the number of documents in the source and in the index. Count both each day.
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/storing-and-updating.md in github.com/ai-systems-atlas/ai-for-engineers.
+Work with a copy of my index in [folder], never with the real one.
+Change a document, delete another, and change a permission. After each one, ask a question about it.
+Show me the answer before and after, and how long the old one stayed.
+```
+
+**Check its work:** it must show real answers, not only say what the code should do. Look at the deleted document: search for it in the traces and caches too.
+
 ## Check that you understood
 
 1. Someone corrects a document at 10:00, and the index is updated each night. What does the chat answer at 11:00?
@@ -93,4 +106,4 @@ This is the floor, not what your database takes. **PostgreSQL took about 220 ms 
 
 ---
 
-**Level 2.** Previous: [Test it with 25 questions](testing.md) · Next: [Keyword and hybrid search](hybrid-search.md)
+**Level 2.** Previous: [Test it with 25 questions](testing.md) · Next: [A conversation with history](conversation.md)

@@ -160,11 +160,19 @@ MORE = {
         (0, 0): ("Embedding model", ["reads all your", "documents, once"], "model"), (1, 0): ("Choose it by", ["languages, input,", "and recall@k"], ""), (2, 0): ("To change it", ["index everything", "again"], "found"),
         (0, 1): ("Answer model", ["reads a few chunks,", "on each question"], "model"), (1, 1): ("Choose it by", ["right answers,", "“not found”, and time"], ""), (2, 1): ("To change it", ["run your tests", "again"], "found")},
         row((0, 0), (1, 0), (2, 0)) + row((0, 1), (1, 1), (2, 1))),
-    "internal": ("An internal application, with a job for the documents and an API for the questions.", ["Each night", "On each question"], {
-        (0, 0): ("Sources", ["wiki, files,", "with their groups"], ""), (1, 0): ("Ingestion job", ["extract, cut, embed,", "and report failures"], ""), (2, 0): ("Database", ["chunks, vectors,", "and permissions"], "found"),
-        (0, 1): ("User", ["with a login"], ""), (1, 1): ("API", ["knows the groups", "of this user"], ""), (2, 1): ("Search", ["with the groups", "in the query"], "found"), (3, 1): ("Answer model", ["behind one interface"], "model"),
-        (4, 1): ("Checks in code", ["then the user reads"], ""), (4, 0): ("Traces", ["and the button", "“this is wrong”"], "")},
-        row((0, 0), (1, 0), (2, 0), (2, 1)) + row((0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (4, 0))),
+    "conversation": ("A model completes the question with the last turns, and the search uses the result.", ["On each question"], {
+        (0, 0): ("The user writes", ["“And if it has", "my name on it?”"], ""), (1, 0): ("Complete it", ["a model reads the", "last 3 turns"], "model"), (2, 0): ("Full question", ["“And if the item has", "my name on it?”"], "found"),
+        (3, 0): ("Search", ["it never sees", "the history"], ""), (4, 0): ("Answer, checks", ["as before: only", "from the chunks"], "")},
+        row((0, 0), (1, 0), (2, 0), (3, 0), (4, 0))),
+    "chat": ("The chat of level 2: a job for the documents, history, two searches, traces, and tests.", ["On each change", "On each question"], {
+        (0, 0): ("Documents", ["that all the users", "may read"], ""), (1, 0): ("Ingestion job", ["extract, cut, embed,", "report failures"], ""), (2, 0): ("Database", ["chunks, vectors,", "and words"], "found"),
+        (0, 1): ("Chat", ["keeps the history", "of each session"], ""), (1, 1): ("Complete it", ["the question, with", "the last turns"], "model"), (2, 1): ("Search", ["by meaning, and", "by words if it helps"], "found"), (3, 1): ("Answer model", ["reads 3 chunks"], "model"),
+        (4, 1): ("Checks in code", ["then the user reads"], ""), (4, 0): ("Traces", ["and the button", "“this is wrong”"], ""), (3, 0): ("Tests", ["compared before", "each change"], "found")},
+        row((0, 0), (1, 0), (2, 0), (2, 1)) + row((0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (4, 0), (3, 0))),
+    "stages": ("Filter, two searches, one list, and a reranker that keeps the best five.", ["Three fast stages find, and a slow one orders"], {
+        (0, 0): ("1 Filter", ["258 chunks, 240 for", "this user"], "found"), (1, 0): ("2 Search", ["50 by meaning,", "50 by words"], ""), (2, 0): ("3 Join (RRF)", ["one list, by", "position"], ""),
+        (3, 0): ("4 Rerank", ["reads the question", "with each candidate"], "model"), (4, 0): ("The best 5", ["go to the", "answer model"], "found")},
+        row((0, 0), (1, 0), (2, 0), (3, 0), (4, 0))),
     "production": ("A production system: a queue, versions of the index, a fallback, traces, evaluation, and alerts.", ["On each change", "On each question"], {
         (0, 0): ("Sources", ["events: new, changed,", "deleted, permission"], ""), (1, 0): ("Queue", ["retries, and a place", "for bad files"], ""), (2, 0): ("Ingestion", ["extract, cut,", "embed"], ""), (3, 0): ("Index v1, v2", ["build, compare,", "and switch"], "found"),
         (1, 1): ("User", ["login, and a limit", "of questions"], ""), (2, 1): ("API", ["groups, timeout,", "fallback"], ""), (3, 1): ("Search", ["groups in the query,", "measured alone"], "found"), (4, 1): ("Answer model", ["pinned version,", "and a second one"], "model"),

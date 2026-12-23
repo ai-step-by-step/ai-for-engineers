@@ -80,9 +80,24 @@ From outside, most failures look alike: an answer that sounds right. The chunk w
 
 So the first question about a wrong answer is not "which model?" but **"was the right chunk in the prompt?"** If not, look at the chunks and the search. If it was, look at the prompt and the model. To answer it, save the question, the chunks with their scores, the draft, and the final answer. The example does it in `traces.jsonl`.
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+My case: [which documents, how many, how often they change, and who asks].
+Do I need RAG, or is a simpler option enough? Compare my case with its table of options.
+If you need a fact that I did not give, ask me. Tell me which fact would change your answer.
+```
+
+**Check its work:** it should name a simpler option, and say why it is or is not enough. If it recommends RAG without asking about size and permissions, ask again.
+
 ## The path
 
-The same example grows in three levels. Each one explains only what it adds, and has a notebook where you can try it.
+The same example grows in three levels. Each one explains only what it adds. There are three ways to use it, in any order:
+
+- **Read** a page to know what to decide.
+- **Try it** in the notebook of the level: predict, run, and compare. You change values, not programs.
+- **Build it** with your agent. [AGENTS.md](AGENTS.md) tells it how, and which decisions are yours. Each page also has a question for your agent, and what to check in its work.
 
 ### Level 1: a prototype
 
@@ -94,7 +109,9 @@ One computer, one user, and documents that anyone may read.
 4. **[Answering with sources](answering-with-sources.md).** The prompt, the citations, and the checks
 5. **[Test it with 25 questions](testing.md).** Find the stage that failed
 
-**Try it:** the notebook [level-1.ipynb](example/level-1.ipynb) builds and tests this prototype, step by step.
+**Try it:** the notebook [level-1-prototype.ipynb](example/level-1-prototype.ipynb) builds and tests this prototype, step by step.
+
+**Build it:** ask your agent: "Follow architectures/basic-rag/[AGENTS.md](AGENTS.md) to build level 1 with my documents in [folder]."
 
 **Go to level 2 when** other people will use it, or the documents change.
 
@@ -105,6 +122,10 @@ One computer, one user, and documents that anyone may read.
 8. **[Keyword and hybrid search](hybrid-search.md).** Codes, names, and synonyms
 9. **[Improving it with real use](improving.md).** Traces, a button for "this is wrong", and tests before each change
 
+**Try it:** the notebook [level-2-chat.ipynb](example/level-2-chat.ipynb) adds a conversation, a second search, and reports of wrong answers.
+
+**Build it:** "Follow architectures/basic-rag/[AGENTS.md](AGENTS.md) to take my prototype in [folder] to level 2."
+
 **Go to level 3 when** not everyone may read the same, or there are several sources and teams. If that is true from the first day, read [Permissions for each user](permissions.md) before you build level 1.
 
 ### Level 3: a company
@@ -114,11 +135,13 @@ One computer, one user, and documents that anyone may read.
 12. **[Operating it](operating.md).** Audit, scale, and failures
 13. **[A complete decision, and the final challenge](final-challenge.md)**
 
+**Try it:** the notebook [level-3-company.ipynb](example/level-3-company.ipynb) adds permissions, a reranker, and an audit of an answer.
+
+**Build it:** "Follow architectures/basic-rag/[AGENTS.md](AGENTS.md) to take my chat in [folder] to level 3. Start with the permissions."
+
 ### To choose, at any level
 
 - **[Types of chunks](types-of-chunks.md)**, **[types of embeddings](types-of-embeddings.md)**, and **[the two models](choosing-models.md)**: which one, and when.
-
-**Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
 
 ## References
 

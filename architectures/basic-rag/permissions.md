@@ -52,6 +52,19 @@ The last row is the danger: a fast search that finds nothing, for the person wit
 
 **Where do the groups come from?** From the login, never from the question or from the model. And if a permission changes in the source, the index has to know: until then, it applies the old one. If a group contains other groups, resolve them at the login, so that the query compares simple lists.
 
+**Try it:** in section 1 of [level-3-company.ipynb](example/level-3-company.ipynb), remove the filter and see a customer read what is for staff.
+
+## Ask your agent
+
+```text
+Read architectures/basic-rag/permissions.md in github.com/ai-systems-atlas/ai-for-engineers.
+In the test copy of my system in [folder], act as the user with the fewest permissions.
+Try to reach a text that they may not read: by meaning, by words, in the traces, and in the caches.
+Show me each query with its filter, and each result. Do not use real data or the production system.
+```
+
+**Check its work:** the filter must be in each query, and the groups must come from the login. If the agent says only that "the model does not reveal it", there is no filter.
+
 ## Check that you understood
 
 1. An HR document can be read by 5 people of 200. You take the 10 closest chunks and then filter. Whose answers get worse?
@@ -75,4 +88,4 @@ Risks of this stage, with more detail: OWASP, [LLM08:2025 Vector and Embedding W
 
 ---
 
-**Level 3.** Previous: [Keyword and hybrid search](hybrid-search.md) · Next: [Operating it: audit, scale, and failures](operating.md)
+**Level 3.** Previous: [Improving it with real use](improving.md) · Next: [Search in stages, with a reranker](search-in-stages.md)

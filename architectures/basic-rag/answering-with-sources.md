@@ -81,7 +81,7 @@ valid = (
 
 A second model can judge if each sentence follows from its chunk. It catches more, it adds time to each question, and it makes mistakes too. See [A model as a judge](../model-judge/README.md).
 
-**Try it:** in section 5 of [level-1.ipynb](example/level-1.ipynb), compare the model alone with the complete system.
+**Try it:** in section 5 of [level-1-prototype.ipynb](example/level-1-prototype.ipynb), compare the model alone with the complete system.
 
 ## If users write in another language
 
@@ -120,6 +120,17 @@ A system that always says "not found" makes no errors and is useless. Look at bo
 **A starting point:** citations by number, checks in code, and rejection. Save the rejected drafts: they tell you if the check or the model is wrong.
 
 **Signs in production:** "not found" grows, users open the source and ask again, or answers without a citation appear.
+
+## Ask your agent
+
+```text
+Read architectures/basic-rag/answering-with-sources.md in github.com/ai-systems-atlas/ai-for-engineers.
+Review the prompt and the checks of my system in [folder].
+For each rule of that page, tell me if it is in the prompt, in the code, or missing, and in which line.
+Then write a false draft that would pass all my checks.
+```
+
+**Check its work:** a rule that is only in the prompt is a request, not a limit. The false draft shows you what a person still has to review.
 
 ## Check that you understood
 

@@ -56,6 +56,17 @@ With scanned pages there are two ways: extract the text, or embed the image of e
 
 <!-- web: typecases -->
 
+## Ask your agent
+
+```text
+Read architectures/basic-rag/types-of-embeddings.md in github.com/ai-systems-atlas/ai-for-engineers.
+My documents are [kind], in [languages], and people ask with [their words, codes, images].
+Which type of embedding fits, and which one would be too much? Use only the reasons in that page.
+Tell me what I would have to see in my tests to change the type.
+```
+
+**Check its work:** for most text, the answer should be a dense model. If it proposes another, it must name the questions that fail today.
+
 ## How much space the vectors take
 
 Each number usually takes 4 bytes, so 768 numbers take about 3 KB for each chunk, and one million chunks about 3 GB, before the index. If that is a problem, some models let you keep only the first numbers of the vector, with a small loss. Ours does [[4]](#references), and in our 25 questions:
