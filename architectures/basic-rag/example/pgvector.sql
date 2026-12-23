@@ -31,6 +31,9 @@ END $$;
 
 SELECT test('exact, reads everything', '{public,sales,support,hr}');
 SELECT test('exact, reads only HR', '{hr}');
+CREATE INDEX groups ON chunks USING gin (access);
+SELECT test('exact, reads only HR, with an index on the groups', '{hr}');
+DROP INDEX groups;
 SET maintenance_work_mem = '600MB';
 CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
 SET enable_seqscan = off;  -- to force the approximate index

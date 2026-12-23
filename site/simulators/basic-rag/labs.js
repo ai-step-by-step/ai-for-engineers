@@ -96,7 +96,7 @@
       if (!ready) return;
       const all = [...chunks.map((c, i) => ({ name: title(c), score: VECTORS.questions[n].near[i] })), ...VECTORS.staff.map(c => ({ name: c.title, score: c.near[n], staff: true }))].sort((a, b) => b.score - a.score);
       const list = late ? all : all.filter(c => !c.staff), first = list.slice(0, k), sent = first.filter(c => !c.staff);
-      verdict(filter, sent.length === k, `${sent.length} of ${k} ${k === 1 ? 'chunk reaches' : 'chunks reach'} the model.${sent.length === k ? '' : ' A staff chunk took a place, and then it was removed.'}`);
+      verdict(filter, sent.length === k, `${sent.length} of ${k} ${k === 1 ? 'chunk reaches' : 'chunks reach'} the model.${sent.length === k ? '' : ` ${k - sent.length === 1 ? 'A staff chunk took a place, and then it was' : `${k - sent.length} staff chunks took places, and then they were`} removed.`}`);
       bars(filter.querySelector('.bars'), list.slice(0, 7).map((c, i) => ({ name: `${i + 1}. ${c.name}${c.staff ? (i < k ? ' ✗ staff only, removed' : ' (staff only)') : ''}`, score: c.score, sent: sent.includes(c) })), .9);
     };
     pick(filter.querySelector('.pick'), asked.map(i => VECTORS.questions[i].text), i => { n = asked[i]; draw(); });
@@ -148,8 +148,8 @@
     const list = rows(models.previousElementSibling).map(cells => cells.map(c => c.textContent));
     const TESTS = [['The text may not leave our computers', m => m[1].includes('Your computers')], ['We want an API, and to operate nothing', m => m[1].includes('API')], ['Users do not ask only in English', m => m[2].startsWith('Multilingual')], ['Some chunks have more than 2,048 tokens', m => +m[4].replace(/,/g, '') > 2048]];
     const draw = on => {
-      const left = list.filter(m => TESTS.every(([, test], i) => !on[i] || test(m)));
-      verdict(models, left.length > 0, left.length ? `${left.length} of ${list.length} remain.` : 'None remains. Decide which mark is a real requirement, or look for other models.');
+      const left = on[0] && on[1] ? [] : list.filter(m => TESTS.every(([, test], i) => !on[i] || test(m)));
+      verdict(models, left.length > 0, left.length ? `${left.length} of ${list.length} remain.` : on[0] && on[1] ? 'None remains. If you operate nothing, the text goes to an API. Decide which mark is a real requirement.' : 'None remains. Decide which mark is a real requirement, or look for other models.');
       models.querySelector('.left').replaceChildren(...left.map(m => el('li', { textContent: m[0] })));
     };
     many(models.querySelector('.pick'), TESTS.map(([words]) => words), draw); draw([]);

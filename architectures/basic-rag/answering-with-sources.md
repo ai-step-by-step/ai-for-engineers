@@ -94,7 +94,7 @@ We asked the same 25 questions in Spanish, over the documents in English, with a
 - **Keep one exact "not found" sentence** for the code, and show the user its translation. In both runs, the model wrote it in English.
 - **The checks depend on the language too.** One right answer was rejected because it wrote "12 months" where the source says "in the last year". And "9,90" is not "9.90" for a check that compares text: normalize the numbers first.
 
-Repeat it with `PROVIDER=ollama EMBED_MODEL=bge-m3 python3 search.py answers`.
+Repeat it with `PROVIDER=ollama EMBED_MODEL=bge-m3 python3 search.py answers`. It prints the drafts, before the checks.
 
 ## "Not found" is a feature
 

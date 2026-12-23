@@ -62,11 +62,13 @@ Measured in our example, with small models on a laptop, for one user:
 
 | Stage | Typical time |
 |-------|-------------:|
-| Embed the question | 14 ms, or about 300 ms if the server has to load the model first |
+| Embed the question | About 300 ms, or 10 ms if the model is already in memory |
 | Compare with 22 chunks, in plain Python | 1 ms |
 | Write the complete answer | 1.4 s |
 
-The answer model takes most of it. So a faster index would not be noticed here, and a shorter prompt or a smaller model would. Showing the text while it is written also feels faster, but then the user reads it before the code has checked it: choose one of the two. Measure each stage apart in yours: a slow search and a slow model need different repairs.
+Our server keeps one model in memory, so after each answer it loads the embedding model again. That is a choice for a laptop: in a server, keep both loaded.
+
+The answer model takes most of the time. So a faster index would not be noticed here, and a shorter prompt or a smaller model would. Showing the text while it is written also feels faster, but then the user reads it before the code has checked it: choose one of the two. Measure each stage apart in yours: a slow search and a slow model need different repairs.
 
 ## Who does what
 
@@ -117,9 +119,9 @@ Write each important choice in a page, with the [ADR template](../../templates/a
 
 > **Context.** 200 people, 6,000 internal documents in English that change each day, questions in English and Spanish. HR documents are only for HR. We already operate PostgreSQL.
 >
-> **Decision.** RAG with one search for each question. Chunks, vectors, and groups in PostgreSQL, with exact search. A multilingual embedding model on our servers. Index each night.
+> **Decision.** RAG with one search for each question. Chunks, vectors, and groups in PostgreSQL, with exact search. A multilingual embedding model and the answer model, both on our servers, so the HR chunks do not leave them. Index each night.
 >
-> **Why.** About 60,000 chunks: in our test, exact search took about 220 ms, next to an answer that takes more than a second, and it does not lose chunks for people who may read little. The permissions are in the same transaction as the data. Spanish questions discard models that work only in English.
+> **Why.** About 60,000 chunks: in our test, exact search took about 220 ms with vectors of 768 numbers, next to an answer that takes more than a second, and it does not lose chunks for people who may read little. The permissions are in the same transaction as the data. Spanish questions discard models that work only in English. Many multilingual models give 1,024 numbers, so the time will be longer: we measure it before we build the rest.
 >
 > **We accept.** A change takes up to one day to appear, except a permission that is removed: a small job copies those every five minutes.
 >

@@ -83,7 +83,7 @@ What you do not save here, you cannot filter, cite, or delete later:
 
 | Field | Example | Used for |
 |-------|---------|----------|
-| `id` | `returns#Opened items` | Citing, and replacing it when the document changes |
+| `id` | `returns#Opened items` | Citing, and replacing it when the document changes. Add a number if a long section gives several chunks |
 | `access` | A list of groups: `{public}`, `{hr, legal}` | The permission filter |
 | `updated` | `2026-12-01` | Preferring the current version, and showing the date |
 | `source` | Path or URL | A link that a person can open |

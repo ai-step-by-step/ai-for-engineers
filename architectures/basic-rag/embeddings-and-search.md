@@ -127,7 +127,7 @@ Each number usually takes 4 bytes, so 768 numbers take about 3 KB for each chunk
 | 64 | 256 | 23 of 25 | 24 of 25 |
 | 32 | 128 | 17 of 25 | 24 of 25 |
 
-Do it only with models trained for it, and measure it with your questions.
+The maker of this model lists sizes down to 64, and below it the first place gets much worse. Do it only with models trained for it, and measure it with your questions.
 
 ## Check that you understood
 

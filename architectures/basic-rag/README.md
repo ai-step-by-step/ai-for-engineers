@@ -49,7 +49,7 @@ This is the complete query side, without the details. (The code of the example c
 ```python
 def answer(question, user, k=3):
     query = embed([question], "query")[0]
-    # permissions first, and then the k closest
+    # permissions first, and then the k closest. Here each chunk has one group
     allowed = [c for c in index if c["access"] in ACCESS[user]]
     allowed.sort(key=lambda c: -similarity(query, c["vector"]))
     chunks = allowed[:k]
@@ -58,7 +58,7 @@ def answer(question, user, k=3):
     return draft if passes(draft, chunks) else NOT_FOUND
 ```
 
-The checks in code are limits, not a proof. They reject an invented source or a changed number, and they accept a false sentence that has a real source. See [Answering with sources](answering-with-sources.md).
+The checks in code are limits, not a proof. They reject an invented source or a changed number, and they accept a false sentence that has a real source. See [Answering with sources](answering-with-sources.md). If a chunk can belong to several groups, compare two lists, as in [Storing and querying](storing-and-querying.md#permissions-go-inside-the-query).
 
 <!-- web: trace -->
 

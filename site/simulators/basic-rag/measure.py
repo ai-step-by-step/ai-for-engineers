@@ -51,12 +51,12 @@ def main():
     sections = [{"id": f"{name}#{heading}", "title": heading, "text": f"{meta['title']}. {heading}\n{text}"} for name, meta, parts in public for heading, text in parts]
     vectors = models.embed([s["text"] for s in sections], "document")
     queries = models.embed(QUESTIONS, "query")
-    questions = [{"text": q, "first": [round(x, 3) for x in v[:96]], "near": [round(rag.similarity(v, d), 3) for d in vectors]} for q, v in zip(QUESTIONS, queries)]
+    questions = [{"text": q, "first": [round(x, 3) for x in v[:96]], "near": [round(rag.similarity(v, d), 4) for d in vectors]} for q, v in zip(QUESTIONS, queries)]
     for q in questions:
         q["keyword"] = [[i, round(score, 2)] for i, score in search.keyword_scores(q["text"], sections)]
     hidden = [{"title": heading, "text": f"{meta['title']}. {heading}\n{text}"} for _, meta, parts in documents if meta["access"] != "public" for heading, text in parts]
     for h, v in zip(hidden, models.embed([h["text"] for h in hidden], "document")):
-        h["near"] = [round(rag.similarity(q, v), 3) for q in queries]
+        h["near"] = [round(rag.similarity(q, v), 4) for q in queries]
     pairs = models.embed(PAIRS, "document")
     first = [[round(x, 3) for x in v[:96]] for v in vectors]
     for s, f in zip(sections, first):

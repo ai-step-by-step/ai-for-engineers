@@ -32,7 +32,7 @@ scores = vectors @ query                       # normalized vectors: the dot pro
 best = np.argpartition(-scores, k)[:k]         # the k closest, without ordering them all
 ```
 
-This is the floor, not what your database takes. **PostgreSQL took about 220 ms for 60,000 chunks**, on the same laptop, because it also has to read each row. That is 6,000 documents with 10 chunks each. Next to an answer that takes more than a second, it can be acceptable. With many users at once, it may not be.
+This is the floor, not what your database takes. **PostgreSQL took about 220 ms for 60,000 chunks**, with vectors of 768 numbers, on the same laptop, because it also has to read each row. That is 6,000 documents with 10 chunks each. Next to an answer that takes more than a second, it can be acceptable. With many users at once, it may not be.
 
 **Approximate search** (ANN) looks at only a part. **HNSW** is a common index: a graph with layers, where the search jumps from neighbor to neighbor toward the question [[1]](#references). It is much faster in large collections, and it has a price:
 
@@ -66,11 +66,11 @@ Filtering later is not only wasteful. The user receives fewer chunks, or none, a
 |--------|---------------------------------:|----------------------------------------:|
 | Exact | 223 ms, 5 chunks | 7 ms, 5 chunks |
 | Approximate (HNSW), with iterative scans | 3 ms, 5 chunks | 49 ms, 5 chunks |
-| Approximate, without them | 2 ms, 5 chunks | 2 ms, **0.6 chunks** on average |
+| Approximate, without them | 2 ms, 5 chunks | 2 ms, **0.5 chunks** on average |
 
-Look at the first row too: when the filter leaves few chunks, exact search is fast.
+Look at the first row too: when the filter leaves few chunks, exact search is fast. An index on the groups (`USING gin (access)`) lets PostgreSQL go directly to those chunks: from 7 ms to 2 ms for HR. So begin with that index and exact search. Partitions need one value for each row, so they work for a customer or a language, and not for a list of groups.
 
-The last row is the danger: a fast search that finds nothing, for the person with the fewest permissions, without an error. Iterative scans continue until there are enough, and pgvector uses them by default since version 1.0. Before, you had to enable them. If a filter has a few different values, it suggests partial indexes, and with many values, partitions [[2]](#references). The vectors are random, so take the pattern and not the times. You can repeat it with [pgvector.sql](example/pgvector.sql).
+The last row is the danger: a fast search that finds nothing, for the person with the fewest permissions, without an error. Iterative scans continue until there are enough, or until a limit: 20,000 rows by default, and an amount of memory [[2]](#references). So a very small group can still receive too few. pgvector uses them by default since version 1.0. Before, you had to enable them. The vectors are random, so take the pattern and not the times. You can repeat it with [pgvector.sql](example/pgvector.sql).
 
 **In hybrid search, both searches need the filter.** A keyword index without permissions is the same leak through another door.
 

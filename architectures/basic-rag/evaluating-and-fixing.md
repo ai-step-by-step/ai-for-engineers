@@ -41,6 +41,8 @@ Each question needs more than an expected answer:
 | **That need two chunks** | k, and joining facts |
 | **That apply a rule to a case** | Reasoning, not only copying |
 
+In a question that needs two chunks, make `source` a list, and count it as found only if all of them are in the first k. Our 25 questions need one each.
+
 Start with 25. Take them from real users if you can: the ones that you write use the words of the documents, and they are easier. Keep some apart, and use them only at the end.
 
 ## Measure the search
@@ -62,7 +64,7 @@ It is fast and it always gives the same result, so run it with each change. In o
 | **False "not found"** | The chunk was there |
 | **Right "not found"** | It must not go down when you repair the previous one |
 
-With `qwen3:4b`, our first version had the right chunk for 17 of 17 questions, and answered well only 12. A better search would not repair it: the prompt did not ask for full sentences, and the model wrote only a citation. With that line and a check in code, it answered 17 of 17. Another model of the same size, the one of the other pages, stays at 16: each model fails in its own way. The numbers and the method: [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
+With `qwen3:4b`, our first version had the right chunk for 17 of 17 questions, and answered well only 12. A better search would not repair it: the prompt did not ask for full sentences, and in four of the five failures the model wrote only a citation. With that line and a check in code, it answered 17 of 17. Another model of the same size, the one of the other pages, stays at 16: each model fails in its own way. The numbers and the method: [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md).
 
 **Read the answers, also the ones that pass.** An automatic check looks for "14 days", and accepts an answer that has it and is false in the rest.
 
@@ -71,7 +73,7 @@ With `qwen3:4b`, our first version had the right chunk for 17 of 17 questions, a
 Do these in order, and stop at the first one that fails:
 
 1. **Is the fact in the documents?** If not, "not found" is right.
-2. **Is it complete in one chunk?** If not, repair the extraction or the cut.
+2. **Is each fact complete in a chunk?** If not, repair the extraction or the cut. If the answer needs two facts, they can be in two chunks.
 3. **Was that chunk in the results, for this user?** If not, look at its place: 5 is a question of k or order; 80 is a question of the model, the language, or the words.
 4. **Did the draft use it well?** If not, repair the prompt or change the model.
 5. **Did a check reject a good draft?** If so, repair the check.
