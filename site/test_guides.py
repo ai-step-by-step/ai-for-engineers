@@ -53,6 +53,12 @@ class Learning(unittest.TestCase):
             row = re.search(rf"\| \**{r:,}\** \| \**(\d+)%\** \| \**(\d+)%\** \|", self.PAGES["did-it-learn"])
             self.assertEqual([int(x) for x in row.groups()], [steps[r]["learned"], steps[r]["new"]])
 
+    def test_a_smaller_model_and_a_world_that_changes(self):
+        small, large = (sorted(s["new"]) for s in self.FOUND["size"])
+        self.assertIn(f"from {small[0]}% to {small[-1]}% in the new ones. With 64 neurons, from {large[0]}% to {large[-1]}%", self.PAGES["did-it-learn"])
+        change = self.FOUND["change"]
+        self.assertIn(f"from {change['before']}% to **{change['after']}%**", self.PAGES["did-it-learn"])
+
     def test_the_limits_of_the_rare_case(self):
         rare = self.FOUND["rare"]
         for row in rare["rows"]:
