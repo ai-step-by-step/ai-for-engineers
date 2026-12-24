@@ -14,7 +14,7 @@ learn: "What a model reads in place of words, why the same text can cost double,
   <img src="assets/words-light.svg" width="100%" alt="Technical drawing of how a model reads and writes, in four steps. 1, cut: “ strawberry” with its space is one token, and without the space it is three: st, raw, berry. 2, number: each token has a number in the vocabulary, and the model sees only those numbers. 3, score: after “The customer opened the box and found a”, small has 2.8% and box 2.7%. 4, repeat: the chosen token is added, and it starts again. In red, what each step means for you: it does not see letters, limits count tokens, probable is not true, and it cannot go back.">
 </picture>
 
-**Before you start:** you can read Python. For the idea without code, see [What is a token?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-a-token.md)
+**Before you start:** you can read Python. For the idea without code, see [What is a token?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-is-a-token.md)
 
 **In short:** a language model does not receive letters or words. Before it, a program called **tokenizer** cuts the text into pieces from a fixed list, the **vocabulary**, and changes each piece into its number. Those pieces are the **tokens**. The limits of a model, its speed, and usually its bill are counted in tokens. So the same content can use the double, only because of its language or its format.
 

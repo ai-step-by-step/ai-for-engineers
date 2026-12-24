@@ -14,7 +14,7 @@ learn: "To decide how much freedom a job needs, with the same job done in both w
   <img src="assets/path-light.svg" width="100%" alt="Two ways to do a job. In a workflow, code decides the steps: read, check, apply the rule, answer; a model works inside one of them. In an agent, the model decides the next step: it chooses a tool, reads the result, and chooses again, until it ends or reaches a limit.">
 </picture>
 
-**Before you start:** read [An agent](README.md). For the idea without code, see [What is an agent?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
+**Before you start:** read [An agent](README.md). For the idea without code, see [What is an agent?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
 
 **In short:** in a **workflow**, your code decides the path, and a model works inside some of the steps. In an **agent**, the model decides the next step [[1]](#references). If you can write the steps before you start, use a workflow. If the next step depends on what it finds, consider an agent with limits. When you doubt, start with the workflow and measure it.
 

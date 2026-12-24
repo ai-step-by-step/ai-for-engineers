@@ -14,7 +14,7 @@ learn: "To go from a boring task to a small agent: a sheet with five answers, ru
   <img src="assets/sheet-light.svg" width="100%" alt="The sheet of an agent, in four parts. 1, the job: answer who asks about a delivery. 2, what it touches: it reads the orders of the user, and writes a draft. 3, where it stops: after 6 steps, and a person sends. 4, how you check it: 5 real messages, and in 2 of them nothing happens. In red, what is missing if you leave it empty.">
 </picture>
 
-**Before you start:** you know the pages of level 1. For the version without code, see [Create your own agent](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/create-your-own-agent.md)
+**Before you start:** you know the pages of level 1. For the version without code, see [Create your own agent](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/create-your-own-agent.md)
 
 **In short:** choose a small task that you do often, and answer five questions about it before anybody writes code. Your coding agent writes the program. Your work is to decide what it may touch, and to check that the rules hold with a model that asks for the worst. Only then connect the real model, and at the end the real data.
 

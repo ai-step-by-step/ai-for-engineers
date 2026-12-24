@@ -20,7 +20,7 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 
 ## 🚀 Start here
 
-Six guides, in the order of [AI Made Simple](https://github.com/ai-systems-atlas/ai-made-simple), which tells the same ideas without code. Each guide has drawings, notebooks with real results, decisions with their trade-offs, and instructions for your agent.
+Six guides, in the order of [AI Made Simple](https://github.com/ai-step-by-step/ai-made-simple), which tells the same ideas without code. Each guide has drawings, notebooks with real results, decisions with their trade-offs, and instructions for your agent.
 
 | Guide | Level | What you'll learn |
 |---------|-------|----------------|

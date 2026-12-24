@@ -14,7 +14,7 @@ learn: "How a program compares meanings, why opposites look alike to it, and wha
   <img src="assets/meaning-light.svg" width="100%" alt="Technical drawing of embeddings in four steps. 1, a list: the token Monday becomes 768 numbers. 2, a place: words that appear in similar texts are near, such as Monday and Tuesday, and happy and glad. 3, near is not equal: hot and cold have 0.52, more than hot and warm, with 0.45. 4, in a sentence: the word bank changes its vector, and the one of a loan is nearer to a bank where somebody works than to the bank of a river. In red: nobody can read one number, vectors of two models do not compare, opposites are near, and a word alone has all its meanings mixed.">
 </picture>
 
-**Before you start:** read [What a model reads: tokens](README.md). For the idea without code, see [What is an embedding?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-embedding.md)
+**Before you start:** read [What a model reads: tokens](README.md). For the idea without code, see [What is an embedding?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-is-an-embedding.md)
 
 **In short:** an **embedding** is a list of numbers, a vector, that a model gives to a token, a sentence, or an image. Things that appear in similar contexts get similar vectors, so a program can find "send it back" when the user wrote "return". It is very useful to search. But it measures if two texts are **about the same thing**, and not if they **say the same**: a sentence and its negation can be nearer than two ways to say one thing.
 

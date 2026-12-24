@@ -14,7 +14,7 @@ learn: "When to divide a job between several agents, what is lost each time that
   <img src="assets/several-light.svg" width="100%" alt="Four results with several agents. 1, one agent keeps 59 of 60 facts. 2, three agents that pass summaries keep 51, and with the original message 60. 3, to find 7 notes among 24, one agent finds 3.2, and groups of 6 find 5.0. 4, two agents that choose an hour alone choose the same one in 8 of 12 days, and in 0 if the second one knows. In red: start here, each summary loses something, divide only what is independent, and good decisions can be impossible together.">
 </picture>
 
-**Before you start:** read [Workflow or agent](workflow-or-agent.md). For the idea without code, see [How do many agents work together?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-do-many-agents-work-together.md)
+**Before you start:** read [Workflow or agent](workflow-or-agent.md). For the idea without code, see [How do many agents work together?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/how-do-many-agents-work-together.md)
 
 **In short:** what separates two agents is not their name or their role. It is their **context**: each one sees only what it receives. So to divide a job is useful when its parts do not need each other, and harmful when one part needs what another one knew. In our tests, three agents that passed summaries lost the order number in 7 of 10 messages, and four that read separate parts found more than one that read everything.
 

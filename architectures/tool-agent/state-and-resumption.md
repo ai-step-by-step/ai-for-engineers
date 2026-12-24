@@ -14,7 +14,7 @@ learn: "To make a long job continue after a stop, without losing it and without 
   <img src="assets/state-light.svg" width="100%" alt="Diagram of a job that stops and continues. It is received, planned, acted, and done, and each step is saved. The computer stops after the action and before the note that says that it is done. When it starts again, it uses the saved plan, finds the key of the action, and does not refund twice.">
 </picture>
 
-**Before you start:** read [Workflow or agent](workflow-or-agent.md). For the idea without code, see [What does AI remember?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-does-ai-remember.md)
+**Before you start:** read [Workflow or agent](workflow-or-agent.md). For the idea without code, see [What does AI remember?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-does-ai-remember.md)
 
 **In short:** a job with several steps will stop in the middle some day: a restart, an error, a person who answers tomorrow. Save each step before you start the next one. Save what the model decided, because if you ask again it can answer another thing. And give each action a **key**, so that to repeat it has no second effect.
 

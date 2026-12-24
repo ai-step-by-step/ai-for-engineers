@@ -14,7 +14,7 @@ learn: "What an agent needs before real people use it: approvals that wait, unkn
   <img src="assets/production-light.svg" width="100%" alt="Diagram of an action of an agent in real use. The agent proposes, and the code saves the request with its key. A person says yes, perhaps tomorrow. The code checks the rules again and writes “sent” before it calls the service. If there is a result, it is done. If the service does not answer, nobody knows if it was done: the code asks again with the same key, and after some tries a person looks. A switch stops everything before the call.">
 </picture>
 
-**Before you start:** read [State](state-and-resumption.md) and [Create your own agent](create-your-own.md). For why a limit is not a sentence, see [Create your own agent](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/create-your-own-agent.md) without code.
+**Before you start:** read [State](state-and-resumption.md) and [Create your own agent](create-your-own.md). For why a limit is not a sentence, see [Create your own agent](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/create-your-own-agent.md) without code.
 
 **In short:** in a notebook, the person who approves is in front of the screen, and every service answers. In real use, the yes arrives tomorrow, a service does not answer, and one day you need to stop it all. None of this is solved by a better model. It needs states in a database, one key for each action, a list that a person reads, and a switch. The example is one file, without a model.
 

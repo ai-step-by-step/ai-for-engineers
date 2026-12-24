@@ -14,13 +14,13 @@ learn: "What a similarity score says and what it does not, and how to choose k."
   <img src="assets/embedding-light.svg" width="100%" alt="A chunk is divided into tokens, the embedding model reads them together, and gives 768 numbers.">
 </picture>
 
-**Before you start:** read [How RAG works](README.md). For the idea without code, see [What is an embedding?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-embedding.md)
+**Before you start:** read [How RAG works](README.md). For the idea without code, see [What is an embedding?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-is-an-embedding.md)
 
 **In short:** an embedding model turns a text into a vector, so that texts with a similar meaning point in a similar direction. Semantic search embeds the question and returns the chunks with the closest vectors. It finds synonyms that keyword search misses, and it always returns something, even when no chunk has the answer.
 
 ## What an embedding is
 
-An embedding model reads a text and returns numbers, not words. Inside, it is usually a [transformer](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-does-a-transformer-do.md), the same kind of network that language models use. It gives one vector for each token, and joins them into one for the whole text, for example with their mean. It is trained with pairs of texts, such as a question and its answer: the vectors of a pair move closer, and the others move apart.
+An embedding model reads a text and returns numbers, not words. Inside, it is usually a [transformer](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-does-a-transformer-do.md), the same kind of network that language models use. It gives one vector for each token, and joins them into one for the whole text, for example with their mean. It is trained with pairs of texts, such as a question and its answer: the vectors of a pair move closer, and the others move apart.
 
 That explains what to expect from it:
 

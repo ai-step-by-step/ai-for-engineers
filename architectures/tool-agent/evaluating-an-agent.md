@@ -14,7 +14,7 @@ learn: "To test what an agent did, to find the false answers that pass, and to k
   <img src="assets/evaluate-light.svg" width="100%" alt="Diagram of how to test an agent. Each task starts with a new copy of the data. The agent works, and then code compares the record of actions with the expected ones. After that, a person reads the answers that passed, because the action can be right and the words false.">
 </picture>
 
-**Before you start:** read [An agent](README.md) and [Designing tools](designing-tools.md). For the idea without code, see [How do we know it did well?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)
+**Before you start:** read [An agent](README.md) and [Designing tools](designing-tools.md). For the idea without code, see [How do we know it did well?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)
 
 **In short:** look at what changed in the data, and not at what the agent says that it did [[1]](#references). Then read the answers, also those that passed, because the right action can come with a false explanation. In our example, the best version by its score had told a customer that it had refunded 500 euros, and it was 18.
 

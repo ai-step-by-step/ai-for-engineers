@@ -14,7 +14,7 @@ learn: "Why a text can give orders to your system, what each defense stops, and 
   <img src="assets/protect-light.svg" width="100%" alt="Diagram of the protection of an agent. A text of an attacker reaches the model, which may obey. Then the login says who asks, the rule of the tool looks at the data, and a person approves. The record of what was done is shown to the customer, because the answer can be false.">
 </picture>
 
-**Before you start:** read [An agent](README.md) or [Basic RAG](../basic-rag/README.md). For why a rule is not a lock, see [Create your own agent](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/create-your-own-agent.md)
+**Before you start:** read [An agent](README.md) or [Basic RAG](../basic-rag/README.md). For why a rule is not a lock, see [Create your own agent](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/create-your-own-agent.md)
 
 **In short:** a model receives your instructions and the data as the same thing: text. So a document, a note, or a message can try to give it orders [[1]](#references). This is called **prompt injection**. Assume that some attempt will work, and limit what it can achieve. The code can stop an action that is forbidden. It cannot stop a false answer, or an allowed action that nobody asked for.
 

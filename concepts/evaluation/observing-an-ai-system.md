@@ -14,7 +14,7 @@ learn: "To find what goes wrong when there is no error: what to record, what to 
   <img src="assets/observe-light.svg" width="100%" alt="Three looks at an assistant, and what they start. 1, does it fail? On Tuesday there are 3 errors, and an ordinary alarm sees them. 2, does it answer? On Wednesday there are 4 “not found” when 2 are usual, because a section was lost. 3, is it true? On Friday the numbers are the usual ones, and it says 60 days when the policy says 30. 4, each fault that you find becomes a check or a test.">
 </picture>
 
-**Before you start:** read [How do we know that it did well?](README.md) For why a good sentence can be false, see [Why does AI make things up?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/why-does-ai-make-things-up.md)
+**Before you start:** read [How do we know that it did well?](README.md) For why a good sentence can be false, see [Why does AI make things up?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/why-does-ai-make-things-up.md)
 
 **In short:** an ordinary service fails with an error. An AI system can also fail with a good sentence. To see it, record what happened inside each answer, and look at the answers and not only at the numbers. In our lab, one fault made an error, one changed a count, and the third one changed nothing except the truth.
 

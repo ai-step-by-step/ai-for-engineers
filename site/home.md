@@ -2,7 +2,7 @@
 
 Tools change fast. Here you learn what lasts longer: how an AI system works inside, how to choose between options, and how to test your choice.
 
-**Is it for you?** Yes, if you can read Python and want to build with AI models, or decide how to. If you are starting from zero, begin with [AI Made Simple](https://ai-systems-atlas.github.io/ai-made-simple/), without code.
+**Is it for you?** Yes, if you can read Python and want to build with AI models, or decide how to. If you are starting from zero, begin with [AI Made Simple](https://ai-step-by-step.github.io/ai-made-simple/), without code.
 
 **At the end, you will be able to:**
 
@@ -16,7 +16,7 @@ Tools change fast. Here you learn what lasts longer: how an AI system works insi
 
 <!-- map -->
 
-Six topics, in the order of [AI Made Simple](https://ai-systems-atlas.github.io/ai-made-simple/). Each one has levels, and each level adds something to the one before. You do not need to read them in order.
+Six topics, in the order of [AI Made Simple](https://ai-step-by-step.github.io/ai-made-simple/). Each one has levels, and each level adds something to the one before. You do not need to read them in order.
 
 **Where to start?**
 

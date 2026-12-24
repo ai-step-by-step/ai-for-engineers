@@ -14,7 +14,7 @@ learn: "To use a model as a reviewer without trusting it blindly: how to test it
   <img src="assets/review-light.svg" width="100%" alt="How to use a model as a reviewer, in four steps. 1, people mark 46 answers, 23 good and 23 bad. 2, four reviewers mark the same ones: the small model is right in about half, as a coin, and a larger one with precise questions and a reason in 42. 3, count two errors apart: the bad ones that it accepts and the good ones that it rejects. 4, of 1,000 answers with 50 bad, it rejects 172, and 48 of them are bad.">
 </picture>
 
-**Before you start:** read [How do we know that it did well?](README.md) For the idea without code, see [How do we know it did well?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)
+**Before you start:** read [How do we know that it did well?](README.md) For the idea without code, see [How do we know it did well?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)
 
 **In short:** a model can review more answers than people can read. It gives a mark for each one, also when it has no idea. We gave the same 46 answers to four reviewers: three were right about as often as a coin, and one was right in 42. From outside, their marks look the same. So before you use a reviewer, compare it with answers that people have marked.
 

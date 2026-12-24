@@ -14,7 +14,7 @@ learn: "What an agent is, who decides each thing, and what your code must contro
   <img src="assets/agent-light.svg" width="100%" alt="Technical drawing of an agent in four steps. 1, ask: the model writes the name of a tool, refund_order, and the order A1001. 2, check: code looks if the order is hers, if 30 days have passed, and if a person says yes. 3, return: the tool answers “Refunded 18 euros”, and the model reads it. 4, stop: when it asks for no more tools, after 6 steps, or when a rule says no. In red: it can ask for anything, a rule in the prompt is only a request, it can say something else, and without a limit it can continue.">
 </picture>
 
-**Before you start:** read [How a language model writes](../../concepts/language/how-a-language-model-writes.md). For the idea without code, see [What is an agent?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
+**Before you start:** read [How a language model writes](../../concepts/language/how-a-language-model-writes.md). For the idea without code, see [What is an agent?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
 
 **In short:** a model only writes text. An **agent** is a loop around it: the model writes the name of a **tool**, your code decides if it runs, and the result goes back to the model, which chooses the next step. They repeat until there is an answer or a limit is reached [[1]](#references) [[2]](#references). So the model proposes, and your code decides. What the agent cannot do has to be impossible in the code, and not forbidden in the prompt.
 

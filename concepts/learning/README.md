@@ -14,7 +14,7 @@ learn: "What it means that a model learns, what can go wrong in its training, an
   <img src="assets/learning-light.svg" width="100%" alt="Technical drawing of learning in four steps, with deliveries as points: the distance and the minutes. 1, guess: a line passes under the points. 2, measure: a red stroke joins each point and the line. 3, adjust: two dials move from 0 to 12.5 minutes, and from 0 to 3.8 for each km. 4, use: for a new delivery of 6 km, the line says 35 minutes. In red, what each step means for you: it always gives a guess, it improves only what you measure, a step that is too large breaks it, and far from its examples it does not know.">
 </picture>
 
-**Before you start:** you can read Python. You do not need mathematics beyond a multiplication and a mean. For the idea without code, see [How does a machine learn?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-does-a-machine-learn.md)
+**Before you start:** you can read Python. You do not need mathematics beyond a multiplication and a mean. For the idea without code, see [How does a machine learn?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/how-does-a-machine-learn.md)
 
 **In short:** in a normal program you write the rule. In machine learning you write a formula with numbers that are not decided, called **weights**, and a way to measure the error. Then a program moves the weights until the error is low for your examples. That is the training. An LLM learns with this same method, with thousands of millions of weights and with text as its examples.
 

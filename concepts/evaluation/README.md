@@ -14,7 +14,7 @@ learn: "To know how much of a result is luck, how many tests you need, and when 
   <img src="assets/score-light.svg" width="100%" alt="Four ideas about a result, in drawings. 1, the same system, right 9 of 10 times, runs 20 evaluations of 14 tests and gets from 10 to 14. 2, what each result can mean: 13 of 14, from 69% to 99%, 90 of 100, from 83% to 94%, 900 of 1000, from 88% to 92%. 3, with the same tests, look only at the ones that changed: 10 are right now and 2 are wrong now. 4, some errors are not counted with the others, such as a refund that nobody approved.">
 </picture>
 
-**Before you start:** you can read Python. For the idea without code, see [How do we know it did well?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)
+**Before you start:** you can read Python. For the idea without code, see [How do we know it did well?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)
 
 **In short:** write what "well" means before you see the result, with real cases and what must happen in each one. Then remember that a result is only a sample. A system that is right 9 of 10 times can pass 10 or 14 of 14 tests, and nothing changed. So to compare two versions, use the same tests, and look at the ones that changed. And count apart the errors that must never happen.
 

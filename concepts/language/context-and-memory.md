@@ -14,7 +14,7 @@ learn: "Who remembers in a chat, what each way to shorten a conversation loses, 
   <img src="assets/keeps-light.svg" width="100%" alt="Four ways to continue a conversation, and what a small model answered about 8 of them. Send everything: 278 tokens, 8 of 8 order numbers and 2 of 8 addresses right. Only the last 3 exchanges: 124 tokens, 0 of 8 order numbers and 0 of 8 addresses right. A summary by the model: 172 tokens, 0 of 8 order numbers and 3 of 8 addresses right. Facts saved by code: 118 tokens, 8 of 8 order numbers and 6 of 8 addresses right.">
 </picture>
 
-**Before you start:** read [Why a model invents](why-it-invents.md). For the idea without code, see [What does AI remember?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-does-ai-remember.md)
+**Before you start:** read [Why a model invents](why-it-invents.md). For the idea without code, see [What does AI remember?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-does-ai-remember.md)
 
 **In short:** a model does not remember your conversation. Each time, it starts from zero and reads the text that you send: that text is the **context**. If a chat seems to remember, it is because a program sends the old messages again. So memory is a decision of your code: what to keep, in which form, and when to delete it. In our test, the facts saved by code won against sending everything, with less than half of the tokens.
 

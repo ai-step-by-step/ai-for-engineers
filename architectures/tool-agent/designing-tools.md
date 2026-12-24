@@ -14,7 +14,7 @@ learn: "To write tools that a model uses well: what they return, which arguments
   <img src="assets/tools-light.svg" width="100%" alt="Four changes in a tool, before and after. 1, the unit: with “paid: 72” the model said dollars, and with “72 euros” it is right. 2, the calculation: with a date, it said that a kettle of 48 days could be returned, and with “48 days” it did not. 3, the arguments: an amount can be 500, and with only the order, the data decides. 4, the error: “Error 400” explains nothing, and “Only orders in processing” does.">
 </picture>
 
-**Before you start:** read [An agent](README.md). For the idea without code, see [What is an agent?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
+**Before you start:** read [An agent](README.md). For the idea without code, see [What is an agent?](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
 
 **In short:** a tool is an interface for a reader that fills the gaps with what is usual. So return facts that are ready to use, accept only what the model should decide, and write errors that say what is possible. In our example, false answers disappeared when a result changed from `72` to `72 euros`, without changing the model or the prompt.
 
