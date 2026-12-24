@@ -43,6 +43,8 @@ An invented catalog of 48 parts for water pumps, and 30 questions. How many had 
 | All, **first place** | 13 of 30 | 12 | 14 | **16** |
 | All, **first three** | 14 of 30 | 14 | **21** | 17 |
 
+**Try it:** in sections 2 to 6 of [level-1-decide.ipynb](example/level-1-decide.ipynb), open each search and see why it wins or loses.
+
 Look at the last two rows. If a program takes the first result alone, the rule was better. If a person sees three, hybrid was better. **The same data gives two decisions, and the difference is who uses the result.**
 
 ## When no search is enough
@@ -97,6 +99,8 @@ Decide, and say why, before you open the answers.
 ## Your mission: direct your agent
 
 The workshop wants a search for its chat. Customers write the pump and what happens, some copy a part number, and the person who attends sees the results. You direct, and your agent writes the code. Give it the [parts](example/parts.json) and the [questions](example/questions.json) marked `test`.
+
+If your agent reads [AGENTS.md](AGENTS.md), it writes the code, says which decision is missing, and shows you what the test says. It does not decide for you.
 
 There is no prompt to copy, because the prompt is your decision. Before you write it, decide:
 

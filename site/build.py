@@ -86,6 +86,7 @@ DRAFTS = {"decisions/how-to-search": {
     "simulator": "how-to-search",
     "levels": {
         "Level 1: decide": ["README.md"],
+        "To build": [],
     },
 }}
 ALL = {**GUIDES, **DRAFTS}
