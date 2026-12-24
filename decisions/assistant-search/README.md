@@ -7,14 +7,7 @@ learn: "To decide how an assistant looks for a technical answer, to say why, and
 
 # How should my AI assistant search for technical answers?
 
-<picture>
-  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/decide-tall-dark.svg">
-  <source media="(max-width: 700px)" srcset="assets/decide-tall-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/decide-dark.svg">
-  <img src="assets/decide-light.svg" width="100%" alt="One assistant and four questions, each with a different way to look. 1, “What does AUTH-4012 mean?”: exact lookup, with no AI; a code that does not exist gives nothing. 2, “Users have to log in again after each deploy”: semantic search, the right guide in place 1, and with hybrid in place 9. 3, “503 in payment-service 2.4.1”: hybrid with filters, place 1, and without filters the incident of version 2.3.0 is first. 4, “Is payment-service down right now?”: a monitoring tool, because the documents only have an old incident.">
-</picture>
-
-**In short:** an assistant for engineers receives very different questions. An error code, a problem in other words, an incident of one version, and “is it down right now?” do not need the same search, and two of them need no search at all. You decide which one goes where, and you prove it with a test.
+**In short:** an assistant for engineers receives very different questions. An error code, a problem in other words, an incident of one version, and “is it down right now?” do not need the same thing. You decide which one goes where, and you prove it with a test.
 
 <!-- web: cases -->
 
@@ -31,6 +24,13 @@ learn: "To decide how an assistant looks for a technical answer, to say why, and
 | **The model alone** | What it learned in its training | General knowledge, such as what HTTP 503 means | The answer is only in your company |
 
 ## What we measured
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/decide-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/decide-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decide-dark.svg">
+  <img src="assets/decide-light.svg" width="100%" alt="One assistant and four questions, each with a different way to look. 1, “What does AUTH-4012 mean?”: exact lookup, with no AI; a code that does not exist gives nothing. 2, “Users have to log in again after each deploy”: semantic search, the right guide in place 1, and with hybrid in place 9. 3, “503 in payment-service 2.4.1”: hybrid with filters, place 1, and without filters the incident of version 2.3.0 is first. 4, “Is payment-service down right now?”: a monitoring tool, because the documents only have an old incident.">
+</picture>
 
 An invented software company, with 49 short documents: error codes, guides, incidents, API documentation, and architecture decisions. How many questions had the right document:
 
