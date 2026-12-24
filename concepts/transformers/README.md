@@ -16,7 +16,7 @@ learn: "What happens between your prompt and the next token, and which part to c
 
 **Before you start:** you can read Python, and you know that a language model gives a probability to each possible next token. If not, read [How a language model writes](../how-a-language-model-writes.md). For the idea of attention without code, see [What does a transformer do?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-does-a-transformer-do.md)
 
-**In short:** a transformer is a neural network that turns each token into a vector, lets each vector take information from the others, and repeats it in many layers [[1]](#references). In an LLM, the last vector becomes a score for each possible next token. So an answer depends on three things: the context, the weights learned in training, and how one token is chosen from the scores. Those are the three places where you can act.
+**In short:** a transformer is a neural network that turns each token into a vector, lets each vector take information from the others, and repeats it in many layers [[1]](#references). In an LLM, the last vector becomes a score for each possible next token. So an answer depends on three things: the context, the **weights**, which are the numbers that training adjusts, and how one token is chosen from the scores. Those are three places where you can act. The fourth is to change the model.
 
 ## The path of a token
 
@@ -46,21 +46,21 @@ for layer in range(12):
 scores = norm(x[-1]) @ token_table.T           # one score for each token of the vocabulary
 ```
 
-Look at `x = x + …`: no layer replaces the vector. Each one adds something to it, so the meaning is built little by little. The token `bank` starts with almost the same vector in "savings bank" and "river bank": the similarity is 1.00. After layer 10, it is 0.73. With "a loan from the bank", it is 0.89.
+`norm` keeps the numbers of a vector in a similar range. Look at `x = x + …`: no layer replaces the vector. Each one adds something to it, so the meaning is built little by little. The token `bank` starts with almost the same vector in "savings bank" and "river bank": the similarity is 1.00. The difference is largest after layer 10: 0.73 for the river, and 0.89 for "a loan from the bank". At the end they are closer again: 0.93 and 0.97.
 
 ## Attention: what each token takes from the others
 
-For each token, attention computes three vectors: a **query** (what I look for), a **key** (what I offer), and a **value** (what I give). The query is compared with the key of each token before it. The results become weights that add up to 1, and the token takes that mix of the values:
+For each token, attention computes three vectors: a **query** (what I look for), a **key** (what I offer), and a **value** (what I give). The query is compared with the key of each token before it. `softmax` turns the results into shares that add up to 1, and the token takes that mix of the values:
 
 ```python
-match = q @ k.T / sqrt(64)       # each query with each key
+match = q @ k.T / sqrt(64)       # each query with each key. 64 = 768 numbers / 12 heads
 match[future] = -infinity        # in an LLM, a token cannot see the ones after it
 taken = softmax(match) @ v       # a mix of the values
 ```
 
 This happens in 12 **heads** at the same time in each layer, and each head learned its own way to look. GPT-2 small has 144 of them.
 
-It is easy to look at the weights and believe that they explain the answer. Test that idea:
+It is easy to look at these shares and believe that they explain the answer. Test that idea:
 
 <!-- web: heads -->
 
@@ -105,9 +105,19 @@ When the answers are not good, the inside of the model tells you where you can a
 
 **A starting point:** the context first, because you can change it today and see what changed. See [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md).
 
+### When it fails, where do you look?
+
+| You see | It is probably | Look at |
+|---|---|---|
+| It gives a fact that you never gave it | The fact is not in the context, and it answers anyway | The complete text that the model received. [What it never read, it invents](create-a-small-one.md#what-nobody-told-it-it-invents) |
+| The fact is in the context, and it gives another one | A long context, or many parts that look alike | The same question with only the necessary part: [long contexts](long-contexts.md#in-the-context-is-not-the-same-as-used) |
+| It repeats itself, or it does not stop | The template of the chat, or a `base` model | The text with its marks: [a chat is one text](from-text-to-assistant.md#a-chat-is-one-text) |
+| The answers are right, and your code must cut them | It is the wrong type | [What your code needs](types-of-transformers.md#architecture-decision-which-type-do-you-need): a label, a vector, or a score |
+| The rules are clear, and it does not follow them | The model | The same test with a larger one, and with some examples: [the same task in nine ways](use-adapt-or-train.md#the-same-task-in-nine-ways) |
+
 ## Try it with your own text
 
-**Try it:** in sections 2 to 4 of [level-1-understand.ipynb](example/level-1-understand.ipynb), follow your own sentence through the 12 layers, and turn off a head. Or use the terminal:
+**Try it:** in sections 2 and 3 of [level-1-understand.ipynb](example/level-1-understand.ipynb), follow your own sentence through the 12 layers, and turn off a head. Or use the terminal:
 
 ```sh
 cd concepts/transformers/example
@@ -152,6 +162,7 @@ Two levels, with the same three ways to use them as in the guide of [basic RAG](
 1. **Inside an LLM: the transformer.** You are here
 2. **[From predicting text to an assistant](from-text-to-assistant.md).** Why it answers you, and what a chat really is
 3. **[Long contexts](long-contexts.md).** What more text changes in time, memory, and right answers
+4. **[Types of transformers](types-of-transformers.md).** To write, to search, to order, to classify, and for images and sound
 
 **Try it:** the notebook [level-1-understand.ipynb](example/level-1-understand.ipynb) opens two real models and looks inside.
 
@@ -159,16 +170,12 @@ Two levels, with the same three ways to use them as in the guide of [basic RAG](
 
 ### Level 2: create one, and decide
 
-4. **[Create and train a small transformer](create-a-small-one.md).** Sounding right comes before being right
-5. **[Use, adapt, or train from zero](use-adapt-or-train.md).** The same task in eight ways
+5. **[Create and train a small transformer](create-a-small-one.md).** Sounding right comes before being right
+6. **[Use, adapt, or train from zero](use-adapt-or-train.md).** The same task in nine ways
 
 **Try it:** the notebook [level-2-create.ipynb](example/level-2-create.ipynb) trains a small one, breaks it, and adapts a real one.
 
 **Build it:** ask your agent: "Follow concepts/transformers/[AGENTS.md](AGENTS.md) to choose and test a model for my task: [task]."
-
-### To choose, at any level
-
-- **[Types of transformers](types-of-transformers.md)**: to write, to search, to order, to classify, and for images and sound.
 
 ## References
 

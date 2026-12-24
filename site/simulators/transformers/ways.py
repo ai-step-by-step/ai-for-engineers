@@ -40,6 +40,27 @@ def timed(work):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["more"]:        # what changes with the 10 examples and with the training. Keeps the rest
+        found += [row for row in json.loads((HERE / "recorded-ways.json").read_text()) if not row["name"].startswith(("more", "time"))]
+        for which in ("instruct", "larger"):
+            tokenizer, model = real.load(which)
+            for first in (4, 9):
+                save(f"more: {which}, rules and 10 examples, others {first}", adapt.answers(tokenizer, model, MESSAGES, adapt.RULES, adapt.two_of_each(first)))
+        for seed in (1, 2, 3):
+            tokenizer, model = real.load("instruct")
+            adapt.adapt(tokenizer, model, FEW, rounds=12, seed=seed)
+            got, each = timed(lambda: adapt.answers(tokenizer, model, MESSAGES, adapt.SHORT))
+            save(f"more: adapted, 25, 12 rounds, start {seed}", got, seconds=each)
+        from transformers import AutoModel, AutoTokenizer
+        name = "BAAI/bge-small-en-v1.5"
+        tokenizer, model = AutoTokenizer.from_pretrained(name), AutoModel.from_pretrained(name).eval()
+        def one_by_one():
+            with real.torch.no_grad():
+                return [model(**tokenizer(m, return_tensors="pt")).last_hidden_state[0, 0] for m in MESSAGES]
+        one_by_one()
+        next(row for row in found if row["name"] == "embeddings, 100")["seconds"] = timed(one_by_one)[1]
+        (HERE / "recorded-ways.json").write_text(json.dumps(found, indent=1) + "\n")
+        sys.exit()
     if sys.argv[1:] == ["larger"]:      # only the larger model, and keep the rest
         found += [row for row in json.loads((HERE / "recorded-ways.json").read_text()) if not row["name"].startswith("larger")]
         use("larger")

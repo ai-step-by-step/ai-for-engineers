@@ -217,11 +217,11 @@ def alone():
     return art + '<path d="M184 150h26m-9 -7l9 7l-9 7" class="line none"/><rect x="216" y="128" width="42" height="42" class="sheet body private"/>' + t(237, 156, "?", 22, "red", "middle") + t(22, 236, "what is a kettle?", 21) + t(22, 262, "what is a refund?", 21) + t(22, 288, "it never read about them", 19, "blue") + result(WAYS["zero, start 1"])
 
 
-SAME = (f"Technical drawing of four ways to do the same task: send 40 messages to five teams. 1, use an LLM as it is, with the rules: {WAYS['instruct, rules']} of 40 right. 2, use another type: put each message near the closest examples: {WAYS['embeddings, 100']}. "
+SAME = (f"Technical drawing of four ways to do the same task: send 40 messages to five teams. 1, use an LLM as it is, with the rules: {WAYS['instruct, rules']} of 40 right. 2, use another type: choose the team whose examples are closest: {WAYS['embeddings, 100']}. "
         "3, adapt: 494 million weights do not change, and a correction of 0.1% learns from 100 examples: 36, 33, and 35 in three trainings. 4, train from zero, with only those 100 messages: 14. "
         "In red, what each way means for you: a new rule is one line, it needs examples of each label, you own a model and its versions, and 100 examples are too few.", [
     ("1 Use", "The rules, in the prompt.", use, ["A new rule", "is one line."]),
-    ("2 Another type", "The closest examples.", closest, ["It needs examples", "of each label."]),
+    ("2 Another type", "The closest team.", closest, ["It needs examples", "of each label."]),
     ("3 Adapt", "A small correction learns.", correct, ["You own a model,", "and all its versions."]),
     ("4 From zero", "Only your examples.", alone, ["100 examples do not", "teach a language."]),
 ])

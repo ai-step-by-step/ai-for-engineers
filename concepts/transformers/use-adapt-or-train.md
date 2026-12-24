@@ -2,7 +2,7 @@
 area: generative-ai
 level: intermediate
 last_reviewed: 2026-12-23
-learn: "When to use a model as it is, when to adapt it, and when to train one, with the same task done in eight ways."
+learn: "When to use a model as it is, when to adapt it, and when to train one, with the same task done in nine ways."
 ---
 
 # Use, adapt, or train from zero
@@ -11,29 +11,30 @@ learn: "When to use a model as it is, when to adapt it, and when to train one, w
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/ways-tall-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/ways-tall-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/ways-dark.svg">
-  <img src="assets/ways-light.svg" width="100%" alt="Technical drawing of four ways to do the same task: send 40 messages to five teams. 1, use an LLM as it is, with the rules: 18 of 40 right. 2, use another type: put each message near the closest examples: 35. 3, adapt: 494 million weights do not change, and a correction of 0.1% learns from 100 examples: 36, 33, and 35 in three trainings. 4, train from zero, with only those 100 messages: 14. In red, what each way means for you: a new rule is one line, it needs examples of each label, you own a model and its versions, and 100 examples are too few.">
+  <img src="assets/ways-light.svg" width="100%" alt="Technical drawing of four ways to do the same task: send 40 messages to five teams. 1, use an LLM as it is, with the rules: 18 of 40 right. 2, use another type: choose the team whose examples are closest: 35. 3, adapt: 494 million weights do not change, and a correction of 0.1% learns from 100 examples: 36, 33, and 35 in three trainings. 4, train from zero, with only those 100 messages: 14. In red, what each way means for you: a new rule is one line, it needs examples of each label, you own a model and its versions, and 100 examples are too few.">
 </picture>
 
 **Before you start:** read [Create and train a small transformer](create-a-small-one.md) and [Types of transformers](types-of-transformers.md).
 
-**In short:** start with a model that exists, and with a test. Change first what you ask, then the type of model, and only then the weights. In our task, 100 examples were far too few to train from zero (14 of 40 right). They were enough to compare messages with embeddings (35 of 40), or to adapt a small model (33 to 36). A model 3 times larger, with rules and only 10 examples in the prompt, got 33. The way with the largest model was not the best one, and it needed the fewest examples.
+**In short:** start with a model that exists, and with a test. Change first what you ask, then the type of model, and only then the weights. In our task, 100 examples were far too few to train from zero (12 to 16 of 40 right). Three ways did well, and are too close to separate with 40 messages: embeddings with 100 examples (35), a small model adapted with them (33 to 36), and a model 3 times larger with 10 examples in its prompt (33). So we would not train one here.
 
-## The same task, in eight ways
+## The same task, in nine ways
 
 A store has five teams, and each message has to go to one: `delivery`, `returns`, `repairs`, `billing`, or `sales`. There is a rule that the names do not say: an item that **arrives** broken goes to `returns`, and one that breaks **after some use** goes to `repairs`.
 
 We wrote 100 messages with their team, 20 for each one, and 40 different ones for the test. The most simple answer, always the same team, gets 8 of 40.
 
-| Way | Right, of 40 | What it needs |
-|-----|------:|---------------|
-| **Train from zero**: the [small transformer](create-a-small-one.md) with the 100 messages | 14, 16, 12 | The examples |
-| **Use** a small LLM, with only the names of the teams | 10 | Nothing |
-| **Use** the same one, with the rules of the store | 18 | The rules, written |
-| **Use** the same one, with the rules and 10 examples | 18 | The rules and 10 examples |
-| **Use** one 3 times larger, with the rules | 22 | The rules, and more memory and time |
-| **Use** the larger one, with the rules and 10 examples | 33 | The rules, 10 examples, and more memory and time |
-| **Use another type**: [embeddings](types-of-transformers.md), and the closest team | **35** | The examples |
-| **Adapt** the small LLM, with the 100 examples | **36, 33, 35** | The examples, and 21 seconds of training |
+| Way | Right, of 40 | Seconds for each message | What it needs |
+|-----|------|------|---------------|
+| **Train from zero**: the [small transformer](create-a-small-one.md) with the 100 messages | 14, 16, 12 | Not measured | 100 examples |
+| **Use** a small LLM, with only the names of the teams | 10 | 0.03 | Nothing |
+| **Use** the same one, with the rules of the store | 18 | 0.04 | The rules, written |
+| **Use** the same one, with the rules and 10 examples | 18 | 0.06 | The rules and 10 examples |
+| **Use** one 3 times larger, with only the names | 19 | 0.07 | More memory |
+| **Use** the larger one, with the rules | 22 | 0.08 | The rules, and more memory |
+| **Use** the larger one, with the rules and 10 examples | 33 | 0.16 | The rules, 10 examples, and more memory |
+| **Use another type**: [embeddings](types-of-transformers.md), and the team whose examples are closest, as a mean | **35** | 0.01 | 100 examples |
+| **Adapt** the small LLM with the 100 examples, and give it only the names | **36, 33, 35** | 0.03 | 100 examples, and 21 seconds of training |
 
 *Where there are three numbers, we trained three times with other random starts.*
 
@@ -41,14 +42,24 @@ We wrote 100 messages with their team, 20 for each one, and 40 different ones fo
 
 What it teaches:
 
-- **What the model already read is worth more than your 100 examples.** From zero, it has to learn from them what `kettle` and `refund` mean. The others already knew.
-- **The rules helped a small model only in part.** It read that broken things after some use go to `repairs`, and it sent none of the 8 there. With the 10 examples it repaired that, and lost `sales`: the total did not move.
-- **Rules and examples need a model that can use them.** The larger one got 22 with the rules, and 33 when it also saw 10 examples. The small one did not move. Test the prompt again when you change the model.
-- **The type of model can matter more than its size.** The one for embeddings has 33 million weights, 15 times fewer than the LLM. It cannot write one word, and here nobody needs it to write.
+- **Knowing the language was not enough.** With only the names, the small LLM got 10, fewer than the models from zero. The good results joined two things: a model that had already read a lot, **and** examples of this task.
+- **The rules helped the small model only in part.** It read that broken things after some use go to `repairs`, and it sent none of the 8 there. With the 10 examples it repaired that, and lost `sales`: the total did not move.
+- **The same 10 examples helped the larger model:** from 22 to 33. We repeated it with two other groups of 10, and it got 31 and 32, while the small one stayed in 18. So test the prompt again when you change the model.
+- **The type of model matters.** The one for embeddings has 33 million weights, 15 times fewer than the small LLM, and with the same 100 examples it did as well as the adapted one. It cannot write one word, and here nobody needs it to write.
 - **The random start is part of the result.** With the same examples, the adapted model got 36, 33, and 35. If you train once and get 36, you do not have "a model of 90%".
-- **With 40 messages, a difference of 1 or 2 says nothing.** Between the best ones, decide with the rest: what you have to maintain, and how long it takes.
+- **With 40 messages, small differences say nothing.** Three ways finished too close to separate: embeddings, the adapted model, and the larger one with 10 examples. Between 33 and 36, choose by the rest.
 
-With only 25 examples, 5 for each team, the embeddings got 30, and the adapted model 23. Fewer examples hurt more when they have to change weights.
+With only 25 examples, 5 for each team, the embeddings got 30. The adapted model got 23 with the same 3 rounds, and 30, 24, and 30 with 12 rounds. When the examples change, adjust the training too, before you compare.
+
+## What we would choose for this store
+
+1. **Something to compare with:** always the same team, 8 of 40.
+2. **The first try, a small model with clear rules:** 18. We read the errors: it sends no message to `repairs`. The rules are clear, so the problem is the model.
+3. **A larger model, with 10 examples:** 33. If we had only those 10 examples, we would stop here.
+4. **We have 100 examples, so we try embeddings:** 35, and the fastest of all.
+5. **Is it worth adapting?** Our condition is that the worst of three trainings is better than the best way without training. The worst is 33, and embeddings got 35. **No: training did not help here, so we do not add it.**
+
+We would start with embeddings, and send to a person the messages that are almost as close to two teams. How close is a number to choose with a test, and we did not do that test here. What would change our decision: a new test with some hundreds of real messages where another way wins clearly, or messages that need reasoning, such as two problems in one.
 
 ## What it means to adapt
 
@@ -72,7 +83,7 @@ In our example, the model has 494 million weights and the correction has 540,672
 
 And it learns a behavior better than facts. For facts that change, give them in the context: see [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md).
 
-**Try it:** in section 6 of [level-2-create.ipynb](example/level-2-create.ipynb), run these ways, read the messages where the best two do not agree, and decide.
+**Try it:** in section 6 of [level-2-create.ipynb](example/level-2-create.ipynb), run these ways, read the messages where the embeddings or the adapted model fail, and decide. The larger model is not in the notebook, because it is a download of 3 GB more.
 
 ## When does training from zero make sense?
 
@@ -109,7 +120,7 @@ Compare: always the most frequent answer, the model that I use today with clear 
 Show me the right answers for each label, and five wrong cases of each way. Recommend training only if the numbers ask for it.
 ```
 
-**Check its work:** look for test cases inside the examples, also with small changes. Ask how many cases separate the first from the second. If it is one or two, ask for more cases before you decide.
+**Check its work:** look for test cases inside the examples, also with small changes. Ask how many cases separate the first from the second. With 40 cases, if it is five or fewer, ask for more cases before you decide.
 
 ## Check that you understood
 
@@ -131,7 +142,7 @@ Show me the right answers for each label, and five wrong cases of each way. Reco
 1. Hu et al., [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685).
 2. Dettmers et al., [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314).
 
-*The numbers come from our run, with [ways.py](../../site/simulators/transformers/ways.py): Qwen2.5-0.5B-Instruct as the small LLM, Qwen2.5-1.5B-Instruct as the larger one, and `bge-small-en-v1.5` for the embeddings. The LLMs could only choose one of the five names. We invented and labelled the messages, so real ones will be harder. The recommendations without a source are ours.*
+*The numbers come from our run, with [ways.py](../../site/simulators/transformers/ways.py): Qwen2.5-0.5B-Instruct as the small LLM, Qwen2.5-1.5B-Instruct as the larger one, and `bge-small-en-v1.5` for the embeddings. The LLMs could only choose one of the five names. The embeddings ran on the processor, and the LLMs on the graphics of an M1 Max. We invented and labelled the messages, so real ones will be harder. The recommendations without a source are ours.*
 
 ---
 

@@ -61,7 +61,37 @@ def never_said():
     return [[[w, round(p, 4)] for w, p in small.next_words(small.train(LEARN, seed=seed), f"the {small.NO_WARRANTY} has a warranty of", 3).items()] for seed in range(1, 6)]
 
 
+def without_one_head():
+    """Right years when one head of a trained model gives nothing, for three starts."""
+    found = []
+    for seed in (1, 2, 3):
+        rights = {}
+        for layer in (0, 1):
+            for head in range(4):
+                model = small.train(LEARN, seed=seed) if not rights else model
+                part, wide = model.blocks[layer].qkv, 16
+                start = 2 * 64 + head * wide
+                kept = part.weight.data.clone(), part.bias.data.clone()
+                part.weight.data[start:start + wide] = 0
+                part.bias.data[start:start + wide] = 0
+                rights[f"{layer + 1}.{head + 1}"] = small.right(model, TEST)
+                part.weight.data, part.bias.data = kept
+        found.append(rights)
+        print(seed, rights, flush=True)
+    return found
+
+
+def other_starts():
+    """Right years while it learns, for five starts."""
+    found = []
+    for seed in range(1, 6):
+        seen = {}
+        small.train(LEARN, steps=250, seed=seed, watch=lambda step, m: seen.update({step: small.right(m, TEST)}) if step in (150, 200, 250) else None)
+        found.append(seen)
+    return found
+
+
 if __name__ == "__main__":
-    found = {"learn": len(LEARN), "warranty": len(WARRANTY), "test": len(TEST), "words": len(small.WORDS), "learning": learning(), "ways": ways(), "never": never_said()}
-    print(json.dumps(found["learning"]["steps"], indent=0)[:3000], found["never"])
+    found = {"learn": len(LEARN), "warranty": len(WARRANTY), "test": len(TEST), "words": len(small.WORDS), "learning": learning(), "ways": ways(), "never": never_said(), "without one head": without_one_head(), "other starts": other_starts()}
+    print(json.dumps(found["learning"]["steps"], indent=0)[:3000], found["never"], found["other starts"])
     (HERE / "recorded-create.json").write_text(json.dumps(found, indent=1) + "\n")

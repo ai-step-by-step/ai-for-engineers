@@ -33,14 +33,14 @@ GUIDES = {"architectures/basic-rag": {
 }, "concepts/transformers": {
     "simulator": "transformers",
     "levels": {
-        "Level 1: understand": ["README.md", "from-text-to-assistant.md", "long-contexts.md"],
+        "Level 1: understand": ["README.md", "from-text-to-assistant.md", "long-contexts.md", "types-of-transformers.md"],
         "Level 2: create": ["create-a-small-one.md", "use-adapt-or-train.md"],
-        "To choose and build": ["types-of-transformers.md"],
+        "To build": [],
     },
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
 
-SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models", "types-of-transformers.md": "Types"}
+SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models"}
 
 ICONS = {
     "writers": '<path d="M14 6h26l10 10v38H14z"/><path d="M40 6v10h10M22 26h20M22 34h20M22 42h12"/>',
@@ -127,7 +127,7 @@ def menu(guide, name):
         else:
             steps += f'<a href="{FILES}{guide}/AGENTS.md" class="book" title="Instructions for your agent">AGENTS.md</a>'
         numbers += f'<div{" class=here" if name in names else ""}><span>{level}</span>{steps}</div>'
-        titles += f'<div><h3>{level} <small class="count"></small></h3><ol>{items}</ol></div>'
+        titles += items and f'<div><h3>{level} <small class="count"></small></h3><ol>{items}</ol></div>'
     return (f'<nav aria-label="Pages, by number">{numbers}</nav>',
             f'<section class="index" id="lessons"><h2>All the lessons</h2><div class="titles">{titles}</div>'
             f'<p class="saved" hidden>Your progress is saved only in this browser. <button type="button" class="forget">Delete my progress</button></p></section>')

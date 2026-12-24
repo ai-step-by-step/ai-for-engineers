@@ -145,5 +145,5 @@ if __name__ == "__main__":
     text = " ".join(sys.argv[1:]) or "The capital of France is"
     after, _ = run(encode(text))
     print("Tokens:", [text_of(i) for i in encode(text)])
-    for layer, x in enumerate(after):
-        print(f"{'Start' if not layer else f'Layer {layer}':9}", "  ".join(f"{word!r} {p:.0%}" for word, p in next_tokens(x[-1], 3)))
+    for layer, x in enumerate(after[1:], 1):
+        print(f"{f'Layer {layer}':9}", "  ".join(f"{word!r} {p:.0%}" for word, p in next_tokens(x[-1], 3)))

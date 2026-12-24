@@ -26,7 +26,7 @@ An LLM has to predict the next token, so it cannot see it. That is right for wri
 |-----------|---------------:|---------------:|
 | "The **bank** of the river was covered…" and "The **bank** of the city was closed…" | **1.000** | 0.735 |
 
-For GPT-2, both are exactly the same: `river` and `city` come later, and `bank` cannot see them. The tokens that come after can use everything, so an LLM still understands the sentence. But if you need one vector for each token, or for a text, a model that reads both sides is usually a better start.
+For GPT-2, after its last layer, both are exactly the same: `river` and `city` come later, and `bank` cannot see them. The tokens that come after can use everything, so an LLM still understands the sentence. But if you need one vector for each token, or for a text, a model that reads both sides is usually a better start.
 
 | Family | Each token looks at | Its typical job | Known examples |
 |--------|---------------------|-----------------|----------------|
@@ -70,11 +70,13 @@ For your system the questions are the same as with text: what goes in, what come
 | **A new text**: an answer, a summary, code | An LLM, with instructions | It writes token by token, and it can invent | The output is always one of a few values. Then you need a label |
 | **To find** similar texts in many | An embedding model | One vector loses details, such as a code or a "not" | The right text is found, and too low. Add a reranker |
 | **To order** a few candidates | A reranker | It reads each pair, for each question | The right text is not in the candidates. Repair the search |
-| **A label** from a fixed list | An LLM with the list, or embeddings and some examples | The LLM needs no examples; the embeddings answer faster, and need them | You have many messages, or many examples. See [the test with five ways](use-adapt-or-train.md) |
+| **A label** from a fixed list | An LLM with the list, or embeddings and some examples | The LLM needs no examples; the embeddings answer faster, and need them | You have many messages, or many examples. See [the same task in nine ways](use-adapt-or-train.md) |
 | **Text from sound** | A speech model | Names and numbers can be wrong | Your words are special. Test with your own recordings |
 | **Data from an image or a scan** | An LLM that accepts images | It can read a wrong digit and sound sure | The format never changes. Then a reader of characters and rules can be enough |
 
 **A starting point:** write what your code receives: text, vector, score, or label. That discards most of the options. Then take the smallest model that passes your test.
+
+**Try it:** in section 4 of [level-1-understand.ipynb](example/level-1-understand.ipynb), compare the vectors of a word in your own sentences.
 
 **Signs of a wrong type:** your code cuts a long text to take one word from it, you ask an LLM to compare a thousand texts one by one, or you use the similarity of two vectors as if it were a yes or a no.
 
@@ -117,4 +119,4 @@ Mark the calls where another type would be simpler, and tell me how you would te
 
 ---
 
-**Reference for all levels.** Back to [the path](README.md#the-path)
+**Level 1.** Previous: [Long contexts: time, memory, and what gets lost](long-contexts.md) · Next: [Create and train a small transformer](create-a-small-one.md), the start of level 2

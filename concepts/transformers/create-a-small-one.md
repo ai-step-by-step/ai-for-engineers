@@ -48,7 +48,7 @@ A sentence of ten words is ten exercises: one for each next word. Nobody labels 
 
 Look at step 150. The error went down from 3.81 to 0.69, and the sentences sound perfect. But only 15 of the 36 new sentences have the right years. With three possible numbers, chance gives about 12. Fifty steps later, all 36 are right.
 
-**First it learned to sound right, and later to be right.** The error is a mean of all the words, and most of them are easy: after `warranty` comes `of`. The word that matters to you is one of ten, so it can be wrong while the mean looks good. For that reason, do not decide with the error only: test the thing that you need.
+**First it learned to sound right, and later to be right.** With five random starts, at step 150 it had 15, 10, 30, 13, and 9 right, and at step 250 all five had 36. The error is a mean of all the words, and most of them are easy: after `warranty` comes `of`. The word that matters to you is one of ten, so it can be wrong while the mean looks good. For that reason, do not decide with the error only: test the thing that you need. The error also stops near 0.57 and does not reach 0, and that is not a failure: nobody can guess which product a sentence will start with.
 
 ## What each part gives
 
@@ -66,7 +66,7 @@ We trained it again, and changed one thing each time. Each row has three trainin
 - **The second layer was not necessary** for this rule. More size is worth it when the test improves, and not before.
 - **With fewer examples it knows less,** and it writes with the same style.
 
-In the complete model, one head of the first layer looks at the product: in "the lamp that the store sent on friday has a warranty of", it puts 69% of its attention on `lamp`. Nobody programmed it. Page 1 explains why [looking is not a proof](README.md#attention-what-each-token-takes-from-the-others). Here we have a better one: without attention, the answers fail.
+In the complete model, one head of the first layer looks at the product: in "the lamp that the store sent on friday has a warranty of", it puts 69% of its attention on `lamp`. Nobody programmed it. Page 1 explains why [looking is not a proof](README.md#attention-what-each-token-takes-from-the-others). And taking out all the attention does not prove it either, because it shows only that some attention is necessary. So we took out one head each time: without that one, the model still gets 32 of 36, and without any other, 36. With the other two random starts, the most important head was another one, and without it the model got 17 and 14. Several heads can share the work, and each training shares it in its own way.
 
 ### Compared with counting words
 
@@ -78,7 +78,7 @@ The [tiny model of the other lab](../../labs/tiny-language-model/README.md) coun
 | The last 5 words | 3 | 4 |
 | The last 12 words | 0 | **36** |
 
-With more context, counting gets worse: it never saw these exact words together, so it has nothing to say. The transformer does not need the same words. It learned what to look at, and that also works in a new sentence.
+With more context, counting gets worse. With 12 words, it never saw these exact words together, so it has nothing to say. With 5, it does find the words, such as "friday has a warranty of", but the product is not in them. It answers with the most frequent number of other products, and the right pairs are exactly the ones that we took out: that is why it does worse than chance. The transformer does not need the same words. It learned what to look at, and that also works in a new sentence.
 
 ## What nobody told it, it invents
 
@@ -94,7 +94,7 @@ The text talks about a teapot, and never about its warranty. We asked five train
 
 There is no right answer in the text, and all five give one. The number came from the random start, and the probability does not warn you: 98% is as invented as 48%. **The probability says how sure the model is about its next word, not if somebody checked it.** This is a hallucination, in a model small enough to see where it comes from.
 
-**Try it:** in sections 2 to 5 of [level-2-create.ipynb](example/level-2-create.ipynb), train it, take out a part, and ask it about what it never read.
+**Try it:** in sections 2, 3, 4, and 5 of [level-2-create.ipynb](example/level-2-create.ipynb), train it, take out a part, and ask it about what it never read.
 
 ## From this one to a large LLM
 
@@ -114,12 +114,14 @@ Small models still have a place. A study trained models of less than 10 million 
 
 If you train one, for real or to learn, these are the decisions:
 
-| You decide | A small start fits when | Trade-off | Change it when |
+| You decide | Start with | Trade-off | Change it when |
 |--------|-----------|-----------|---------------------|
-| **The data** | You can read a sample and say that it is good | What is not in it, the model invents. What is wrong in it, the model learns: ours writes "1 years", because our code did | The test fails in cases that the data does not have. Add them before you add weights |
-| **The test set** | Always. Set it apart before the first training | Less data to learn | Never change it to make a result look better. Make a new one if you used it to decide |
-| **The size** | One or two layers already pass your test | A larger one needs more data and time, and answers slower | The error is high also in the data that it learned |
-| **When to stop** | Your test stops improving | More steps can make it repeat its data | The error in the test goes up while the other goes down |
+| **The data** | A quantity that you can read in part, to say that it is good | What is not in it, the model invents. What is wrong in it, the model learns: ours writes "1 years", because our code did | The test fails in cases that the data does not have. Add them before you add weights |
+| **The test set** | Two groups set apart before the first training: one to decide, and one for the end | Less data to learn | You used the last one to decide. Then make a new one |
+| **The size** | One or two layers | A larger one needs more data and time, and answers slower | The error is high also in the data that it learned |
+| **When to stop** | The step where the group to decide stops improving | More steps can make it repeat its data | The error of that group goes up while the one of the learned data goes down |
+
+In this page we have only one group apart, because we did not use it to choose anything. If you choose the size or the step with it, you need the other.
 
 **A starting point:** 1 layer, a test of the thing that you need, and a model that counts or a simple rule to compare with. Then change one thing each time.
 
@@ -161,4 +163,4 @@ Show me the right answers in the test, a model that always gives the most freque
 
 ---
 
-**Level 2.** Previous: [Long contexts: time, memory, and what gets lost](long-contexts.md) · Next: [Use, adapt, or train from zero](use-adapt-or-train.md)
+**Level 2.** Previous: [Types of transformers: which one for each job](types-of-transformers.md) · Next: [Use, adapt, or train from zero](use-adapt-or-train.md)

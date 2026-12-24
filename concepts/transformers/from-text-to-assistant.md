@@ -16,7 +16,7 @@ learn: "Why an LLM answers you and does not only continue your text, what a chat
 
 **Before you start:** read [Inside an LLM: the transformer](README.md).
 
-**In short:** predicting text gives a model that **continues**. A second training, with examples and preferences, makes it **answer**. The network is the same, and only the weights change. What you use as a chat is one long text, with marks that say who speaks. This training teaches a behavior. It does not add your facts, and it does not add a step that checks the truth.
+**In short:** predicting text gives a model that **continues**. A second training, with examples and preferences, makes it **answer**, and stop when it is done. The network is the same, and only the weights change. What you use as a chat is one long text, with marks that say who speaks. This training teaches a behavior. It does not add your facts, and it does not add a step that checks the truth.
 
 ## The same model, before and after
 
@@ -31,9 +31,11 @@ Qwen2.5-0.5B exists in two versions: `base`, which learned to continue text, and
 
 - **`base` is not empty.** It knows about Paris, and it can seem to answer, because an answer is often what comes after a question in its texts.
 - **`instruct` learned a form:** to do what is asked, to ask when something is missing, and to refuse. The five words were seven, so it learned it only in part: it is a very small model.
-- **It learned to refuse, and not why.** Football is not politics. It gives a reason that sounds right, because a refusal with a reason is a usual form.
+- **It learned to refuse, and not why.** Football is not politics. It gives a reason that sounds right, probably because its examples of refusals had one.
 
 <!-- web: assistant -->
+
+The table changes two things: the weights, and the marks of a chat, which only `instruct` received. So we also gave the marks to `base`. It then answers some of them: "Sure, here are three colors: 1. Red 2. Blue 3. Green", or "Yes, 17 is a prime number." But it does not stop: it goes on with words without sense, until our limit. It had learned from its texts what an answer looks like. In this test, the second training made it **reliable**: it follows the instruction more often, and it finishes.
 
 ## How it is trained
 
@@ -66,7 +68,7 @@ The model continues from there, one token each time, until it writes `<|im_end|>
 |--------------|-----|
 | **It has no memory between calls.** You send the conversation again each time | The text is all that it has. See [A conversation with history](../../architectures/basic-rag/conversation.md) |
 | **An order inside a document can work** | The system, the user, and a document are parts of the same text. The marks are a habit that it learned, not a wall. See [Prompt injection](../prompt-injection.md) |
-| **The wrong template gives strange answers, without an error** | It is still a text, and the model continues it. We gave `instruct` the question about the lamp without its marks, and it did not answer either: "I have a lamp that I want to return. I have a receipt for it, but…" |
+| **The wrong template can give strange answers, without an error** | It is still a text, and the model continues it. We gave `instruct` the question about the lamp without its marks, and it did not answer either: "I have a lamp that I want to return. I have a receipt for it, but…" With others, such as the capital of France, it answered well, so a quick test may not show it |
 | **A tool is also text** | The model writes the call, and your code runs it. See [Agent with tools](../../architectures/tool-agent/README.md) |
 
 If you use an API, or Ollama with its chat, the template is already applied. If you load the weights yourself, use the template that comes with the model.
@@ -75,7 +77,7 @@ If you use an API, or Ollama with its chat, the template is already applied. If 
 
 ## What this training does not give
 
-We asked both for the warranty of the "Tidal K20 kettle", a product that we invented. `base` wrote "typically 1", and `instruct`: "The Tidal K20 kettle is covered by a 1-year manufacturing warranty." The second one is better written, and equally invented.
+We asked both for the warranty of the "Tidal K20 kettle", a product that we invented. `base` wrote "typically 1" before our limit of tokens cut it, and `instruct`: "The Tidal K20 kettle is covered by a 1-year manufacturing warranty." The second one is better written, and equally invented.
 
 Learning to answer includes learning that a question gets an answer. If the examples have few cases of "I do not know", the model learns to say something. That can be improved with training, and it changes between models. For your system, do not count on it: give the fact, ask for the source, and check in code what you can. See [Answering with sources](../../architectures/basic-rag/answering-with-sources.md).
 

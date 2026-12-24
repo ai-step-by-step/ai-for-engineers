@@ -102,6 +102,7 @@ def from_zero(messages, examples=LEARN, steps=300, seed=1):
     import re
     import small
     cut = lambda text: re.findall(r"[a-z]+|\d", text.lower())
+    before = small.WORDS, small.ID
     small.WORDS = ["<start>", "<new>", "<team>", *TEAMS] + sorted({w for m, _ in examples for w in cut(m)} - set(TEAMS))
     small.ID = {w: i for i, w in enumerate(small.WORDS)}
     text = lambda m: " ".join([w if w in small.ID else "<new>" for w in cut(m)] + ["<team>"])
@@ -109,7 +110,9 @@ def from_zero(messages, examples=LEARN, steps=300, seed=1):
     def choose(m):
         scores = small.next_words(model, text(m), len(small.WORDS))
         return max(TEAMS, key=scores.get)
-    return [choose(m) for m in messages]
+    chosen = [choose(m) for m in messages]
+    small.WORDS, small.ID = before     # the words of the store sentences again
+    return chosen
 
 
 @torch.no_grad()
@@ -117,9 +120,9 @@ def answers(tokenizer, model, messages, rules, examples=()):
     return [TEAMS[int(team_scores(tokenizer, model, prompt(tokenizer, m, rules, examples)).argmax())] for m in messages]
 
 
-def two_of_each():
-    picked = [(m, team) for i in range(2) for team in TEAMS for m in [DATA["learn"][team][i * 7 + 1]]]
-    return picked
+def two_of_each(first=1):
+    """Two examples of each team. Another `first` gives other examples."""
+    return [(DATA["learn"][team][i], team) for i in (first, first + 7) for team in TEAMS]
 
 
 if __name__ == "__main__":

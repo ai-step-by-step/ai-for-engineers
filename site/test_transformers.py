@@ -52,6 +52,8 @@ class Transformers(unittest.TestCase):
     def test_the_other_numbers_of_the_page(self):
         near, size = FOUND["banks"], FOUND["size"]
         self.assertEqual([f"{near['savings and river'][n]:.2f}" for n in (0, 10)] + [f"{near['savings and loan'][10]:.2f}"], ["1.00", "0.73", "0.89"])
+        self.assertEqual([f"{near[k][-1]:.2f}" for k in ("savings and river", "savings and loan")], ["0.93", "0.97"])
+        self.assertIn("0.93 and 0.97", PAGE)
         shares = [f"{part / size['all']:.1%}" for part in (size["tokens"] + size["places"], size["attention"], size["network"])]
         self.assertEqual(shares, ["31.7%", "22.8%", "45.5%"])
         for share in shares:
@@ -67,6 +69,12 @@ class Transformers(unittest.TestCase):
             if not name.startswith("counting"):
                 self.assertIn(", ".join(map(str, ways[name])), page, name)
         self.assertEqual([(w["new"][0], w["silent"]) for w in found["ways"] if "silent" in w], [(10, 0), (3, 4), (0, 36)])
+        starts = [[s[step] for s in found["other starts"]] for step in ("150", "250")]
+        self.assertIn(f"at step 150 it had {', '.join(map(str, starts[0][:4]))}, and {starts[0][4]} right", page)
+        self.assertEqual(starts[1], [36] * 5)
+        self.assertEqual([min(rights.values()) for rights in found["without one head"]], [32, 17, 14])
+        self.assertIn("gets 32 of 36, and without any other, 36", page)
+        self.assertIn("got 17 and 14", page)
         for n, options in enumerate(found["never"], 1):
             row = re.search(rf"^\| +{n} \| (\d) years?, .*?(\d+)%", page, flags=re.M)
             self.assertEqual([row[1], row[2] + "%"], [options[0][0], percent(options[0][1])])
@@ -84,17 +92,24 @@ class Transformers(unittest.TestCase):
         larger = [x["right"] for x in labs.CONTEXT["larger"]]
         self.assertIn(f"found {', '.join(map(str, larger[:4]))}, and {larger[4]} of 20", page)
         self.assertIn(f"{sum(larger)} of 100", page)
+        cities = [city for x in labs.CONTEXT["find"] if x["lines"] == 120 for _, city in x["wrong"]]
+        self.assertIn(f"In {cities.count('Lyon')} of its {len(cities)} errors", page)
 
     def test_the_page_about_the_ways(self):
         page, rows = PAGES["use-adapt-or-train.md"], {x["name"]: x["right"] for x in labs.WAYS}
         three = lambda name: ", ".join(str(rows[f"{name}, start {n}"]) for n in (1, 2, 3))
-        for text in (three("zero"), three("adapted, 100"), f"**{rows['embeddings, 100']}**", f"embeddings got {rows['embeddings, 25']}", f"adapted model {rows['adapted, 25, start 1']}"):
+        for text in (three("zero"), three("adapted, 100"), f"**{rows['embeddings, 100']}**", f"embeddings got {rows['embeddings, 25']}", f"adapted model got {rows['adapted, 25, start 1']}"):
             self.assertIn(text, page)
         self.assertEqual([rows["instruct, names"], rows["instruct, rules"], rows["instruct, rules and 10 examples"]], [10, 18, 18])
+        self.assertIn("and {}, {}, and {} with 12 rounds".format(*(rows[f"more: adapted, 25, 12 rounds, start {n}"] for n in (1, 2, 3))), page)
+        self.assertEqual([rows[f"more: {which}, rules and 10 examples, others {n}"] for which in ("larger", "instruct") for n in (4, 9)], [31, 32, 18, 18])
+        self.assertIn("it got 31 and 32", page)
+        seconds = {x["name"]: x.get("seconds") for x in labs.WAYS}
+        for name in ("instruct, names", "instruct, rules", "instruct, rules and 10 examples", "larger, names", "larger, rules", "larger, rules and 10 examples"):
+            self.assertIn(f"| {rows[name]} | {seconds[name]:.2f} |", page, name)
+        self.assertIn(f"| **{rows['embeddings, 100']}** | {seconds['embeddings, 100']:.2f} |", page)
         for name, right in (("larger, rules", 22), ("larger, rules and 10 examples", 33)):
             self.assertEqual(rows[name], right)
-        self.assertIn("| 22 | The rules, and more", page)
-        self.assertIn("| 33 | The rules, 10 examples", page)
         self.assertEqual(labs.WAYS[5]["by team"].get("repairs") if labs.WAYS[5]["name"] == "instruct, names" else None, 3)
 
     def test_the_answers_of_the_page_about_assistants(self):
