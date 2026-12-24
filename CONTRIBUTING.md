@@ -31,13 +31,15 @@ Use lowercase file names with hyphens, without numbers. Keep images in an `asset
 
 ## Web pages
 
-`site/build.py` turns the guides listed in its `GUIDES` into web pages. One template writes the header of all of them, so do not add a header by hand. Each page has, in this order:
+`site/build.py` turns the guides listed in its `GUIDES` into web pages. One template writes the header of all of them, so do not add a header by hand. The home page comes from `site/home.md`: a cover, the path of each topic, where to start, and the list of the lessons, which the program writes. It names only topics that have web pages.
+
+Above each page, the same line of links: the home page and each topic. It has no menu that opens. Then each page has, in this order:
 
 1. The numbers of the pages, by level, with a button for the notebook and for `AGENTS.md` when they exist. A phone shows only the level of the page.
 2. The title, once.
 3. The box "You will learn", from the line `learn` at the top of the Markdown file, with a link to each practice.
 4. The main drawing, before any text.
-5. The content, and at the end the list of all the lessons with the progress of the reader. Nothing in the header folds.
+5. The content, a last line with the previous page, the next one, and all the topics, and at the end the list of all the lessons with the progress of the reader. Nothing in the header folds.
 
 A guide with one page has the same format. `python3 -m unittest discover site` checks it and names the page that is different.
 

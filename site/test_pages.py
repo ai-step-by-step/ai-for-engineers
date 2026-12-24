@@ -7,11 +7,19 @@ import tempfile
 import unittest
 
 SITE = pathlib.Path(__file__).resolve().parent
+TOPICS = re.compile(r'<body[^>]*><p class="topics" role="navigation" aria-label="Topics">(.*?)</p><main>')
 HEADER = re.compile(
     r'<main><nav aria-label="Pages, by number">(?P<numbers>.*?)</nav>'
     r'<section id="top"><h1>[^<]*(?:<code>.*?</code>[^<]*)*</h1>'
     r'<div class="start"><p><b>You will learn:</b> [^<]+</p><p class="ways">(?P<ways>.*?)</p></div>\s*'
     r'<picture>.*?<img [^>]*alt="[^"]+"[^>]*>\s*</picture>', re.S)
+
+
+def names(html):
+    """The links above a page: their names, and the one of this page."""
+    line = TOPICS.search(html)
+    links = re.findall(r'<a href="[^"]+"( aria-current=true)?>([^<]+)</a>', line[1]) if line else []
+    return [name for _, name in links], [name for here, name in links if here]
 
 
 def problems(html):
@@ -23,6 +31,10 @@ def problems(html):
         found.append("the numbers do not show the page and its level")
     if "<details" in header[0]:
         found.append("something in the header folds")
+    if len(names(html)[1]) != 1:
+        found.append("the links above do not show the topic of the page")
+    if not re.search(r'· <a href="[./]+index\.html#the-path">All topics</a></p>\s*</section><section class="index"', html):
+        found.append("the last line has no link to all the topics")
     if html.count("<h1") != 1:
         found.append("the title is not there once")
     for practice in re.findall(r'<div class="lab[^"]*" id="(\w+)"', html):
@@ -38,7 +50,8 @@ class Pages(unittest.TestCase):
     def setUpClass(cls):
         cls.folder = tempfile.TemporaryDirectory()
         subprocess.run([sys.executable, "-B", SITE / "build.py", cls.folder.name], check=True, capture_output=True)
-        cls.pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).rglob("*.html")}
+        cls.home = (pathlib.Path(cls.folder.name) / "index.html").read_text()
+        cls.pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html")}
 
     @classmethod
     def tearDownClass(cls):
@@ -50,10 +63,31 @@ class Pages(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertEqual(problems(html), [])
 
+    def test_every_page_has_the_same_links_above(self):
+        for name, html in self.pages.items():
+            self.assertEqual(names(html)[0], names(self.home)[0], name)
+
+    def test_the_home_page_leads_to_every_lesson_once(self):
+        self.assertNotIn("<!--", self.home)
+        self.assertEqual(self.home.count("<h1"), 1)
+        listed = re.findall(r'<li><strong><a href="([^"]+)">', self.home)
+        lessons = {name for name, html in self.pages.items() if '<strong>Level ' in html[html.rindex("<hr />"):]}
+        self.assertEqual(sorted(listed), sorted(lessons))
+
+    def test_every_link_to_a_page_opens_one(self):
+        folder = pathlib.Path(self.folder.name).resolve()
+        for name, html in {"index.html": self.home, **self.pages}.items():
+            for href, anchor in re.findall(r'href="(?!\w+:)([^"#]*\.html)?(?:#([^"]+))?"', html):
+                page = (folder / name).parent / href if href else folder / name
+                self.assertTrue(page.exists(), f"{name}: {href}")
+                if anchor:
+                    self.assertIn(f'id="{anchor}"', page.read_text(), f"{name}: {href}#{anchor}")
+
     def test_the_check_sees_a_page_that_is_different(self):
         html = next(iter(self.pages.values()))
         for old, new in [("<main><nav", "<main><details><summary>Index</summary></details><nav"), ("<picture>", "<p>Text</p><picture>"),
-                         ('<div class="start">', '<div class="other">'), ("</section></main>", "<details></details></section></main>"), ("<div class=here>", "<div>")]:
+                         ('<div class="start">', '<div class="other">'), ("</section></main>", "<details></details></section></main>"), ("<div class=here>", "<div>"),
+                         (" aria-current=true", ""), ("All topics", "Index")]:
             self.assertNotEqual(problems(html.replace(old, new, 1)), [], new)
 
 
