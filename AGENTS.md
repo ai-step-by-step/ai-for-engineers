@@ -51,8 +51,7 @@ If no page covers the topic, say so. Do not present your own knowledge as conten
 
 ## If you are contributing
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md) and start from the matching file in [`templates/`](templates/).
-Before you propose a change, check that:
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) and start from the matching file in [`templates/`](templates/). Before you propose a change, check that:
 
 - The page opens with a visual, and its visible text is short.
 - Each idea has one source. Link to it instead of repeating it.
