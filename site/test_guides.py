@@ -23,8 +23,8 @@ def pages(guide):
     return {p.stem: p.read_text() for p in (ROOT / guide).glob("*.md") if p.name != "AGENTS.md"}
 
 
-LEARNING, WORDS, AGENTS, EVALUATION, SEARCH = map(load, ("learning", "language", "tool-agent", "evaluation", "how-to-search"))
-GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "how-to-search": ("decisions/how-to-search", SEARCH)}
+LEARNING, WORDS, AGENTS, EVALUATION, SEARCH, ASSISTANT = map(load, ("learning", "language", "tool-agent", "evaluation", "how-to-search", "assistant-search"))
+GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "how-to-search": ("decisions/how-to-search", SEARCH), "assistant-search": ("decisions/assistant-search", ASSISTANT)}
 
 
 class Practices(unittest.TestCase):
@@ -172,6 +172,35 @@ class HowToSearch(unittest.TestCase):
 
     def test_the_drafts_are_not_in_the_home_page(self):
         self.assertNotIn("how-to-search", (ROOT / "site" / "home.md").read_text())
+
+
+class AssistantSearch(unittest.TestCase):
+    PAGE = pages("decisions/assistant-search")["README"]
+
+    def test_the_tables_have_the_numbers_of_the_searches(self):
+        five, three = ("exact", "keyword", "semantic", "hybrid", "filtered"), ("keyword", "semantic", "hybrid")
+        for name, kind, k, symptoms, ways in (("With an error code, **first place**", "code", 1, False, five), ("A service, a version, and a problem, **first place**", "service", 1, False, five),
+                                              ("A problem in other words, **first three**", "problem", 3, False, five), ("The guides as they were", "problem", 3, False, three), ("With symptoms", "problem", 3, True, three)):
+            line = next(x for x in self.PAGE.splitlines() if x.startswith(f"| {name} |"))
+            self.assertEqual([int(re.search(r"\d+", cell)[0]) for cell in line.split("|")[2:-1]], [ASSISTANT.count(kind, k, symptoms)[w] for w in ways], name)
+
+    def test_no_combination_of_rules_is_perfect(self):
+        rows, best = ASSISTANT.data("assistant")["test"], {}
+        for texts in ("plain", "symptoms"):
+            points = {}  # each kind is chosen apart, so the best total is the sum of the best of each kind
+            for nothing in range(3):
+                for kind in ("code", "problem", "service", "status"):
+                    points[nothing, kind] = max(sum(cell[nothing if len(cell) > 1 else 0][1] == "right" for cell in (r[texts][way] for r in rows if r["sent"] == kind)) for way in ASSISTANT.LOOK)
+            best[texts] = max(sum(points[nothing, kind] for kind in ("code", "problem", "service", "status")) for nothing in range(3))
+        self.assertEqual(best, {"plain": 28, "symptoms": 30})
+        self.assertIn("arrive at 28, or at 30 with symptoms", self.PAGE)
+
+    def test_the_words_about_the_places_are_true(self):
+        place = {m: next(r["places"] for r in ASSISTANT.ROWS["test", m] if r["question"] == ASSISTANT.HEAD["problem"]) for m in (False, True)}
+        self.assertEqual((place[False]["semantic"], place[False]["hybrid"], place[True]["hybrid"]), (1, 9, 1))
+        self.assertEqual(ASSISTANT.title(ASSISTANT.search.semantic("Is payment-service down right now?")[0]), "Payments down on 12 November")
+        self.assertEqual([bool(x) for x in ASSISTANT.data("cases")["unknown"].values()], [False, True, True, True, True])
+        self.assertNotIn("assistant-search", (ROOT / "site" / "home.md").read_text())
 
 
 if __name__ == "__main__":

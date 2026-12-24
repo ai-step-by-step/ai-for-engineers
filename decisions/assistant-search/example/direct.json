@@ -1,0 +1,70 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "answers": [
+  {
+   "kind": "code",
+   "question": "What does AUTH-4012 mean?",
+   "said": "AUTH-4012 typically refers to a specific error code related to authentication issues, likely indicating that there was an unsuccessful attempt at user authorization or access verification."
+  },
+  {
+   "kind": "code",
+   "question": "I get PAY-5013, what do I do?",
+   "said": "PAY-5013 is a specific error code that typically indicates an issue with your payment processing system. To resolve this, you should check your account details and contact your bank or financial institution to verify if there's any pending transaction or dispute. If it involves a merchant service provider, reach out to them directly for assistance."
+  },
+  {
+   "kind": "code",
+   "question": "ORD-2270 when I import orders",
+   "said": "When you import orders from ORD-2270, ensure that all necessary fields and data types are correctly set to avoid any errors during the process."
+  },
+  {
+   "kind": "code",
+   "question": "gw-1009 in the logs",
+   "said": "The GW-1009 event is a significant milestone in gravitational wave astronomy, marking the first direct detection of gravitational waves from a binary black hole merger by LIGO and Virgo collaborations."
+  },
+  {
+   "kind": "code",
+   "question": "How do I fix AUTH-4010?",
+   "said": "AUTH-4010 typically refers to an authentication error, often indicating a problem with your login credentials or account settings. To resolve this issue, you should check if your username and password are correct, verify that they haven't been locked due to too many failed attempts, and ensure that your email address is up-to-date and correctly associated with your account. If the problem persists, it might be helpful to contact customer support for further assistance."
+  },
+  {
+   "kind": "code",
+   "question": "The client shows PAY-5301",
+   "said": "PAY-5301 is a unique identifier provided by your client, likely used to track specific projects or tasks within their system. It's important to ensure this code is correctly entered and utilized throughout all communication with the client to avoid any misunderstandings or delays in project management."
+  },
+  {
+   "kind": "code",
+   "question": "NOT-3304 since this morning",
+   "said": "I'm sorry to hear that you're experiencing issues with NOT-3304. Could you please provide more details about what's going on so I can assist you better?"
+  },
+  {
+   "kind": "code",
+   "question": "Is AUTH-4013 a problem of the client?",
+   "said": "Without more context, it's difficult to determine if AUTH-4013 is a problem specific to the client or an issue with the system itself. To accurately assess this, we would need information about how the error was encountered and any relevant details from the client's environment."
+  },
+  {
+   "kind": "general",
+   "question": "What is the difference between HTTP 401 and 403?",
+   "said": "HTTP 401 Unauthorized indicates that the client (typically a web browser) does not have permission to access the requested resource, while HTTP 403 Forbidden means that the server understands the request but refuses to authorize it due to an error on the server side."
+  },
+  {
+   "kind": "general",
+   "question": "What does HTTP 503 mean?",
+   "said": "HTTP 503 means \"Service Unavailable\" and indicates that the server is temporarily unable to handle the request due to overloading or maintenance."
+  },
+  {
+   "kind": "general",
+   "question": "What is a JWT?",
+   "said": "A JSON Web Token (JWT) is an open standard (RFC 7519) that defines a compact, URL-safe means to represent claims to be transferred between two parties. It's commonly used for stateless authentication and can include information such as user identity, access rights, and other metadata."
+  },
+  {
+   "kind": "general",
+   "question": "What is a connection pool?",
+   "said": "A connection pool is an optimization technique used in database management systems to reuse connections, reducing overhead and improving performance by reusing existing database connections instead of creating new ones for each request."
+  },
+  {
+   "kind": "general",
+   "question": "What does idempotent mean?",
+   "said": "Idempotent means that a function, operation, or process can be applied multiple times without changing its effect beyond the first application."
+  }
+ ]
+}

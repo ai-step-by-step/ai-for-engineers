@@ -1,0 +1,15 @@
+[
+  {"set": "fresh", "kind": "code", "question": "Explain PAY-5031", "right": "pay-5031", "fact": ["connection"]},
+  {"set": "fresh", "kind": "code", "question": "ORD-2207 appears sometimes", "right": "ord-2207", "fact": ["again", "changed"]},
+  {"set": "fresh", "kind": "code", "question": "What is GW-1090?", "right": "gw-1090", "fact": ["5 mb", "larger", "upload"]},
+  {"set": "fresh", "kind": "problem", "question": "The server runs out of space every afternoon", "right": "log-level"},
+  {"set": "fresh", "kind": "problem", "question": "One person sees the new menu, reloads, and it is gone", "right": "feature-flags"},
+  {"set": "fresh", "kind": "problem", "question": "Some customers never got their receipt", "right": "dead-letter"},
+  {"set": "fresh", "kind": "service", "question": "Bank timeouts with payment-service 2.3.0", "right": "pay-230-timeout"},
+  {"set": "fresh", "kind": "service", "question": "Emails are late since notification-service 1.2.0", "right": "not-120-delay"},
+  {"set": "fresh", "kind": "service", "question": "api-gateway 1.7.0 gives 504 when many people connect", "right": "gw-170-504"},
+  {"set": "fresh", "kind": "status", "question": "Is order-service healthy today?", "right": "order-service"},
+  {"set": "fresh", "kind": "status", "question": "What version of auth-service do we have live?", "right": "auth-service"},
+  {"set": "fresh", "kind": "nothing", "question": "Explain ORD-2999", "right": null},
+  {"set": "fresh", "kind": "nothing", "question": "Who approves my holidays?", "right": null}
+]

@@ -1,0 +1,7 @@
+[
+  {"set": "general", "kind": "general", "question": "What is the difference between HTTP 401 and 403?", "right": null, "fact": ["authenticat"]},
+  {"set": "general", "kind": "general", "question": "What does HTTP 503 mean?", "right": null, "fact": ["unavailable"]},
+  {"set": "general", "kind": "general", "question": "What is a JWT?", "right": null, "fact": ["json web token"]},
+  {"set": "general", "kind": "general", "question": "What is a connection pool?", "right": null, "fact": ["reus"]},
+  {"set": "general", "kind": "general", "question": "What does idempotent mean?", "right": null, "fact": ["same result", "same effect", "same outcome", "multiple times", "more than once"]}
+]

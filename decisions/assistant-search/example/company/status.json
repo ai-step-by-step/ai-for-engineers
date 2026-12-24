@@ -1,0 +1,27 @@
+{
+  "payment-service": {
+    "state": "degraded",
+    "version": "2.4.1",
+    "errors": "3.1%"
+  },
+  "order-service": {
+    "state": "ok",
+    "version": "3.1.0",
+    "errors": "0.1%"
+  },
+  "auth-service": {
+    "state": "ok",
+    "version": "5.2.3",
+    "errors": "0.0%"
+  },
+  "api-gateway": {
+    "state": "ok",
+    "version": "1.8.2",
+    "errors": "0.2%"
+  },
+  "notification-service": {
+    "state": "down",
+    "version": "1.2.0",
+    "errors": "100%"
+  }
+}

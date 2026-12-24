@@ -88,6 +88,14 @@ DRAFTS = {"decisions/how-to-search": {
         "Level 1: decide": ["README.md"],
         "To build": [],
     },
+}, "decisions/assistant-search": {
+    "name": "Assistant search",
+    "topic": "architectures/basic-rag",
+    "simulator": "assistant-search",
+    "levels": {
+        "Level 1: decide": ["README.md"],
+        "To build": [],
+    },
 }}
 ALL = {**GUIDES, **DRAFTS}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in ALL.items() for name in sum(g["levels"].values(), [])}
