@@ -1,0 +1,14 @@
+[
+  {"set": "fresh", "kind": "code", "question": "Send one HG-7025", "right": ["HG-7025"]},
+  {"set": "fresh", "kind": "code", "question": "Where does the FC-8022 go?", "right": ["FC-8022"]},
+  {"set": "fresh", "kind": "code", "question": "Does IM-1300 come in steel?", "right": ["IM-1300"]},
+  {"set": "fresh", "kind": "code", "question": "tp-0135 available?", "right": ["TP-0135"]},
+  {"set": "fresh", "kind": "words", "question": "It turns but hardly moves any water", "right": ["IM-1120", "IM-1125", "IM-1300"]},
+  {"set": "fresh", "kind": "words", "question": "The motor spins but nothing on the other side moves", "right": ["SC-5016", "SC-5020", "SC-5024"]},
+  {"set": "fresh", "kind": "words", "question": "There is a puddle between the two metal parts that are bolted together", "right": ["HG-7020", "HG-7025", "HG-7300"]},
+  {"set": "fresh", "kind": "words", "question": "Rain gets into the place where the cables join", "right": ["TB-3101", "TB-3110", "TB-3011"]},
+  {"set": "fresh", "kind": "both", "question": "AquaLift 20 should turn off when the tank is full", "right": ["FS-0305"]},
+  {"set": "fresh", "kind": "both", "question": "My Rivo 300 must not run without water", "right": ["FC-8051"]},
+  {"set": "fresh", "kind": "both", "question": "AquaLift 25 cuts out when it gets hot", "right": ["TP-0135"]},
+  {"set": "fresh", "kind": "both", "question": "I want to empty my AquaLift 20 for the winter", "right": ["DP-0014"]}
+]

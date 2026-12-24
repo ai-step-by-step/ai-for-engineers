@@ -29,7 +29,8 @@ def embed(texts, kind, loaded={}):
 
 
 if __name__ == "__main__":
-    parts, questions = (json.loads((HERE / name).read_text()) for name in ("parts.json", "questions.json"))
+    parts, *both = (json.loads((HERE / name).read_text()) for name in ("parts.json", "questions.json", "questions-fresh.json"))
+    questions = [q for some in both for q in some]
     ids = [p["id"] for p in parts]
     asked = [q["question"] for q in questions]
     name = "of your provider" if "--provider" in sys.argv else NAME

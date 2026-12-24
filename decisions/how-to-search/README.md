@@ -98,18 +98,18 @@ Decide, and say why, before you open the answers.
 
 ## Your mission: direct your agent
 
-The workshop wants a search for its chat. Customers write the pump and what happens, some copy a part number, and the person who attends sees the results. You direct, and your agent writes the code. Give it the [parts](example/parts.json) and the [questions](example/questions.json) marked `test`.
+The workshop wants a search for its chat. Customers write the pump and what happens, some copy a part number, and the person who attends sees the results. You direct, and your agent writes the code. Give it the [parts](example/parts.json) and the [questions](example/questions.json).
 
-If your agent reads [AGENTS.md](AGENTS.md), it writes the code, says which decision is missing, and shows you what the test says. It does not decide for you.
+You start: tell your agent to read [AGENTS.md](AGENTS.md), and say what you want to build. It asks about your case, raises the decisions that are open, and writes the code. You decide. It works the same with your own project.
 
-There is no prompt to copy, because the prompt is your decision. Before you write it, decide:
+There is no prompt to copy. These are the decisions that will come up:
 
 | Decide | If you do not say it |
 |--------|----------------------|
 | Which text of each part it searches | The agent chooses the fields, and you will not know what cannot be found |
 | How it searches, and why | It will probably choose what sounds most complete |
 | How many results it shows, and to whom | You cannot say if a result in third place is good or bad |
-| What happens when nothing is good enough | It shows the most similar one, even if it is wrong |
+| What happens when nothing is good enough | Search by meaning always returns something. It shows the most similar one, even for a question about pizza |
 | Which result is enough, for each kind of question | “It works” will mean that it runs |
 
 The difference is in what you ask for:
@@ -120,7 +120,7 @@ The difference is in what you ask for:
 | “Make the search better” | “Questions without a part number fail. Before you change the search, check if the text of the parts says what the customer asks” |
 | “Is it ready?” | “Which question still fails, and what would the customer see?” |
 
-**You finish when** you can say which search you chose, why, what it still loses, and what would make you change it. At the end, run the questions marked `fresh`: do not look at them before, and do not use them to improve it.
+**You finish when** you can say which search you chose, why, what it still loses, and what would make you change it. At the end, run the [questions that we set apart](example/questions-fresh.json): do not open them before, and do not use them to improve it.
 
 ## References
 

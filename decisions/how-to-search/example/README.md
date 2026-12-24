@@ -8,7 +8,7 @@ If you want to do [the mission](../README.md#your-mission-direct-your-agent) fir
 |------|--------------|
 | [level-1-decide.ipynb](level-1-decide.ipynb) | Each search from inside, with a prediction before each result |
 | `parts.json` | The parts. `signs` is the sentence that we added later: how a failure is noticed |
-| `questions.json` | 30 questions marked `test`, and 12 marked `fresh`, which nobody used to improve anything |
+| `questions.json`, `questions-fresh.json` | 30 questions, and 12 that were set apart, which nobody used to improve anything |
 | `search.py` | By words, by meaning, hybrid, and by rule, and the comparison: `python3 search.py` |
 | `vectors.json`, `vectors.py` | The saved vectors, and the program that makes them again with this model or with yours |
 | `test_search.py` | `python3 -m unittest` |

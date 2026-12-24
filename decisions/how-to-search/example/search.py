@@ -15,7 +15,7 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 PARTS = json.loads((HERE / "parts.json").read_text())
-QUESTIONS = json.loads((HERE / "questions.json").read_text())
+QUESTIONS = [q for name in ("questions.json", "questions-fresh.json") for q in json.loads((HERE / name).read_text())]
 VECTORS = json.loads((HERE / "vectors.json").read_text()) if (HERE / "vectors.json").exists() else {"parts": {}, "signs": {}, "questions": {}}
 
 
