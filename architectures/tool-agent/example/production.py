@@ -10,9 +10,10 @@ import time
 BUDGET = 2000            # tokens for each job
 AGAIN = 60               # seconds before we ask again. It must be longer than the time limit of the call
 TRIES = 3                # after these, a person looks
+LOST = 300               # seconds. A message without an answer after them was lost in a stop
 KEY_LIFE = 12 * 3600     # services forget the keys after some time. Look at the documentation of yours, and stay below it
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, message TEXT, tokens INTEGER DEFAULT 0, stopped TEXT);
+CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, message TEXT, received REAL, answer TEXT, tokens INTEGER DEFAULT 0, stopped TEXT);
 CREATE TABLE IF NOT EXISTS actions (key TEXT PRIMARY KEY, job TEXT, request TEXT, shown TEXT, status TEXT, reason TEXT, tries INTEGER DEFAULT 0, first_sent REAL, last_sent REAL);
 CREATE TABLE IF NOT EXISTS switch (id INTEGER PRIMARY KEY, acting INTEGER);
 INSERT OR IGNORE INTO switch VALUES (1, 1);
@@ -31,10 +32,10 @@ def open_store(path=":memory:"):
 
 # --- The agent proposes ---
 
-def receive(db, job, message):
-    """Returns False if this message arrived before: then there is nothing to plan, only a state to tell."""
+def receive(db, job, message, now=time.time):
+    """Returns False if this message arrived before. Then do not call the model, which could make another plan: tell the saved answer and the state."""
     with db:
-        return db.execute("INSERT OR IGNORE INTO jobs (id, message) VALUES (?, ?)", (job, message)).rowcount == 1
+        return db.execute("INSERT OR IGNORE INTO jobs (id, message, received) VALUES (?, ?, ?)", (job, message, now())).rowcount == 1
 
 
 def spend(db, job, tokens):
@@ -44,9 +45,10 @@ def spend(db, job, tokens):
         return db.execute("UPDATE jobs SET stopped = 'it used its budget' WHERE id = ? AND tokens > ?", (job, BUDGET)).rowcount == 0
 
 
-def propose(db, job, requests):
-    """Saves each request with its own key: the job and its number. The person sees `shown`, which code writes from the same request."""
+def propose(db, job, requests, answer):
+    """Saves the answer and the requests together, or none. Each request has its own key: the job and its number. The person sees `shown`, which code writes from the same request."""
     with db:
+        db.execute("UPDATE jobs SET answer = ? WHERE id = ?", (answer, job))
         for number, request in enumerate(requests, 1):
             db.execute("INSERT INTO actions (key, job, request, shown, status) VALUES (?, ?, ?, ?, 'waiting')", (f"{job}/{number}", job, json.dumps(request), " ".join(str(v) for v in request.values())))
 
@@ -102,19 +104,21 @@ def work(db, service, check, now=time.time):
     return "worked"
 
 
-def state(db, job):
-    stopped = db.execute("SELECT stopped FROM jobs WHERE id = ?", (job,)).fetchone()[0]
+def state(db, job, now=time.time):
+    stopped, answer, received = db.execute("SELECT stopped, answer, received FROM jobs WHERE id = ?", (job,)).fetchone()
+    if answer is None and not stopped:  # the program stopped before it saved a plan, or it is still thinking
+        return "for a person" if now() - received > LOST else "working"
     found = {s for (s,) in db.execute("SELECT status FROM actions WHERE job = ?", (job,))}
     if stopped or found & {"refused", "unknown"}:
         return "for a person"
     return "waiting for approval" if "waiting" in found else "working" if found & {"approved", "sent"} else "done"
 
 
-def for_a_person(db):
+def for_a_person(db, now=time.time):
     """The list that somebody reads: the original message, and each action with its state and its reason."""
     jobs = db.execute("SELECT id, message, stopped FROM jobs").fetchall()
     return [{"job": job, "message": message, "stopped": stopped, "actions": db.execute("SELECT key, shown, status, reason FROM actions WHERE job = ?", (job,)).fetchall()}
-            for job, message, stopped in jobs if state(db, job) == "for a person"]
+            for job, message, stopped in jobs if state(db, job, now) == "for a person"]
 
 
 class Payments:
@@ -143,7 +147,7 @@ if __name__ == "__main__":
     clock, db, payments = [0], open_store(), Payments(silent=1)
     run = lambda: work(db, payments, check=lambda request: None, now=lambda: clock[0])
     receive(db, "message-1", "Cancel the apron and refund the blender")
-    propose(db, "message-1", [{"action": "cancel", "order": "B2002"}, {"action": "refund", "order": "B2001", "euros": 89}])
+    propose(db, "message-1", [{"action": "cancel", "order": "B2002"}, {"action": "refund", "order": "B2001", "euros": 89}], "I asked for both. You will receive a message when they are done.")
     show(db, "1. Two requests in one message, each one with its key")
     clock[0] = 86400
     decide(db, "message-1/1", True)

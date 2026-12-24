@@ -44,7 +44,7 @@ Another program, which runs each minute, does what is approved. Three details:
 
 - **The person sees the saved action,** with facts of the data, and the program does that same one. It does not ask the model again.
 - **`AND status = 'waiting'`** makes a decision final. Without it, somebody could change a "no" with an old tab of the browser.
-- **The world changed since yesterday.** Check the rules again just before you send. If they now say no, nothing is sent, and a person sees why.
+- **The world changed since yesterday.** Check the rules again just before you send. Compare also the facts that the person saw with the ones of now: a change can pass every rule and not be what they approved. If something is different, nothing is sent, and a person sees why. In the example, that is the function `check` that you give it.
 
 ## When you do not know if it was done
 
@@ -70,6 +70,8 @@ To ask again has an end, for two reasons:
 - **Two people must not solve the same thing.** After three tries the action is `unknown`, and the program does not touch it any more. A person finds out what happened, solves it, and closes it.
 
 Our first version did both at the same time: it sent the case to a person, and it continued to ask. A reviewer closed a refund by hand, and the program sent it again. Now a test covers it.
+
+**And if it stops before it has a plan?** The message is saved as soon as it arrives. If after five minutes it has no answer, it goes to the list for a person. And if the same message arrives again, do not call the model: it could make another plan, with the same keys for other actions.
 
 **And two copies of the program?** One can start before the other ends. Each one takes an action with a condition, `WHERE status = ... AND tries = ...`, and only one of them changes the row.
 

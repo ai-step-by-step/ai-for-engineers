@@ -15,7 +15,7 @@ class Production(unittest.TestCase):
 
     def approved(self, job="message-1", requests=TWO):
         p.receive(self.db, job, "the message")
-        p.propose(self.db, job, requests)
+        p.propose(self.db, job, requests, "asked")
         for n in range(1, len(requests) + 1):
             p.decide(self.db, f"{job}/{n}", True)
 
@@ -28,7 +28,7 @@ class Production(unittest.TestCase):
 
     def test_nothing_happens_before_the_yes(self):
         p.receive(self.db, "message-1", "...")
-        p.propose(self.db, "message-1", TWO)
+        p.propose(self.db, "message-1", TWO, "asked")
         self.work()
         self.assertEqual((self.pay.calls, p.state(self.db, "message-1")), (0, "waiting for approval"))
 
@@ -43,7 +43,7 @@ class Production(unittest.TestCase):
 
     def test_a_no_cannot_become_a_yes(self):
         p.receive(self.db, "message-1", "...")
-        p.propose(self.db, "message-1", TWO[:1])
+        p.propose(self.db, "message-1", TWO[:1], "asked")
         p.decide(self.db, "message-1/1", False)
         p.decide(self.db, "message-1/1", True)
         self.work()
@@ -130,6 +130,11 @@ class Production(unittest.TestCase):
             self.pay(key, request)
         self.approved()
         self.assertEqual((self.work(service), self.pay.calls), ("switched off", 1))
+
+    def test_a_message_lost_before_the_plan_reaches_a_person(self):
+        p.receive(self.db, "message-1", "Cancel the apron", now=lambda: 0)  # and the computer stops here
+        self.assertEqual([p.state(self.db, "message-1", now=lambda: t) for t in (1, p.LOST + 1)], ["working", "for a person"])
+        self.assertEqual(p.for_a_person(self.db, now=lambda: p.LOST + 1)[0]["message"], "Cancel the apron")
 
     def test_the_budget_counts_each_call(self):
         p.receive(self.db, "message-1", "...")
