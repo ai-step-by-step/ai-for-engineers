@@ -60,7 +60,7 @@ With scanned pages there are two ways: extract the text, or embed the image of e
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/types-of-embeddings.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/types-of-embeddings.md in github.com/ai-step-by-step/ai-for-engineers.
 My documents are [kind], in [languages], and people ask with [their words, codes, images].
 Which type of embedding fits, and which one would be too much? Use only the reasons in that page.
 Tell me what I would have to see in my tests to change the type.

@@ -102,7 +102,7 @@ Use the first one that can do it. Public rankings do not replace any of them: th
 ## Ask your agent
 
 ```text
-Read concepts/evaluation/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/evaluation/README.md in github.com/ai-step-by-step/ai-for-engineers.
 Look at the tests of [folder]. Tell me how many there are of each of the five kinds, and which kind is missing.
 Run the version of today and the one of [commit or date] with the same tests.
 Show me the ones that changed, with both answers, and the probability that it is luck, with example/chance.py of that guide.

@@ -106,7 +106,7 @@ To hand over is a part of the product, and not a sentence. The list needs: the o
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/in-production.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/in-production.md in github.com/ai-step-by-step/ai-for-engineers.
 Look at the agent of [folder]. For each action, answer with the line of code: what happens if the approval takes a day, if the service does not answer, and if the program stops just after sending?
 Then write a test for each of the three, with a simulated service, as in example/test_production.py. Do not call any real service.
 Tell me how I turn it off, and how long it takes.

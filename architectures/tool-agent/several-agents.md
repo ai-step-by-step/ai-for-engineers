@@ -97,7 +97,7 @@ And after they finish:
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/several-agents.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/several-agents.md in github.com/ai-step-by-step/ai-for-engineers.
 Look at the agents of [folder]. For each step where one passes work to another, take 5 real cases.
 List the facts of the original request, and mark which ones arrive at each step.
 Then do the same job with one agent and all the context. Compare the facts, the calls, and the tokens.

@@ -109,7 +109,7 @@ If a check fails, return the reason as a result and not as an exception that end
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/designing-tools.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/designing-tools.md in github.com/ai-step-by-step/ai-for-engineers.
 Take the tools of [folder], and the last 20 traces.
 For each tool, read only its result, without the code. Write which question of the user you would have to answer by guessing.
 List each argument that the code could fill in, and each error that does not say what is possible.

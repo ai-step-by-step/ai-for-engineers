@@ -95,7 +95,7 @@ Large providers publish their own reference architectures. They are useful to co
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/operating.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/operating.md in github.com/ai-step-by-step/ai-for-engineers.
 Read my system in [folder]. For each row of the table "What a system for a company adds", tell me if I have it, and in which file.
 For what is missing, tell me what a user would see if it fails tomorrow.
 Order them by the damage in my case. Do not build anything yet.

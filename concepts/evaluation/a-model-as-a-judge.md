@@ -90,7 +90,7 @@ Studies with other models found that a judge can prefer the first of two answers
 ## Ask your agent
 
 ```text
-Read concepts/evaluation/a-model-as-a-judge.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/evaluation/a-model-as-a-judge.md in github.com/ai-step-by-step/ai-for-engineers.
 Choose 40 real answers of [place] at random, without personal data, and show them to me without any mark. I will write good or bad.
 If fewer than 20 are bad, add known failures until there are 20, mixed with the others.
 Then run the reviewer of this project on the same ones. Do not change its questions first.

@@ -134,7 +134,7 @@ A system that always says "not found" makes no errors and is useless. Look at bo
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/answering-with-sources.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/answering-with-sources.md in github.com/ai-step-by-step/ai-for-engineers.
 Review the prompt and the checks of my system in [folder].
 For each rule of that page, tell me if it is in the prompt, in the code, or missing, and in which line.
 Then write a false draft that would pass all my checks.

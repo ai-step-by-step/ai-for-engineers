@@ -117,7 +117,7 @@ Repeat it with `python3 chat.py measure --answers`, and add `--between` for the 
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/conversation.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/conversation.md in github.com/ai-step-by-step/ai-for-engineers.
 In [file with traces], find the questions that depend on the conversation. First, remove the personal data.
 For 20 of them, show me: what the user wrote, how you would complete it, and if the search finds the right chunk with each one.
 Mark the ones where the completed question asks something else.

@@ -104,7 +104,7 @@ Three things together are the worst case: private data, text that a stranger can
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/prompt-injection.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/prompt-injection.md in github.com/ai-step-by-step/ai-for-engineers.
 In a copy of my project with invented data, list each text that a stranger can write and the model reads.
 For each one, plant an order and a false fact, and run it. Check in the trace that the model read that text.
 Then replace the model with a function that always obeys, and run the same.

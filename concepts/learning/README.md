@@ -103,7 +103,7 @@ The first three move weights to improve a number, and some of the last ones do t
 ## Ask your agent
 
 ```text
-Read concepts/learning/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/learning/README.md in github.com/ai-step-by-step/ai-for-engineers.
 I want to predict [what] from [the data that I have]. Before you train anything, tell me:
 which examples with a real result I have, how many, and from which dates;
 which number the training should lower, and which mistakes it punishes most;

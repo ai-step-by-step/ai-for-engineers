@@ -87,7 +87,7 @@ This is the floor, not what your database takes. **PostgreSQL took about 220 ms 
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/storing-and-updating.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/storing-and-updating.md in github.com/ai-step-by-step/ai-for-engineers.
 Work with a copy of my index in [folder], never with the real one.
 Change a document, delete another, and change a permission. After each one, ask a question about it.
 Show me the answer before and after, and how long the old one stayed.

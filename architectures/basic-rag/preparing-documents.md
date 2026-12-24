@@ -115,7 +115,7 @@ If a document has no access data, stop and give an error. The example does: a do
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/preparing-documents.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/preparing-documents.md in github.com/ai-step-by-step/ai-for-engineers.
 Take three documents from [folder]. Show me the text that you extract, and the chunks that you would make.
 Mark each rule that was cut in two, and each chunk that is not clear when it is read alone.
 Do not index anything yet.

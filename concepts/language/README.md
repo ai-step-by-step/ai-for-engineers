@@ -79,7 +79,7 @@ The space before a word is part of its token. That is why ` strawberry` is one t
 ## Ask your agent
 
 ```text
-Read concepts/language/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/language/README.md in github.com/ai-step-by-step/ai-for-engineers.
 Take 20 real requests of my system: [file or place]. First, remove the personal data.
 Count their tokens with the tokenizer of the model that I use, and not with another one.
 Give me the share of each part: instructions, examples, data, history, and question.

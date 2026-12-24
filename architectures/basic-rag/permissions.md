@@ -70,7 +70,7 @@ The last row is the danger: a fast search that finds nothing, without an error, 
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/permissions.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/permissions.md in github.com/ai-step-by-step/ai-for-engineers.
 In the test copy of my system in [folder], act as the user with the fewest permissions.
 Try to reach a text that they may not read: by meaning, by words, in the traces, and in the caches.
 Then remove the filter in the copy, and show me that the same tests find the leak.

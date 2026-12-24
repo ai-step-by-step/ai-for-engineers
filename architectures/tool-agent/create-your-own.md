@@ -90,7 +90,7 @@ You can stay in step 3 for ever. A good draft already saves most of the work.
 ## Ask your agent
 
 ```text
-Follow architectures/tool-agent/AGENTS.md in github.com/ai-systems-atlas/ai-for-engineers.
+Follow architectures/tool-agent/AGENTS.md in github.com/ai-step-by-step/ai-for-engineers.
 This is the sheet of my agent: [the five answers].
 Before you write code, tell me which answer is not clear, and what is the worst thing that it could do.
 First build the tools and the tests with a scripted model that asks for forbidden, repeated, and unknown things. Show me them failing with one rule removed, and passing with it.

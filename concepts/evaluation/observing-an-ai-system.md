@@ -101,7 +101,7 @@ A trace has more than the answer: it can hold a document that the user was not a
 ## Ask your agent
 
 ```text
-Read concepts/evaluation/observing-an-ai-system.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/evaluation/observing-an-ai-system.md in github.com/ai-step-by-step/ai-for-engineers.
 In [folder], show me what is recorded for one answer. For each row of the table "What to record", say if it is there.
 Add what is missing, without passwords or personal data, and tell me when each line is deleted.
 Then write 5 known questions with their right answer, and a job that asks them each day and tells me which one changed.

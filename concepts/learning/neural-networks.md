@@ -96,7 +96,7 @@ With several rows, each one works with what the row before found, and not with t
 ## Ask your agent
 
 ```text
-Read concepts/learning/neural-networks.md and example/learn.py in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/learning/neural-networks.md and example/learn.py in github.com/ai-step-by-step/ai-for-engineers.
 With my table [file], and the column [result]: compare three models, with the same new examples for all of them:
 the most frequent answer, a weighted sum, and many trees together. Add a neural network only if I ask.
 Train each one with five random starts, and show the five results, not the best one.

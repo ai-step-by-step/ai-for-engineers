@@ -98,7 +98,7 @@ And one that is not in the table, because it is not a remedy: "do not invent" in
 ## Ask your agent
 
 ```text
-Read concepts/language/why-it-invents.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/language/why-it-invents.md in github.com/ai-step-by-step/ai-for-engineers.
 In my project, write 20 questions: 10 that my data answers, and 10 similar ones that it does not.
 Run them, and give me two numbers: how many of the first ten had no answer, and how many of the others were invented.
 For each invented one, show me the exact text that the model received.

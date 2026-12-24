@@ -83,7 +83,7 @@ For your system the questions are the same as with text: what goes in, what come
 ## Ask your agent
 
 ```text
-Read concepts/transformers/types-of-transformers.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/transformers/types-of-transformers.md in github.com/ai-step-by-step/ai-for-engineers.
 Look at each call to a model in my project: [folder].
 For each one, tell me what my code needs (text, vector, score, or label), and what it asks for today.
 Mark the calls where another type would be simpler, and tell me how you would test it. Do not change anything.

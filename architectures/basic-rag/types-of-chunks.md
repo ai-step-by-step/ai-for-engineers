@@ -47,7 +47,7 @@ Then move in one direction. **Smaller**, if the questions ask for one fact and t
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/types-of-chunks.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/types-of-chunks.md in github.com/ai-step-by-step/ai-for-engineers.
 My documents are [kind], and this is one: [paste it, or its path].
 Propose two ways to cut it from that page, and tell me why. Show me the chunks of each one.
 Then compare them with my test questions in [file]: how many get their complete rule, and how much text the model reads.

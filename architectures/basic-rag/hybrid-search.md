@@ -72,7 +72,7 @@ If not everyone may read the same documents, the permission filter must be in **
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/hybrid-search.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/hybrid-search.md in github.com/ai-step-by-step/ai-for-engineers.
 Compare semantic, keyword, and hybrid search with my questions in [file].
 Group them: with codes or names, in other words, and both. Show how many have the right chunk first, in each group.
 List the questions that hybrid search lost.

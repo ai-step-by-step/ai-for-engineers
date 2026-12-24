@@ -96,7 +96,7 @@ Learning to answer includes learning that a question gets an answer. If the exam
 ## Ask your agent
 
 ```text
-Read concepts/transformers/from-text-to-assistant.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/transformers/from-text-to-assistant.md in github.com/ai-step-by-step/ai-for-engineers.
 In my project, find where the messages for the model are built: [folder].
 Show me the complete text that the model receives for one real call, with its marks, and how many tokens each part has.
 Mark every part that a user or a document can write. Do not change anything.

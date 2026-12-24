@@ -130,7 +130,7 @@ It prints the three favorites after each layer. The first time, it downloads GPT
 ## Ask your agent
 
 ```text
-Read concepts/transformers/README.md and example/transformer.py in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/transformers/README.md and example/transformer.py in github.com/ai-step-by-step/ai-for-engineers.
 Run it with this sentence: [a sentence that ends just before a fact of my work].
 Show me the favorite tokens after each layer. Then add the fact at the start of the text, and run it again.
 Explain what changed, only with those results.

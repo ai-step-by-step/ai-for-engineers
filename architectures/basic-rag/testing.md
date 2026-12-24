@@ -124,7 +124,7 @@ You can do it only if you saved the trace. In the example, each line of `traces.
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/testing.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/testing.md in github.com/ai-step-by-step/ai-for-engineers.
 Write 25 test questions from [folder], in the format of that page: the source chunk, the facts, and what must never appear.
 Use the words of a user, not the words of the document. Include five that no document answers.
 I will approve them before you use them.

@@ -128,7 +128,7 @@ A model can write another answer for the same question. If a test changes from o
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/improving.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/improving.md in github.com/ai-step-by-step/ai-for-engineers.
 A user reported this answer: [paste its trace, without personal data].
 Follow "Find the stage" in testing.md, in the same folder. First, compare what the user wrote with what was searched. Tell me which stage failed, and which line of the trace shows it.
 Write the test for this question. Do not repair anything yet.

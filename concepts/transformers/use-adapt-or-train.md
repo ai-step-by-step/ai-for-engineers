@@ -115,7 +115,7 @@ It is rare for one team, and there are good reasons:
 ## Ask your agent
 
 ```text
-Read concepts/transformers/use-adapt-or-train.md and AGENTS.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/transformers/use-adapt-or-train.md and AGENTS.md in github.com/ai-step-by-step/ai-for-engineers.
 My task: [what goes in, and what my code needs to receive]. My cases with their right answer: [file].
 Set apart 40 cases that nobody uses until the end.
 Compare: always the most frequent answer, the model that I use today with clear rules, and embeddings with my examples.

@@ -91,7 +91,7 @@ This is why you send a complete sentence to an embedding model, and not a loose 
 ## Ask your agent
 
 ```text
-Read concepts/language/embeddings.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/language/embeddings.md in github.com/ai-step-by-step/ai-for-engineers.
 Find where my project compares embeddings, and tell me what happens with the result: does it find candidates, or does it decide?
 For each decision, write 10 pairs of my own texts: 5 that say the same with other words, and 5 with a negation or another number.
 Show me the similarity of the 10, in order. Do not change the limit yet.

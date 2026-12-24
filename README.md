@@ -106,7 +106,7 @@ It gets the full detail of each page, and you can ask it to go deeper with your 
 
 ## 🤝 How to contribute
 
-- 💡 [Propose a topic](https://github.com/ai-systems-atlas/ai-for-engineers/issues/new?template=content-proposal.md) you'd like to see. You don't need to have written anything yet.
+- 💡 [Propose a topic](https://github.com/ai-step-by-step/ai-for-engineers/issues/new?template=content-proposal.md) you'd like to see. You don't need to have written anything yet.
 - 📝 Write a new piece or improve an existing one.
 - 🐛 Fix errors or outdated content.
 

@@ -130,7 +130,7 @@ In this page we have only one group apart, because we only compare. If you choos
 ## Ask your agent
 
 ```text
-Read concepts/transformers/create-a-small-one.md and example/small.py in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/transformers/create-a-small-one.md and example/small.py in github.com/ai-step-by-step/ai-for-engineers.
 Change the data for sentences of my domain, with one rule to discover: [for example, the approval depends on the department].
 Set apart pairs that the model never sees. Train it with 1 and 2 layers, with 3 random starts for each.
 Show me the right answers in the test, a model that always gives the most frequent answer, and one question that the data cannot answer.

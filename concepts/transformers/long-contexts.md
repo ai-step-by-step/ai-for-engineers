@@ -120,7 +120,7 @@ Repeating the question did not help here. In the study of 2023 it helped a lot i
 ## Ask your agent
 
 ```text
-Read concepts/transformers/long-contexts.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/transformers/long-contexts.md in github.com/ai-step-by-step/ai-for-engineers.
 Take 10 questions of my project whose answer is in one paragraph: [file].
 For each one, put that paragraph at the start, in the middle, and at the end of an input as long as my longest real one.
 Give me the right answers in each place, the time to the first word, and the same with only the paragraph.

@@ -102,7 +102,7 @@ It also shows how long the jobs wait, and in which step they fail.
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/state-and-resumption.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/state-and-resumption.md in github.com/ai-step-by-step/ai-for-engineers.
 In [folder], list each action that changes something, and the key that prevents its repetition. If there is none, say it.
 Write a test for each place where the program can stop, with an error raised just after the action and before the note that says that it was done.
 Run it, start the job again, and count the actions. Use invented data and a simulated service.

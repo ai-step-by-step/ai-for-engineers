@@ -99,7 +99,7 @@ If your code needs a valid form, use a [structured output](../structured-outputs
 ## Ask your agent
 
 ```text
-Read concepts/language/how-a-language-model-writes.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/language/how-a-language-model-writes.md in github.com/ai-step-by-step/ai-for-engineers.
 Find each call to a model in my project, and list its temperature and top-p, or say that it uses the default.
 For the one that [extracts or decides something], run 10 real cases, 5 times each, without changing anything.
 Tell me in how many cases the fact changed, and in how many only the words. Do not change a value before I see it.

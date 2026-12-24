@@ -106,7 +106,7 @@ For this reason a model needs something that a function does not: a measurement 
 ## Ask your agent
 
 ```text
-Read concepts/learning/did-it-learn.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/learning/did-it-learn.md in github.com/ai-step-by-step/ai-for-engineers.
 Review this model, or this evaluation of a prompt: [files]. Do not improve anything yet. Tell me:
 which examples it learned from, which ones were used to decide, and which ones nobody has looked at;
 for each input, at what moment it is written, and if it exists when we need the answer;

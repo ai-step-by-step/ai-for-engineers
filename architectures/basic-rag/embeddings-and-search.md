@@ -84,7 +84,7 @@ In this example no threshold works. "What are your store opening hours?" has no 
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/embeddings-and-search.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/embeddings-and-search.md in github.com/ai-step-by-step/ai-for-engineers.
 Make a small test with chunks from [folder]: five questions with an answer, and two without.
 Run the search, and show me the scores of the first three chunks for each one.
 Then explain what it confused, with those results.

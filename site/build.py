@@ -22,7 +22,7 @@ from markdown_it import MarkdownIt
 SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
-FILES = os.environ.get("FILES", "https://github.com/ai-systems-atlas/ai-for-engineers/blob/main/")
+FILES = os.environ.get("FILES", "https://github.com/ai-step-by-step/ai-for-engineers/blob/main/")
 # Each guide: its short name for the menu, its simulator, the drawing of each level for the home page, and its levels. A level has a name and its pages, in order. Its notebook has the same name: example/level-1-prototype.ipynb.
 GUIDES = {"concepts/learning": {
     "name": "Learning",

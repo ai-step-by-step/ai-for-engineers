@@ -93,7 +93,7 @@ The [message desk](../message-desk/README.md) is a workflow with routing, where 
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/workflow-or-agent.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/workflow-or-agent.md in github.com/ai-step-by-step/ai-for-engineers.
 Take 30 real messages of [place], without personal data. Write the steps that each one needs, without programming anything.
 Group them by path. Tell me how many have the same path, how many combine several requests, and how many need to look before you can know the next step.
 Recommend one of the four options, and say which number would change your mind.

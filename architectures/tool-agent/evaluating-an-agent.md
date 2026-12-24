@@ -130,7 +130,7 @@ flowchart TD
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/evaluating-an-agent.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/evaluating-an-agent.md in github.com/ai-step-by-step/ai-for-engineers.
 Look at how the agent of [folder] is tested. For each test, tell me if it looks at the data or at the words of the agent.
 Add: 3 tasks where nothing must happen, 2 with two requests in one message, and 1 where the user changes their mind.
 Run each one 3 times with a different seed, which is the number that starts the random choices of the model. Show me how many pass every time, and all the answers of those that passed.

@@ -92,7 +92,7 @@ So the question is not "does it fit?". It is "what does this step need?". The te
 ## Ask your agent
 
 ```text
-Read concepts/language/context-and-memory.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read concepts/language/context-and-memory.md in github.com/ai-step-by-step/ai-for-engineers.
 In my chat, find what is sent to the model in message 1, 10, and 30. Show me the complete text, without personal data, and its tokens.
 Tell me what happens when it does not fit: who cuts, what is cut, and if anybody is told.
 Then write 5 conversations where the user corrects a fact, and measure how often the answer uses the new one.

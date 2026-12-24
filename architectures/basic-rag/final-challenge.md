@@ -55,7 +55,7 @@ The last line is the one that is usually missing. Without it, nobody knows when 
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/final-challenge.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/final-challenge.md in github.com/ai-step-by-step/ai-for-engineers.
 Write the decision of my system in [folder], in the format of "A decision, complete".
 Take the facts from the code and the measurements. Ask me for the ones that you do not find: do not invent sizes, times, or limits.
 Write what we accept, and what would make us review it.

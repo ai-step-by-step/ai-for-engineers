@@ -84,7 +84,7 @@ So the first question about a wrong answer is not "which model?" but **"was the 
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/README.md in github.com/ai-step-by-step/ai-for-engineers.
 My case: [which documents, how many, how often they change, and who asks].
 Do I need RAG, or is a simpler option enough? Compare my case with its table of options.
 If you need a fact that I did not give, ask me. Tell me which fact would change your answer.

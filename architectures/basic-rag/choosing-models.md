@@ -115,7 +115,7 @@ The example runs with Ollama, the Anthropic API, or Amazon Bedrock, with [the sa
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/choosing-models.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/choosing-models.md in github.com/ai-step-by-step/ai-for-engineers.
 Find three embedding models for my case: [languages, length of the chunks, where they may run].
 Read the page of each maker today, and give me the link for the license, the languages, and the input size.
 Then test them with my questions in [file], and show me the right chunks and the time.

@@ -110,7 +110,7 @@ In your collection the results can be different: ours is small, invented, and ma
 ## Ask your agent
 
 ```text
-Read architectures/basic-rag/search-in-stages.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/basic-rag/search-in-stages.md in github.com/ai-step-by-step/ai-for-engineers.
 With my questions in [file], tell me how many have the right chunk in the first 1, 5, 10, and 50.
 If more than 1 of each 10 questions has its chunk between 6 and 50, try a reranker with 10 candidates. Compare the answers that cite the right chunk, and the complete time, with my search of today with 5 chunks.
 If it is not better, say so, and leave my system as it was.

@@ -99,7 +99,7 @@ OWASP calls the main risk *excessive agency*: more functions, permissions, or au
 ## Ask your agent
 
 ```text
-Read architectures/tool-agent/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+Read architectures/tool-agent/README.md in github.com/ai-step-by-step/ai-for-engineers.
 Look at the agent of this project: [folder]. Do not change anything yet.
 Make a table of its tools: what each one can do with the worst arguments, where it checks who the user is, if the action can be undone, and who approves it.
 Mark each rule that exists only in the prompt.
