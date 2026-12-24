@@ -1,5 +1,7 @@
 """One task, six ways: use a model, adapt it, or train one from zero. Which team should read each message?
 
+It is tied to this store: for another task, take the parts that you need, and change RULES, SHORT, and messages.json.
+
 pip install torch transformers
 python3 adapt.py                 all the ways, about a minute after the downloads
 python3 adapt.py "My mug came broken"
@@ -62,6 +64,8 @@ class Lora(nn.Module):
 
 
 def adapt(tokenizer, model, examples=LEARN, rounds=3, seed=1, rules=SHORT, watch=None):
+    """It changes the model that it receives: load it again for each random start. A round is one pass over the examples.
+    To keep the result, save the parameters that learn, and the exact version of the model."""
     torch.manual_seed(seed)
     model.requires_grad_(False)
     for block in model.model.layers:
@@ -84,10 +88,10 @@ def adapt(tokenizer, model, examples=LEARN, rounds=3, seed=1, rules=SHORT, watch
 
 # --- Another type: a model for embeddings, and the mean of the examples of each team ---
 
-def embed(texts, name="BAAI/bge-small-en-v1.5"):
-    tokenizer, model = AutoTokenizer.from_pretrained(name), AutoModel.from_pretrained(name).eval()
+def embed(texts, name="BAAI/bge-small-en-v1.5", version="5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"):
+    tokenizer, model = AutoTokenizer.from_pretrained(name, revision=version), AutoModel.from_pretrained(name, revision=version).eval()
     with torch.no_grad():
-        return F.normalize(model(**tokenizer(texts, padding=True, return_tensors="pt")).last_hidden_state[:, 0], dim=-1)
+        return F.normalize(model(**tokenizer(texts, padding=True, truncation=True, return_tensors="pt")).last_hidden_state[:, 0], dim=-1)
 
 
 def by_meaning(messages, examples=LEARN):
