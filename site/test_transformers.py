@@ -10,7 +10,9 @@ import unittest
 
 SITE = pathlib.Path(__file__).resolve().parent
 HERE = SITE / "simulators" / "transformers"
-PAGE = (SITE.parent / "concepts" / "transformers" / "README.md").read_text()
+GUIDE = SITE.parent / "concepts" / "transformers"
+PAGES = {p.name: p.read_text() for p in GUIDE.glob("*.md") if p.name != "AGENTS.md"}
+PAGE = PAGES["README.md"]
 spec = importlib.util.spec_from_file_location("transformers_labs", HERE / "labs.py")
 labs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(labs)
@@ -20,7 +22,7 @@ percent = lambda p: f"{p:.0%}"
 
 class Transformers(unittest.TestCase):
     def test_each_practice_has_its_box_and_its_code(self):
-        used = re.findall(r"<!-- web: (\w+) -->", PAGE)
+        used = re.findall(r"<!-- web: (\w+) -->", "".join(PAGES.values()))
         self.assertEqual(sorted(used), sorted(p.stem for p in (HERE / "labs").glob("*.html")))
         for name in used:
             self.assertIn(f'id="{name}"', (HERE / "labs" / f"{name}.html").read_text())
@@ -54,6 +56,60 @@ class Transformers(unittest.TestCase):
         self.assertEqual(shares, ["31.7%", "22.8%", "45.5%"])
         for share in shares:
             self.assertIn(share, PAGE)
+
+    def test_the_page_about_creating_one(self):
+        page, found = PAGES["create-a-small-one.md"], labs.CREATE
+        steps = {s["step"]: s for s in found["learning"]["steps"]}
+        self.assertEqual((found["learn"], found["test"], found["words"], found["learning"]["weights"]), (212, 36, 45, 104512))
+        self.assertEqual((f"{steps[0]['error']:.2f}", f"{steps[150]['error']:.2f}", steps[150]["right"], steps[200]["right"]), ("3.81", "0.69", 15, 36))
+        ways = {w["name"]: w["new"] for w in found["ways"]}
+        for name in ways:
+            if not name.startswith("counting"):
+                self.assertIn(", ".join(map(str, ways[name])), page, name)
+        self.assertEqual([(w["new"][0], w["silent"]) for w in found["ways"] if "silent" in w], [(10, 0), (3, 4), (0, 36)])
+        for n, options in enumerate(found["never"], 1):
+            row = re.search(rf"^\| +{n} \| (\d) years?, .*?(\d+)%", page, flags=re.M)
+            self.assertEqual([row[1], row[2] + "%"], [options[0][0], percent(options[0][1])])
+
+    def test_the_page_about_long_contexts(self):
+        page = PAGES["long-contexts.md"]
+        for row in labs.CONTEXT["time"]:
+            self.assertIn(f"| {row['tokens']:,} | {row['read']:.2f} s | {row['write']:.3f} s | {row['memory'] / 1e6:.0f} MB |", page)
+        found = {(x["lines"], x["place"]): x["right"] for x in labs.CONTEXT["find"]}
+        for name, place in (("start", 0), ("25%", .25), ("middle", .5), ("75%", .75), ("end", 1)):
+            row = next(line for line in page.split("\n") if line.startswith("| ") and f"{name} |" in line and line.count("|") == 5)
+            self.assertEqual([int(re.search(r"\d+", cell)[0]) for cell in row.split("|")[2:5]], [found[n, place] for n in (10, 40, 120)])
+        total = lambda rows: sum(x["right"] for x in rows)
+        self.assertEqual([total(x for x in labs.CONTEXT["find"] if x["lines"] == n) for n in (120, 10)] + [total(labs.CONTEXT["twice"])], [42, 82, 41])
+        larger = [x["right"] for x in labs.CONTEXT["larger"]]
+        self.assertIn(f"found {', '.join(map(str, larger[:4]))}, and {larger[4]} of 20", page)
+        self.assertIn(f"{sum(larger)} of 100", page)
+
+    def test_the_page_about_the_ways(self):
+        page, rows = PAGES["use-adapt-or-train.md"], {x["name"]: x["right"] for x in labs.WAYS}
+        three = lambda name: ", ".join(str(rows[f"{name}, start {n}"]) for n in (1, 2, 3))
+        for text in (three("zero"), three("adapted, 100"), f"**{rows['embeddings, 100']}**", f"embeddings got {rows['embeddings, 25']}", f"adapted model {rows['adapted, 25, start 1']}"):
+            self.assertIn(text, page)
+        self.assertEqual([rows["instruct, names"], rows["instruct, rules"], rows["instruct, rules and 10 examples"]], [10, 18, 18])
+        for name, right in (("larger, rules", 22), ("larger, rules and 10 examples", 33)):
+            self.assertEqual(rows[name], right)
+        self.assertIn("| 22 | The rules, and more", page)
+        self.assertIn("| 33 | The rules, 10 examples", page)
+        self.assertEqual(labs.WAYS[5]["by team"].get("repairs") if labs.WAYS[5]["name"] == "instruct, names" else None, 3)
+
+    def test_the_answers_of_the_page_about_assistants(self):
+        page = PAGES["from-text-to-assistant.md"]
+        for x in labs.ASSISTANT["asks"]:
+            row = re.search(rf"^\| {re.escape(x['ask'])} \| \"(.*?)…?\" \| \"(.*?)…?\" \|", page, flags=re.M)
+            if row:
+                clean = lambda text: " ".join(text.split()).replace('"', "'")
+                self.assertTrue(clean(x["base, text"]["writes"]).startswith(row[1].rstrip(".")))
+                self.assertTrue(clean(x["instruct, chat"]["writes"]).startswith(row[2].replace("“", "'").replace("”", "'").rstrip(".")))
+
+    def test_the_page_about_the_types(self):
+        page, found = PAGES["types-of-transformers.md"], labs.KINDS
+        for value in (*(f"{x:.2f}" for x in found["search"]), *(f"{x:.2f}".replace("-", "−") for x in found["order"]), f"{found['both sides']:.3f}", f"{found['only before']:.3f}"):
+            self.assertIn(value, page)
 
 
 if __name__ == "__main__":

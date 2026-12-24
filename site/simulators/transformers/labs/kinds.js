@@ -1,0 +1,1 @@
+lab('kinds', cases);

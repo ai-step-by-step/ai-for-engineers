@@ -1,0 +1,12 @@
+lab('ways', (box, { ways, of }) => {
+  const list = box.querySelector('.bars'), answer = box.querySelector('.answer'), teams = box.querySelector('.teams'), after = box.querySelector('.after');
+  const best = Math.max(...ways.map(w => w.right)), sorted = [...ways].sort((a, b) => a.right - b.right);
+  answer.replaceChildren(...ways.map(way => button(way.name, b => {
+    press(answer, b);
+    verdict(box, way.right === best, `${way.right === best ? 'Yes' : best - way.right <= 2 ? 'Almost' : 'No'}: it got ${way.right} of ${of}. The best got ${best}.`);
+    bars(list, sorted.map(w => ({ name: w.name, score: w.right, sent: true, right: w === way, digits: 0 })), of);
+    pick(teams, Object.keys(way.teams).map(t => [t, t]), t => {
+      after.textContent = `Right in ${t}, of 8: ${sorted.map(w => `${w.name}, ${w.teams[t]}`).join('. ')}.`;
+    });
+  })));
+});

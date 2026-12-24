@@ -32,11 +32,15 @@ GUIDES = {"architectures/basic-rag": {
     },
 }, "concepts/transformers": {
     "simulator": "transformers",
-    "levels": {"Level 1: understand": ["README.md"]},
+    "levels": {
+        "Level 1: understand": ["README.md", "from-text-to-assistant.md", "long-contexts.md"],
+        "Level 2: create": ["create-a-small-one.md", "use-adapt-or-train.md"],
+        "To choose and build": ["types-of-transformers.md"],
+    },
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
 
-SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models"}
+SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models", "types-of-transformers.md": "Types"}
 
 ICONS = {
     "writers": '<path d="M14 6h26l10 10v38H14z"/><path d="M40 6v10h10M22 26h20M22 34h20M22 42h12"/>',

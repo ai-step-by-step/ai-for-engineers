@@ -1,0 +1,1013 @@
+{
+ "time": [
+  {
+   "tokens": 500,
+   "read": 0.0645,
+   "write": 0.0071,
+   "memory": 6144000
+  },
+  {
+   "tokens": 1000,
+   "read": 0.1255,
+   "write": 0.0072,
+   "memory": 12288000
+  },
+  {
+   "tokens": 2000,
+   "read": 0.2548,
+   "write": 0.0074,
+   "memory": 24576000
+  },
+  {
+   "tokens": 4000,
+   "read": 0.5132,
+   "write": 0.0078,
+   "memory": 49152000
+  },
+  {
+   "tokens": 8000,
+   "read": 1.2002,
+   "write": 0.0085,
+   "memory": 98304000
+  }
+ ],
+ "find": [
+  {
+   "lines": 10,
+   "tokens": 213,
+   "place": 0,
+   "right": 20,
+   "of": 20,
+   "wrong": []
+  },
+  {
+   "lines": 10,
+   "tokens": 213,
+   "place": 0.25,
+   "right": 19,
+   "of": 20,
+   "wrong": [
+    [
+     "Lisbon",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 10,
+   "tokens": 213,
+   "place": 0.5,
+   "right": 13,
+   "of": 20,
+   "wrong": [
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lisbon"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ],
+    [
+     "Vienna",
+     "Rome"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 10,
+   "tokens": 213,
+   "place": 0.75,
+   "right": 11,
+   "of": 20,
+   "wrong": [
+    [
+     "Rome",
+     "Vienna"
+    ],
+    [
+     "Lisbon",
+     "Milan"
+    ],
+    [
+     "Rome",
+     "Porto"
+    ],
+    [
+     "Vienna",
+     "Dublin"
+    ],
+    [
+     "Milan",
+     "Lisbon"
+    ],
+    [
+     "Paris",
+     "Dublin"
+    ],
+    [
+     "Milan",
+     "Dublin"
+    ],
+    [
+     "Lisbon",
+     "Madrid"
+    ],
+    [
+     "Paris",
+     "Rome"
+    ]
+   ]
+  },
+  {
+   "lines": 10,
+   "tokens": 213,
+   "place": 1,
+   "right": 19,
+   "of": 20,
+   "wrong": [
+    [
+     "Porto",
+     "Seville"
+    ]
+   ]
+  },
+  {
+   "lines": 40,
+   "tokens": 734,
+   "place": 0,
+   "right": 20,
+   "of": 20,
+   "wrong": []
+  },
+  {
+   "lines": 40,
+   "tokens": 734,
+   "place": 0.25,
+   "right": 11,
+   "of": 20,
+   "wrong": [
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Milan"
+    ],
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ],
+    [
+     "Madrid",
+     "Porto"
+    ],
+    [
+     "Seville",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 40,
+   "tokens": 734,
+   "place": 0.5,
+   "right": 8,
+   "of": 20,
+   "wrong": [
+    [
+     "Lyon",
+     "Seville"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Madrid"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ],
+    [
+     "Porto",
+     "Milan"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 40,
+   "tokens": 734,
+   "place": 0.75,
+   "right": 8,
+   "of": 20,
+   "wrong": [
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lisbon"
+    ],
+    [
+     "Vienna",
+     "Madrid"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Lyon",
+     "Porto"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Vienna"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ],
+    [
+     "Milan",
+     "Madrid"
+    ],
+    [
+     "Lyon",
+     "Seville"
+    ]
+   ]
+  },
+  {
+   "lines": 40,
+   "tokens": 734,
+   "place": 1,
+   "right": 20,
+   "of": 20,
+   "wrong": []
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0,
+   "right": 18,
+   "of": 20,
+   "wrong": [
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0.25,
+   "right": 2,
+   "of": 20,
+   "wrong": [
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Madrid"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Porto"
+    ],
+    [
+     "Porto",
+     "Rome"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Madrid"
+    ],
+    [
+     "Madrid",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0.5,
+   "right": 4,
+   "of": 20,
+   "wrong": [
+    [
+     "Lisbon",
+     "Madrid"
+    ],
+    [
+     "Lisbon",
+     "Madrid"
+    ],
+    [
+     "Milan",
+     "Madrid"
+    ],
+    [
+     "Dublin",
+     "Madrid"
+    ],
+    [
+     "Lyon",
+     "Porto"
+    ],
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0.75,
+   "right": 6,
+   "of": 20,
+   "wrong": [
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Dublin"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Dublin"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 1,
+   "right": 12,
+   "of": 20,
+   "wrong": [
+    [
+     "Porto",
+     "Madrid"
+    ],
+    [
+     "Milan",
+     "Madrid"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Milan"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Dublin"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ]
+   ]
+  }
+ ],
+ "twice": [
+  {
+   "lines": 120,
+   "tokens": 2153,
+   "place": 0,
+   "right": 16,
+   "of": 20,
+   "wrong": [
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2153,
+   "place": 0.25,
+   "right": 3,
+   "of": 20,
+   "wrong": [
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Madrid"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Milan",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2153,
+   "place": 0.5,
+   "right": 3,
+   "of": 20,
+   "wrong": [
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Milan",
+     "Madrid"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ],
+    [
+     "Lisbon",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Seville",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ],
+    [
+     "Vienna",
+     "Lisbon"
+    ],
+    [
+     "Seville",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lisbon"
+    ],
+    [
+     "Seville",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lisbon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2153,
+   "place": 0.75,
+   "right": 5,
+   "of": 20,
+   "wrong": [
+    [
+     "Dublin",
+     "Porto"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lisbon"
+    ],
+    [
+     "Porto",
+     "Madrid"
+    ],
+    [
+     "Paris",
+     "Lisbon"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lyon"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2153,
+   "place": 1,
+   "right": 14,
+   "of": 20,
+   "wrong": [
+    [
+     "Madrid",
+     "Lyon"
+    ],
+    [
+     "Vienna",
+     "Madrid"
+    ],
+    [
+     "Vienna",
+     "Milan"
+    ],
+    [
+     "Dublin",
+     "Lyon"
+    ],
+    [
+     "Paris",
+     "Lyon"
+    ],
+    [
+     "Rome",
+     "Lisbon"
+    ]
+   ]
+  }
+ ],
+ "larger": [
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0,
+   "right": 20,
+   "of": 20,
+   "wrong": []
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0.25,
+   "right": 13,
+   "of": 20,
+   "wrong": [
+    [
+     "Paris",
+     "Seville"
+    ],
+    [
+     "Vienna",
+     "Lyon"
+    ],
+    [
+     "Madrid",
+     "Lisbon"
+    ],
+    [
+     "Rome",
+     "Seville"
+    ],
+    [
+     "Vienna",
+     "Dublin"
+    ],
+    [
+     "Madrid",
+     "Vienna"
+    ],
+    [
+     "Dublin",
+     "Vienna"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0.5,
+   "right": 15,
+   "of": 20,
+   "wrong": [
+    [
+     "Milan",
+     "Vienna"
+    ],
+    [
+     "Rome",
+     "Seville"
+    ],
+    [
+     "Rome",
+     "Lyon"
+    ],
+    [
+     "Porto",
+     "Lyon"
+    ],
+    [
+     "Dublin",
+     "Milan"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 0.75,
+   "right": 14,
+   "of": 20,
+   "wrong": [
+    [
+     "Madrid",
+     "Paris"
+    ],
+    [
+     "Porto",
+     "Madrid"
+    ],
+    [
+     "Madrid",
+     "Rome"
+    ],
+    [
+     "Porto",
+     "Milan"
+    ],
+    [
+     "Dublin",
+     "Rome"
+    ],
+    [
+     "Vienna",
+     "Milan"
+    ]
+   ]
+  },
+  {
+   "lines": 120,
+   "tokens": 2135,
+   "place": 1,
+   "right": 18,
+   "of": 20,
+   "wrong": [
+    [
+     "Lyon",
+     "Vienna"
+    ],
+    [
+     "Lyon",
+     "Porto"
+    ]
+   ]
+  }
+ ]
+}

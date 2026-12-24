@@ -88,16 +88,9 @@ The design is the same, with more of everything. Compare it with the model that 
 | Numbers in each vector | 768 | 2,560 |
 | Context, in tokens | 1,024 | 32,768 |
 
-Newer models also improve the parts: how a position is written, how a vector is normalized, and how the heads share keys and values to use less memory. And most assistants are trained again after learning to predict text, to follow instructions. GPT-2 was not, so it continues your text and does not answer you.
+Newer models also improve the parts: how a position is written, how a vector is normalized, and how the heads share keys and values to use less memory. And most assistants are trained again after learning to predict text, to follow instructions. GPT-2 was not, so it continues your text and does not answer you: see [From predicting text to an assistant](from-text-to-assistant.md).
 
-**A transformer is not only for writing.** The same block does other jobs:
-
-| It gives | Looks at | Used for |
-|----------|----------|----------|
-| The next token | Only the tokens before | An LLM |
-| One vector for a text | Often both sides, as BERT does [[6]](#references) | [Semantic search](../../architectures/basic-rag/embeddings-and-search.md) |
-| One score for a question and a text | Often both sides | [Reranking](../../architectures/basic-rag/search-in-stages.md) |
-| A label for an image | All the patches of the image, used as tokens [[7]](#references) | Vision |
+**A transformer is not only for writing.** The same block also gives one vector for a text, to search; one score for a question and a text, to order; or a label for an image. What changes is where each token may look, and what comes out: see [Types of transformers](types-of-transformers.md).
 
 ## Architecture decision: which part do you change?
 
@@ -105,14 +98,16 @@ When the answers are not good, the inside of the model tells you where you can a
 
 | You change | Fits when | Trade-off | Change it when |
 |--------|-----------|-----------|---------------------|
-| **The context**: prompt, retrieved text, results of tools | A fact or an instruction is missing | Every token is processed, and attention compares it with all the ones before: with twice the tokens, about four times the comparisons | The information is there, and the answer is still wrong |
+| **The context**: prompt, retrieved text, results of tools | A fact or an instruction is missing | Every token is read, and uses time and memory: see [Long contexts](long-contexts.md) | The information is there, and the answer is still wrong |
 | **The choice** of the token: temperature, or only the tokens that a format allows | You need a valid format, or less variety | A valid answer can be false. See [Structured outputs](../structured-outputs.md) | The format is right, and the content is not |
-| **The weights**: fine-tuning | You need the same behavior in many calls, and you have good examples | Training data, and new tests for each version. It is not a reliable way to add facts | A fact is missing. Go back to the context |
+| **The weights**: fine-tuning | You need the same behavior in many calls, and you have good examples | Training data, and new tests for each version. It is not a reliable way to add facts. See [Use, adapt, or train](use-adapt-or-train.md) | A fact is missing. Go back to the context |
 | **The model** | The task is too difficult for this one, or it needs a vector and not a text | All your tests again | A smaller one passes the same tests |
 
 **A starting point:** the context first, because you can change it today and see what changed. See [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md).
 
 ## Try it with your own text
+
+**Try it:** in sections 2 to 4 of [level-1-understand.ipynb](example/level-1-understand.ipynb), follow your own sentence through the 12 layers, and turn off a head. Or use the terminal:
 
 ```sh
 cd concepts/transformers/example
@@ -148,6 +143,33 @@ Explain what changed, only with those results.
 
 </details>
 
+## The path
+
+Two levels, with the same three ways to use them as in the guide of [basic RAG](../../architectures/basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
+
+### Level 1: understand the one that you use
+
+1. **Inside an LLM: the transformer.** You are here
+2. **[From predicting text to an assistant](from-text-to-assistant.md).** Why it answers you, and what a chat really is
+3. **[Long contexts](long-contexts.md).** What more text changes in time, memory, and right answers
+
+**Try it:** the notebook [level-1-understand.ipynb](example/level-1-understand.ipynb) opens two real models and looks inside.
+
+**Go to level 2 when** you want to know where the weights come from, or you think that a model of your own could help.
+
+### Level 2: create one, and decide
+
+4. **[Create and train a small transformer](create-a-small-one.md).** Sounding right comes before being right
+5. **[Use, adapt, or train from zero](use-adapt-or-train.md).** The same task in eight ways
+
+**Try it:** the notebook [level-2-create.ipynb](example/level-2-create.ipynb) trains a small one, breaks it, and adapts a real one.
+
+**Build it:** ask your agent: "Follow concepts/transformers/[AGENTS.md](AGENTS.md) to choose and test a model for my task: [task]."
+
+### To choose, at any level
+
+- **[Types of transformers](types-of-transformers.md)**: to write, to search, to order, to classify, and for images and sound.
+
 ## References
 
 1. Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Presents the transformer, for translation.
@@ -155,7 +177,9 @@ Explain what changed, only with those results.
 3. Jain and Wallace, [Attention is not Explanation](https://arxiv.org/abs/1902.10186). It studies older networks, not LLMs.
 4. Belrose et al., [Eliciting Latent Predictions from Transformers with the Tuned Lens](https://arxiv.org/abs/2303.08112). Calls the logit lens useful but often brittle, and proposes another one.
 5. Qwen, [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) and its [technical report](https://arxiv.org/abs/2505.09388).
-6. Devlin et al., [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805).
-7. Dosovitskiy et al., [An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929).
 
 *The numbers of GPT-2 come from our own run, with [measure.py](../../site/simulators/transformers/measure.py). To turn off a head, we replaced what it gives with zeros. It is a simple method, and other methods can give other numbers. The recommendations without a source are ours.*
+
+---
+
+**Level 1.** Next: [From predicting text to an assistant](from-text-to-assistant.md)
