@@ -19,7 +19,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | How each user is identified, what each one may see, and if a request can take several messages | The permissions depend on a real login |
 | Model, and which services may process the data | They bring cost, dependencies, and legal consequences |
 | Limits on steps and time, who continues when it stops, and who can read the traces and for how long | Someone has to receive the unfinished tasks. The traces have what the users write |
-| 10 to 20 real tasks, with the action that should result and what the answer must say. Apart from these, the person keeps about 8 that you have not seen | The tasks that you invent are easier than the real ones |
+| About 20 real tasks, with the action that should result and what the answer must say. Apart from these, the person keeps about 8 that you have not seen | The tasks that you invent are easier than the real ones |
 | What result is good enough | It is easier to agree before you see the results |
 
 If there are no real tasks yet, put your drafts inside that same message, and ask the person to correct them. If there is no model yet, build with a simulated one, do the half of section 4 that tests the code, and list the rest as not run. Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.

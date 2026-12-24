@@ -77,7 +77,7 @@ The word `sent` is written **before** the call. So after a stop, `sent` without 
 
 To hand over is a part of the product, and not a sentence. The list needs: the original message, what was already done, what was not done, why it stopped, and who takes it before when. If the user has to explain everything again, the agent made the problem longer.
 
-**Try it:** run `python3 production.py` in the [example](example/README.md), and read its five tests. They need no model.
+**Try it:** run `python3 production.py` in the [example](example/README.md), and read its tests. They need no model.
 
 ## Architecture decision: how do you begin?
 

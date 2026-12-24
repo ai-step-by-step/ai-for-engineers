@@ -48,10 +48,10 @@ def decide(db, key, yes):
 
 def work(db, service):
     """Does what is approved. Run it every minute, or after each decision. A stop in the middle does no harm."""
-    if not db.execute("SELECT acting FROM switch").fetchone()[0]:
-        return "switched off"
     # 'sent' is a request that was sent and has no result: the program stopped, or the service did not answer.
     for key, job, request in db.execute("SELECT key, job, request FROM actions WHERE status IN ('approved', 'sent')").fetchall():
+        if not db.execute("SELECT acting FROM switch").fetchone()[0]:  # read before each action, and not once at the start
+            return "switched off"
         with db:
             db.execute("UPDATE actions SET status = 'sent' WHERE key = ?", (key,))
         try:

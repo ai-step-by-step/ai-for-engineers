@@ -91,7 +91,7 @@ For this reason a model needs something that a function does not: a measurement 
 
 <!-- web: suspicious -->
 
-**Try it:** in sections 5 and 6 of [level-1-learn.ipynb](example/level-1-learn.ipynb), make the network remember, give it a column that knows the future, and choose a threshold.
+**Try it:** in sections 5 to 7 of [level-1-learn.ipynb](example/level-1-learn.ipynb), make the network remember, give it a column that knows the future, and choose a threshold.
 
 ## Architecture decision: what do you promise?
 

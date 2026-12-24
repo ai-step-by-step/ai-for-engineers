@@ -51,6 +51,15 @@ class Production(unittest.TestCase):
         p.plan(self.db, "message-2", TWO, tokens=p.BUDGET + 1)
         self.assertEqual((self.pay.done, self.status("message-2")), ({}, "for a person"))
 
+    def test_the_switch_stops_the_next_action_of_a_job_that_has_started(self):
+        def service(key, request):
+            self.db.execute("UPDATE switch SET acting = 0")  # a person turns it off during the first action
+            return self.pay(key, request)
+        p.plan(self.db, "message-1", TWO)
+        for n in (1, 2):
+            p.decide(self.db, f"message-1/{n}", True)
+        self.assertEqual((p.work(self.db, service), len(self.pay.done)), ("switched off", 1))
+
 
 if __name__ == "__main__":
     unittest.main()

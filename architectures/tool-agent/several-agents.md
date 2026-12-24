@@ -35,7 +35,7 @@ Ten messages of customers, with six facts each. One agent writes the work order 
 
 The three did not make errors that you can see: each text was reasonable. But the order number arrived in only 3 of 10. The reception did not know that the warehouse would need it. To ask each one for "every detail" did not repair it: the texts were longer, and the number was still missing. The original message did, and it read 5 times more than one agent to give almost the same result.
 
-**Our first measurement was not fair.** It asked for *short* summaries, and it cut each text at 120 tokens. Then the three kept 41, and we blamed the number of agents. When you compare two designs, give both the same instructions and the same space.
+**Our first measurement was not fair.** It asked for *short* summaries, and it cut each text at 120 tokens. Then the three kept 41, and we blamed the number of agents. When you compare two designs, give both the same instructions and the same space. Now the limit is 900 tokens, and it still cut 5 final texts of the one agent, and 4 texts of the three that must keep every detail. So those two could be a little better than the table says.
 
 ### Read many notes
 
@@ -90,7 +90,7 @@ And after they finish:
 | **One that divides, and several that only read** | There are independent parts: documents, sources, or files | More tokens, and somebody has to join the results | The parts repeat work, or need what another one found |
 | **A chain of roles**, such as reception, planner, and warehouse | Each stage has other permissions or another owner | Each step can lose facts. Pass the original data too | The stages have the same tools and the same data: join them |
 
-**A starting point:** one agent. If it fails, look first at its tools and its context. Divide when you can say which part does not need the others, and compare both with the same tasks and the same total of tokens.
+**A starting point:** one agent. If it fails, look first at its tools and its context. With too many tools, remove or join some. If they form groups that are never used together, a **router**, which is a first step that chooses where the message goes, can send each one to a separate agent. Divide when you can say which part does not need the others, and compare both with the same tasks and the same total of tokens.
 
 **Signs in production:** questions to the user about something that they already said, two agents that do the same search, or a bill that grows and results that do not.
 
@@ -107,7 +107,7 @@ Then do the same job with one agent and all the context. Compare the facts, the 
 
 ## Check that you understood
 
-1. Your agent confuses its 25 tools. Do you make five agents?
+1. The agent that you built confuses its 25 tools. Do you make five agents?
 2. An agent writes the plan, and three write the code of three screens at the same time. What can go wrong?
 3. You add a reviewer agent, and it approves everything. Why?
 

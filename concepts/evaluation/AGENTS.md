@@ -17,7 +17,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | The real cases, and who says what the right result is | That person must know the subject |
 | Which data you may read, and if it can go to a model or a service | The traces have what users write |
 | Which result is good enough | It is easier to agree before you see it |
-| The cases that the person keeps, about one of each four, and does not show you | You would adapt the system to them without noticing |
+| The cases that the person keeps, about 8, and does not show you | You would adapt the system to them without noticing |
 
 ## 3. Build in small steps
 
@@ -25,7 +25,7 @@ Complete each step before the next one.
 
 | Step | Do | Done when |
 | --- | --- | --- |
-| 1. Cases | A file with the input, the user, the right result, and the kind: usual, without an answer, real failure, never. Start with 20 | The person corrected the right results. While you wait, continue with step 2, and call the results provisional |
+| 1. Cases | A file with the input, the user, the right result, and the kind: usual, without an answer, real failure, never. Start with 20, apart from the ones that the person keeps | The person corrected the right results. While you wait, continue with step 2, and call the results provisional |
 | 2. Check in code | Values, actions, formats, and forbidden words | It fails with a wrong answer that you wrote, and passes with a right one in other words. If words are not enough to separate them, do not add more words: go to step 4 |
 | 3. Run today's version | Each case at least 3 times, if the model varies. Save every answer with the versions | You have read all the answers, also the ones that passed |
 | 4. A reviewer, only if code is not enough | One precise question, with the source in front. Compare it with at least 40 answers that a person marked before, and 20 of them bad | The two errors are counted apart, and the person accepts them |

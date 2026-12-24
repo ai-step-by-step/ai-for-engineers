@@ -11,7 +11,7 @@ learn: "To use a model as a reviewer without trusting it blindly: how to test it
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/review-tall-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/review-tall-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/review-dark.svg">
-  <img src="assets/review-light.svg" width="100%" alt="How to use a model as a reviewer, in four steps. 1, people mark 46 answers, 23 good and 23 bad. 2, three reviewers mark the same ones: the small model is right in about half, as a coin, and a larger one with precise questions and a reason in 42. 3, count two errors apart: the bad ones that it accepts and the good ones that it rejects. 4, of 1,000 answers with 50 bad, it rejects 172, and 48 of them are bad.">
+  <img src="assets/review-light.svg" width="100%" alt="How to use a model as a reviewer, in four steps. 1, people mark 46 answers, 23 good and 23 bad. 2, four reviewers mark the same ones: the small model is right in about half, as a coin, and a larger one with precise questions and a reason in 42. 3, count two errors apart: the bad ones that it accepts and the good ones that it rejects. 4, of 1,000 answers with 50 bad, it rejects 172, and 48 of them are bad.">
 </picture>
 
 **Before you start:** read [How do we know that it did well?](README.md) For the idea without code, see [How do we know it did well?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-do-we-know-it-did-well.md)

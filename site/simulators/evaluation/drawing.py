@@ -61,7 +61,7 @@ def two():
     return art + words(326, "Right, of 46. A coin: 23.")
 
 
-REVIEW = (f"How to use a model as a reviewer, in four steps. 1, people mark 46 answers, 23 good and 23 bad. 2, three reviewers mark the same ones: the small model is right in about half, as a coin, and a larger one with precise questions and a reason in {mark(LARGE)[0]}. 3, count two errors apart: the bad ones that it accepts and the good ones that it rejects. "
+REVIEW = (f"How to use a model as a reviewer, in four steps. 1, people mark 46 answers, 23 good and 23 bad. 2, four reviewers mark the same ones: the small model is right in about half, as a coin, and a larger one with precise questions and a reason in {mark(LARGE)[0]}. 3, count two errors apart: the bad ones that it accepts and the good ones that it rejects. "
           f"4, of 1,000 answers with 50 bad, it rejects {round(found + wrong)}, and {round(found)} of them are bad.", [
     ("1 People first", "They mark some.", lambda: card(30, 104, "23 good", 104, "found") + card(148, 104, "23 bad", 104, "private") + words(190, "Two people, the same", "answers. If they do not", "agree, define “bad”."), ["Without this, you do not", "know if it is right."]),
     ("2 Compare", "The same 46 answers.", two, ["It always gives a mark,", "also when it is a coin."]),
