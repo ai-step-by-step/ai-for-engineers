@@ -22,7 +22,15 @@ ROOT = SITE.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
 FILES = os.environ.get("FILES", "https://github.com/ai-systems-atlas/ai-for-engineers/blob/main/")
 # Each guide: its short name for the menu, its simulator, the drawing of each level for the home page, and its levels. A level has a name and its pages, in order. Its notebook has the same name: example/level-1-prototype.ipynb.
-GUIDES = {"architectures/basic-rag": {
+GUIDES = {"concepts/learning": {
+    "name": "Learning",
+    "simulator": "learning",
+    "art": ["learn"],
+    "levels": {
+        "Level 1: learn": ["README.md", "neural-networks.md", "did-it-learn.md"],
+        "To build": [],
+    },
+}, "architectures/basic-rag": {
     "name": "Basic RAG",
     "simulator": "basic-rag",
     "art": ["prototype", "chat", "company"],
@@ -64,6 +72,7 @@ ART = {
     "chat": '<path d="M12 12h88v40h-60l-14 14v-14h-14z" class="s"/><path d="M26 26h58M26 38h36" class="n"/><path d="M60 62h88v34h-14v12l-14 -12h-60z" class="h"/><path d="M74 74h58M74 85h40" class="n"/>',
     "company": '<path d="M20 102V26h52v76zM72 102V46h40v56z" class="s"/><path d="M32 40h10M50 40h10M32 56h10M50 56h10M32 72h10M50 72h10M84 60h16M84 74h10" class="n t"/><path d="M10 102h110" /><rect x="100" y="70" width="42" height="34" rx="4" class="h"/><path d="M109 70v-9a12 12 0 0 1 24 0v9M121 82v10" class="n t"/>',
     "understand": '<path d="M24 70Q50 6 78 62M24 70Q80 -26 134 62" class="n"/><path d="M24 70Q80 -26 134 62" class="n t"/><rect x="6" y="72" width="40" height="28" class="h"/><rect x="60" y="72" width="40" height="28" class="s"/><rect x="114" y="72" width="40" height="28" class="b"/><path d="M16 86h20M70 86h20M124 86h20" class="n"/>',
+    "learn": '<path d="M20 8v92h122" class="n t"/><path d="M26 88L138 20" class="n t"/><circle cx="38" cy="70" r="6" class="b"/><circle cx="54" cy="80" r="6" class="b"/><circle cx="68" cy="52" r="6" class="b"/><circle cx="86" cy="60" r="6" class="b"/><circle cx="100" cy="32" r="6" class="b"/><circle cx="122" cy="38" r="6" class="b"/>',
     "create": '<path d="M30 28L80 16L130 28M30 28L80 55L130 28M30 28L80 94L130 28M30 82L80 16L130 82M30 82L80 55L130 82M30 82L80 94L130 82" class="n"/><circle cx="30" cy="28" r="12" class="s"/><circle cx="30" cy="82" r="12" class="s"/><circle cx="80" cy="16" r="12" class="h"/><circle cx="80" cy="55" r="12" class="h"/><circle cx="80" cy="94" r="12" class="h"/><circle cx="130" cy="28" r="12" class="b"/><circle cx="130" cy="82" r="12" class="b"/>',
 }
 

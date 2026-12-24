@@ -234,6 +234,17 @@ def flow(drawing, tall, paper):
     return sheet(width, height, body, paper, about)
 
 
+def save(assets, panels, flows):
+    """Writes each drawing of a guide, in both layouts and both papers. panels: steps side by side. flows: boxes and arrows."""
+    assets.mkdir(exist_ok=True)
+    for paper in PAPERS:
+        for name, columns in (("", 4), ("-tall", 2)):
+            for file, (about, steps) in panels.items():
+                (assets / f"{file}{name}-{paper}.svg").write_text(draw(columns, paper, steps, about))
+            for file, drawing in flows.items():
+                (assets / f"{file}{name}-{paper}.svg").write_text(flow(drawing, bool(name), paper))
+
+
 if __name__ == "__main__":
     for paper in PAPERS:
         for name, columns in (("", 4), ("-tall", 2)):
