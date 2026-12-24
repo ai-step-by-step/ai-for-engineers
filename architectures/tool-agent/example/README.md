@@ -49,13 +49,14 @@ You will see each tool that it uses, and you will be the person who approves the
 | `models.py` | The calls to a model. The code of each provider is in [shared/](../../../shared/README.md) |
 | `workflow.py` | The same job, where the model only says what the message asks for |
 | `evaluate.py`, `attack.py` | The measurements |
-| `test_agent.py` | Rules that must hold whatever the model asks for: `python3 -m unittest` |
+| `test_agent.py` | Rules that must hold whatever the model asks for: `python3 -m unittest`. The same for the other `test_*.py` files |
 | `orders.json` | Six invented orders, of two customers |
 | `tasks.json` | Tasks used to improve the agent |
 | `tasks-fresh.json` | Tasks used only to check it at the end |
 | `attacks.json` | Messages and delivery notes that try to deceive it |
 | `state.py`, `several.py`, `yours.py` | Long work, several agents, and your own agent. Only the second one needs a model |
 | `production.py` | An approval that waits, one key for each action, an unknown result, a budget, and a switch |
+| `who_asks.py`, `who_asks_langchain.py` | One idea, in plain Python and with LangChain: the model cannot choose the user. The second one needs Python 3.11 and `requirements-langchain.txt`. `who_asks.json` has what they printed |
 | `prepare.py`, `requirements.txt` | What the notebooks need |
 
 Each run leaves a line in `traces.jsonl` with the message, the tools, the answer, and what was done.

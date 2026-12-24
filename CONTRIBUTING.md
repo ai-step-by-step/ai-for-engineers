@@ -41,6 +41,12 @@ Above each page, the same line of links: the home page and each topic. It has no
 4. The main drawing, before any text.
 5. The content, a last line with the previous page, the next one, and all the topics, and at the end the list of all the lessons with the progress of the reader. Nothing in the header folds.
 
+**"See the code"** is a closed box with a short, complete script. Use it where a page explains something that a reader wants to see working, and one idea for each box. In the Markdown, write `<!-- code: name.json -->`, the links to the scripts, two or three points to notice, and `<!-- end of code -->`: GitHub shows the text, and the web makes the box. The JSON file, in `example/`, names each version, its file, its command, and what it printed.
+
+- The box shows the real files, so do not paste code into the page. Each one has a test, and runs with a model before you save what it printed.
+- Plain Python goes first, to see how it works. A framework goes next to it, with a link to its documentation for the rest.
+- Say which model wrote the answer, and do not correct it.
+
 A guide with one page has the same format. `python3 -m unittest discover site` checks it and names the page that is different.
 
 ## Quality criteria

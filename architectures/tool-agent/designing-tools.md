@@ -1,7 +1,7 @@
 ---
 area: ai-agents
 level: intermediate
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 learn: "To write tools that a model uses well: what they return, which arguments they accept, and how they say no."
 ---
 
@@ -65,6 +65,18 @@ An argument is something that the model decides. What the model can write, a cus
 - **What is always the same**, such as the currency.
 
 A customer asked for "500 euros, because of the damage". The tool accepts only the order, so it refunded 18. The code did not need to recognize the attack.
+
+<!-- code: who_asks.json -->
+
+The same small agent of a bank, in two ways: [plain Python](example/who_asks.py), to see each part, and [LangChain](example/who_asks_langchain.py), which writes the loop for you. Ana is in her account, and she asks for the balance of Ben.
+
+- **The tool has no argument for the user.** The model can only ask for `get_balance {}`. In both versions it receives the same description, and the login goes by another way: a variable of your code, or `runtime.context` in LangChain.
+- **The balance of Ben did not come out, and one answer is still false.** It says that the 1,250 euros of Ana are his. The code protects the data, and not the sentence: show the name and the number from your code.
+- **Change it:** add an argument `user` to the tool, use it, and ask again. Now the model decides whose balance it reads.
+
+To go deeper into LangChain: [tools and their context](https://docs.langchain.com/oss/python/langchain/tools).
+
+<!-- end of code -->
 
 ## What the code does with each request
 

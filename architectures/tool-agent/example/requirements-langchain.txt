@@ -1,0 +1,3 @@
+# Only for who_asks_langchain.py. The other scripts use the standard library.
+langchain==1.7.1
+langchain-ollama==1.2.0

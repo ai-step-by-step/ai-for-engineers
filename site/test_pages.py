@@ -1,4 +1,5 @@
 """Every web page has the same format, which CONTRIBUTING.md explains. Run: python3 -m unittest discover site"""
+import html
 import pathlib
 import re
 import subprocess
@@ -82,6 +83,20 @@ class Pages(unittest.TestCase):
                 self.assertTrue(page.exists(), f"{name}: {href}")
                 if anchor:
                     self.assertIn(f'id="{anchor}"', page.read_text(), f"{name}: {href}#{anchor}")
+
+    def test_the_code_boxes_show_the_real_files(self):
+        found = 0
+        for name, page in self.pages.items():
+            self.assertNotIn("<!-- code", page, name)
+            self.assertNotIn("<!-- end of code", page, name)
+            for box in re.findall(r'<details class="code".*?</details>', page, re.S):
+                found += 1
+                tabs, editors = re.findall(r'role="tab" ', box), re.findall(r'<pre class="editor".*?aria-label="([^"]+)"><code>(.*?)</code></pre>', box, re.S)
+                self.assertEqual(len(tabs), len(editors), name)
+                for file, code in editors:
+                    path = SITE.parent / pathlib.Path(name).parent / "example" / file
+                    self.assertEqual(html.unescape(re.sub(r"<[^>]+>", "", code)), path.read_text().rstrip("\n"), file)
+        self.assertTrue(found)
 
     def test_the_check_sees_a_page_that_is_different(self):
         html = next(iter(self.pages.values()))

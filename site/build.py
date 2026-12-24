@@ -9,11 +9,13 @@ FILES="vscode://file/<folder of the repository>/" makes a local copy whose links
 """
 import importlib.util
 import json
+import keyword
 import os
 import pathlib
 import re
 import shutil
 import sys
+from html import escape
 
 from markdown_it import MarkdownIt
 
@@ -252,7 +254,7 @@ def write(guide, name, html, scripts=()):
     (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
 <html lang="en" data-guide="{guide}" data-page="{web(name)}"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body>{topics(guide)}<main>{top}<section id="top">{html}</section>{end}</main>
-{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", f"{up}progress.js", *scripts])}</body></html>
+{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", *([f"{up}code.js"] if '<details class="code"' in html else []), f"{up}progress.js", *scripts])}</body></html>
 ''')
 
 
@@ -281,6 +283,37 @@ def practice(guide, source, name):
     return box, f"// Written by build.py\nDATA.{id} = {data};\n\n" + (source / "labs" / f"{name}.js").read_text()
 
 
+COLORS = re.compile(r'''(?P<string>[fr]?"""[\s\S]*?"""|[fr]?"(?:\\.|[^"\\\n])*"|[fr]?'(?:\\.|[^'\\\n])*')|(?P<comment>#[^\n]*)|(?P<keyword>@\w+|\b(?:%s)\b)''' % "|".join(keyword.kwlist))
+
+
+def colored(code):
+    """Python code as HTML, one element for each line, so the numbers of the lines are not copied."""
+    def color(match):
+        return "\n".join(f'<span class="{match.lastgroup}">{escape(line, quote=False)}</span>' for line in match[0].split("\n"))
+    parts, end = [], 0
+    for match in COLORS.finditer(code):
+        parts += [escape(code[end:match.start()], quote=False), color(match)]
+        end = match.end()
+    html = "".join(parts) + escape(code[end:], quote=False)
+    return "\n".join(f"<i>{line}</i>" for line in html.rstrip("\n").split("\n"))
+
+
+def code_box(guide, name, notes):
+    """The closed box "See the code": the real files of the example, what they printed, and what to notice."""
+    example = ROOT / guide / "example"
+    box = json.loads((example / name).read_text())
+    id = name.removesuffix(".json").replace("_", "-")
+    tabs = panels = ""
+    for number, tab in enumerate(box["tabs"]):
+        tabs += f'<button type="button" role="tab" id="{id}-tab-{number}" aria-controls="{id}-{number}" aria-selected="{"false" if number else "true"}">{tab["name"]}</button>'
+        panels += (f'<div role="tabpanel" id="{id}-{number}" aria-labelledby="{id}-tab-{number}"><p class="file"><a href="{FILES}{guide}/example/{tab["file"]}">{tab["file"]}</a></p>'
+                   f'<pre class="editor" tabindex="0" aria-label="{tab["file"]}"><code>{colored((example / tab["file"]).read_text())}</code></pre>'
+                   f'<p class="file">What it printed</p><pre class="printed" tabindex="0"><b>$ {escape(tab["command"], quote=False)}</b>\n{escape(tab["output"], quote=False)}</pre></div>')
+    return (f'<details class="code" id="{id}"><summary><b>&lt;/&gt; See the code:</b> {box["title"]}</summary>'
+            f'<div role="tablist" aria-label="Versions of the code">{tabs}</div>{panels}<p class="note">Recorded with {box["model"]}. Another model can write another answer.</p>'
+            f'<div class="notice"><h3>What to notice</h3>{notes}</div></details>')
+
+
 def page(guide, simulator, name):
     folder, source = ROOT / guide, SITE / "simulators" / simulator
     text = (folder / name).read_text()
@@ -294,6 +327,7 @@ def page(guide, simulator, name):
         return box
 
     html = re.sub(r"<!-- web: (\w+) -->", insert, html)
+    html = re.sub(r"<!-- code: (\S+) -->(.*?)<!-- end of code -->", lambda m: code_box(guide, m[1], m[2]), html, flags=re.S)
     html = html.replace("</h1>", "</h1>" + start(guide, name, text, html), 1)
     write(guide, name, html, ["../" * len(pathlib.Path(guide).parts) + "lab.js", *scripts] if scripts else [])
 
@@ -302,7 +336,7 @@ if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     shutil.copy(SITE / "style.css", OUT)
-    for script in ("copy.js", "progress.js", "lab.js"):
+    for script in ("copy.js", "code.js", "progress.js", "lab.js"):
         shutil.copy(SITE / script, OUT)
     shutil.copytree(SITE / "fonts", OUT / "fonts")
     home()
