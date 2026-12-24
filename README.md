@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 AI Systems Atlas · AI for Engineers
+# 🧭 AI Step by Step · AI for Engineers
 
 **The AI systems handbook for engineers.** Learn to think like an AI systems engineer and architect.
 

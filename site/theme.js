@@ -2,7 +2,7 @@
 (() => {
   const root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)');
   let saved = null;
-  try { saved = localStorage.getItem('atlas/theme'); } catch { /* a private window can forbid it */ }
+  try { saved = localStorage.getItem('ai-step-by-step/theme'); } catch { /* a private window can forbid it */ }
   if (saved) root.dataset.theme = saved;
   const now = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
   addEventListener('DOMContentLoaded', () => {
@@ -10,6 +10,6 @@
     const name = () => { button.textContent = other() === 'dark' ? 'Dark' : 'Light'; button.setAttribute('aria-label', `Change to the ${other()} theme`); };
     button.hidden = false; name();
     system.addEventListener('change', name);
-    button.addEventListener('click', () => { root.dataset.theme = other(); try { localStorage.setItem('atlas/theme', root.dataset.theme); } catch { /* it works until the page closes */ } name(); });
+    button.addEventListener('click', () => { root.dataset.theme = other(); try { localStorage.setItem('ai-step-by-step/theme', root.dataset.theme); } catch { /* it works until the page closes */ } name(); });
   });
 })();
