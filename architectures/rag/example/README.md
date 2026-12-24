@@ -1,12 +1,18 @@
-# Example: long documents
+# Example: a RAG for an invented software company
 
-Four handbooks and one PDF of the same invented software company. They show how to get the text of a file, and where to cut it. The searches are in [another example](../../../decisions/assistant-search/example/README.md).
+Four handbooks and one PDF, 26 questions in English and Spanish, and a script for each decision. The searches over short documents are in [another example](../../../decisions/assistant-search/example/README.md).
 
-| File | What it does |
-|------|--------------|
-| [chunks.py](chunks.py) | Nine ways to cut the handbooks, measured with [26 questions](questions-long.json) |
-| [extract.py](extract.py) | Four ways to read the [PDF](documents/service-limits.pdf), and which facts survive |
-| [extraction.ipynb](extraction.ipynb), [chunks.ipynb](chunks.ipynb) | The same, step by step, with the saved results |
-| [vectors.py](vectors.py) | Makes the saved vectors again. You need it only if you change a text, a question, or a cut |
+| Decision | Script | Step by step |
+|----------|--------|--------------|
+| [Extraction](../extraction.md) | [extract.py](extract.py) reads the [PDF](documents/service-limits.pdf) in four ways | [extraction.ipynb](extraction.ipynb) |
+| [Chunks](../chunks.md) | [chunks.py](chunks.py) cuts the handbooks in nine ways, and measures them with [26 questions](questions-long.json) | [chunks.ipynb](chunks.ipynb) |
+| [Embeddings](../embeddings.md) | [embeddings.py](embeddings.py) compares three models, with the questions in [Spanish](questions-long-es.json) too | [embeddings.ipynb](embeddings.ipynb) |
+| [Answers](../answers.md) | [answers.py](answers.py) has three prompts and a check in code. What we found when we read the answers is in [answers-read.json](answers-read.json) | [answers.ipynb](answers.ipynb) |
+| [Testing](../testing.md) and [real use](../real-use.md) | [testing.py](testing.py) looks at the same answers in five ways | [testing.ipynb](testing.ipynb), [real-use.ipynb](real-use.ipynb) |
+| [Storage](../storage.md) | [updates.py](updates.py) makes four changes, and updates the index in four ways | [storage.ipynb](storage.ipynb) |
+| [Conversation](../conversation.md) | [talk.py](talk.py) searches the second question of [14 conversations](talks.json) | [conversation.ipynb](conversation.ipynb) |
+| [Permissions](../permissions.md) | [permissions.py](permissions.py) applies them in three places | [permissions.ipynb](permissions.ipynb) |
+| [Re-ranking](../re-ranking.md) | [stages.py](stages.py) orders the first results again | [re-ranking.ipynb](re-ranking.ipynb) |
+| [Operation](../operation.md) | [operation.py](operation.py) causes three failures without an error | [operation.ipynb](operation.ipynb) |
 
-`python3 chunks.py` and `python3 extract.py` need no packages and no model: the vectors and the texts of the PDF are saved.
+Each script runs with `python3` and its name, without packages, models, or an account: the vectors, the answers, and the scores are saved. To make them again, add `--again` to the scripts that have it. [vectors.py](vectors.py) makes the vectors of the handbooks again. You need it only if you change a text, a question, or a cut.

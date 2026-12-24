@@ -6,6 +6,8 @@ import importlib.util
 import json
 import pathlib
 import re
+import subprocess
+import sys
 import unittest
 
 SITE = pathlib.Path(__file__).resolve().parent
@@ -241,6 +243,48 @@ class Rag(unittest.TestCase):
         for i, name in enumerate(RAG.extract.FACTS):
             line = next(x for x in self.PAGES["extraction"].splitlines() if x.startswith(f"| {name} |"))
             self.assertEqual([c.strip(" *") == "Yes" for c in line.strip("|").split("|")[1:]], [way[i] for way in facts.values()], name)
+
+    def rows(self, page, *starts):
+        """The numbers of the rows of a table that start with these words."""
+        lines = [x for x in self.PAGES[page].replace("*", "").splitlines() if x.startswith("|")]
+        found = [next((x for x in lines if x.startswith(f"| {start} |")), None) for start in starts]
+        self.assertNotIn(None, found, (page, starts))
+        return [[int(n) for n in re.findall(r"\d+", re.sub(r" of \d+", "", line.split("|", 2)[2]))] for line in found]
+
+    def test_the_numbers_of_embeddings_and_answers(self):
+        everything = RAG.data("models")["all"]
+        self.assertEqual(self.rows("embeddings", "BGE small, English", "MPNet base, English", "E5 small, multilingual"), [[m["numbers"], *m["english"], *m["spanish"]] for m in everything.values()])
+        for n in (m["bits"][1] for m in everything.values()):
+            self.assertIn(str(n), next(x for x in self.PAGES["embeddings"].splitlines() if "one bit: positive" in x))
+        counts = RAG.data("answering")["all"].values()
+        self.assertEqual(self.rows("answers", "Answer with these documents", "Only with them, or say “I did not find it”", "Copy the sentence first"), [[*c["present"].values(), c["absent"]["wrong"]] for c in counts])
+
+    def test_the_numbers_of_testing_storage_and_conversation(self):
+        d = RAG.data("tests")
+        free, now = d["ends"]["free"], d["ends"]["exit"]
+        self.assertEqual(self.rows("testing", "The search brought all that the answer needs", "Right", "Wrong", "“Not found”", "Stopped by code", "A program that looks for words says “right”"),
+                         [[d["found"]] * 2, *[[free[k], now[k]] for k in ("right", "wrong", "no", "stopped")], [d["words"]["free"], d["words"]["exit"]]])
+        for name, change in (("A text", "a text changes"), ("A document is deleted", "a document is deleted"), ("A permission is removed", "a permission is removed"), ("The model of embeddings", "the model changes")):
+            line = next(x for x in self.PAGES["storage"].replace("*", "").splitlines() if x.startswith(f"| {name} |"))
+            self.assertEqual([c.strip() for c in line.strip("|").split("|")[1:]], [f"Right, {n}" if ok else "Old" for ok, n in RAG.data("updating")["all"][change].values()], name)
+        self.assertEqual(self.rows("conversation", "The last question alone", "Joined with the one before", "Joined with all of them", "Completed by a small model"), list(RAG.data("talking")["all"].values()))
+        change = RAG.data("using")["change"]
+        self.assertEqual(self.rows("real-use", "Repaired", "Broken: it was right, and now it is not", "Wrong before, and now “not found”"), [[len(change[k])] for k in ("repaired", "broken", "wrong before, and now it says no")])
+
+    def test_the_numbers_of_permissions_re_ranking_and_operation(self):
+        everything = RAG.data("allowed")["all"].values()
+        self.assertEqual(self.rows("permissions", "In the search", "After the search, in code", "In the prompt"), [[a["with a leak"], a["nothing to read"], a["allowed and found"]] for a in everything])
+        self.assertEqual(self.rows("re-ranking", "Semantic", "Hybrid", "Semantic, and a second look at 10", "Hybrid, and a second look at 25"), list(RAG.data("second")["all"].values()))
+        d, page = RAG.data("running"), self.PAGES["operation"].replace("*", "")
+        self.assertIn("From {} to {} of 26 | Right answers: from {} to {}".format(*d["prompt"]["no"], *d["prompt"]["right"]), page)
+        self.assertIn("in the first three: from {} to {}".format(*d["model"]["found"]), page)
+
+    def test_the_code_boxes_show_what_the_scripts_print(self):
+        example = ROOT / "architectures" / "rag" / "example"
+        for box in example.glob("*-code.json"):
+            for tab in json.loads(box.read_text())["tabs"]:
+                run = subprocess.run([sys.executable, "-B", *tab["command"].split()[1:]], cwd=example, capture_output=True, text=True)
+                self.assertEqual(run.stdout.rstrip(), tab["output"].rstrip(), box.name)
 
     def test_the_map_has_each_decision_once(self):
         levels = RAG.data("map")

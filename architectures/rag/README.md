@@ -49,10 +49,10 @@ One computer, one user, and documents that everybody may read.
 |----------|--------------|--------------------|----------------|
 | [Extraction](extraction.md) | What text is really in our files? | Reading the text of the file, recognizing it from the image, or keeping its tables as tables | A table or a scanned page never appears in an answer |
 | [Chunks](chunks.md) | Where do I cut a document? | By size, by section, or small to search and large to read | The answers are right, and half of the rule is missing |
-| [Embeddings](../basic-rag/types-of-embeddings.md) | Which model decides what is similar? | A local model or a provider, and one language or several | The same question works in English and not in Spanish |
+| [Embeddings](embeddings.md) | Which model decides what is similar? | A local model or a provider, and one language or several | The same question works in English and not in Spanish |
 | [Search](search.md) | How should my assistant search for technical answers? | Exact lookup, keyword, semantic, hybrid, and filters | One kind of question fails, and the others work |
-| [Answers](../basic-rag/answering-with-sources.md) | How do I know where an answer comes from? | How strict the prompt is, and what code checks before the person reads | It cites a document that does not say it |
-| [Testing](../basic-rag/testing.md) | How do I prove that it works? | Real questions, their right document, and a number for each kind | A change repairs one answer, and nobody knows what it broke |
+| [Answers](answers.md) | How do I know where an answer comes from? | How strict the prompt is, and what code checks before the person reads | It cites a document that does not say it |
+| [Testing](testing.md) | How do I prove that it works? | Real questions, their right document, and a number for each kind | A change repairs one answer, and nobody knows what it broke |
 
 **Go on when** other people will use it, or the documents change.
 
@@ -62,9 +62,9 @@ Several people, questions that follow other questions, and documents that change
 
 | Decision | The question | You choose between | Look here when |
 |----------|--------------|--------------------|----------------|
-| [Storage](../basic-rag/storing-and-updating.md) | Where do the documents live, and who updates them? | A file, the database that you have, or a search engine | It answers with the rule of last month |
-| [Conversation](../basic-rag/conversation.md) | What does “and that one?” mean? | No history, the question before, or a model that completes the question | The first question works, and the second does not |
-| [Real use](../basic-rag/improving.md) | How does it get better with use? | What you save of each answer, and how a person says “this is wrong” | People complain, and you cannot see what the model read |
+| [Storage](storage.md) | Where do the documents live, and who updates them? | A file, the database that you have, or a search engine | It answers with the rule of last month |
+| [Conversation](conversation.md) | What does “and that one?” mean? | No history, the question before, or a model that completes the question | The first question works, and the second does not |
+| [Real use](real-use.md) | How does it get better with use? | What you save of each answer, and how a person says “this is wrong” | People complain, and you cannot see what the model read |
 
 **Go on when** not everybody may read the same, or there are several sources and teams.
 
@@ -74,9 +74,9 @@ Different permissions, several sources, and people who answer for it.
 
 | Decision | The question | You choose between | Look here when |
 |----------|--------------|--------------------|----------------|
-| [Permissions](../basic-rag/permissions.md) | Who may read what? | A filter in the search, or a separate index for each group | An answer mentions a document that the person may not open |
-| [Re-ranking](../basic-rag/search-in-stages.md) | Is a second look worth the wait? | One search, or a second model that orders the first results again | The right document is found, and not in the first places |
-| [Operation](../basic-rag/operating.md) | Who answers when it fails? | Build it, or use a managed service, and what you measure each day | Nobody knows if it is worse than last week |
+| [Permissions](permissions.md) | Who may read what? | A filter in the search, or a separate index for each group | An answer mentions a document that the person may not open |
+| [Re-ranking](re-ranking.md) | Is a second look worth the wait? | One search, or a second model that orders the first results again | The right document is found, and not in the first places |
+| [Operation](operation.md) | Who answers when it fails? | Build it, or use a managed service, and what you measure each day | Nobody knows if it is worse than last week |
 
 <!-- end of map -->
 

@@ -1,0 +1,11 @@
+{
+  "title": "four changes, and four ways to update the index",
+  "tabs": [
+    {
+      "name": "The job",
+      "file": "updates.py",
+      "command": "python3 updates.py",
+      "output": "                                     add the new      hash of the text    hash of everything             all again\na text changes                    WRONG, 0 again        right, 1 again        right, 1 again       right, 24 again\na document is deleted             WRONG, 0 again        right, 0 again        right, 0 again       right, 23 again\na permission is removed           WRONG, 0 again        WRONG, 0 again        right, 0 again       right, 24 again\nthe model changes                 WRONG, 0 again        WRONG, 0 again       right, 24 again       right, 24 again"
+    }
+  ]
+}

@@ -5,6 +5,14 @@ const lab = (id, play) => { const box = document.getElementById(id); if (box) pl
 document.querySelector('.steps [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 const press = (box, chosen) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === chosen));
 
+// The number with its comma, a table, a text with some parts marked, and one line that is right or not.
+const number = n => n.toLocaleString('en-US');
+const table = (head, rows) => el('div', { className: 'table', tabindex: 0 }, el('table', {}, el('thead', {}, el('tr', {}, ...head.map(t => el('th', { textContent: t })))), el('tbody', {}, ...rows.map(row => el('tr', {}, ...row.map(t => el('td', { textContent: t })))))));
+const marked = (text, needs) => { const out = []; let rest = text; for (;;) { const at = needs.map(n => [rest.indexOf(n), n]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0])[0]; if (!at) return [...out, rest]; out.push(rest.slice(0, at[0]), el('mark', { textContent: at[1] })); rest = rest.slice(at[0] + at[1].length); } };
+const piece = (text, needs = []) => el('p', { className: 'piece', tabindex: 0 }, ...marked(text, needs));
+const mark = (ok, text) => el('p', { className: ok ? 'good' : 'bad', textContent: `${ok ? '✓' : '✗'} ${text}` });
+const more = (title, ...inside) => el('details', {}, el('summary', { textContent: title }), ...inside);
+
 // The line of options above a practice. change receives the number of the option.
 function tabs(names, change, start = 0) {
   const box = el('div', { className: 'tabs', role: 'group' }, ...names.map((name, i) => el('button', { type: 'button', textContent: name, 'aria-pressed': i === start, onclick: e => { press(box, e.currentTarget); change(i); } })));

@@ -1,0 +1,11 @@
+{
+  "title": "three models, with the same questions",
+  "tabs": [
+    {
+      "name": "The comparison",
+      "file": "embeddings.py",
+      "command": "python3 embeddings.py",
+      "output": "right section            numbers  English: 1st  first 3  Spanish: 1st  first 3  one bit: 1st  first 3\nbge-small-en                 384            23       26             7       15            21       24\nmpnet-en                     768            24       26             8       13            22       26\ne5-small-multilingual        384            23       25            17       23             6       11"
+    }
+  ]
+}

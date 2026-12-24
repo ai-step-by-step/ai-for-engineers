@@ -1,0 +1,11 @@
+{
+  "title": "five ways to look at the same answers",
+  "tabs": [
+    {
+      "name": "The tests",
+      "file": "testing.py",
+      "command": "python3 testing.py",
+      "output": "what the search brings: 25 of 26\n\nfree: right 15, wrong 10, no 0, stopped 0, search 1\n  right for the words: 20. Right when we read them: 15\n  the words say right, and it is wrong: ['A customer wants their money back for something they paid four months ago', 'I promoted the wrong bank key three days ago. Can I undo it?', 'A user tried the wrong password all day. Can support unlock the account?', 'How fast can I open a new payments flag to everybody?', 'I worked five hours last night for an incident. Do I come in the morning?']\n\nexit: right 12, wrong 1, no 11, stopped 1, search 1\n  right for the words: 11. Right when we read them: 12\n  the words say right, and it is wrong: []\n\nquote: right 4, wrong 1, no 16, stopped 4, search 1\n  right for the words: 4. Right when we read them: 4\n  the words say right, and it is wrong: []\n\nfrom “free” to “exit”\n  repaired: 1\n    An administrator lost their phone and cannot use the second factor\n  broken: 4\n    Can I restart payment-service at midnight?\n    Can I refund a payment that the customer is disputing?\n    Can I deploy a bug fix on Friday?\n    I committed a password. Is it enough to delete the commit?\n  wrong before, and now it says no: 8\n    A customer wants their money back for something they paid four months ago\n    I promoted the wrong bank key three days ago. Can I undo it?\n    A user tried the wrong password all day. Can support unlock the account?\n    Can I ship an internal tool in December?\n    The last release deleted data and now it fails. Do I go back?\n    How fast can I open a new payments flag to everybody?\n    The person on duty does not pick up the phone\n    I worked five hours last night for an incident. Do I come in the morning?"
+    }
+  ]
+}

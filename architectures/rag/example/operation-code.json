@@ -1,0 +1,11 @@
+{
+  "title": "three failures without an error",
+  "tabs": [
+    {
+      "name": "The signals",
+      "file": "operation.py",
+      "command": "python3 operation.py",
+      "output": "the prompt changed:  {'errors': (0, 0), 'not found': (0, 11), 'fixed questions': (15, 12), 'index and sources': (0, 0)}\nthe model changed:   {'errors': (0, 0), 'right section in the first 3': (26, 4)}\nthe job stopped:     {'errors': (0, 0), 'sections that are different': 1}"
+    }
+  ]
+}

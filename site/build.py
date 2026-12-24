@@ -103,7 +103,9 @@ DRAFTS = {"decisions/how-to-search": {
     "design": "panels",
     "example": "decisions/assistant-search/example",
     "levels": {
-        "Level 1: decide": ["README.md", "extraction.md", "chunks.md", "search.md"],
+        "Level 1: decide": ["README.md", "extraction.md", "chunks.md", "embeddings.md", "search.md", "answers.md", "testing.md"],
+        "Level 2: chat": ["storage.md", "conversation.md", "real-use.md"],
+        "Level 3: company": ["permissions.md", "re-ranking.md", "operation.md"],
         "To build": [],
     },
 }}

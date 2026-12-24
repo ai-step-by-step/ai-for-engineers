@@ -1,0 +1,16 @@
+[
+ {"before": "How do I restart payment-service?", "asks": "And at midnight?", "right": "Restart the service", "whole": "Can I restart payment-service at midnight?"},
+ {"before": "How long does a refresh token live?", "asks": "And for an admin?", "right": "How long a session lives", "whole": "How long does the refresh token of an admin live?"},
+ {"before": "How do I close all the sessions of a user?", "asks": "What if the account was stolen?", "right": "Close all the sessions of a user", "whole": "How do I close the sessions of a stolen account?"},
+ {"before": "How do I reset the second factor of a user?", "asks": "Is an email from them enough?", "right": "Reset the second factor", "whole": "Is an email enough to confirm the identity for a reset of the second factor?"},
+ {"before": "When can I release?", "asks": "And in December?", "right": "When you can release", "whole": "Can I release in December?"},
+ {"before": "How do I go back to the version before?", "asks": "Does it change the database?", "right": "Go back to the version before", "whole": "Does going back to the version before change the database?"},
+ {"before": "Can I refund a payment by hand?", "asks": "What if it is older than that?", "right": "Refund a payment by hand", "whole": "How do I refund a payment older than 90 days?"},
+ {"before": "How do I rotate the keys of the bank?", "asks": "Can I undo it?", "right": "Rotate the keys of the bank", "whole": "Can I undo the promotion of a key of the bank?"},
+ {"before": "Who do I call for a level 1 incident?", "asks": "And if they do not answer?", "right": "Who to call, and when", "whole": "Who do I call if the person on duty does not answer in a level 1 incident?"},
+ {"before": "How long does a flag live?", "asks": "All of them?", "right": "Flags", "whole": "Do all the flags have an end date?"},
+ {"before": "How do I restart payment-service?", "asks": "How is a week on duty paid?", "right": "Pay for being on duty", "whole": "How is a week on duty paid?"},
+ {"before": "When can I release?", "asks": "Now something else: how do I unlock an account?", "right": "Accounts that are locked", "whole": "How do I unlock an account?"},
+ {"before": "How do I move the sessions to Redis?", "asks": "Does a level 3 incident need a review?", "right": "The review after an incident", "whole": "Does a level 3 incident need a review?"},
+ {"before": "What does a release need?", "asks": "Thanks. Who can read a secret of production?", "right": "Secrets", "whole": "Who can read a secret of production?"}
+]

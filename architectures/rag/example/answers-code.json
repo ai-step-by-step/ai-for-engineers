@@ -1,0 +1,11 @@
+{
+  "title": "three prompts, and a check in code",
+  "tabs": [
+    {
+      "name": "Prompts and checks",
+      "file": "answers.py",
+      "command": "python3 answers.py",
+      "output": "free   26 with an answer in the handbooks: {'right': 15, 'wrong': 11, 'no': 0, 'stopped': 0}   8 without: {'no': 4, 'wrong': 4, 'stopped': 0}\nexit   26 with an answer in the handbooks: {'right': 12, 'wrong': 2, 'no': 11, 'stopped': 1}   8 without: {'no': 6, 'wrong': 2, 'stopped': 0}\nquote  26 with an answer in the handbooks: {'right': 4, 'wrong': 1, 'no': 17, 'stopped': 4}   8 without: {'no': 8, 'wrong': 0, 'stopped': 0}"
+    }
+  ]
+}

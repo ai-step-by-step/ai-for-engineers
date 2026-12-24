@@ -1,0 +1,25 @@
+// Three questions, and what one small model wrote with three prompts. We read each answer.
+lab('answering', (box, data) => {
+  const NAMES = { free: 'the free prompt', exit: 'the prompt with an exit', quote: 'the prompt that asks for a quote' }, END = { right: 'The answer is right', wrong: 'The answer is wrong', no: 'It says that it did not find it', stopped: 'The code stops it' };
+  const GOOD = [['free'], ['exit', 'quote'], ['quote']], RIGHT = [['use'], ['cost', 'check'], ['cost', 'check']];
+  const WHY = [
+    { free: 'The model read the rule and used it. A strict prompt lost this answer.', exit: 'The rule was in what the model read, and it says that it is not there. This is a false “not found”: it does no harm, and it does not help.', quote: 'The rule was in what the model read. This small model can copy a sentence or think about midnight, and here it did neither.' },
+    { free: 'The handbook says the opposite. The answer uses its words, so it sounds right, and somebody can write wrong data in production.', exit: 'It is not a good answer, but nobody breaks anything. The person opens the handbook.', quote: 'It is not a good answer, but nobody breaks anything. The person opens the handbook.' },
+    { free: 'It took the six minutes of another service, and it put the name of this one.', exit: 'It says the truth about another service, and it does not say that the question has no answer. It is easy to read it wrong.', quote: 'There is no sentence to copy, so it says no. This is the right end.' }];
+  const WEAK = { words: 'A prompt is a request. With “only with what these documents say”, two answers of the 26 were still wrong.', cost: 'Here the opposite happened: what is lost is a right answer.', use: 'Look at what this wrong answer can cost.', check: 'Code can check a quote or a number. It cannot give you back an answer that the model did not write.' };
+  decision(box, {
+    names: ['A clear rule', 'A dangerous step', 'It is not there'], start: 'free', asks: 'Someone asks your assistant', title: 'What do you tell the model?', question: i => data.cases[i].question,
+    ways: [['free', 'Answer with these documents'], ['exit', 'Only with them, or say “I did not find it”'], ['quote', 'Copy the sentence first, and code checks it']],
+    reasons: [['cost', 'A wrong answer costs more than “not found”'], ['use', 'With many “not found”, nobody will use it'], ['words', 'The model will obey “only the documents”'], ['check', 'Code can check it before a person reads it']],
+    agent: 'Your agent says: “I told the model to answer with the documents. In my three tests it was perfect.” Do you approve it?',
+    path: [{ S: ['Search', 'Three pieces', 0, 0], M: ['Model', 'Writes', 1, 0], C: ['Code', 'Checks', 2, 0], P: ['Person', '', 3, 0] }, [], { height: 100 }],
+    how: way => ({ free: 'One line of instructions, and nothing checks the numbers.', exit: 'It has an exact sentence to say no, and three solved examples. Code checks the numbers.', quote: 'The same, and it must copy a sentence. Code looks for that sentence in the documents.' })[way],
+    view(i, way, open) { const end = data.cases[i].ways[way].end; return { on: new Set(way === 'free' ? 'SMP' : 'SMCP'), off: new Set('C'), lines: way === 'free' ? ['SM', 'MP'] : ['SM', 'MC', 'CP'], words: { C: way === 'quote' ? 'Quote and numbers' : 'Numbers', P: open ? { right: 'A right answer', wrong: 'A wrong answer', no: '“Not found”', stopped: '“Not found”' }[end] : 'Reads it' }, state: open ? { P: end === 'right' || i === 2 && end === 'no' ? 'ok' : end === 'wrong' ? 'no' : '' } : {} }; },
+    left: (i, way) => [el('h3', { textContent: 'What the model wrote' }), piece(data.cases[i].ways[way].said), el('h3', { textContent: 'What the handbooks say' }), el('p', { textContent: data.cases[i].says })],
+    answer(i, way) { const end = data.cases[i].ways[way].end; return [el('h3', { textContent: 'How it ends' }), mark(end === 'right' || i === 2 && end === 'no', END[end])]; },
+    judge(i, way, reason) { const good = GOOD[i].includes(way), why = RIGHT[i].includes(reason); return { good, title: good ? 'Your choice works here' : data.cases[i].ways[way].end === 'no' ? 'Safe, and it does not help here' : 'I would not approve it here', text: WHY[i][way], why, because: why ? good ? 'Now count how much it costs in the other questions.' : 'Now look for the prompt that fits it.' : WEAK[reason] }; },
+    wide: () => more('The three prompts, with 26 questions that have an answer and 8 that do not', table(['Prompt', 'Right', 'Wrong', '“Not found”', 'Stopped by code', 'Without an answer: invented'], Object.entries(data.all).map(([n, a]) => [NAMES[n][0].toUpperCase() + NAMES[n].slice(1), a.present.right, a.present.wrong, a.present.no, a.present.stopped, `${a.absent.wrong} of 8`]))),
+    sum(i, way) { const a = data.all[way].present; return `With ${NAMES[way]}, of 26 questions: ${a.right} right, ${a.wrong} wrong, and ${a.no + a.stopped} without an answer.`; },
+    note: 'A small model of 1.5 billion parameters wrote these answers, and we read them one by one. A larger one can do better: what you compare is the prompts.',
+  });
+});

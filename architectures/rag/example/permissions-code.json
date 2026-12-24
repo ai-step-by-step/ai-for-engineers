@@ -1,0 +1,11 @@
+{
+  "title": "three places for a permission",
+  "tabs": [
+    {
+      "name": "The filter",
+      "file": "permissions.py",
+      "command": "python3 permissions.py",
+      "output": "before   {'questions': 104, 'with a leak': 0, 'allowed': 60, 'allowed and found': 60, 'nothing to read': 0}\nafter    {'questions': 104, 'with a leak': 0, 'allowed': 60, 'allowed and found': 60, 'nothing to read': 29}\nprompt   {'questions': 104, 'with a leak': 61, 'allowed': 60, 'allowed and found': 60, 'nothing to read': 0}"
+    }
+  ]
+}
