@@ -25,6 +25,7 @@ With the case, look first at **whether they need a RAG at all**, and say what yo
 | A record, a total, or a state of now | SQL or an API, as a tool |
 | Much content, or it changes, or different permissions, and the answer is in a few places | RAG |
 | Questions that need several searches, or an agent that also acts | RAG as a tool of the agent, which decides when to search |
+| A mix: “how do I fix it?” and “is it down now?” | Name each kind, and propose one way for each. Documents say what happened, and not what happens now |
 
 If they want the RAG after that, build it: it is their decision. The reasons are in [do you need RAG?](../../architectures/basic-rag/README.md#architecture-decision-do-you-need-rag).
 
