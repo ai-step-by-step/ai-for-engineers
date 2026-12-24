@@ -52,7 +52,9 @@ class Pages(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         subprocess.run([sys.executable, "-B", SITE / "build.py", cls.folder.name], check=True, capture_output=True)
         cls.home = (pathlib.Path(cls.folder.name) / "index.html").read_text()
-        cls.pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html")}
+        pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html")}
+        cls.panels = {name: html for name, html in pages.items() if "panels.css" in html}  # the new design, with its own format
+        cls.pages = {name: html for name, html in pages.items() if name not in cls.panels}
 
     @classmethod
     def tearDownClass(cls):
@@ -63,6 +65,17 @@ class Pages(unittest.TestCase):
         for name, html in self.pages.items():
             with self.subTest(page=name):
                 self.assertEqual(problems(html), [])
+
+    def test_the_pages_of_the_new_design_have_the_same_format(self):
+        self.assertTrue(self.panels)
+        for name, html in self.panels.items():
+            with self.subTest(page=name):
+                self.assertRegex(html, r'<main id="content"><section id="top"><div class="title"><h1>[^<]+</h1>\s*<p>[^<]+</p></div>\s*<div class="lab app"')
+                self.assertEqual(html.count("<h1"), 1)
+                self.assertEqual(re.search(r'<nav class="steps".*?</nav>', html, re.S)[0].count("aria-current=page"), 1)
+                self.assertNotIn("style.css", html)
+                self.assertNotIn("<picture", html)
+                self.assertNotIn("<!--", html)
 
     def test_every_page_has_the_same_links_above(self):
         for name, html in self.pages.items():
@@ -77,7 +90,7 @@ class Pages(unittest.TestCase):
 
     def test_every_link_to_a_page_opens_one(self):
         folder = pathlib.Path(self.folder.name).resolve()
-        for name, html in {"index.html": self.home, **self.pages}.items():
+        for name, html in {"index.html": self.home, **self.pages, **self.panels}.items():
             for href, anchor in re.findall(r'href="(?!\w+:)([^"#]*\.html)?(?:#([^"]+))?"', html):
                 page = (folder / name).parent / href if href else folder / name
                 self.assertTrue(page.exists(), f"{name}: {href}")
@@ -86,7 +99,7 @@ class Pages(unittest.TestCase):
 
     def test_the_code_boxes_show_the_real_files(self):
         found = 0
-        for name, page in self.pages.items():
+        for name, page in {**self.pages, **self.panels}.items():
             self.assertNotIn("<!-- code", page, name)
             self.assertNotIn("<!-- end of code", page, name)
             for box in re.findall(r'<details class="code".*?</details>', page, re.S):
@@ -94,7 +107,7 @@ class Pages(unittest.TestCase):
                 tabs, editors = re.findall(r'role="tab" ', box), re.findall(r'<pre class="editor".*?aria-label="([^"]+)"><code>(.*?)</code></pre>', box, re.S)
                 self.assertEqual(len(tabs), len(editors), name)
                 for file, code in editors:
-                    path = SITE.parent / pathlib.Path(name).parent / "example" / file
+                    path = SITE.parent / ("decisions/assistant-search" if name in self.panels else pathlib.Path(name).parent) / "example" / file
                     self.assertEqual(html.unescape(re.sub(r"<[^>]+>", "", code)), path.read_text().rstrip("\n"), file)
         self.assertTrue(found)
 

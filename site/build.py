@@ -96,6 +96,16 @@ DRAFTS = {"decisions/how-to-search": {
         "Level 1: decide": ["README.md"],
         "To build": [],
     },
+}, "architectures/rag": {      # the new design, "panels". It will take the place of basic-rag
+    "name": "RAG",
+    "topic": "architectures/basic-rag",
+    "simulator": "rag",
+    "design": "panels",
+    "example": "decisions/assistant-search/example",
+    "levels": {
+        "Level 1: decide": ["README.md", "search.md"],
+        "To build": [],
+    },
 }}
 ALL = {**GUIDES, **DRAFTS}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in ALL.items() for name in sum(g["levels"].values(), [])}
@@ -319,18 +329,44 @@ def colored(code):
 
 def code_box(guide, name, notes):
     """The closed box "See the code": the real files of the example, what they printed, and what to notice."""
-    example = ROOT / guide / "example"
+    folder = ALL[guide].get("example", f"{guide}/example")
+    example = ROOT / folder
     box = json.loads((example / name).read_text())
     id = name.removesuffix(".json").replace("_", "-")
     tabs = panels = ""
     for number, tab in enumerate(box["tabs"]):
         tabs += f'<button type="button" role="tab" id="{id}-tab-{number}" aria-controls="{id}-{number}" aria-selected="{"false" if number else "true"}">{tab["name"]}</button>'
-        panels += (f'<div role="tabpanel" id="{id}-{number}" aria-labelledby="{id}-tab-{number}"><p class="file"><a href="{FILES}{guide}/example/{tab["file"]}">{tab["file"]}</a></p>'
+        panels += (f'<div role="tabpanel" id="{id}-{number}" aria-labelledby="{id}-tab-{number}"><p class="file"><a href="{FILES}{folder}/{tab["file"]}">{tab["file"]}</a></p>'
                    f'<pre class="editor" tabindex="0" aria-label="{tab["file"]}"><code>{colored((example / tab["file"]).read_text())}</code></pre>'
                    f'<p class="file">What it printed</p><pre class="printed" tabindex="0"><b>$ {escape(tab["command"], quote=False)}</b>\n{escape(tab["output"], quote=False)}</pre></div>')
     return (f'<details class="code" id="{id}"><summary><b>&lt;/&gt; See the code:</b> {box["title"]}</summary>'
-            f'<div role="tablist" aria-label="Versions of the code">{tabs}</div>{panels}<p class="note">Recorded with {box["model"]}. Another model can write another answer.</p>'
+            f'<div role="tablist" aria-label="Versions of the code">{tabs}</div>{panels}'
+            f'{f"""<p class="note">Recorded with {box["model"]}. Another model can write another answer.</p>""" if "model" in box else ""}'
             f'<div class="notice"><h3>What to notice</h3>{notes}</div></details>')
+
+
+def write_panels(guide, name, html, scripts):
+    """A page of the design "panels": the links above, the decisions of the topic, and the text. Its practices are panels."""
+    up = "../" * len(pathlib.Path(guide).parts)
+    links = "".join(f'<a href="{up}{g}/index.html"{" aria-current=true" if g == ALL[guide].get("topic", guide) else ""}>{x["name"]}</a>' for g, x in GUIDES.items())
+    folder, steps, order = ROOT / guide, "", [("The map", "index.html", "")]
+    for level in DATA[ALL[guide]["simulator"]].data("map"):
+        items = ""
+        for d in level["decisions"]:
+            file, _, anchor = d["href"].partition("#")
+            order.append((d["name"], web(file) + (f"#{anchor}" if anchor else ""), d["question"]))
+            items += f'<a href="{order[-1][1]}"{" aria-current=page" if file == name else ""}>{d["name"]}</a>'
+        steps += f'<span role="group" aria-label="{level["name"]}"><b>{level["name"]}</b>{items}</span>'
+    here = next((i for i, (_, href, _) in enumerate(order) if href == web(name)), 0)
+    after = f'<a class="next" href="{order[here + 1][1]}"><span>Next decision: {order[here + 1][0]}</span><b>{order[here + 1][2]}</b></a>' if here + 1 < len(order) else ""
+    (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{re.sub("<.*?>", "", re.search(r"<h1>(.*?)</h1>", html)[1])}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(about((folder / name).read_text())["learn"])}">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}panels.css"><script src="{up}theme.js"></script></head><body><a class="skip" href="#content">Go to the content</a>
+<header class="top"><nav aria-label="Topics"><a class="brand" href="{up}index.html">AI for Engineers</a>{links}</nav><button type="button" id="theme" hidden></button></header>
+<nav class="steps" aria-label="Decisions of {ALL[guide]["name"]}" tabindex="0"><a href="index.html"{" aria-current=page" if name == "README.md" else ""}>The map</a>{steps}</nav>
+<main id="content">{html}{after}</main>
+{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", f"{up}code.js", f"{up}panels.js", *scripts])}</body></html>
+''')
 
 
 def page(guide, simulator, name):
@@ -347,6 +383,10 @@ def page(guide, simulator, name):
 
     html = re.sub(r"<!-- web: (\w+) -->", insert, html)
     html = re.sub(r"<!-- code: (\S+) -->(.*?)<!-- end of code -->", lambda m: code_box(guide, m[1], m[2]), html, flags=re.S)
+    if ALL[guide].get("design") == "panels":
+        html = re.sub(r"<!-- map -->.*?<!-- end of map -->", lambda _: insert(["", "map"]), html, flags=re.S)
+        html = re.sub(r"<h1>.*?</p>", lambda m: f'<div class="title">{m[0]}</div>', html, count=1, flags=re.S)
+        return write_panels(guide, name, f'<section id="top">{html}</section>', scripts)
     html = html.replace("</h1>", "</h1>" + start(guide, name, text, html), 1)
     write(guide, name, html, ["../" * len(pathlib.Path(guide).parts) + "lab.js", *scripts] if scripts else [])
 
@@ -354,14 +394,15 @@ def page(guide, simulator, name):
 if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    shutil.copy(SITE / "style.css", OUT)
-    for script in ("copy.js", "code.js", "progress.js", "lab.js"):
+    for script in ("style.css", "copy.js", "code.js", "progress.js", "lab.js", "panels.css", "panels.js", "theme.js"):
         shutil.copy(SITE / script, OUT)
     shutil.copytree(SITE / "fonts", OUT / "fonts")
     home()
     built = 1
     for guide, g in ALL.items():
-        shutil.copytree(ROOT / guide / "assets", OUT / guide / "assets")
+        if (ROOT / guide / "assets").exists():
+            shutil.copytree(ROOT / guide / "assets", OUT / guide / "assets")
+        (OUT / guide).mkdir(parents=True, exist_ok=True)
         for name in sum(g["levels"].values(), []):
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)

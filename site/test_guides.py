@@ -23,15 +23,16 @@ def pages(guide):
     return {p.stem: p.read_text() for p in (ROOT / guide).glob("*.md") if p.name != "AGENTS.md"}
 
 
-LEARNING, WORDS, AGENTS, EVALUATION, SEARCH, ASSISTANT = map(load, ("learning", "language", "tool-agent", "evaluation", "how-to-search", "assistant-search"))
-GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "how-to-search": ("decisions/how-to-search", SEARCH), "assistant-search": ("decisions/assistant-search", ASSISTANT)}
+LEARNING, WORDS, AGENTS, EVALUATION, SEARCH, ASSISTANT, RAG = map(load, ("learning", "language", "tool-agent", "evaluation", "how-to-search", "assistant-search", "rag"))
+GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "how-to-search": ("decisions/how-to-search", SEARCH), "assistant-search": ("decisions/assistant-search", ASSISTANT), "rag": ("architectures/rag", RAG)}
 
 
 class Practices(unittest.TestCase):
     def test_each_practice_has_its_box_its_code_and_its_data(self):
         for name, (guide, labs) in GUIDES.items():
             folder = SITE / "simulators" / name / "labs"
-            used = re.findall(r"<!-- web: (\w+) -->", "".join(pages(guide).values()))
+            text = "".join(pages(guide).values())
+            used = re.findall(r"<!-- web: (\w+) -->", text) + ["map"] * text.count("<!-- map -->")
             self.assertEqual(sorted(used), sorted(p.stem for p in folder.glob("*.html")), name)
             for lab in used:
                 self.assertIn(f'id="{lab}"', (folder / f"{lab}.html").read_text())
@@ -201,6 +202,36 @@ class AssistantSearch(unittest.TestCase):
         self.assertEqual(ASSISTANT.title(ASSISTANT.search.semantic("Is payment-service down right now?")[0]), "Payments down on 12 November")
         self.assertEqual([bool(x) for x in ASSISTANT.data("cases")["unknown"].values()], [False, True, True, True, True])
         self.assertNotIn("assistant-search", (ROOT / "site" / "home.md").read_text())
+
+
+class Rag(unittest.TestCase):
+    PAGES = pages("architectures/rag")
+
+    def test_the_lists_give_the_same_places_as_the_searches(self):
+        for case in RAG.data("cases")["cases"]:
+            for way, place in case["questions"][0]["places"].items():
+                order = case["order"][way]
+                self.assertEqual(order.index(case["right"]) + 1 if case["right"] in order else 0, place, (case["head"], way))
+
+    def test_the_tables_are_the_ones_of_the_first_sample(self):
+        rows = lambda text: [x for x in text.splitlines() if x.startswith("|")]
+        self.assertEqual([x for x in rows(AssistantSearch.PAGE) if x not in rows(self.PAGES["search"])], [])
+
+    def test_the_numbers_of_the_entry_page(self):
+        documents = RAG.search.DOCUMENTS
+        self.assertIn(f"has {len(documents)} short documents and fewer than 1,000 words", self.PAGES["README"])
+        self.assertLess(sum(len(f"{d['title']} {d['text']}".split()) for d in documents), 1000)
+        before = (ROOT / "decisions" / "prompting-rag-or-fine-tuning.md").read_text()
+        for n in (7, 14, 15):
+            self.assertIn(f"{n} of 17", self.PAGES["README"].replace("**", ""))
+            self.assertIn(f"| {n} of 17 |", before)
+
+    def test_the_map_has_each_decision_once(self):
+        levels = RAG.data("map")
+        self.assertEqual([len(x["decisions"]) for x in levels], [6, 3, 3])
+        for d in (d for x in levels for d in x["decisions"]):
+            self.assertTrue((ROOT / "architectures" / "rag" / d["href"].split("#")[0]).exists(), d["href"])
+        self.assertNotIn("architectures/rag", (ROOT / "site" / "home.md").read_text())
 
 
 if __name__ == "__main__":
