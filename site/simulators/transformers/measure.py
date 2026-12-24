@@ -53,7 +53,7 @@ def banks():
 
 
 def size():
-    count = lambda part: sum(v.size for name, v in t.W.items() if part in name and not name.endswith("attn.bias"))
+    count = lambda part: sum(v.size for name, v in t.W.items() if part in name and not name.endswith(".attn.bias"))
     return {"all": count(""), "attention": count(".attn."), "network": count(".mlp."), "tokens": count("wte"), "places": count("wpe")}
 
 

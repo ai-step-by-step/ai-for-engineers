@@ -36,7 +36,7 @@ We measured it with Qwen2.5-0.5B, on a laptop with an M1 Max:
 | 8,000 | 1.20 s | 0.009 s | 98 MB |
 
 - **Reading grows with the text.** Up to 4,000 tokens, twice the text is twice the time. From 4,000 to 8,000 it is already 2.3 times, probably because the comparisons of attention grow faster: with twice the tokens, four times as many. In short texts, the rest of the work hides it.
-- **Writing almost does not change** here. But an answer has many tokens: after a context of 8,000, the first word takes 1.2 seconds, and 200 tokens take about 1.8 more. The context decides the first wait, and the length of the answer decides the second.
+- **Writing almost does not change** here. But an answer has many tokens: after a context of 8,000, the first word takes 1.2 seconds, and 200 tokens take about 1.7 more. The context decides the first wait, and the length of the answer decides the second.
 - **Memory grows in proportion.** In this model, each token needs 12,288 bytes, whatever it says.
 
 The numbers of your model and your computer are others. The form is what you can expect.
@@ -81,11 +81,11 @@ All the results:
 | At 75% | 11 | 8 | 6 |
 | At the end | 19 | 20 | 12 |
 
-It accepts 32,768 tokens, and it already misses with 213, in the middle of ten orders. So the length is not the only cause: the lines look alike. With 120 orders it is much worse. There are ten cities, so 2 of 20 is what luck gives.
+It accepts 32,768 tokens, and it already misses with 213, in the middle of ten orders. So a long text is not necessary to fail. That the lines look alike is probably a part of it, and we did not test that apart. With 120 orders it is much worse. There are ten cities, so 2 of 20 is what luck gives.
 
 When it fails it does not say so. In 38 of its 58 errors with 120 orders, it answered the same city, Lyon.
 
-Is it only because the model is small? One 3 times larger, of the same family, found 20, 13, 15, 14, and 18 of 20 in the same places with 120 orders: 80 of 100, and not 42. It is better, with the same form: the start and the end are the best places, and it still misses in the others. A larger model moves the limit, and does not remove it.
+Is it only because the model is small? One 3 times larger, of the same family, found 20, 13, 15, 14, and 18 of 20 in the same places with 120 orders: 80 of 100, and not 42. It is better, with the same form: the start and the end are the best places, and it still misses in the others. This larger model moved the limit, and did not remove it.
 
 A known study found the same form in larger models of 2023: better at the start and at the end, and worse in the middle [[2]](#references). It changes with the model and the task. Another study tested 17 models. They were almost perfect at finding one isolated sentence, and almost all of them got much worse in harder tasks as the text grew [[3]](#references). So "it found the needle" does not tell you how it will do with your work.
 

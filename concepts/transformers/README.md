@@ -31,7 +31,7 @@ The examples of this page come from GPT-2 small, a model of 2019. It is old, and
 
 | Part | What it does | Share of the weights |
 |------|--------------|---------------------:|
-| **Embedding table** | Gives each token its first vector: 768 numbers, the same in every text. GPT-2 also adds one for its position | 31.7% |
+| **Embedding table** | Gives each token its first vector: 768 numbers, the same in every text. GPT-2 also adds one for its position | 31.6% |
 | **Attention**, in each layer | Each token takes information from itself and the tokens before it | 22.8% |
 | **Feed-forward network**, in each layer | Changes each vector by itself, without looking at the others | 45.5% |
 | **Output** | Compares the last vector with the whole table, and gives 50,257 scores | It uses the table again |
@@ -46,11 +46,11 @@ for layer in range(12):
 scores = norm(x[-1]) @ token_table.T           # one score for each token of the vocabulary
 ```
 
-`norm` keeps the numbers of a vector in a similar range. Look at `x = x + …`: no layer replaces the vector. Each one adds something to it, so the meaning is built little by little. The token `bank` starts with almost the same vector in "savings bank" and "river bank": the similarity is 1.00. The difference is largest after layer 10: 0.73 for the river, and 0.89 for "a loan from the bank". At the end they are closer again: 0.93 and 0.97.
+`norm` keeps the numbers of a vector in a similar range. Look at `x = x + …`: no layer replaces the vector. Each one adds something to it, so the meaning is built little by little. The token `bank` starts with almost the same vector in "savings bank" and "river bank": the similarity is 1.00. For the river, the difference is largest after layer 10: 0.73. There, "a loan from the bank" has 0.89. At the end they are closer again: 0.93 and 0.97.
 
 ## Attention: what each token takes from the others
 
-For each token, attention computes three vectors: a **query** (what I look for), a **key** (what I offer), and a **value** (what I give). The query is compared with the key of each token before it. `softmax` turns the results into shares that add up to 1, and the token takes that mix of the values:
+For each token, attention computes three vectors: a **query** (what I look for), a **key** (what I offer), and a **value** (what I give). The query is compared with its own key and the key of each token before it. `softmax` turns the results into shares that add up to 1, and the token takes that mix of the values:
 
 ```python
 match = q @ k.T / sqrt(64)       # each query with each key. 64 = 768 numbers / 12 heads

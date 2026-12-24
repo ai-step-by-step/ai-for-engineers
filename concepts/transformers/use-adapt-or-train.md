@@ -33,7 +33,7 @@ We wrote 100 messages with their team, 20 for each one, and 40 different ones fo
 | **Use** one 3 times larger, with only the names | 19 | 0.07 | More memory |
 | **Use** the larger one, with the rules | 22 | 0.08 | The rules, and more memory |
 | **Use** the larger one, with the rules and 10 examples | 33 | 0.16 | The rules, 10 examples, and more memory |
-| **Use another type**: [embeddings](types-of-transformers.md), and the team whose examples are closest, as a mean | **35** | 0.01 | 100 examples |
+| **Use another type**: [embeddings](types-of-transformers.md), and the team whose mean vector is the closest | **35** | 0.01 | 100 examples |
 | **Adapt** the small LLM with the 100 examples, and give it only the names | **36, 33, 35** | 0.03 | 100 examples, and 21 seconds of training |
 
 *Where there are three numbers, we trained three times with other random starts.*
@@ -42,24 +42,26 @@ We wrote 100 messages with their team, 20 for each one, and 40 different ones fo
 
 What it teaches:
 
-- **Knowing the language was not enough.** With only the names, the small LLM got 10, fewer than the models from zero. The good results joined two things: a model that had already read a lot, **and** examples of this task.
+- **Knowing the language was not enough.** With only the names, the small LLM got 10, no better than the models from zero. The good results joined two things: a model that had already read a lot, **and** examples of this task.
 - **The rules helped the small model only in part.** It read that broken things after some use go to `repairs`, and it sent none of the 8 there. With the 10 examples it repaired that, and lost `sales`: the total did not move.
 - **The same 10 examples helped the larger model:** from 22 to 33. We repeated it with two other groups of 10, and it got 31 and 32, while the small one stayed in 18. So test the prompt again when you change the model.
 - **The type of model matters.** The one for embeddings has 33 million weights, 15 times fewer than the small LLM, and with the same 100 examples it did as well as the adapted one. It cannot write one word, and here nobody needs it to write.
 - **The random start is part of the result.** With the same examples, the adapted model got 36, 33, and 35. If you train once and get 36, you do not have "a model of 90%".
 - **With 40 messages, small differences say nothing.** Three ways finished too close to separate: embeddings, the adapted model, and the larger one with 10 examples. Between 33 and 36, choose by the rest.
 
-With only 25 examples, 5 for each team, the embeddings got 30. The adapted model got 23 with the same 3 rounds, and 30, 24, and 30 with 12 rounds. When the examples change, adjust the training too, before you compare.
+With only 25 examples, 5 for each team, the embeddings got 30. The adapted model got 23 with the same 3 rounds, and 30, 24, and 30 with 12 rounds. A round is one pass over all the examples. When the examples change, adjust the training too, before you compare.
 
 ## What we would choose for this store
 
 1. **Something to compare with:** always the same team, 8 of 40.
-2. **The first try, a small model with clear rules:** 18. We read the errors: it sends no message to `repairs`. The rules are clear, so the problem is the model.
-3. **A larger model, with 10 examples:** 33. If we had only those 10 examples, we would stop here.
+2. **The first try, a small model with clear rules:** 18. We read the errors: it sends no message to `repairs`. The rules are clear, and it does not follow them. So we try a larger model, and examples.
+3. **A larger model:** 22 with the rules, and 33 with 10 examples too. It needed both. If we had only those 10 examples, we would stop here.
 4. **We have 100 examples, so we try embeddings:** 35, and the fastest of all.
 5. **Is it worth adapting?** Our condition is that the worst of three trainings is better than the best way without training. The worst is 33, and embeddings got 35. **No: training did not help here, so we do not add it.**
 
 We would start with embeddings, and send to a person the messages that are almost as close to two teams. How close is a number to choose with a test, and we did not do that test here. What would change our decision: a new test with some hundreds of real messages where another way wins clearly, or messages that need reasoning, such as two problems in one.
+
+We used these 40 messages to choose, so 35 can be optimistic. Before production, test the way that you chose once, with messages that nobody used.
 
 ## What it means to adapt
 
@@ -142,7 +144,7 @@ Show me the right answers for each label, and five wrong cases of each way. Reco
 1. Hu et al., [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685).
 2. Dettmers et al., [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314).
 
-*The numbers come from our run, with [ways.py](../../site/simulators/transformers/ways.py): Qwen2.5-0.5B-Instruct as the small LLM, Qwen2.5-1.5B-Instruct as the larger one, and `bge-small-en-v1.5` for the embeddings. The LLMs could only choose one of the five names. The embeddings ran on the processor, and the LLMs on the graphics of an M1 Max. We invented and labelled the messages, so real ones will be harder. The recommendations without a source are ours.*
+*The numbers come from our run, with [ways.py](../../site/simulators/transformers/ways.py): Qwen2.5-0.5B-Instruct as the small LLM, Qwen2.5-1.5B-Instruct as the larger one, and `bge-small-en-v1.5` for the embeddings. The LLMs could only choose one of the five names. The time of the adapted model is the one of the trainings with 25 examples, which have the same size. The embeddings ran on the processor, and the LLMs on the graphics of an M1 Max. We invented and labelled the messages, so real ones will be harder. The recommendations without a source are ours.*
 
 ---
 

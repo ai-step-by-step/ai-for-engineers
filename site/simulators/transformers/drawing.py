@@ -103,7 +103,7 @@ def adjust():
 
 TRAINING = ("Technical drawing of training in four steps. 1, hide: the next word of a sentence about a lamp is hidden. 2, guess: at step 150 the model gives 35% to 3 years, 33% to 2 years, and 24% to 1 year. "
             "3, measure: the error goes down from 3.81 to 0.57. 4, adjust: each weight moves a little, and it starts again with other sentences, 400 times. "
-            "In red, what each step means for you: it learns only what the text says, a guess always comes out, a low error is not a right answer, and the facts stay inside the weights.", [
+            "In red, what each step means for you: it learns only what the text says, a guess always comes out, a low error is not yet a right answer, and a fact is in no table, so you cannot edit it.", [
     ("1 Hide", "The next word.", hide, ["It learns only what", "its text says."]),
     ("2 Guess", "Each word, a probability.", guess, ["A guess always comes", "out, also without data."]),
     ("3 Measure", "How wrong was it?", measure, ["A low error is not", "yet a right answer."]),
@@ -181,7 +181,7 @@ ASSISTANT = ("Technical drawing in four steps. 1, predict: with a lot of text, t
     ("4 Use", "A chat is one text.", one_text, ["A mark says who speaks.", "It is not a wall."]),
 ])
 LENGTH = (f"Technical drawing in four steps. 1, read: all the tokens pass through the layers, 1,000 in {TIMES[1000]['read']:.2f} seconds and 8,000 in {TIMES[8000]['read']:.2f}. 2, keep: the keys and values of each token stay in memory, 98 megabytes with 8,000 tokens. "
-          f"3, write: each new token uses what was kept. 4, find: in a list of 120 orders, the right city was found {LONG[0]} times of 20 at the start, {LONG[2]} in the middle, and {LONG[4]} at the end. "
+          f"3, write: each new token uses what was kept, {TIMES[500]['write']:.3f} to {TIMES[8000]['write']:.3f} seconds each. 4, find: in a list of 120 orders, the right city was found {LONG[0]} times of 20 at the start, {LONG[2]} in the middle, and {LONG[4]} at the end. "
           "In red, what each step means for you: the user waits for this, each open conversation needs its own, a change at the start loses it, and in the context is not the same as used.", [
     ("1 Read", "All the tokens, one pass.", read, ["The user waits for this", "before the first word."]),
     ("2 Keep", "Keys and values.", keep, ["Each open conversation", "needs its own memory."]),

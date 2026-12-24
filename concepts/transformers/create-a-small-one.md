@@ -48,7 +48,7 @@ A sentence of ten words is ten exercises: one for each next word. Nobody labels 
 
 Look at step 150. The error went down from 3.81 to 0.69, and the sentences sound perfect. But only 15 of the 36 new sentences have the right years. With three possible numbers, chance gives about 12. Fifty steps later, all 36 are right.
 
-**First it learned to sound right, and later to be right.** With five random starts, at step 150 it had 15, 10, 30, 13, and 9 right, and at step 250 all five had 36. The error is a mean of all the words, and most of them are easy: after `warranty` comes `of`. The word that matters to you is one of ten, so it can be wrong while the mean looks good. For that reason, do not decide with the error only: test the thing that you need. The error also stops near 0.57 and does not reach 0, and that is not a failure: nobody can guess which product a sentence will start with.
+**First it learned to sound right, and later to be right.** With five random starts, at step 150 it had 15, 10, 30, 13, and 9 right, and at step 250 all five had 36. The error is a mean of all the words, and most of them are easy: after `warranty` comes `of`. The word that matters to you is one of ten, so it can be wrong while the mean looks good. For that reason, do not decide with the error only: test the thing that you need. The error also stops near 0.57 and does not reach 0, and that is not a failure: nobody can guess which product or which phrase comes next.
 
 ## What each part gives
 
@@ -66,7 +66,7 @@ We trained it again, and changed one thing each time. Each row has three trainin
 - **The second layer was not necessary** for this rule. More size is worth it when the test improves, and not before.
 - **With fewer examples it knows less,** and it writes with the same style.
 
-In the complete model, one head of the first layer looks at the product: in "the lamp that the store sent on friday has a warranty of", it puts 69% of its attention on `lamp`. Nobody programmed it. Page 1 explains why [looking is not a proof](README.md#attention-what-each-token-takes-from-the-others). And taking out all the attention does not prove it either, because it shows only that some attention is necessary. So we took out one head each time: without that one, the model still gets 32 of 36, and without any other, 36. With the other two random starts, without their most important head, the model got 17 and 14. Several heads can share the work, and each training can share it in its own way.
+In the complete model, one head of the first layer looks at the product: in "the lamp that the store sent on friday has a warranty of", it puts 69% of its attention on `lamp`. Nobody programmed it. Page 1 explains why [looking is not a proof](README.md#attention-what-each-token-takes-from-the-others). And taking out all the attention does not prove it either, because it shows only that some attention is necessary. So we took out one head each time: without that one, the model still gets 32 of 36, and without any other, 36. With the other two random starts, without the head that they miss most, the model got 17 and 14. Several heads can share the work, and each training can share it in its own way.
 
 ### Compared with counting words
 
@@ -78,7 +78,7 @@ The [tiny model of the other lab](../../labs/tiny-language-model/README.md) coun
 | The last 5 words | 3 | 4 |
 | The last 12 words | 0 | **36** |
 
-With more context, counting gets worse. With 12 words, it never saw these exact words together, so it has nothing to say. With 5, it finds the words, such as "friday has a warranty of", but in its 29 errors the product was not one of them. It answers with the most frequent number of the other products, and we took the right pairs out of the text. That is probably why it does worse than chance. The transformer does not need the same words. It learned what to look at, and that also works in a new sentence.
+With more context, counting gets worse. With 12 words, it never saw these exact words together, so it has nothing to say. With 5, it finds the words, such as "friday has a warranty of", but in its 29 errors the product is not one of those five. So it answers with the most frequent number of all the sentences that have them. We took the right sentence out of the text, so its number has one vote less. That is probably why it does worse than chance. The transformer does not need the same words. It learned what to look at, and that also works in a new sentence.
 
 ## What nobody told it, it invents
 
@@ -121,7 +121,7 @@ If you train one, for real or to learn, these are the decisions:
 | **The size** | One or two layers | A larger one needs more data and time, and answers slower | The error is high also in the data that it learned |
 | **When to stop** | The step where the group to decide stops improving | More steps can make it repeat its data | The error of that group goes up while the one of the learned data goes down |
 
-In this page we have only one group apart, because we did not use it to choose anything. If you choose the size or the step with it, you need the other.
+In this page we have only one group apart, because we only compare. If you choose the size or the step with it, as you will in a real case, you need the other.
 
 **A starting point:** 1 layer, a test of the thing that you need, and a model that counts or a simple rule to compare with. Then change one thing each time.
 

@@ -37,7 +37,7 @@ def wait():
 
 @torch.no_grad()
 def time(tokenizer, model):
-    """Seconds to read a prompt, and to write one token more, with the memory of what it read and without it."""
+    """Seconds to read a prompt, and to write one token more, with the memory of what it read."""
     found, ids = [], tokenizer(text(orders(900, 1)), return_tensors="pt")["input_ids"].to(real.DEVICE)
     model(ids[:, :500])
     for n in (500, 1000, 2000, 4000, 8000):

@@ -55,7 +55,7 @@ class Transformers(unittest.TestCase):
         self.assertEqual([f"{near[k][-1]:.2f}" for k in ("savings and river", "savings and loan")], ["0.93", "0.97"])
         self.assertIn("0.93 and 0.97", PAGE)
         shares = [f"{part / size['all']:.1%}" for part in (size["tokens"] + size["places"], size["attention"], size["network"])]
-        self.assertEqual(shares, ["31.7%", "22.8%", "45.5%"])
+        self.assertEqual(shares, ["31.6%", "22.8%", "45.5%"])
         for share in shares:
             self.assertIn(share, PAGE)
 

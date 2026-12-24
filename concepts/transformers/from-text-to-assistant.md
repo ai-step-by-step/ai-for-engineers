@@ -35,7 +35,7 @@ Qwen2.5-0.5B exists in two versions: `base`, which learned to continue text, and
 
 <!-- web: assistant -->
 
-The table changes two things: the weights, and the marks of a chat, which only `instruct` received. So we also gave the marks to `base`. It then answers some of them: "Sure, here are three colors: 1. Red 2. Blue 3. Green", or "Yes, 17 is a prime number." But it does not stop: it goes on with words without sense, until our limit. It had learned from its texts what an answer looks like. In this test, the second training made it **reliable**: it follows the instruction more often, and it finishes.
+The table changes two things: the weights, and the marks of a chat ([the text that says who speaks](#a-chat-is-one-text)), which only `instruct` received. So we also gave the marks to `base`. It then answers most of them: "Sure, here are three colors: 1. Red 2. Blue 3. Green", or "Yes, 17 is a prime number." But in 8 of the 10 it does not stop: it goes on, often with loose words or with the conversation again, until our limit. It had learned from its texts what an answer looks like. In this test, the second training made it **reliable**: it follows the instruction more often, and it finishes.
 
 ## How it is trained
 
@@ -68,7 +68,7 @@ The model continues from there, one token each time, until it writes `<|im_end|>
 |--------------|-----|
 | **It has no memory between calls.** You send the conversation again each time | The text is all that it has. See [A conversation with history](../../architectures/basic-rag/conversation.md) |
 | **An order inside a document can work** | The system, the user, and a document are parts of the same text. The marks are a habit that it learned, not a wall. See [Prompt injection](../prompt-injection.md) |
-| **The wrong template can give strange answers, without an error** | It is still a text, and the model continues it. We gave `instruct` the question about the lamp without its marks, and it did not answer either: "I have a lamp that I want to return. I have a receipt for it, but…" With others, such as the capital of France, it answered well, so a quick test may not show it |
+| **The wrong template can give strange answers, without an error** | It is still a text, and the model continues it. We gave `instruct` the question about the lamp without its marks, and it did not answer either: "I have a lamp that I want to return. I have a receipt for it, but…" With others, such as the capital of France, the first sentence was right, and then it went on with Python code. So a quick test may not show it |
 | **A tool is also text** | The model writes the call, and your code runs it. See [Agent with tools](../../architectures/tool-agent/README.md) |
 
 If you use an API, or Ollama with its chat, the template is already applied. If you load the weights yourself, use the template that comes with the model.
