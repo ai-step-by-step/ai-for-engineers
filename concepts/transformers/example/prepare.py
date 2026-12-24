@@ -27,6 +27,7 @@ def check(*names):
         logging.disable_progress_bar()
         for name in names:
             if name in real.MODELS:
+                print(f"Preparing {real.MODELS[name][0]}. The first time it downloads 1 GB, without showing the progress: it can take many minutes.", flush=True)
                 real.load(name)
                 print(real.MODELS[name][0], "ready, on", real.DEVICE)
         if "bge" in names:
