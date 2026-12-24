@@ -2,6 +2,7 @@
 
 pip install torch transformers
 python3 site/simulators/transformers/ways.py
+python3 site/simulators/transformers/ways.py more     other examples, 12 rounds, and the time of the embeddings: run it after the first
 """
 import json
 import pathlib

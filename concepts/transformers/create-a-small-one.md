@@ -66,7 +66,7 @@ We trained it again, and changed one thing each time. Each row has three trainin
 - **The second layer was not necessary** for this rule. More size is worth it when the test improves, and not before.
 - **With fewer examples it knows less,** and it writes with the same style.
 
-In the complete model, one head of the first layer looks at the product: in "the lamp that the store sent on friday has a warranty of", it puts 69% of its attention on `lamp`. Nobody programmed it. Page 1 explains why [looking is not a proof](README.md#attention-what-each-token-takes-from-the-others). And taking out all the attention does not prove it either, because it shows only that some attention is necessary. So we took out one head each time: without that one, the model still gets 32 of 36, and without any other, 36. With the other two random starts, the most important head was another one, and without it the model got 17 and 14. Several heads can share the work, and each training shares it in its own way.
+In the complete model, one head of the first layer looks at the product: in "the lamp that the store sent on friday has a warranty of", it puts 69% of its attention on `lamp`. Nobody programmed it. Page 1 explains why [looking is not a proof](README.md#attention-what-each-token-takes-from-the-others). And taking out all the attention does not prove it either, because it shows only that some attention is necessary. So we took out one head each time: without that one, the model still gets 32 of 36, and without any other, 36. With the other two random starts, without their most important head, the model got 17 and 14. Several heads can share the work, and each training can share it in its own way.
 
 ### Compared with counting words
 
@@ -78,7 +78,7 @@ The [tiny model of the other lab](../../labs/tiny-language-model/README.md) coun
 | The last 5 words | 3 | 4 |
 | The last 12 words | 0 | **36** |
 
-With more context, counting gets worse. With 12 words, it never saw these exact words together, so it has nothing to say. With 5, it does find the words, such as "friday has a warranty of", but the product is not in them. It answers with the most frequent number of other products, and the right pairs are exactly the ones that we took out: that is why it does worse than chance. The transformer does not need the same words. It learned what to look at, and that also works in a new sentence.
+With more context, counting gets worse. With 12 words, it never saw these exact words together, so it has nothing to say. With 5, it finds the words, such as "friday has a warranty of", but in its 29 errors the product was not one of them. It answers with the most frequent number of the other products, and we took the right pairs out of the text. That is probably why it does worse than chance. The transformer does not need the same words. It learned what to look at, and that also works in a new sentence.
 
 ## What nobody told it, it invents
 
