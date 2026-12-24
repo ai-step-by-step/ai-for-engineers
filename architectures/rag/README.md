@@ -86,7 +86,7 @@ If permissions differ from the first day, start with that page, and not at the e
 
 - **Decide first.** Each page starts with a problem. You choose, you give a reason, and then you see the evidence.
 - **Prove it.** Each page links to its example, with the same cases, so you can change them.
-- **Direct your agent.** Its [guide](../../decisions/assistant-search/AGENTS.md) has the context of the whole topic. You say what you want to build. It asks about your case, and it writes the code.
+- **Direct your agent.** Its [guide](AGENTS.md) has the context of the whole topic. You say what you want to build. It asks about your case, and it writes the code.
 
 ## References
 

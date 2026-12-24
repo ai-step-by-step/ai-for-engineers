@@ -113,7 +113,7 @@ Decide, and say why, before you open the answers.
 
 Your company wants this assistant. You direct, and your agent writes the code. Give it the [documents](example/company/documents.json), the [status](example/company/status.json), and the [questions](example/questions.json), or use your own.
 
-You start: tell your agent to read [AGENTS.md](AGENTS.md), and say what you want to build. It asks about your case, raises the decisions that are open, and writes the code. You decide.
+You start: tell your agent to read [AGENTS.md](../../architectures/rag/AGENTS.md), and say what you want to build. It asks about your case, raises the decisions that are open, and writes the code. You decide.
 
 | Instead of | A person who directs says |
 |------------|---------------------------|
