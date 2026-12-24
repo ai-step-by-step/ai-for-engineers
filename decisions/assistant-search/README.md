@@ -7,6 +7,13 @@ learn: "To decide how an assistant looks for a technical answer, to say why, and
 
 # How should my AI assistant search for technical answers?
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/begin-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/begin-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/begin-dark.svg">
+  <img src="assets/begin-light.svg" width="100%" alt="One assistant and four questions that it receives: “What does AUTH-4012 mean?”, “Users have to log in again after each deploy”, “payment-service 2.4.1 returns 503”, and “Is payment-service down right now?”. For each one there is an open question: where should it look?">
+</picture>
+
 **In short:** an assistant for engineers receives very different questions. An error code, a problem in other words, an incident of one version, and “is it down right now?” do not need the same thing. You decide which one goes where, and you prove it with a test.
 
 <!-- web: cases -->

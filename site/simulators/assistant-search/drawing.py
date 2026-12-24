@@ -23,8 +23,15 @@ DECIDE = (ABOUT, [
     ("4 The state", "Of this moment.", asks(["Is payment-service", "down right now?"], "a monitoring tool", "now: degraded"), ["The documents only", "have an old incident."]),
 ])
 
+BEGIN = ("One assistant and four questions that it receives: “What does AUTH-4012 mean?”, “Users have to log in again after each deploy”, “payment-service 2.4.1 returns 503”, and “Is payment-service down right now?”. For each one there is an open question: where should it look?", [
+    ("1 A code", "From a screen.", asks(["What does", "AUTH-4012 mean?"], "?"), ["The documents have", "four similar codes."]),
+    ("2 A problem", "From a chat.", asks(["Users log in again", "after each deploy"], "?"), ["The guide says it", "in other words."]),
+    ("3 An incident", "From a team.", asks(["payment-service", "2.4.1 returns 503"], "?"), ["Another version had", "the same error."]),
+    ("4 The state", "From a person on call.", asks(["Is payment-service", "down right now?"], "?"), ["There is a document", "about an old outage."]),
+])
+
 if __name__ == "__main__":
     head = {kind: next(r["places"] for r in labs.ROWS["test", False] if r["question"] == q) for kind, q in labs.HEAD.items()}
     assert labs.count("code", 1)["exact"] == 8 and (head["problem"]["semantic"], head["problem"]["hybrid"], head["service"]["filtered"]) == (1, 9, 1), "the drawing has another number"
     assert "2.3.0" in labs.filters()[""]["first"] and labs.assistant.STATUS["payment-service"]["state"] == "degraded"
-    save(HERE.parents[2] / "decisions" / "assistant-search" / "assets", {"decide": DECIDE}, {})
+    save(HERE.parents[2] / "decisions" / "assistant-search" / "assets", {"begin": BEGIN, "decide": DECIDE}, {})
