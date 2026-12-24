@@ -7,6 +7,13 @@ learn: "To choose a cut for your documents."
 
 # Types of chunks: which one, and when
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/cuts-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/cuts-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cuts-dark.svg">
+  <img src="assets/cuts-light.svg" width="100%" alt="Your document decides the first cut: by section, one item, by size, or one row.">
+</picture>
+
 **Before you start:** read [Preparing documents](preparing-documents.md), which explains each way to cut.
 
 **In short:** look for your kind of document in the first table, start there, and change it when a test says so. Cut by size when there is no structure. Search small pieces and give large ones when a section is too long to be found.

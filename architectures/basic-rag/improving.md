@@ -7,6 +7,13 @@ learn: "To turn a report into a test, and to see what a better total hides."
 
 # Improving it with real use
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/circle-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/circle-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/circle-dark.svg">
+  <img src="assets/circle-light.svg" width="100%" alt="A report becomes a cause, a test, and one change that is compared with the version of before.">
+</picture>
+
 **Before you start:** read [Test it with 25 questions](testing.md).
 
 **In short:** the questions of real users are not the ones that you imagined. Save a trace of each answer, give people a button that says "this is wrong", and turn each report into a test. Then compare before and after each change, because a repair can break something else.

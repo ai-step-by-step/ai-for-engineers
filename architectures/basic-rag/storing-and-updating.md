@@ -7,6 +7,13 @@ learn: "Where to store the vectors, and what must happen when a document, a perm
 
 # Storing and updating the documents
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/updating-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/updating-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/updating-dark.svg">
+  <img src="assets/updating-light.svg" width="100%" alt="When a document changes, its hash says if there is work. If there is, all its chunks are replaced together.">
+</picture>
+
 **Before you start:** read [Embeddings and semantic search](embeddings-and-search.md).
 
 **In short:** store each chunk with its vector and its metadata, in the database that you already have. Comparing with every vector is exact, and often enough for tens of thousands of chunks. The system answers from the index and not from your documents, so an index that is not updated gives old answers, with a source.

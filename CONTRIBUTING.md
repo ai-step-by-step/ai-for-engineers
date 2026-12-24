@@ -29,6 +29,18 @@ Add an `AGENTS.md` next to a page only when there is something to build or run, 
 
 Use lowercase file names with hyphens, without numbers. Keep images in an `assets/` folder next to the page that uses them.
 
+## Web pages
+
+`site/build.py` turns the guides listed in its `GUIDES` into web pages. One template writes the header of all of them, so do not add a header by hand. Each page has, in this order:
+
+1. The numbers of the pages, by level, with a button for the notebook and for `AGENTS.md` when they exist. A phone shows only the level of the page.
+2. The title, once.
+3. The box "You will learn", from the line `learn` at the top of the Markdown file, with a link to each practice.
+4. The main drawing, before any text.
+5. The content, and at the end the list of all the lessons with the progress of the reader. Nothing in the header folds.
+
+A guide with one page has the same format. `python3 -m unittest discover site` checks it and names the page that is different.
+
 ## Quality criteria
 
 - **Visual first:** open with one visual that tells the main idea, with a version without animation and a text description.

@@ -182,6 +182,24 @@ MORE = {
         (0, 0): ("Wrong answer", ["open its trace"], "private"), (1, 0): ("In a document?", ["complete, in", "one chunk"], ""), (2, 0): ("In the results?", ["for this user,", "in the first k"], ""), (3, 0): ("In the draft?", ["used well, and", "not rejected"], ""),
         (0, 1): ("Repair it", ["and run all the", "questions again"], ""), (1, 1): ("The cut", ["or the document"], "found"), (2, 1): ("The search", ["model, k, words,", "or permissions"], "found"), (3, 1): ("The answer", ["prompt, model,", "or checks"], "found")},
         row((0, 0), (1, 0), (2, 0), (3, 0)) + [((n, 0), (n, 1)) for n in (1, 2, 3)]),
+    "updating": ("When a document changes, its hash says if there is work. If there is, all its chunks are replaced together.", ["When a document changes", ""], {
+        (0, 0): ("Document", ["changed, deleted, or", "a new permission"], ""), (1, 0): ("Same hash?", ["yes: skip it.", "no: continue"], ""), (2, 0): ("Cut and embed", ["only the documents", "that changed"], "model"), (3, 0): ("Index", ["replace all its", "chunks together"], "found"),
+        (3, 1): ("Search", ["on each question,", "it reads only the index"], ""), (4, 1): ("Answer", ["as old as", "the index"], "")},
+        row((0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (4, 1))),
+    "hybrid": ("One question goes to two searches, and their lists are joined by position.", ["One question, two searches", ""], {
+        (0, 0): ("Question", ["“What does", "E-17 mean?”"], ""), (1, 0): ("Semantic", ["finds other words,", "can confuse codes"], "model"), (2, 0): ("One list (RRF)", ["joined by position,", "not by score"], "found"),
+        (0, 1): ("Same question", ["with its", "exact words"], ""), (1, 1): ("Keyword (BM25)", ["finds the code, but", "not a synonym"], ""), (2, 1): ("Its own list", ["in another order"], ""), (3, 0): ("First chunks", ["compare with semantic", "alone, in your tests"], "")},
+        row((0, 0), (1, 0), (2, 0), (3, 0)) + row((0, 0), (0, 1), (1, 1), (2, 1), (2, 0))),
+    "cuts": ("Your document decides the first cut: by section, one item, by size, or one row.", ["Your document decides the cut", ""], {
+        (0, 0): ("With headings", ["policies, manuals,", "wikis"], ""), (1, 0): ("Items", ["questions, products,", "tickets"], ""), (2, 0): ("Without headings", ["calls, chats,", "some reports"], ""), (3, 0): ("Tables", ["prices, sizes,", "schedules"], ""),
+        (0, 1): ("By section", ["cut again the", "long ones"], "found"), (1, 1): ("No cut", ["one item,", "one chunk"], "found"), (2, 1): ("By size", ["at the end of a turn", "or a paragraph"], "found"), (3, 1): ("By rows", ["with the headers", "in each chunk"], "found")},
+        [((n, 0), (n, 1)) for n in range(4)]),
+    "circle": ("A report becomes a cause, a test, and one change that is compared with the version of before.", ["Each report"], {
+        (0, 0): ("Report", ["“this is wrong”, with", "the id of its trace"], "private"), (1, 0): ("Find the stage", ["that failed, with", "the trace"], ""), (2, 0): ("Add a test", ["before you repair", "anything"], "found"), (3, 0): ("One change", ["and only one"], ""), (4, 0): ("Compare", ["all the tests, before", "and after"], "found")},
+        row((0, 0), (1, 0), (2, 0), (3, 0), (4, 0))),
+    "deciding": ("A requirement that is true today leads to a decision, its reason, and what would change it.", ["For each part of the system"], {
+        (0, 0): ("Requirement", ["what is true", "today"], ""), (1, 0): ("Decision", ["the simplest part", "that meets it"], "found"), (2, 0): ("Why", ["with your own", "measurement"], ""), (3, 0): ("Change it when", ["a sign that you", "can see"], "private")},
+        row((0, 0), (1, 0), (2, 0), (3, 0))),
 }
 
 

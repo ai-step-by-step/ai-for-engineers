@@ -7,6 +7,13 @@ learn: "To go from requirements to decisions, and to repair a system that someon
 
 # A complete decision, and the final challenge
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/deciding-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/deciding-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/deciding-dark.svg">
+  <img src="assets/deciding-light.svg" width="100%" alt="A requirement that is true today leads to a decision, its reason, and what would change it.">
+</picture>
+
 **Before you start:** you know the pages of the three levels, or you want to test yourself first.
 
 **In short:** choose each part for a requirement that is true today, write why, and write what would make you change it. Then repair a system that someone left badly set.

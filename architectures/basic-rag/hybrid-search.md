@@ -7,6 +7,13 @@ learn: "What a search by words adds, how two lists are joined, and when joining 
 
 # Keyword and hybrid search
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/hybrid-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/hybrid-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hybrid-dark.svg">
+  <img src="assets/hybrid-light.svg" width="100%" alt="One question goes to two searches, and their lists are joined by position.">
+</picture>
+
 **Before you start:** read [Embeddings and semantic search](embeddings-and-search.md).
 
 **In short:** keyword search finds exact words, codes, and names that an embedding can confuse. Hybrid search runs both and joins their lists by position. In our tests it was the best with codes, and worse than semantic search with questions in other words.
