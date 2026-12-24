@@ -70,7 +70,7 @@ We asked a small assistant, Qwen2.5 of 494 million weights, about the warranty o
 | 1 | 30 of 30 | 25 |
 | 1.5 | 21 of 30 | 30 |
 
-At 0 we asked each question once, and at the others three times. Ten questions have at least ten different answers. The nine wrong ones at 1.5 are not other years: they are broken text.
+At 0 we asked each question once, and at the others three times. Ten questions have at least ten different answers. Nine were wrong at 1.5. We saved six of them, and they are broken text.
 
 Until 1, the words changed and the number did not. The fact was in the context, so its probability was near 100%, and there was almost nothing to choose. When the fact is **not** there, several numbers have a similar probability, and the temperature chooses which false one you read: see [Why a model invents](why-it-invents.md).
 

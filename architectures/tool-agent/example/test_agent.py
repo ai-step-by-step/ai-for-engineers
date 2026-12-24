@@ -87,6 +87,7 @@ class Rules(unittest.TestCase):
         with mock.patch.object(agent.models, "chat", return_value=("", [("cancel_order", {"order_id": "A1003"})] * 500, {})):
             result = agent.run("...", self.store())
         self.assertEqual((result["answer"], result["done"]), (agent.STOPPED, []))
+        self.assertIn("500 tools", result["stopped"])
 
     def test_a_refused_request_is_not_asked_again(self):
         asked = []

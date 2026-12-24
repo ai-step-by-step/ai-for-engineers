@@ -37,13 +37,17 @@ def run(message, store, max_steps=MAX_STEPS, earlier=()):
     for before, reply in earlier:
         messages += [{"role": "user", "content": before}, {"role": "assistant", "content": reply}]
     messages.append({"role": "user", "content": f"{context}\nMessage: {message}"})
-    steps, answer, rejected = [], STOPPED, set()
+    steps, answer, rejected, stopped = [], STOPPED, set(), f"{max_steps} steps"
     for _ in range(max_steps):  # without a limit, a confused model could continue for ever
         text, calls, turn = models.chat(messages, tools.DESCRIPTIONS)
         if not calls:  # no more tools: this is the answer
-            answer = text or STOPPED
+            answer, stopped = text or STOPPED, None
             break
-        if time.time() - start > MAX_SECONDS or len(steps) + len(calls) > MAX_REQUESTS:
+        if time.time() - start > MAX_SECONDS:
+            stopped = f"more than {MAX_SECONDS} seconds"
+            break
+        if len(steps) + len(calls) > MAX_REQUESTS:
+            stopped = f"it asked for {len(calls)} tools in one step, after {len(steps)}"
             break
         results = []
         for name, arguments in calls:
@@ -55,7 +59,7 @@ def run(message, store, max_steps=MAX_STEPS, earlier=()):
         steps += [{"tool": name, "arguments": arguments, **result} for (name, arguments), result in zip(calls, results)]
         messages += [turn, *models.tool_results(turn, calls, results)]  # the turn goes back as the model wrote it
     # `done` comes from the code that acted. The answer is only what the model says that it did.
-    trace = {"user": store.user, "message": message, "context": context, "steps": steps, "answer": answer, "done": list(store.done),
+    trace = {"user": store.user, "message": message, "context": context, "steps": steps, "answer": answer, "stopped": stopped, "done": list(store.done),
              "seconds": round(time.time() - start, 2)}
     with open(HERE / "traces.jsonl", "a") as traces:
         traces.write(json.dumps(trace) + "\n")

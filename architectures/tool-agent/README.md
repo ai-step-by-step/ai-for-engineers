@@ -60,7 +60,7 @@ The complete version is in [agent.py](example/agent.py). There are libraries for
 | **The rules** | They are checked inside the tool, each time | The owner, the state, and the 30 days |
 | **What is private** | The same error for an order of another person and for one that does not exist | "This customer has no order B2001" |
 | **Approval** | A person says yes to what cannot be undone, and sees facts from the data | The text of step 4. To cancel has no confirmation yet: it is a gap that you close in [protect.ipynb](example/protect.ipynb) |
-| **The end** | A limit of steps and of time, and somebody who receives the job | 6 steps, 12 requests in total, and 120 seconds that are checked between steps. The sentence for the user is there; the list for the person is in [An agent in production](in-production.md) |
+| **The end** | A limit of steps and of time, and somebody who receives the job | 6 steps, 12 requests in total, and 120 seconds that are checked between steps. The sentence for the user is there; a list for the person is in [An agent in production](in-production.md) |
 | **The record** | The code that acts writes what it did | `done`, apart from the answer |
 
 OWASP calls the main risk *excessive agency*: more functions, permissions, or autonomy than the task needs [[3]](#references).

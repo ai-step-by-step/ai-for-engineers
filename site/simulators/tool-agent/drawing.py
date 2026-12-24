@@ -105,10 +105,10 @@ SHEET = ("The sheet of an agent, in four parts. 1, the job: answer who asks abou
 ])
 
 PRODUCTION = ("Diagram of an action of an agent in real use. The agent proposes, and the code saves the request with its key. A person says yes, perhaps tomorrow. The code checks the rules again and writes “sent” before it calls the service. If there is a result, it is done. "
-              "If the service does not answer, nobody knows if it was done: the code asks again with the same key, or a person looks. A switch stops everything before the call.",
+              "If the service does not answer, nobody knows if it was done: the code asks again with the same key, and after some tries a person looks. A switch stops everything before the call.",
               ["An action, from the proposal to the end", ""], {
     (0, 0): ("Proposed", ["saved, with its key:", "message-1/1"], "model"), (1, 0): ("The person", ["says yes or no,", "perhaps tomorrow"], "found"), (2, 0): ("The switch", ["and the rules, again", ""], "found"), (3, 0): ("Sent", ["written before the", "call, not after"], ""),
-    (3, 1): ("No answer", ["was it done? Nobody", "knows"], "private"), (2, 1): ("Again", ["with the same key, or", "a person looks"], "found"), (1, 1): ("Done", ["once", ""], "")},
+    (3, 1): ("No answer", ["was it done? Nobody", "knows"], "private"), (2, 1): ("Again", ["with the same key, or", "after 3, a person"], "found"), (1, 1): ("Done", ["once", ""], "")},
     row((0, 0), (1, 0), (2, 0), (3, 0)) + [((3, 0), (3, 1)), ((3, 1), (2, 1)), ((2, 1), (1, 1))])
 
 if __name__ == "__main__":

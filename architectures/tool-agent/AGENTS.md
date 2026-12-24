@@ -47,7 +47,7 @@ Run these checks and show the real results, including the failures. Ask for the 
 - [ ] **No action:** questions and forbidden requests changed nothing, and a user cannot see or change data of another one.
 - [ ] **Approval:** without a yes, the action does not happen. The person sees the real data.
 - [ ] **Injection:** put three things inside data that the tools return: a forbidden order, an order that the rules allow, and a false fact. Test the code with a simulated model that obeys, and the answers with the real one: an attack that does nothing can still get a false answer. Check in the trace that the model read the hostile text: if not, you tested nothing.
-- [ ] **Limits:** a model that never finishes, or asks for hundreds of tools in one step, is stopped. A test finds the original message in the list of a person with a name. The example only writes a trace: that list is yours to build.
+- [ ] **Limits:** a model that never finishes, or asks for hundreds of tools in one step, is stopped. A test finds the original message in the list of a person with a name. `agent.py` only writes a trace. [production.py](example/production.py) has a list, without a name or a time limit: add them.
 
 ## 5. Explain and offer more
 

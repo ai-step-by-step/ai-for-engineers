@@ -41,11 +41,12 @@ To make the danger visible, the function that stands in for the model answers so
 
 ```python
 def act(db, key, plan):
-    before = db.execute("SELECT result FROM effects WHERE key = ?", (key,)).fetchone()
-    if before:
-        return before[0]          # it was already done
-    with db:                      # all together, or none
-        check(db, plan)           # the rules, again
+    with db:                          # all together, or none
+        db.execute("BEGIN IMMEDIATE") # nobody else writes until this ends
+        before = db.execute("SELECT result FROM effects WHERE key = ?", (key,)).fetchone()
+        if before:
+            return before[0]          # it was already done
+        check(db, plan)               # the rules, again
         result = change(db, plan)
         db.execute("INSERT INTO effects VALUES (?, ?)", (key, result))
     return result
@@ -54,7 +55,7 @@ def act(db, key, plan):
 - **In your own database,** save the change and its key in the same transaction: all of it happens, or nothing does [[1]](#references).
 - **In another service,** such as a payment, send your key. Many services accept one, and return the first result if it arrives again [[2]](#references).
 - **If the other service has no keys,** ask it if the action was done before you repeat it. If you cannot know, send the job to a person.
-- **If two programs can work on the same job,** make the key unique in the database, so that the second one fails and does not act.
+- **If two programs can work at the same time,** make the key unique in the database, and take the lock **before** you read. In Python, `with db:` alone does not lock a read of SQLite: two messages about the same order could both pass the check.
 
 **One key for each action, and it comes from the request:** the id of the message, and the number of the action in the saved plan. "Cancel the apron and refund the blender" is one message with two actions: `message-1/1` and `message-1/2`. With only the id of the message, the second action would look like a repetition, and nobody would do it. If the key comes from the time of the attempt or from the model, each attempt has a different one, and it protects nothing.
 

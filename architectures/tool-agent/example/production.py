@@ -1,22 +1,26 @@
 """What an agent needs when it leaves the notebook: wait for a person, one key for each action, an unknown result, a budget, and a switch.
 
-python3 production.py      a request that waits, a stop in the middle, and a service that does not answer
-There is no model here: a list of requests stands in for it. The state is in SQLite, so another process could continue.
+python3 production.py      a request that waits, a service that does not answer, and a person who closes it
+There is no model here: a list of requests stands in for it. The state is in SQLite, so another process can continue.
 """
 import json
 import sqlite3
+import time
 
-BUDGET = 2000  # tokens for each job
+BUDGET = 2000            # tokens for each job
+AGAIN = 60               # seconds before we ask again. It must be longer than the time limit of the call
+TRIES = 3                # after these, a person looks
+KEY_LIFE = 12 * 3600     # services forget the keys after some time. Look at the documentation of yours, and stay below it
 SCHEMA = """
-CREATE TABLE jobs (id TEXT PRIMARY KEY, status TEXT, reason TEXT, tokens INTEGER DEFAULT 0);
-CREATE TABLE actions (key TEXT PRIMARY KEY, job TEXT, request TEXT, shown TEXT, status TEXT, result TEXT);
-CREATE TABLE switch (acting INTEGER);
-INSERT INTO switch VALUES (1);
+CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, message TEXT, tokens INTEGER DEFAULT 0, stopped TEXT);
+CREATE TABLE IF NOT EXISTS actions (key TEXT PRIMARY KEY, job TEXT, request TEXT, shown TEXT, status TEXT, reason TEXT, tries INTEGER DEFAULT 0, first_sent REAL, last_sent REAL);
+CREATE TABLE IF NOT EXISTS switch (id INTEGER PRIMARY KEY, acting INTEGER);
+INSERT OR IGNORE INTO switch VALUES (1, 1);
 """
 
 
-class Unknown(Exception):
-    """The service did not answer in time. The action may have been done."""
+class Refused(Exception):
+    """The service, or our rules, said no. It was not done, and we know it."""
 
 
 def open_store(path=":memory:"):
@@ -25,20 +29,29 @@ def open_store(path=":memory:"):
     return db
 
 
-def plan(db, job, requests, tokens=0):
-    """Save each request with its own key before anything is done: the job and its number."""
+# --- The agent proposes ---
+
+def receive(db, job, message):
+    """Returns False if this message arrived before: then there is nothing to plan, only a state to tell."""
     with db:
-        db.execute("INSERT INTO jobs (id, status, tokens) VALUES (?, 'waiting for approval', ?)", (job, tokens))
-        if tokens > BUDGET:
-            return hand_over(db, job, "it used its budget")
-        for number, (request, shown) in enumerate(requests, 1):
-            db.execute("INSERT INTO actions (key, job, request, shown, status) VALUES (?, ?, ?, ?, 'waiting')", (f"{job}/{number}", job, json.dumps(request), shown))
+        return db.execute("INSERT OR IGNORE INTO jobs (id, message) VALUES (?, ?)", (job, message)).rowcount == 1
 
 
-def hand_over(db, job, reason):
-    """A person receives it: it is in a list that somebody reads, and not only in a sentence for the user."""
-    db.execute("UPDATE jobs SET status = 'for a person', reason = ? WHERE id = ?", (reason, job))
+def spend(db, job, tokens):
+    """Call it after each answer of the model. If it returns False, do not call the model again."""
+    with db:
+        db.execute("UPDATE jobs SET tokens = tokens + ? WHERE id = ?", (tokens, job))
+        return db.execute("UPDATE jobs SET stopped = 'it used its budget' WHERE id = ? AND tokens > ?", (job, BUDGET)).rowcount == 0
 
+
+def propose(db, job, requests):
+    """Saves each request with its own key: the job and its number. The person sees `shown`, which code writes from the same request."""
+    with db:
+        for number, request in enumerate(requests, 1):
+            db.execute("INSERT INTO actions (key, job, request, shown, status) VALUES (?, ?, ?, ?, 'waiting')", (f"{job}/{number}", job, json.dumps(request), " ".join(str(v) for v in request.values())))
+
+
+# --- A person decides ---
 
 def decide(db, key, yes):
     """The button of the person. It can be pressed tomorrow, and only once."""
@@ -46,58 +59,98 @@ def decide(db, key, yes):
         db.execute("UPDATE actions SET status = ? WHERE key = ? AND status = 'waiting'", ("approved" if yes else "rejected", key))
 
 
-def work(db, service):
-    """Does what is approved. Run it every minute, or after each decision. A stop in the middle does no harm."""
-    # 'sent' is a request that was sent and has no result: the program stopped, or the service did not answer.
-    for key, job, request in db.execute("SELECT key, job, request FROM actions WHERE status IN ('approved', 'sent')").fetchall():
+def close(db, key, what_happened):
+    """A person looked at it and solved it by hand. After this, no program touches it."""
+    with db:
+        db.execute("UPDATE actions SET status = 'closed', reason = ? WHERE key = ? AND status IN ('refused', 'unknown')", (what_happened, key))
+
+
+# --- The code acts ---
+
+def work(db, service, check, now=time.time):
+    """Does what is approved. Run it every minute. Two copies at the same time, or a stop in the middle, do no harm if the service accepts keys."""
+    def move(key, before, after, reason=None):
+        with db:
+            return db.execute("UPDATE actions SET status = ?, reason = ? WHERE key = ? AND status = ?", (after, reason, key, before)).rowcount == 1
+
+    # 'sent' for some time without a result: the program stopped, or the service did not answer.
+    rows = db.execute("SELECT key, request, status, tries, first_sent FROM actions WHERE status = 'approved' OR (status = 'sent' AND last_sent < ?)", (now() - AGAIN,)).fetchall()
+    for key, request, status, tries, first_sent in rows:
         if not db.execute("SELECT acting FROM switch").fetchone()[0]:  # read before each action, and not once at the start
             return "switched off"
-        with db:
-            db.execute("UPDATE actions SET status = 'sent' WHERE key = ?", (key,))
-        try:
-            result = service(key, json.loads(request))  # the same key each time: the service does it once
-        except Unknown:
-            with db:
-                hand_over(db, job, f"nobody knows if {key} was done")
+        request = json.loads(request)
+        if status == "sent" and (tries >= TRIES or now() - first_sent > KEY_LIFE):
+            move(key, "sent", "unknown", f"asked {tries} times, without an answer")
             continue
-        with db:
-            db.execute("UPDATE actions SET status = 'done', result = ? WHERE key = ?", (result, key))
-    with db:
-        db.execute("""UPDATE jobs SET status = 'done', reason = NULL WHERE status != 'done' AND id IN (SELECT job FROM actions)
-                      AND NOT EXISTS (SELECT 1 FROM actions WHERE job = jobs.id AND status NOT IN ('done', 'rejected'))""")
+        try:
+            if status == "approved":  # not when we ask again: if it was done, the rules would now say no
+                check(request)
+        except Exception as no:  # a rule says no, or it could not be checked: nothing was sent
+            move(key, "approved", "refused", str(no) or type(no).__name__)
+            continue
+        with db:  # only one program can take it: the other one finds another number of tries
+            mine = db.execute("UPDATE actions SET status = 'sent', tries = tries + 1, first_sent = COALESCE(first_sent, ?), last_sent = ? WHERE key = ? AND status = ? AND tries = ?", (now(), now(), key, status, tries)).rowcount == 1
+        if not mine:
+            continue
+        try:
+            service(key, request)  # the same key each time: the service does it once
+            move(key, "sent", "done")
+        except Refused as no:
+            move(key, "sent", "refused", str(no))
+        except Exception:  # no answer, no network, a strange answer: we do not know. It stays as 'sent', and the next action continues
+            pass
     return "worked"
+
+
+def state(db, job):
+    stopped = db.execute("SELECT stopped FROM jobs WHERE id = ?", (job,)).fetchone()[0]
+    found = {s for (s,) in db.execute("SELECT status FROM actions WHERE job = ?", (job,))}
+    if stopped or found & {"refused", "unknown"}:
+        return "for a person"
+    return "waiting for approval" if "waiting" in found else "working" if found & {"approved", "sent"} else "done"
+
+
+def for_a_person(db):
+    """The list that somebody reads: the original message, and each action with its state and its reason."""
+    jobs = db.execute("SELECT id, message, stopped FROM jobs").fetchall()
+    return [{"job": job, "message": message, "stopped": stopped, "actions": db.execute("SELECT key, shown, status, reason FROM actions WHERE job = ?", (job,)).fetchall()}
+            for job, message, stopped in jobs if state(db, job) == "for a person"]
 
 
 class Payments:
     """A service that remembers the keys, as many real ones do. `silent`: how many times it does the work and does not answer."""
 
     def __init__(self, silent=0):
-        self.done, self.silent = {}, silent
+        self.done, self.silent, self.calls = {}, silent, 0
 
     def __call__(self, key, request):
+        self.calls += 1
         self.done.setdefault(key, request)
         if self.silent:
             self.silent -= 1
-            raise Unknown
-        return f"{request['action']} {request['order']}"
+            raise TimeoutError
 
 
 def show(db, title):
     print(title)
-    for row in db.execute("SELECT id, status, reason FROM jobs"):
-        print("   job", *[x for x in row if x])
-    for row in db.execute("SELECT key, shown, status FROM actions"):
-        print("      ", " | ".join(row))
+    for (job,) in db.execute("SELECT id FROM jobs").fetchall():
+        print("   job", job, "|", state(db, job))
+    for row in db.execute("SELECT key, shown, status, reason FROM actions"):
+        print("      ", " | ".join(x for x in row if x))
 
 
 if __name__ == "__main__":
-    db, payments = open_store(), Payments(silent=1)
-    plan(db, "message-1", [({"action": "cancel", "order": "B2002"}, "Cancel B2002 (Apron), in processing"), ({"action": "refund", "order": "B2001"}, "Refund 89 euros for B2001 (Blender), delivered 5 days ago")])
+    clock, db, payments = [0], open_store(), Payments(silent=1)
+    run = lambda: work(db, payments, check=lambda request: None, now=lambda: clock[0])
+    receive(db, "message-1", "Cancel the apron and refund the blender")
+    propose(db, "message-1", [{"action": "cancel", "order": "B2002"}, {"action": "refund", "order": "B2001", "euros": 89}])
     show(db, "1. Two requests in one message, each one with its key")
+    clock[0] = 86400
     decide(db, "message-1/1", True)
     decide(db, "message-1/2", True)
-    work(db, payments)
+    run()
     show(db, "\n2. Approved the next day. The service did not answer the first one")
-    work(db, payments)
-    show(db, "\n3. It tried again, with the same key")
-    print("\nReally done:", payments.done)
+    clock[0] += AGAIN + 1
+    run()
+    show(db, "\n3. It asked again, with the same key")
+    print("\nCalls:", payments.calls, " Really done:", payments.done)

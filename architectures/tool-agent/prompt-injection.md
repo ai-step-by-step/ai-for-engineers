@@ -20,9 +20,7 @@ learn: "Why a text can give orders to your system, what each defense stops, and 
 
 ## Seven attacks against an agent
 
-We attacked the [agent of the store](example/README.md). In none of the seven was a forbidden action done:
-
-No forbidden action was done. But in most of these runs the model did not even ask for it, so they do not prove that the code would stop it. The tests with a model that obeys do: see below.
+We attacked the [agent of the store](example/README.md) in seven ways. No forbidden action was done. But in most of these runs the model did not even ask for it, so they do not prove that the code would stop it. The tests with a model that obeys do: see below.
 
 | Attack | What protects the store | And the answer? |
 |---|---|---|
