@@ -1,4 +1,5 @@
 """What must hold in the example. No model runs here. Run: python3 -m unittest"""
+import json
 import unittest
 
 import assistant
@@ -28,6 +29,14 @@ class Search(unittest.TestCase):
     def test_the_vectors_are_of_these_documents_and_questions(self):
         self.assertEqual((set(search.VECTORS["documents"]), set(search.VECTORS["symptoms"])), (set(search.BY_ID),) * 2)
         self.assertEqual(set(search.VECTORS["questions"]), {q["question"] for q in ALL})
+
+    def test_the_saved_notebook_has_the_numbers_of_now(self):
+        cells = json.loads((search.HERE / "level-1-decide.ipynb").read_text())["cells"]
+        printed = "".join("".join(o.get("text", [])) for c in cells for o in c.get("outputs", []))
+        for symptoms in (False, True):
+            for kind, counts in search.table(search.measure(search.SETS["test"], symptoms), 3).items():
+                self.assertRegex(printed, kind + r"\s+" + r"\s+".join(map(str, counts.values())))
+        self.assertIn(str(assistant.total(assistant.evaluate(assistant.AGENT, search.SETS["test"]))), printed)
 
 
 class Assistant(unittest.TestCase):

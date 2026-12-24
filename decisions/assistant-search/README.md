@@ -47,6 +47,8 @@ An invented software company, with 49 short documents: error codes, guides, inci
 | A service, a version, and a problem, **first place** | 0 of 8 | 5 | 7 | 7 | **8** |
 | A problem in other words, **first three** | 0 of 8 | 1 | **3** | 1 | 1 |
 
+**Try it:** in sections 2 to 7 of [level-1-decide.ipynb](example/level-1-decide.ipynb), open each search and see why it wins or loses.
+
 Three things that we did not expect to be so clear:
 
 - **Semantic search did find AUTH-4012.** We thought that it would confuse it with 4010, 4011, and 4013. The reason for a table is another one: it calls no model, and it can say “this code does not exist”. For AUTH-4099, each search returned a document.

@@ -11,6 +11,7 @@ python3 -m unittest
 
 | File | What it is |
 | --- | --- |
+| `level-1-decide.ipynb` | The same cases, step by step, with their results saved |
 | `company/documents.json` | 49 short documents: error codes, guides, incidents, API documentation, and decisions. `symptoms` is the section that the experiment adds |
 | `company/status.json` | The state of each service now, as a monitoring tool would give it |
 | `questions.json`, `questions-fresh.json` | 34 questions, and 13 that were set apart |
