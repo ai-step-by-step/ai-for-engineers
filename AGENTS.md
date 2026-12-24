@@ -23,19 +23,13 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Know if any system with a model works, compare two versions, or know how many tests they need | [How do we know that it did well?](concepts/evaluation/README.md) |
 | Decide between one agent and several | [One agent or several](architectures/tool-agent/several-agents.md) |
 | Plan their own first agent | [Create your own agent](architectures/tool-agent/create-your-own.md) |
+| Put an agent in the hands of real users | [An agent in production](architectures/tool-agent/in-production.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | Know what happens in a system that people already use | [Observing an AI system](concepts/evaluation/observing-an-ai-system.md) and its [lab](labs/find-the-fault/README.md) |
 | Protect a system that reads untrusted text | [Prompt injection](architectures/tool-agent/prompt-injection.md) |
 | Learn with code that runs | The examples of [basic RAG](architectures/basic-rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), [data extraction](architectures/data-extraction/example/README.md), [message desk](architectures/message-desk/example/README.md), and [model judge](architectures/model-judge/example/README.md), with notebooks |
 | Run an example, or choose where its model runs | [Choose a provider](shared/README.md). Ask which of the three they want, and do not choose for them |
-| Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
-| Build an agent with tools | [Its build instructions](architectures/tool-agent/AGENTS.md) |
-| Give memory to a chat | [Its build instructions](concepts/language/AGENTS.md) |
-| Train a small model from a table | [Its build instructions](concepts/learning/AGENTS.md) |
-| Evaluate a system | [Its build instructions](concepts/evaluation/AGENTS.md) |
-| Build data extraction | [Its build instructions](architectures/data-extraction/AGENTS.md) |
-| Build a message desk | [Its build instructions](architectures/message-desk/AGENTS.md) |
-| Build a model as a judge | [Its build instructions](architectures/model-judge/AGENTS.md) |
+| Build one of these systems | The build instructions of [basic RAG](architectures/basic-rag/AGENTS.md), [an agent with tools](architectures/tool-agent/AGENTS.md), [the memory of a chat](concepts/language/AGENTS.md), [a small model from a table](concepts/learning/AGENTS.md), [an evaluation](concepts/evaluation/AGENTS.md), [data extraction](architectures/data-extraction/AGENTS.md), [a message desk](architectures/message-desk/AGENTS.md), or [a model as a judge](architectures/model-judge/AGENTS.md) |
 
 Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.
 If no page covers the topic, say so. Do not present your own knowledge as content of this handbook.

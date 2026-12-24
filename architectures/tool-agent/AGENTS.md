@@ -14,8 +14,7 @@ Find out what you can from the project, then ask about the rest in one message t
 | Ask about | Why the person decides |
 | --- | --- |
 | Which actions it may do, and which ones only a person may do | An action can cost money or affect someone |
-| For each action: can it be undone, who approves it, and how long a yes can take | If it is not immediate, the request is saved, and the rules are checked again after the yes. See [An agent in production](in-production.md) |
-| For each action that the rules **allow**: does the user confirm it with a button? | Without it, no code stops an allowed action that nobody asked for, such as one hidden in a note |
+| For each action: can it be undone, who approves it, and how long a yes can take? If the rules allow it without approval, does the user confirm it with a button? | Without a confirmation, no code stops an allowed action that nobody asked for, such as one hidden in a note. If the yes is not immediate, the request is saved, and the rules are checked again after the yes. See [An agent in production](in-production.md) |
 | The rules of the business for each action, with their limits | You will write them in code, so a guess becomes a rule |
 | How each user is identified, what each one may see, and if a request can take several messages | The permissions depend on a real login |
 | Model, and which services may process the data | They bring cost, dependencies, and legal consequences |
