@@ -47,8 +47,8 @@ One computer, one user, and documents that everybody may read.
 
 | Decision | The question | You choose between | Look here when |
 |----------|--------------|--------------------|----------------|
-| [Extraction](../basic-rag/preparing-documents.md#extract-the-text) | What text is really in our files? | Reading the text of the file, recognizing it from the image, or keeping its tables as tables | A table or a scanned page never appears in an answer |
-| [Chunks](../basic-rag/types-of-chunks.md) | Where do I cut a document? | By section, by size, or small to search and large to read | The answers are right, and half of the rule is missing |
+| [Extraction](extraction.md) | What text is really in our files? | Reading the text of the file, recognizing it from the image, or keeping its tables as tables | A table or a scanned page never appears in an answer |
+| [Chunks](chunks.md) | Where do I cut a document? | By size, by section, or small to search and large to read | The answers are right, and half of the rule is missing |
 | [Embeddings](../basic-rag/types-of-embeddings.md) | Which model decides what is similar? | A local model or a provider, and one language or several | The same question works in English and not in Spanish |
 | [Search](search.md) | How should my assistant search for technical answers? | Exact lookup, keyword, semantic, hybrid, and filters | One kind of question fails, and the others work |
 | [Answers](../basic-rag/answering-with-sources.md) | How do I know where an answer comes from? | How strict the prompt is, and what code checks before the person reads | It cites a document that does not say it |

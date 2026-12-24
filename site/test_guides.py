@@ -226,6 +226,18 @@ class Rag(unittest.TestCase):
             self.assertIn(f"{n} of 17", self.PAGES["README"].replace("**", ""))
             self.assertIn(f"| {n} of 17 |", before)
 
+    def test_the_tables_of_chunks_and_extraction(self):
+        found = {name: RAG.chunks.measure(cut()) for name, cut in RAG.chunks.CUTS.items()}
+        rows = [[re.sub(r"[*,]| of 26", "", c).strip() for c in x.strip("|").split("|")] for x in self.PAGES["chunks"].splitlines() if re.match(r"\| \**(Every \d|By).*\| +\**\d+\**( of 26)? \| \d+ \|", x)]
+        self.assertEqual(len(rows), len(found))
+        for row, (name, measured) in zip(rows, found.items()):
+            count = lambda end: sum(r["end"] == end for r in measured)
+            self.assertEqual([int(x) for x in row[1:]], [len(RAG.chunks.CUTS[name]()), count("complete"), count("half"), round(sum(r["characters"] for r in measured) / len(measured))], name)
+        facts = RAG.data("extract")["facts"]
+        for i, name in enumerate(RAG.extract.FACTS):
+            line = next(x for x in self.PAGES["extraction"].splitlines() if x.startswith(f"| {name} |"))
+            self.assertEqual([c.strip(" *") == "Yes" for c in line.strip("|").split("|")[1:]], [way[i] for way in facts.values()], name)
+
     def test_the_map_has_each_decision_once(self):
         levels = RAG.data("map")
         self.assertEqual([len(x["decisions"]) for x in levels], [6, 3, 3])

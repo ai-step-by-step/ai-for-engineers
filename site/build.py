@@ -103,7 +103,7 @@ DRAFTS = {"decisions/how-to-search": {
     "design": "panels",
     "example": "decisions/assistant-search/example",
     "levels": {
-        "Level 1: decide": ["README.md", "search.md"],
+        "Level 1: decide": ["README.md", "extraction.md", "chunks.md", "search.md"],
         "To build": [],
     },
 }}
@@ -329,7 +329,9 @@ def colored(code):
 
 def code_box(guide, name, notes):
     """The closed box "See the code": the real files of the example, what they printed, and what to notice."""
-    folder = ALL[guide].get("example", f"{guide}/example")
+    folder = f"{guide}/example"
+    if not (ROOT / folder / name).exists():  # a page can show the example of another folder
+        folder = ALL[guide]["example"]
     example = ROOT / folder
     box = json.loads((example / name).read_text())
     id = name.removesuffix(".json").replace("_", "-")

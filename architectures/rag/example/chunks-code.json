@@ -1,0 +1,11 @@
+{
+  "title": "nine ways to cut, and one search",
+  "tabs": [
+    {
+      "name": "The cuts",
+      "file": "chunks.py",
+      "command": "python3 chunks.py",
+      "output": "                                     chunks complete  half nothing characters\nevery 200                                60       15     8       3        594\nevery 200, overlap of 50                 77       16     7       3        594\nevery 400                                31       21     2       3       1188\nevery 400, overlap of 100                40       20     2       4       1140\nevery 800                                16       23     1       2       2249\nevery 800, overlap of 200                20       22     2       2       2279\nby section                               24       26     0       0       1454\nby sentence                             149       15     9       2        232\nby sentence, and give the section       149       25     0       1        759"
+    }
+  ]
+}

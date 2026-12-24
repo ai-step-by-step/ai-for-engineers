@@ -39,5 +39,35 @@ def decisions():
     return levels
 
 
+def example(name):
+    """A script of architectures/rag/example. Its name can be the name of another one, so it does not stay loaded."""
+    spec = importlib.util.spec_from_file_location(f"rag_{name}", ROOT / "architectures" / "rag" / "example" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+chunks, extract = example("chunks"), example("extract")
+CUTS = {"200": "every 200", "400": "every 400", "800": "every 800", "section": "by section", "sentence": "by sentence", "parent": "by sentence, and give the section"}
+ASKED = ("A customer wants their money back for something they paid four months ago", "Personal data was exposed. When do we write in the status page?", "The bank is back. How do I return to normal?")
+
+
+def cuts():
+    """Three questions, and what the model reads with each cut. And how many of all the questions are complete."""
+    made = {id: chunks.CUTS[name]() for id, name in CUTS.items()}
+    rows = {id: chunks.measure(c) for id, c in made.items()}
+    questions = [q["question"] for q in chunks.QUESTIONS]
+    count = lambda id, end: sum(r["end"] == end for r in rows[id])
+    return {"cases": [{"question": q, "needs": chunks.QUESTIONS[questions.index(q)]["needs"],
+                       "reads": {id: {"texts": chunks.read(q, c), "end": rows[id][questions.index(q)]["end"], "characters": rows[id][questions.index(q)]["characters"]} for id, c in made.items()}} for q in ASKED],
+            "all": {id: {"chunks": len(c), "complete": count(id, "complete"), "half": count(id, "half"), "characters": round(sum(r["characters"] for r in rows[id]) / len(questions))} for id, c in made.items()}, "of": len(questions)}
+
+
+def extraction():
+    """The text of the PDF with each way, and which facts survive."""
+    saved = extract.json.loads(extract.SAVED.read_text())
+    return {"pages": saved, "facts": {way: [extract.survives(fact, pages) for fact in extract.FACTS] for way, pages in saved.items()}, "names": list(extract.FACTS), "words": list(extract.FACTS.values())}
+
+
 def data(name):
-    return {"cases": cases, "assistant": search_labs.assistant_lab, "need": need, "map": decisions}[name]()
+    return {"cuts": cuts, "extract": extraction, "cases": cases, "assistant": search_labs.assistant_lab, "need": need, "map": decisions}[name]()

@@ -1,0 +1,11 @@
+{
+  "title": "four ways to read one PDF",
+  "tabs": [
+    {
+      "name": "The four ways",
+      "file": "extract.py",
+      "command": "python3 extract.py",
+      "output": "                                                file  position       ocr      each\nA row of the table on one line                   yes       yes       yes       yes\nA value next to the name of its column             -         -         -       yes\nA sentence of the first column                   yes         -       yes       yes\nA sentence of the second column                  yes         -       yes       yes\nA sentence with the word “files”                   -         -       yes       yes\nA sentence of the scanned page                     -         -       yes       yes"
+    }
+  ]
+}

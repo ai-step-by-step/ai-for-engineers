@@ -107,7 +107,9 @@ class Pages(unittest.TestCase):
                 tabs, editors = re.findall(r'role="tab" ', box), re.findall(r'<pre class="editor".*?aria-label="([^"]+)"><code>(.*?)</code></pre>', box, re.S)
                 self.assertEqual(len(tabs), len(editors), name)
                 for file, code in editors:
-                    path = SITE.parent / ("decisions/assistant-search" if name in self.panels else pathlib.Path(name).parent) / "example" / file
+                    path = SITE.parent / pathlib.Path(name).parent / "example" / file
+                    if not path.exists():
+                        path = SITE.parent / "decisions/assistant-search/example" / file
                     self.assertEqual(html.unescape(re.sub(r"<[^>]+>", "", code)), path.read_text().rstrip("\n"), file)
         self.assertTrue(found)
 
