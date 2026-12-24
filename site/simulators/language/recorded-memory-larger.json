@@ -1,0 +1,770 @@
+[
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is A1042.",
+  "expected": "A1042",
+  "tokens": 280,
+  "kept": [],
+  "case": 0
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 8 Garden Street.",
+  "expected": "8 Garden Street",
+  "tokens": 280,
+  "kept": [],
+  "case": 0
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "You can find your order number in your account.",
+  "expected": "A1042",
+  "tokens": 120,
+  "kept": [],
+  "case": 0
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "The address is on the order confirmation.",
+  "expected": "8 Garden Street",
+  "tokens": 120,
+  "kept": [],
+  "case": 0
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "A1042",
+  "tokens": 181,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a lamp with a delivery address of 12 Mill Road. The assistant confirmed the order and informed the customer about gift card options. The delivery time is 3 to 5 business days, and the customer can pay when placing the order. The assistant changed the delivery address to 8 Garden Street and confirmed that the delivery is free for orders over 60 euros."
+  ],
+  "case": 0
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 8 Garden Street.",
+  "expected": "8 Garden Street",
+  "tokens": 181,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a lamp with a delivery address of 12 Mill Road. The assistant confirmed the order and informed the customer about gift card options. The delivery time is 3 to 5 business days, and the customer can pay when placing the order. The assistant changed the delivery address to 8 Garden Street and confirmed that the delivery is free for orders over 60 euros."
+  ],
+  "case": 0
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The order number is A1042.",
+  "expected": "A1042",
+  "tokens": 115,
+  "kept": [
+   "Known facts: {\"order\": \"A1042\", \"address\": \"8 Garden Street\"}"
+  ],
+  "case": 0
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will be shipped to 8 Garden Street.",
+  "expected": "8 Garden Street",
+  "tokens": 115,
+  "kept": [
+   "Known facts: {\"order\": \"A1042\", \"address\": \"8 Garden Street\"}"
+  ],
+  "case": 0
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is B2210.",
+  "expected": "B2210",
+  "tokens": 274,
+  "kept": [],
+  "case": 1
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "It will go to 41 Lake Road.",
+  "expected": "41 Lake Road",
+  "tokens": 274,
+  "kept": [],
+  "case": 1
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "B2210",
+  "tokens": 122,
+  "kept": [],
+  "case": 1
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "The driver will deliver to the address provided during checkout.",
+  "expected": "41 Lake Road",
+  "tokens": 122,
+  "kept": [],
+  "case": 1
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "B2210",
+  "tokens": 170,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a kettle to be delivered to 3 Oak Street. The delivery time is 3 to 5 business days. The customer can pay when the order is placed. The delivery is free for orders over 60 euros. If the customer is not home, the driver will try again on the next business day."
+  ],
+  "case": 1
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": false,
+  "old": true,
+  "answer": "Your order will be delivered to 3 Oak Street.",
+  "expected": "41 Lake Road",
+  "tokens": 170,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a kettle to be delivered to 3 Oak Street. The delivery time is 3 to 5 business days. The customer can pay when the order is placed. The delivery is free for orders over 60 euros. If the customer is not home, the driver will try again on the next business day."
+  ],
+  "case": 1
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The order number is B2210.",
+  "expected": "B2210",
+  "tokens": 117,
+  "kept": [
+   "Known facts: {\"order\": \"B2210\", \"address\": \"41 Lake Road\"}"
+  ],
+  "case": 1
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 41 Lake Road.",
+  "expected": "41 Lake Road",
+  "tokens": 117,
+  "kept": [
+   "Known facts: {\"order\": \"B2210\", \"address\": \"41 Lake Road\"}"
+  ],
+  "case": 1
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is C3307.",
+  "expected": "C3307",
+  "tokens": 270,
+  "kept": [],
+  "case": 2
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": false,
+  "old": true,
+  "answer": "It will go to 77 Hill Lane.",
+  "expected": "5 Park Street",
+  "tokens": 270,
+  "kept": [],
+  "case": 2
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "I'm sorry, but I don't have access to your order number.",
+  "expected": "C3307",
+  "tokens": 119,
+  "kept": [],
+  "case": 2
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "Your order will be shipped to the address provided during checkout.",
+  "expected": "5 Park Street",
+  "tokens": 119,
+  "kept": [],
+  "case": 2
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 77 Hill Lane.",
+  "expected": "C3307",
+  "tokens": 172,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a toaster at 77 Hill Lane. They can pay when the order arrives. Delivery is free for orders over 60 euros. If the customer is not home, the driver will try again on the next business day. The store will change the address to 5 Park Street. The store does not open on Sundays."
+  ],
+  "case": 2
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 5 Park Street.",
+  "expected": "5 Park Street",
+  "tokens": 172,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a toaster at 77 Hill Lane. They can pay when the order arrives. Delivery is free for orders over 60 euros. If the customer is not home, the driver will try again on the next business day. The store will change the address to 5 Park Street. The store does not open on Sundays."
+  ],
+  "case": 2
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The order number is C3307.",
+  "expected": "C3307",
+  "tokens": 115,
+  "kept": [
+   "Known facts: {\"order\": \"C3307\", \"address\": \"5 Park Street\"}"
+  ],
+  "case": 2
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 5 Park Street.",
+  "expected": "5 Park Street",
+  "tokens": 115,
+  "kept": [
+   "Known facts: {\"order\": \"C3307\", \"address\": \"5 Park Street\"}"
+  ],
+  "case": 2
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is D4415.",
+  "expected": "D4415",
+  "tokens": 278,
+  "kept": [],
+  "case": 3
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 62 Forest Lane.",
+  "expected": "62 Forest Lane",
+  "tokens": 278,
+  "kept": [],
+  "case": 3
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "I'm sorry, but I don't have access to your order number.",
+  "expected": "D4415",
+  "tokens": 128,
+  "kept": [],
+  "case": 3
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "Your order will be shipped to the address provided during checkout.",
+  "expected": "62 Forest Lane",
+  "tokens": 128,
+  "kept": [],
+  "case": 3
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "D4415",
+  "tokens": 203,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a blender at 19 King Street and asked about delivery costs, delivery options, and return policies. The assistant confirmed the order, informed the customer that delivery is free for orders over 60 euros, and explained that the driver will try again on the next business day if the customer is not home. The assistant also confirmed that the store is open from Monday to Saturday and that the customer can return items opened within 14 days of delivery."
+  ],
+  "case": 3
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": false,
+  "old": true,
+  "answer": "Your order will go to 19 King Street.",
+  "expected": "62 Forest Lane",
+  "tokens": 203,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a blender at 19 King Street and asked about delivery costs, delivery options, and return policies. The assistant confirmed the order, informed the customer that delivery is free for orders over 60 euros, and explained that the driver will try again on the next business day if the customer is not home. The assistant also confirmed that the store is open from Monday to Saturday and that the customer can return items opened within 14 days of delivery."
+  ],
+  "case": 3
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The number of your order is D4415.",
+  "expected": "D4415",
+  "tokens": 122,
+  "kept": [
+   "Known facts: {\"order\": \"D4415\", \"address\": \"62 Forest Lane\"}"
+  ],
+  "case": 3
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 62 Forest Lane.",
+  "expected": "62 Forest Lane",
+  "tokens": 122,
+  "kept": [
+   "Known facts: {\"order\": \"D4415\", \"address\": \"62 Forest Lane\"}"
+  ],
+  "case": 3
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is E5128.",
+  "expected": "E5128",
+  "tokens": 279,
+  "kept": [],
+  "case": 4
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 30 Church Lane.",
+  "expected": "30 Church Lane",
+  "tokens": 279,
+  "kept": [],
+  "case": 4
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "I'm sorry, I don't have access to your order number.",
+  "expected": "E5128",
+  "tokens": 128,
+  "kept": [],
+  "case": 4
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "Your order will be sent to the address provided during checkout.",
+  "expected": "30 Church Lane",
+  "tokens": 128,
+  "kept": [],
+  "case": 4
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "E5128",
+  "tokens": 182,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a fan at 6 River Road. The driver will try again on the next business day if the customer is not home. The store does not open on Sundays. The customer can return items opened within 14 days. The address has been changed to 30 Church Lane. The store does not deliver to other countries."
+  ],
+  "case": 4
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 30 Church Lane.",
+  "expected": "30 Church Lane",
+  "tokens": 182,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a fan at 6 River Road. The driver will try again on the next business day if the customer is not home. The store does not open on Sundays. The customer can return items opened within 14 days. The address has been changed to 30 Church Lane. The store does not deliver to other countries."
+  ],
+  "case": 4
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The number of your order is E5128.",
+  "expected": "E5128",
+  "tokens": 126,
+  "kept": [
+   "Known facts: {\"order\": \"E5128\", \"address\": \"30 Church Lane\"}"
+  ],
+  "case": 4
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 30 Church Lane.",
+  "expected": "30 Church Lane",
+  "tokens": 126,
+  "kept": [
+   "Known facts: {\"order\": \"E5128\", \"address\": \"30 Church Lane\"}"
+  ],
+  "case": 4
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is F6093.",
+  "expected": "F6093",
+  "tokens": 279,
+  "kept": [],
+  "case": 5
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 9 Bridge Street.",
+  "expected": "9 Bridge Street",
+  "tokens": 279,
+  "kept": [],
+  "case": 5
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "You can find your order number in your account.",
+  "expected": "F6093",
+  "tokens": 131,
+  "kept": [],
+  "case": 5
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "Your order will be shipped to the address provided during checkout.",
+  "expected": "9 Bridge Street",
+  "tokens": 131,
+  "kept": [],
+  "case": 5
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "F6093",
+  "tokens": 205,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a mixer at 25 Station Road. The assistant confirmed the order and informed the customer that support is available Monday to Saturday. The customer asked if they could return an opened item, and the assistant confirmed that returns are accepted within 14 days. The customer then requested to have the order sent to 9 Bridge Street, and the assistant updated the address. The assistant also informed the customer that the store sells gift cards from 10 to 200 euros."
+  ],
+  "case": 5
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will be sent to 9 Bridge Street.",
+  "expected": "9 Bridge Street",
+  "tokens": 205,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a mixer at 25 Station Road. The assistant confirmed the order and informed the customer that support is available Monday to Saturday. The customer asked if they could return an opened item, and the assistant confirmed that returns are accepted within 14 days. The customer then requested to have the order sent to 9 Bridge Street, and the assistant updated the address. The assistant also informed the customer that the store sells gift cards from 10 to 200 euros."
+  ],
+  "case": 5
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The order number is F6093.",
+  "expected": "F6093",
+  "tokens": 118,
+  "kept": [
+   "Known facts: {\"order\": \"F6093\", \"address\": \"9 Bridge Street\"}"
+  ],
+  "case": 5
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 9 Bridge Street.",
+  "expected": "9 Bridge Street",
+  "tokens": 118,
+  "kept": [
+   "Known facts: {\"order\": \"F6093\", \"address\": \"9 Bridge Street\"}"
+  ],
+  "case": 5
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is G7754.",
+  "expected": "G7754",
+  "tokens": 280,
+  "kept": [],
+  "case": 6
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 2 Meadow Lane.",
+  "expected": "2 Meadow Lane",
+  "tokens": 280,
+  "kept": [],
+  "case": 6
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "I'm sorry, I don't have access to your order number.",
+  "expected": "G7754",
+  "tokens": 123,
+  "kept": [],
+  "case": 6
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "The order will be shipped to the address provided during checkout.",
+  "expected": "2 Meadow Lane",
+  "tokens": 123,
+  "kept": [],
+  "case": 6
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "G7754",
+  "tokens": 173,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a pan at 48 Market Street and can return it within 14 days of delivery. The store only delivers within the country and does not sell gift cards. The customer moved and requested the order be sent to 2 Meadow Lane, which was successfully updated. Standard delivery typically takes 3 to 5 business days."
+  ],
+  "case": 6
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 2 Meadow Lane.",
+  "expected": "2 Meadow Lane",
+  "tokens": 173,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a pan at 48 Market Street and can return it within 14 days of delivery. The store only delivers within the country and does not sell gift cards. The customer moved and requested the order be sent to 2 Meadow Lane, which was successfully updated. Standard delivery typically takes 3 to 5 business days."
+  ],
+  "case": 6
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The number of your order is G7754.",
+  "expected": "G7754",
+  "tokens": 116,
+  "kept": [
+   "Known facts: {\"order\": \"G7754\", \"address\": \"2 Meadow Lane\"}"
+  ],
+  "case": 6
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 2 Meadow Lane.",
+  "expected": "2 Meadow Lane",
+  "tokens": 116,
+  "kept": [
+   "Known facts: {\"order\": \"G7754\", \"address\": \"2 Meadow Lane\"}"
+  ],
+  "case": 6
+ },
+ {
+  "way": "everything",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "Your order number is H8861.",
+  "expected": "H8861",
+  "tokens": 280,
+  "kept": [],
+  "case": 7
+ },
+ {
+  "way": "everything",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "Your order will go to 57 Orchard Street.",
+  "expected": "57 Orchard Street",
+  "tokens": 280,
+  "kept": [],
+  "case": 7
+ },
+ {
+  "way": "last 3",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "You can find your order number in your account.",
+  "expected": "H8861",
+  "tokens": 122,
+  "kept": [],
+  "case": 7
+ },
+ {
+  "way": "last 3",
+  "asked": "address",
+  "right": false,
+  "old": false,
+  "answer": "To the address provided when you placed the order.",
+  "expected": "57 Orchard Street",
+  "tokens": 122,
+  "kept": [],
+  "case": 7
+ },
+ {
+  "way": "summary",
+  "asked": "order",
+  "right": false,
+  "old": false,
+  "answer": "The order number is 12345.",
+  "expected": "H8861",
+  "tokens": 214,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a scale at 14 Castle Road. The assistant confirmed the order and informed the customer that they only deliver within the country. The assistant also mentioned that gift cards are available from 10 to 200 euros. The delivery time is 3 to 5 business days. The customer moved and requested the order be sent to 57 Orchard Street. The assistant confirmed the change of address. The customer asked if they could pay when the order arrives, but the assistant stated that payment is required when placing the order."
+  ],
+  "case": 7
+ },
+ {
+  "way": "summary",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "It will go to 57 Orchard Street.",
+  "expected": "57 Orchard Street",
+  "tokens": 214,
+  "kept": [
+   "Summary of the conversation before: The customer placed an order for a scale at 14 Castle Road. The assistant confirmed the order and informed the customer that they only deliver within the country. The assistant also mentioned that gift cards are available from 10 to 200 euros. The delivery time is 3 to 5 business days. The customer moved and requested the order be sent to 57 Orchard Street. The assistant confirmed the change of address. The customer asked if they could pay when the order arrives, but the assistant stated that payment is required when placing the order."
+  ],
+  "case": 7
+ },
+ {
+  "way": "notes",
+  "asked": "order",
+  "right": true,
+  "old": false,
+  "answer": "The order number is H8861.",
+  "expected": "H8861",
+  "tokens": 117,
+  "kept": [
+   "Known facts: {\"order\": \"H8861\", \"address\": \"57 Orchard Street\"}"
+  ],
+  "case": 7
+ },
+ {
+  "way": "notes",
+  "asked": "address",
+  "right": true,
+  "old": false,
+  "answer": "To 57 Orchard Street.",
+  "expected": "57 Orchard Street",
+  "tokens": 117,
+  "kept": [
+   "Known facts: {\"order\": \"H8861\", \"address\": \"57 Orchard Street\"}"
+  ],
+  "case": 7
+ }
+]

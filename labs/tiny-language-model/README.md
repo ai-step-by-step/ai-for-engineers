@@ -16,7 +16,7 @@ Or use the terminal, in this folder: `python3 tiny.py "the kettle has a"`.
 | `models.py` | Asks a real model for its probabilities. It uses Ollama, and not [another provider](../../shared/README.md), because the lab needs those numbers |
 | `prepare.py`, `requirements.txt` | What the notebook needs |
 
-The ideas are explained in [How a language model writes](../../concepts/how-a-language-model-writes.md).
+The ideas are explained in [How a language model writes](../../concepts/language/how-a-language-model-writes.md).
 
 ## Limits
 

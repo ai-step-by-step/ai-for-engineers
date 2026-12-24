@@ -1,0 +1,25 @@
+{
+ "base": "You can return opened items.",
+ "others": [
+  [
+   "You can return unopened items.",
+   0.94
+  ],
+  [
+   "You cannot return opened items.",
+   0.88
+  ],
+  [
+   "Items that are out of the box may be sent back.",
+   0.87
+  ],
+  [
+   "Opened items have a warranty of 2 years.",
+   0.78
+  ],
+  [
+   "The kettle is blue.",
+   0.46
+  ]
+ ]
+}

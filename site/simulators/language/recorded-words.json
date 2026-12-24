@@ -1,0 +1,669 @@
+{
+ "texts": [
+  {
+   "name": "The rule, in English",
+   "text": "You can return any item within 30 days of delivery, if it is not used.",
+   "letters": 70,
+   "pieces": [
+    "You",
+    " can",
+    " return",
+    " any",
+    " item",
+    " within",
+    " 30",
+    " days",
+    " of",
+    " delivery",
+    ",",
+    " if",
+    " it",
+    " is",
+    " not",
+    " used",
+    "."
+   ],
+   "gpt2": 17,
+   "qwen": 19
+  },
+  {
+   "name": "The same rule, in Spanish",
+   "text": "Puedes devolver cualquier artículo en los 30 días después de la entrega, si no está usado.",
+   "letters": 90,
+   "pieces": [
+    "P",
+    "ued",
+    "es",
+    " dev",
+    "olver",
+    " c",
+    "ual",
+    "qu",
+    "ier",
+    " art",
+    "í",
+    "cul",
+    "o",
+    " en",
+    " los",
+    " 30",
+    " d",
+    "í",
+    "as",
+    " desp",
+    "u",
+    "és",
+    " de",
+    " la",
+    " ent",
+    "reg",
+    "a",
+    ",",
+    " si",
+    " no",
+    " est",
+    "á",
+    " us",
+    "ado",
+    "."
+   ],
+   "gpt2": 35,
+   "qwen": 23
+  },
+  {
+   "name": "The same rule, in Japanese",
+   "text": "未使用の商品は、配達から30日以内に返品できます。",
+   "letters": 25,
+   "pieces": [
+    "�",
+    "�",
+    "使",
+    "�",
+    "�",
+    "の�",
+    "�",
+    "�",
+    "�",
+    "�",
+    "�",
+    "は",
+    "、",
+    "�",
+    "�",
+    "�",
+    "�",
+    "�",
+    "か",
+    "ら",
+    "30",
+    "�",
+    "�",
+    "�",
+    "�",
+    "�",
+    "�",
+    "に",
+    "�",
+    "�",
+    "�",
+    "�",
+    "�",
+    "で",
+    "き",
+    "ま",
+    "す",
+    "。"
+   ],
+   "gpt2": 38,
+   "qwen": 18
+  },
+  {
+   "name": "An order, in JSON",
+   "text": "{\"order_id\": \"A1001\", \"status\": \"delivered\", \"days_since_delivery\": 10}",
+   "letters": 71,
+   "pieces": [
+    "{\"",
+    "order",
+    "_",
+    "id",
+    "\":",
+    " \"",
+    "A",
+    "1001",
+    "\",",
+    " \"",
+    "status",
+    "\":",
+    " \"",
+    "del",
+    "ivered",
+    "\",",
+    " \"",
+    "days",
+    "_",
+    "since",
+    "_",
+    "del",
+    "ivery",
+    "\":",
+    " 10",
+    "}"
+   ],
+   "gpt2": 26,
+   "qwen": 27
+  },
+  {
+   "name": "The same order, in a line",
+   "text": "A1001,delivered,10",
+   "letters": 18,
+   "pieces": [
+    "A",
+    "1001",
+    ",",
+    "del",
+    "ivered",
+    ",",
+    "10"
+   ],
+   "gpt2": 7,
+   "qwen": 11
+  },
+  {
+   "name": "An identifier",
+   "text": "3f2b8c1e-9a47-4d10-b6de-0c5a7e12f983",
+   "letters": 36,
+   "pieces": [
+    "3",
+    "f",
+    "2",
+    "b",
+    "8",
+    "c",
+    "1",
+    "e",
+    "-",
+    "9",
+    "a",
+    "47",
+    "-",
+    "4",
+    "d",
+    "10",
+    "-",
+    "b",
+    "6",
+    "de",
+    "-",
+    "0",
+    "c",
+    "5",
+    "a",
+    "7",
+    "e",
+    "12",
+    "f",
+    "98",
+    "3"
+   ],
+   "gpt2": 31,
+   "qwen": 34
+  },
+  {
+   "name": "One word, in capitals",
+   "text": " KETTLE",
+   "letters": 7,
+   "pieces": [
+    " K",
+    "ET",
+    "T",
+    "LE"
+   ],
+   "gpt2": 4,
+   "qwen": 4
+  },
+  {
+   "name": "The same word",
+   "text": " kettle",
+   "letters": 7,
+   "pieces": [
+    " kettle"
+   ],
+   "gpt2": 1,
+   "qwen": 1
+  }
+ ],
+ "vocabulary": [
+  50257,
+  151665
+ ],
+ "start": "The customer opened the box and found a",
+ "dials": [
+  {
+   "temperature": 0,
+   "top_p": 1.0,
+   "possible": 1,
+   "first": [
+    [
+     "small",
+     1.0
+    ]
+   ],
+   "writes": [
+    " small box with a small amount of"
+   ]
+  },
+  {
+   "temperature": 0.5,
+   "top_p": 0.5,
+   "possible": 4,
+   "first": [
+    [
+     "small",
+     0.3394
+    ],
+    [
+     "box",
+     0.3311
+    ],
+    [
+     "large",
+     0.2595
+    ],
+    [
+     "package",
+     0.07
+    ]
+   ],
+   "writes": [
+    " box of a new version of the",
+    " large box of cigars. The customer",
+    " small box with a small box of",
+    " small box with a small amount of"
+   ]
+  },
+  {
+   "temperature": 0.5,
+   "top_p": 0.9,
+   "possible": 43,
+   "first": [
+    [
+     "small",
+     0.202
+    ],
+    [
+     "box",
+     0.197
+    ],
+    [
+     "large",
+     0.1544
+    ],
+    [
+     "package",
+     0.0416
+    ],
+    [
+     "pair",
+     0.0404
+    ]
+   ],
+   "writes": [
+    " box of the same size as the",
+    " box containing a bottle of water.",
+    " small box with a small piece of",
+    " few things: a few games,"
+   ]
+  },
+  {
+   "temperature": 0.5,
+   "top_p": 1.0,
+   "possible": 50257,
+   "first": [
+    [
+     "small",
+     0.1818
+    ],
+    [
+     "box",
+     0.1773
+    ],
+    [
+     "large",
+     0.139
+    ],
+    [
+     "package",
+     0.0375
+    ],
+    [
+     "pair",
+     0.0364
+    ]
+   ],
+   "writes": [
+    " box of the same size as the",
+    " box containing a chocolate bar. He",
+    " small box full of paper towels.",
+    " few things: a few words from"
+   ]
+  },
+  {
+   "temperature": 1,
+   "top_p": 0.5,
+   "possible": 174,
+   "first": [
+    [
+     "small",
+     0.0555
+    ],
+    [
+     "box",
+     0.0548
+    ],
+    [
+     "large",
+     0.0485
+    ],
+    [
+     "package",
+     0.0252
+    ],
+    [
+     "pair",
+     0.0248
+    ]
+   ],
+   "writes": [
+    " copy of a \"Hello Kitty\"",
+    " pen with a stylus and pen",
+    " small box containing a letter from a",
+    " $5 bill.\n\n\n"
+   ]
+  },
+  {
+   "temperature": 1,
+   "top_p": 0.9,
+   "possible": 2968,
+   "first": [
+    [
+     "small",
+     0.0309
+    ],
+    [
+     "box",
+     0.0305
+    ],
+    [
+     "large",
+     0.027
+    ],
+    [
+     "package",
+     0.014
+    ],
+    [
+     "pair",
+     0.0138
+    ]
+   ],
+   "writes": [
+    " cup of her sugary muffin",
+    " brand new 7″ x 7″",
+    " water bottle while on the floor.",
+    " syringe full of strychn"
+   ]
+  },
+  {
+   "temperature": 1,
+   "top_p": 1.0,
+   "possible": 50257,
+   "first": [
+    [
+     "small",
+     0.0278
+    ],
+    [
+     "box",
+     0.0274
+    ],
+    [
+     "large",
+     0.0243
+    ],
+    [
+     "package",
+     0.0126
+    ],
+    [
+     "pair",
+     0.0124
+    ]
+   ],
+   "writes": [
+    " newspaper on a part of one of",
+    " pair of earrings. It felt",
+    " black box desk. This desk was",
+    " very large pile of very large brown"
+   ]
+  },
+  {
+   "temperature": 1.5,
+   "top_p": 0.5,
+   "possible": 1294,
+   "first": [
+    [
+     "small",
+     0.0119
+    ],
+    [
+     "box",
+     0.0118
+    ],
+    [
+     "large",
+     0.0109
+    ],
+    [
+     "package",
+     0.007
+    ],
+    [
+     "pair",
+     0.007
+    ]
+   ],
+   "writes": [
+    " newspaper with a 2'' circular plug",
+    " variety of different cosmetics of Dr Gh",
+    " black box containing a portion of an",
+    " back country hammer under a tree and"
+   ]
+  },
+  {
+   "temperature": 1.5,
+   "top_p": 0.9,
+   "possible": 11057,
+   "first": [
+    [
+     "small",
+     0.0066
+    ],
+    [
+     "box",
+     0.0066
+    ],
+    [
+     "large",
+     0.0061
+    ],
+    [
+     "package",
+     0.0039
+    ],
+    [
+     "pair",
+     0.0039
+    ]
+   ],
+   "writes": [
+    " mounted journal.\n\n\nMichael",
+    " twenty gallon set chuck from 2003 matching",
+    " reachable blur of spray leaf that",
+    " car - BearSON in blue blue"
+   ]
+  },
+  {
+   "temperature": 1.5,
+   "top_p": 1.0,
+   "possible": 50257,
+   "first": [
+    [
+     "small",
+     0.006
+    ],
+    [
+     "box",
+     0.0059
+    ],
+    [
+     "large",
+     0.0055
+    ],
+    [
+     "package",
+     0.0035
+    ],
+    [
+     "pair",
+     0.0035
+    ]
+   ],
+   "writes": [
+    " reflection in a ragged basin directly",
+    " bottleactivated little plastics followed by candle",
+    " California 2004 Subaru this minute showed up",
+    " few files engaging tradition. Many appropriate"
+   ]
+  }
+ ],
+ "near": [
+  {
+   "word": "happy",
+   "others": [
+    [
+     "glad",
+     0.5
+    ],
+    [
+     "sad",
+     0.44
+    ],
+    [
+     "angry",
+     0.36
+    ],
+    [
+     "Monday",
+     0.14
+    ],
+    [
+     "table",
+     0.12
+    ]
+   ]
+  },
+  {
+   "word": "hot",
+   "others": [
+    [
+     "cold",
+     0.52
+    ],
+    [
+     "warm",
+     0.45
+    ],
+    [
+     "water",
+     0.33
+    ],
+    [
+     "fire",
+     0.32
+    ],
+    [
+     "chair",
+     0.12
+    ]
+   ]
+  },
+  {
+   "word": "buy",
+   "others": [
+    [
+     "purchase",
+     0.69
+    ],
+    [
+     "sell",
+     0.52
+    ],
+    [
+     "cheap",
+     0.28
+    ],
+    [
+     "store",
+     0.27
+    ],
+    [
+     "kitchen",
+     0.11
+    ]
+   ]
+  },
+  {
+   "word": "Monday",
+   "others": [
+    [
+     "Tuesday",
+     0.86
+    ],
+    [
+     "week",
+     0.48
+    ],
+    [
+     "morning",
+     0.41
+    ],
+    [
+     "happy",
+     0.14
+    ],
+    [
+     "kitchen",
+     0.1
+    ]
+   ]
+  }
+ ],
+ "bank": [
+  [
+   "She works at the bank",
+   0.93
+  ],
+  [
+   "The bank raised its interest rates",
+   0.92
+  ],
+  [
+   "The boat reached the other bank",
+   0.84
+  ],
+  [
+   "We sat on the grass by the river bank",
+   0.75
+  ]
+ ]
+}

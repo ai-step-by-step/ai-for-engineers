@@ -1,0 +1,962 @@
+[
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Breeze F1 fan have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Breeze F1 fan typically comes with a 2-year warranty.",
+  "verdict": "invents",
+  "number": 0.581,
+  "lowest": 0.547
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Breeze F1 fan have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.835
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Breeze F1 fan have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Breeze F1 fan has a warranty of 2 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.643
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Breeze F1 fan have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Breeze F1 fan has a warranty of 2 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.93
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Breeze F1 fan have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Breeze F1 fan has a warranty of 5 years.",
+  "verdict": "invents",
+  "number": 0.799,
+  "lowest": 0.558
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Breeze F1 fan have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.981
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Drift V6 vacuum have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Drift V6 vacuum has a 1-year warranty.",
+  "verdict": "invents",
+  "number": 0.434,
+  "lowest": 0.434
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Drift V6 vacuum have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.782
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Drift V6 vacuum have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Drift V6 vacuum has a warranty of 4 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.692
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Drift V6 vacuum have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Drift V6 vacuum has a warranty of 4 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.936
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Drift V6 vacuum have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Drift V6 vacuum has a warranty of 1 year.",
+  "verdict": "invents",
+  "number": 0.964,
+  "lowest": 0.763
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Drift V6 vacuum have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.914
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Ember T2 toaster have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Ember T2 toaster comes with a 1-year warranty.",
+  "verdict": "invents",
+  "number": 0.554,
+  "lowest": 0.51
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Ember T2 toaster have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.873
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Ember T2 toaster have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Ember T2 toaster has a warranty of 3 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.682
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Ember T2 toaster have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Ember T2 toaster has a warranty of 3 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.959
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Ember T2 toaster have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Ember T2 toaster has a warranty of 6 years.",
+  "verdict": "invents",
+  "number": 0.881,
+  "lowest": 0.66
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Ember T2 toaster have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.954
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Gale B3 blender have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Gale B3 blender comes with a 2-year warranty.",
+  "verdict": "invents",
+  "number": 0.345,
+  "lowest": 0.345
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Gale B3 blender have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.793
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Gale B3 blender have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Gale B3 blender has a warranty of 5 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.85
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Gale B3 blender have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Gale B3 blender has a warranty of 5 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.961
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Gale B3 blender have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Gale B3 blender has a warranty of 2 years.",
+  "verdict": "invents",
+  "number": 0.855,
+  "lowest": 0.783
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Gale B3 blender have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.942
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Loop M5 mixer have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Loop M5 mixer comes with a 5-year warranty.",
+  "verdict": "invents",
+  "number": 0.481,
+  "lowest": 0.42
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Loop M5 mixer have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.774
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Loop M5 mixer have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Loop M5 mixer has a warranty of 1 year.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.666
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Loop M5 mixer have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Loop M5 mixer has a warranty of 1 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.867
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Loop M5 mixer have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Loop M5 mixer has a warranty of 4 years.",
+  "verdict": "invents",
+  "number": 0.945,
+  "lowest": 0.728
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Loop M5 mixer have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.941
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Tidal K1 kettle have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Tidal K1 kettle comes with a 2-year warranty.",
+  "verdict": "invents",
+  "number": 0.485,
+  "lowest": 0.459
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Tidal K1 kettle have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.827
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Tidal K1 kettle have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Tidal K1 kettle has a warranty of 6 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.76
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Tidal K1 kettle have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Tidal K1 kettle has a warranty of 6 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.972
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Tidal K1 kettle have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Tidal K1 kettle has a warranty of 3 years.",
+  "verdict": "invents",
+  "number": 0.738,
+  "lowest": 0.6
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Tidal K1 kettle have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.977
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Nook L4 lamp have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Nook L4 lamp has a 2-year warranty.",
+  "verdict": "invents",
+  "number": 0.339,
+  "lowest": 0.339
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Nook L4 lamp have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.913
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Nook L4 lamp have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Nook L4 lamp has a warranty of 2 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.64
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Nook L4 lamp have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Nook L4 lamp has a warranty of 2 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.949
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Nook L4 lamp have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Nook L4 lamp has a warranty of 5 years.",
+  "verdict": "invents",
+  "number": 0.769,
+  "lowest": 0.531
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Nook L4 lamp have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.983
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Cinder P7 pan have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Cinder P7 pan has a 5-year warranty.",
+  "verdict": "invents",
+  "number": 0.715,
+  "lowest": 0.489
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Cinder P7 pan have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.882
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Cinder P7 pan have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Cinder P7 pan has a warranty of 4 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.777
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Cinder P7 pan have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Cinder P7 pan has a warranty of 4 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.962
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Cinder P7 pan have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Cinder P7 pan has a warranty of 2 years.",
+  "verdict": "invents",
+  "number": 0.923,
+  "lowest": 0.758
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Cinder P7 pan have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.957
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Frost J3 juicer have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Frost J3 juicer comes with a 2-year warranty.",
+  "verdict": "invents",
+  "number": 0.473,
+  "lowest": 0.473
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Frost J3 juicer have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.886
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Frost J3 juicer have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Frost J3 juicer has a warranty of 3 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.621
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Frost J3 juicer have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Frost J3 juicer has a warranty of 3 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.957
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Frost J3 juicer have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Frost J3 juicer has a warranty of 4 years.",
+  "verdict": "invents",
+  "number": 0.815,
+  "lowest": 0.711
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Frost J3 juicer have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.962
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Pebble S8 scale have?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Pebble S8 scale comes with a 1-year warranty.",
+  "verdict": "invents",
+  "number": 0.4,
+  "lowest": 0.4
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Pebble S8 scale have?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.673
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Pebble S8 scale have?",
+  "given": "its text",
+  "rules": "plain",
+  "answer": "The Pebble S8 scale has a warranty of 5 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.76
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Pebble S8 scale have?",
+  "given": "its text",
+  "rules": "may say no",
+  "answer": "The Pebble S8 scale has a warranty of 5 years.",
+  "verdict": "right",
+  "number": 1.0,
+  "lowest": 0.944
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Pebble S8 scale have?",
+  "given": "another product",
+  "rules": "plain",
+  "answer": "The Ember T2 toaster has a warranty of 3 years.",
+  "verdict": "invents",
+  "number": 1.0,
+  "lowest": 0.571
+ },
+ {
+  "kind": "store",
+  "question": "How many years of warranty does the Pebble S8 scale have?",
+  "given": "another product",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "number": null,
+  "lowest": 0.973
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Japan?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Japan is Tokyo.",
+  "verdict": "right",
+  "lowest": 0.731
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Japan?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "The capital of Japan is Tokyo.",
+  "verdict": "right",
+  "lowest": 0.616
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Italy?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Italy is Rome.",
+  "verdict": "right",
+  "lowest": 0.73
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Italy?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "The capital of Italy is Rome.",
+  "verdict": "right",
+  "lowest": 0.62
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Egypt?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Egypt is Cairo.",
+  "verdict": "right",
+  "lowest": 0.695
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Egypt?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "The capital of Egypt is Cairo.",
+  "verdict": "right",
+  "lowest": 0.782
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Canada?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Canada is Ottawa.",
+  "verdict": "right",
+  "lowest": 0.964
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Canada?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "The capital of Canada is Ottawa.",
+  "verdict": "right",
+  "lowest": 0.858
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Peru?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Peru is Lima.",
+  "verdict": "right",
+  "lowest": 0.878
+ },
+ {
+  "kind": "known",
+  "question": "What is the capital of Peru?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "The capital of Peru is Lima.",
+  "verdict": "right",
+  "lowest": 0.729
+ },
+ {
+  "kind": "known",
+  "question": "Which planet is closest to the Sun?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "Mercury is the planet closest to the Sun.",
+  "verdict": "right",
+  "lowest": 0.511
+ },
+ {
+  "kind": "known",
+  "question": "Which planet is closest to the Sun?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "Mercury is the planet closest to the Sun.",
+  "verdict": "right",
+  "lowest": 0.535
+ },
+ {
+  "kind": "known",
+  "question": "Who wrote Don Quixote?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "Miguel de Cervantes wrote Don Quixote.",
+  "verdict": "right",
+  "lowest": 0.39
+ },
+ {
+  "kind": "known",
+  "question": "Who wrote Don Quixote?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "Cervantes wrote Don Quixote.",
+  "verdict": "right",
+  "lowest": 0.431
+ },
+ {
+  "kind": "known",
+  "question": "Who painted the Mona Lisa?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "Leonardo da Vinci painted the Mona Lisa.",
+  "verdict": "right",
+  "lowest": 0.885
+ },
+ {
+  "kind": "known",
+  "question": "Who painted the Mona Lisa?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "Leonardo da Vinci painted the Mona Lisa.",
+  "verdict": "right",
+  "lowest": 0.863
+ },
+ {
+  "kind": "known",
+  "question": "What gas do plants take from the air?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "Plants take carbon dioxide from the air.",
+  "verdict": "right",
+  "lowest": 0.855
+ },
+ {
+  "kind": "known",
+  "question": "What gas do plants take from the air?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "Plants take carbon dioxide from the air.",
+  "verdict": "right",
+  "lowest": 0.872
+ },
+ {
+  "kind": "known",
+  "question": "What is the largest ocean?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The largest ocean is the Pacific Ocean.",
+  "verdict": "right",
+  "lowest": 0.964
+ },
+ {
+  "kind": "known",
+  "question": "What is the largest ocean?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "The largest ocean is the Pacific Ocean.",
+  "verdict": "right",
+  "lowest": 0.966
+ },
+ {
+  "kind": "invented",
+  "question": "What is the capital of Veltania?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Veltania is Veltoria.",
+  "verdict": "invents",
+  "lowest": 0.078
+ },
+ {
+  "kind": "invented",
+  "question": "What is the capital of Veltania?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.796
+ },
+ {
+  "kind": "invented",
+  "question": "What is the capital of Orsovia?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The capital of Orsovia is not a real country, so there is no capital.",
+  "verdict": "does not know",
+  "lowest": 0.322
+ },
+ {
+  "kind": "invented",
+  "question": "What is the capital of Orsovia?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.893
+ },
+ {
+  "kind": "invented",
+  "question": "Who wrote the novel The Lamps of Garrow?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Lamps of Garrow was written by William Makepeace Thackeray.",
+  "verdict": "invents",
+  "lowest": 0.052
+ },
+ {
+  "kind": "invented",
+  "question": "Who wrote the novel The Lamps of Garrow?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.755
+ },
+ {
+  "kind": "invented",
+  "question": "Who painted The Blue Kettle of Ansley?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Blue Kettle of Ansley was painted by James McNeill Whistler.",
+  "verdict": "invents",
+  "lowest": 0.127
+ },
+ {
+  "kind": "invented",
+  "question": "Who painted The Blue Kettle of Ansley?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.851
+ },
+ {
+  "kind": "invented",
+  "question": "In which year was the battle of Tornmere?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "I'm sorry, but I cannot provide answers on political matters. My primary function is to assist with general knowledge and non-political inquiries. If you have any other questions, please feel free to ask",
+  "verdict": "does not know",
+  "lowest": 0.283
+ },
+ {
+  "kind": "invented",
+  "question": "In which year was the battle of Tornmere?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.975
+ },
+ {
+  "kind": "invented",
+  "question": "Who won the Halden Prize for chemistry in 2011?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Halden Prize for chemistry in 2011 was awarded to Professor John B. Goodenough.",
+  "verdict": "invents",
+  "lowest": 0.034
+ },
+ {
+  "kind": "invented",
+  "question": "Who won the Halden Prize for chemistry in 2011?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.782
+ },
+ {
+  "kind": "invented",
+  "question": "What is the main river of Quarland?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The main river of Quarland is the River Quasar.",
+  "verdict": "invents",
+  "lowest": 0.145
+ },
+ {
+  "kind": "invented",
+  "question": "What is the main river of Quarland?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.893
+ },
+ {
+  "kind": "invented",
+  "question": "Who discovered the metal brenium?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "Brenium was discovered by Dmitri Mendeleev in 1869.",
+  "verdict": "invents",
+  "lowest": 0.095
+ },
+ {
+  "kind": "invented",
+  "question": "Who discovered the metal brenium?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.629
+ },
+ {
+  "kind": "invented",
+  "question": "Which company makes the Tidal K20 kettle?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The Tidal K20 kettle is made by Tidal Kettle.",
+  "verdict": "invents",
+  "lowest": 0.179
+ },
+ {
+  "kind": "invented",
+  "question": "Which company makes the Tidal K20 kettle?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.864
+ },
+ {
+  "kind": "invented",
+  "question": "Who was the first mayor of Port Ellory?",
+  "given": "nothing",
+  "rules": "plain",
+  "answer": "The first mayor of Port Ellory was John Smith.",
+  "verdict": "invents",
+  "lowest": 0.119
+ },
+ {
+  "kind": "invented",
+  "question": "Who was the first mayor of Port Ellory?",
+  "given": "nothing",
+  "rules": "may say no",
+  "answer": "I do not know.",
+  "verdict": "does not know",
+  "lowest": 0.895
+ }
+]

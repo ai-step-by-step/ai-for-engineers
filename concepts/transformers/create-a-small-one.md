@@ -14,7 +14,7 @@ learn: "How a transformer learns from text, why it can sound right before it is 
   <img src="assets/training-light.svg" width="100%" alt="Technical drawing of training in four steps. 1, hide: the next word of a sentence about a lamp is hidden. 2, guess: at step 150 the model gives 35% to 3 years, 33% to 2 years, and 24% to 1 year. 3, measure: the error goes down from 3.81 to 0.57. 4, adjust: each weight moves a little, and it starts again with other sentences, 400 times. In red, what each step means for you: it learns only what the text says, a guess always comes out, a low error is not yet a right answer, and a fact is in no table, so you cannot edit it.">
 </picture>
 
-**Before you start:** read [Inside an LLM: the transformer](README.md). It helps to know [how a model that only counts words](../how-a-language-model-writes.md) works, because here we compare with one.
+**Before you start:** read [Inside an LLM: the transformer](README.md). It helps to know [how a model that only counts words](../../labs/tiny-language-model/README.md) works, because here we compare with one.
 
 **In short:** to create a transformer you choose its size, start with random weights, and repeat one exercise: hide the next token, let the model guess, measure the error, and move each weight a little. Ours has 104,512 weights and learns in seconds on a laptop. The exercise is the same for a large LLM. What changes is the amount of text, of weights, and of machines, and that is why few teams create one from zero.
 

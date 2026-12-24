@@ -23,7 +23,7 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | Reading | Level | What you'll learn |
 |---------|-------|----------------|
 | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) | 🟢 | Seven questions to answer before you build an AI system |
-| [How a language model writes](concepts/how-a-language-model-writes.md) | 🟢 | Why a model writes so well and can still be wrong, with a [small one that you can read](labs/tiny-language-model/lab.ipynb) |
+| [How a language model writes](concepts/language/how-a-language-model-writes.md) | 🟢 | Why a model writes so well and can still be wrong, with a [small one that you can read](labs/tiny-language-model/lab.ipynb) |
 | [Inside an LLM: the transformer](concepts/transformers/README.md) | 🟡 | What happens inside, and what it changes for you: chats, long contexts, types of models, and when to use, adapt, or train one, with two notebooks |
 | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
 | [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |

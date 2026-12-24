@@ -30,15 +30,14 @@ GUIDES = {"concepts/learning": {
         "Level 1: learn": ["README.md", "neural-networks.md", "did-it-learn.md"],
         "To build": [],
     },
-}, "architectures/basic-rag": {
-    "name": "Basic RAG",
-    "simulator": "basic-rag",
-    "art": ["prototype", "chat", "company"],
+}, "concepts/language": {
+    "name": "Words",
+    "simulator": "language",
+    "art": ["words", "limits"],
     "levels": {
-        "Level 1: prototype": ["README.md", "preparing-documents.md", "embeddings-and-search.md", "answering-with-sources.md", "testing.md"],
-        "Level 2: chat": ["storing-and-updating.md", "conversation.md", "hybrid-search.md", "improving.md"],
-        "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
-        "To choose and build": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
+        "Level 1: words": ["README.md", "how-a-language-model-writes.md", "embeddings.md"],
+        "Level 2: limits": ["why-it-invents.md", "context-and-memory.md"],
+        "To build": [],
     },
 }, "concepts/transformers": {
     "name": "Transformers",
@@ -48,6 +47,16 @@ GUIDES = {"concepts/learning": {
         "Level 1: understand": ["README.md", "from-text-to-assistant.md", "long-contexts.md", "types-of-transformers.md"],
         "Level 2: create": ["create-a-small-one.md", "use-adapt-or-train.md"],
         "To build": [],
+    },
+}, "architectures/basic-rag": {
+    "name": "Basic RAG",
+    "simulator": "basic-rag",
+    "art": ["prototype", "chat", "company"],
+    "levels": {
+        "Level 1: prototype": ["README.md", "preparing-documents.md", "embeddings-and-search.md", "answering-with-sources.md", "testing.md"],
+        "Level 2: chat": ["storing-and-updating.md", "conversation.md", "hybrid-search.md", "improving.md"],
+        "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
+        "To choose and build": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
     },
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
@@ -73,6 +82,8 @@ ART = {
     "company": '<path d="M20 102V26h52v76zM72 102V46h40v56z" class="s"/><path d="M32 40h10M50 40h10M32 56h10M50 56h10M32 72h10M50 72h10M84 60h16M84 74h10" class="n t"/><path d="M10 102h110" /><rect x="100" y="70" width="42" height="34" rx="4" class="h"/><path d="M109 70v-9a12 12 0 0 1 24 0v9M121 82v10" class="n t"/>',
     "understand": '<path d="M24 70Q50 6 78 62M24 70Q80 -26 134 62" class="n"/><path d="M24 70Q80 -26 134 62" class="n t"/><rect x="6" y="72" width="40" height="28" class="h"/><rect x="60" y="72" width="40" height="28" class="s"/><rect x="114" y="72" width="40" height="28" class="b"/><path d="M16 86h20M70 86h20M124 86h20" class="n"/>',
     "learn": '<path d="M20 8v92h122" class="n t"/><path d="M26 88L138 20" class="n t"/><circle cx="38" cy="70" r="6" class="b"/><circle cx="54" cy="80" r="6" class="b"/><circle cx="68" cy="52" r="6" class="b"/><circle cx="86" cy="60" r="6" class="b"/><circle cx="100" cy="32" r="6" class="b"/><circle cx="122" cy="38" r="6" class="b"/>',
+    "words": '<rect x="8" y="34" width="34" height="34" class="s"/><rect x="48" y="34" width="54" height="34" class="h"/><rect x="108" y="34" width="26" height="34" class="b"/><path d="M16 51h18M56 51h38M116 51h10" class="n"/><path d="M25 76v14M75 76v14M121 76v14" class="n"/><path d="M14 98h22M62 98h26M112 98h18" class="n t"/>',
+    "limits": '<path d="M12 14h72v36h-44l-12 12v-12h-16z" class="s"/><path d="M24 26h48M24 38h30" class="n"/><rect x="70" y="58" width="78" height="44" rx="4" class="h"/><path d="M82 72h30M82 86h44" class="n"/><path d="M128 66l10 10m0 -10l-10 10" class="n t"/>',
     "create": '<path d="M30 28L80 16L130 28M30 28L80 55L130 28M30 28L80 94L130 28M30 82L80 16L130 82M30 82L80 55L130 82M30 82L80 94L130 82" class="n"/><circle cx="30" cy="28" r="12" class="s"/><circle cx="30" cy="82" r="12" class="s"/><circle cx="80" cy="16" r="12" class="h"/><circle cx="80" cy="55" r="12" class="h"/><circle cx="80" cy="94" r="12" class="h"/><circle cx="130" cy="28" r="12" class="b"/><circle cx="130" cy="82" r="12" class="b"/>',
 }
 
