@@ -1,0 +1,6 @@
+# For the notebooks, which install it. transformer.py needs only numpy and regex; small.py needs only torch.
+ipykernel>=6
+numpy>=2
+regex
+torch>=2.6
+transformers>=5.27,<6
