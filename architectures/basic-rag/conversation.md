@@ -108,7 +108,7 @@ Repeat it with `python3 chat.py measure --answers`, and add `--between` for the 
 | **No history**, each question alone | A search box, or a form | People have to repeat the topic | Your traces have questions such as "and that one?" |
 | **Join the question before** | Short conversations, with one more question about the same thing | It answers the old question again, and fails if the topic is two turns back | Your traces have longer conversations |
 | **Complete the question** with a model | Longer conversations, where the user wants one short answer | One more call on each turn, its own errors, and only a small advantage over joining all of them in our test | The questions need several searches |
-| **All the conversation to an agent** that decides what to search | Questions with several steps | More calls, and a path that is harder to test. See [Workflow or agent](../../decisions/workflow-or-agent.md) | Most questions need one search |
+| **All the conversation to an agent** that decides what to search | Questions with several steps | More calls, and a path that is harder to test. See [Workflow or agent](../tool-agent/workflow-or-agent.md) | Most questions need one search |
 
 **A starting point:** count how many questions your conversations have. If most have two, join the question with the one before: it needs no model. If they are longer, compare joining all of them and completing it, with your own conversations. In both, save what the user wrote and what was searched, and read them each week. Our example completes: its answers are shorter, because they do not repeat the old ones.
 

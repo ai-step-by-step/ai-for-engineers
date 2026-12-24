@@ -69,7 +69,7 @@ python3 stages.py "What does E-71 mean on the Tidal K20?"
 | `python3 stages.py measure` | Four searches in the catalog, with a reranker. With `--answers`, if the answers are better too | [Search in stages](../search-in-stages.md) |
 | `python3 evaluate.py` | Search and answers, over all the questions | [Evaluating a RAG system](../../../concepts/evaluating-a-rag-system.md) |
 | `python3 compare.py` | No documents, all the documents, and RAG | [Prompting, RAG, or fine-tuning](../../../decisions/prompting-rag-or-fine-tuning.md) |
-| `python3 attack.py` | The seven attacks | [Prompt injection](../../../concepts/prompt-injection.md) |
+| `python3 attack.py` | The seven attacks | [Prompt injection](../../tool-agent/prompt-injection.md) |
 
 The last seven ask the answer model many questions. The other experiments of `search.py`, and `evaluate.py --retrieval`, use only the search. `stages.py measure --cross-encoder` needs two more packages and a download of about 90 MB.
 
@@ -107,4 +107,4 @@ Each answer leaves a line in `traces.jsonl`: the question, how it searched, the 
 
 ## Limits
 
-This is for learning, not for production: it compares the question with every passage, the user comes from the command line, the web page has no login, traces are not deleted, and a believable false document [can deceive it](../../../concepts/prompt-injection.md).
+This is for learning, not for production: it compares the question with every passage, the user comes from the command line, the web page has no login, traces are not deleted, and a believable false document [can deceive it](../../tool-agent/prompt-injection.md).

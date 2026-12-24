@@ -112,3 +112,5 @@ hr{border:0;border-top:2px solid var(--line);margin:32px 0 16px}
 .stations a+a:before{content:"";position:absolute;right:calc(100% + 4px);top:62px;width:64px;border-top:4px dotted var(--line)}
 .lists-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px;margin-bottom:12px}.home h4{font-size:18px;margin:14px 0 4px;color:var(--soft)}.home ol,.home ul{padding-left:28px}.home li{padding:4px 0}
 @media (max-width:700px){.topics{gap:0 18px;font-size:16px}.topics a{padding:9px 0}.stations{gap:0 14px;padding:12px 10px 16px}.stations h3{margin-left:4px}.stations b{font-size:15px;line-height:1.25}.stations small{font-size:14px}.stations a+a:before{width:14px;right:100%;top:34px}}
+.lab input[type=text] { width: 100%; padding: .5rem; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor }
+#sheet pre { white-space: pre-wrap }

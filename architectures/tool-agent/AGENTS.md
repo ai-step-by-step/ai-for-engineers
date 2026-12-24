@@ -1,11 +1,11 @@
 # Build an agent with tools: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project.
-The design and its reasons are in [README.md](README.md). Read it completely first, including the `<details>` sections, and [Designing tools for a model](../../concepts/designing-tools.md); this file does not repeat them. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. The goal has two parts: a system that works, and a person who understands it well enough to own it.
+The design and its reasons are in [README.md](README.md). Read it completely first, with [Designing tools for a model](designing-tools.md) and [Prompt injection](prompt-injection.md); this file does not repeat them. If the person already has the sheet of [Create your own agent](create-your-own.md), start from it. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
-Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](../../decisions/workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so, with the same number of improvements for each one.
+Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so, with the same number of improvements for each one.
 
 ## 2. Agree on the decisions
 
@@ -36,7 +36,7 @@ Complete each step before the next one. Do not connect real actions until step 5
 | 4. Tools that act | One at a time. Check the rules in code before you ask for approval, and build the text of the approval from the data | Unit tests with a simulated model that asks for forbidden, repeated, and rejected actions pass |
 | 5. Traces | The message, each request with its result, the actions done, and the time, without the private fields that nobody needs to explain an error | You can explain a wrong action from its trace |
 
-To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating an agent](../../concepts/evaluating-an-agent.md).
+To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating an agent](evaluating-an-agent.md).
 
 ## 4. Verify
 

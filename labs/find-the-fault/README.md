@@ -13,7 +13,7 @@ Open it in VS Code, with the **Python** and **Jupyter** extensions from Microsof
 | `test_tracer.py` | Checks the recorder: `python3 -m unittest` |
 | `week.py` | Creates the five days, with [Ollama](https://ollama.com) and the [basic RAG example](../../architectures/basic-rag/example/README.md). **It says the solution** |
 
-The ideas are explained in [Observing an AI system](../../concepts/observing-an-ai-system.md).
+The ideas are explained in [Observing an AI system](../../concepts/evaluation/observing-an-ai-system.md).
 
 ## Limits
 

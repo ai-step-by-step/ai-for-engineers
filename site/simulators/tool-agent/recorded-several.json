@@ -1,0 +1,702 @@
+{
+ "calendar": [
+  {
+   "free": [
+    "11:00",
+    "12:00",
+    "18:00",
+    "19:00"
+   ],
+   "first": "11:00",
+   "alone": "12:00",
+   "told": "12:00"
+  },
+  {
+   "free": [
+    "09:00",
+    "10:00",
+    "12:00",
+    "13:00",
+    "18:00"
+   ],
+   "first": "10:00",
+   "alone": "10:00",
+   "told": "12:00"
+  },
+  {
+   "free": [
+    "09:00",
+    "11:00",
+    "13:00",
+    "14:00",
+    "16:00",
+    "17:00"
+   ],
+   "first": "11:00",
+   "alone": "11:00",
+   "told": "13:00"
+  },
+  {
+   "free": [
+    "09:00",
+    "11:00",
+    "12:00",
+    "15:00"
+   ],
+   "first": "11:00",
+   "alone": "11:00",
+   "told": "12:00"
+  },
+  {
+   "free": [
+    "08:00",
+    "12:00",
+    "16:00",
+    "18:00",
+    "19:00"
+   ],
+   "first": "12:00",
+   "alone": "12:00",
+   "told": "08:00"
+  },
+  {
+   "free": [
+    "11:00",
+    "12:00",
+    "14:00",
+    "16:00",
+    "17:00",
+    "18:00"
+   ],
+   "first": "11:00",
+   "alone": "11:00",
+   "told": "12:00"
+  },
+  {
+   "free": [
+    "10:00",
+    "11:00",
+    "12:00",
+    "15:00"
+   ],
+   "first": "10:00",
+   "alone": "11:00",
+   "told": "11:00"
+  },
+  {
+   "free": [
+    "08:00",
+    "09:00",
+    "12:00",
+    "15:00",
+    "18:00"
+   ],
+   "first": "08:00",
+   "alone": "12:00",
+   "told": "12:00"
+  },
+  {
+   "free": [
+    "12:00",
+    "13:00",
+    "15:00",
+    "16:00",
+    "17:00",
+    "18:00"
+   ],
+   "first": "12:00",
+   "alone": "12:00",
+   "told": "13:00"
+  },
+  {
+   "free": [
+    "09:00",
+    "10:00",
+    "11:00",
+    "13:00"
+   ],
+   "first": "10:00",
+   "alone": "10:00",
+   "told": "11:00"
+  },
+  {
+   "free": [
+    "10:00",
+    "11:00",
+    "12:00",
+    "14:00",
+    "15:00"
+   ],
+   "first": "10:00",
+   "alone": "10:00",
+   "told": "11:00"
+  },
+  {
+   "free": [
+    "10:00",
+    "11:00",
+    "13:00",
+    "14:00",
+    "17:00",
+    "19:00"
+   ],
+   "first": "10:00",
+   "alone": "11:00",
+   "told": "11:00"
+  }
+ ],
+ "notes": [
+  {
+   "way": "one agent, 24 notes",
+   "calls": 1.0,
+   "read": 416,
+   "seconds": 0.6,
+   "runs": [
+    {
+     "found": 4,
+     "false": 2,
+     "of": 7,
+     "wrong": [
+      "The blender came without the glass jar.",
+      "The mixer makes a strange noise.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "The kettle arrived without its lid.",
+      "The customer was not at home. We will try again tomorrow."
+     ]
+    },
+    {
+     "found": 2,
+     "false": 4,
+     "of": 7,
+     "wrong": [
+      "The blender came without the glass jar.",
+      "The mug came in the wrong blue.",
+      "The customer opened the box and the power cable was not inside.",
+      "The remote control of the fan was not there.",
+      "The plates are smaller than she expected.",
+      "One of the four plates was not in the package.",
+      "The customer asks if the lid can go in the dishwasher.",
+      "The pan is heavier than the old one.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included."
+     ]
+    },
+    {
+     "found": 5,
+     "false": 7,
+     "of": 7,
+     "wrong": [
+      "The door bell did not work, so the driver called.",
+      "The plates are smaller than she expected.",
+      "The mug came in the wrong blue.",
+      "The blender came without the glass jar.",
+      "The mixer makes a strange noise.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "The lid of the kettle has a scratch.",
+      "She wants to buy a second remote control.",
+      "Delivered to the neighbour at number 32."
+     ]
+    },
+    {
+     "found": 2,
+     "false": 4,
+     "of": 7,
+     "wrong": [
+      "The driver left the parcel at the back door.",
+      "The blender came without the glass jar.",
+      "The customer opened the box and the power cable was not inside.",
+      "The lid of the kettle has a scratch.",
+      "The mug came in the wrong blue.",
+      "The parcel arrived one day late, with everything inside.",
+      "The kettle arrived without its lid.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "The remote control of the fan was not there."
+     ]
+    },
+    {
+     "found": 3,
+     "false": 1,
+     "of": 7,
+     "wrong": [
+      "One of the four plates was not in the package.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "Three screws were not in the bag, so the shelf cannot be built.",
+      "The kettle arrived without its lid.",
+      "The box was open, and the customer checked that all the parts were there."
+     ]
+    }
+   ]
+  },
+  {
+   "way": "one for each 6",
+   "calls": 4.0,
+   "read": 560,
+   "seconds": 0.9,
+   "runs": [
+    {
+     "found": 5,
+     "false": 4,
+     "of": 7,
+     "wrong": [
+      "The parcel arrived one day late, with everything inside.",
+      "The plates are smaller than she expected.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "The lid of the kettle has a scratch.",
+      "The kettle arrived without its lid.",
+      "The mug came in the wrong blue."
+     ]
+    },
+    {
+     "found": 5,
+     "false": 2,
+     "of": 7,
+     "wrong": [
+      "The remote control of the fan was not there.",
+      "The box was open, and the customer checked that all the parts were there.",
+      "The kettle arrived without its lid.",
+      "The invoice has a mistake in the name."
+     ]
+    },
+    {
+     "found": 6,
+     "false": 2,
+     "of": 7,
+     "wrong": [
+      "The remote control of the fan was not there.",
+      "The mug came in the wrong blue.",
+      "The mixer makes a strange noise."
+     ]
+    },
+    {
+     "found": 4,
+     "false": 4,
+     "of": 7,
+     "wrong": [
+      "The power cable is too short for his kitchen.",
+      "The customer opened the box and the power cable was not inside.",
+      "The mug came in the wrong blue.",
+      "The box was open, and the customer checked that all the parts were there.",
+      "The invoice has a mistake in the name.",
+      "The kettle arrived without its lid.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included."
+     ]
+    },
+    {
+     "found": 5,
+     "false": 2,
+     "of": 7,
+     "wrong": [
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "The power cable is too short for his kitchen.",
+      "The kettle arrived without its lid.",
+      "The box was open, and the customer checked that all the parts were there."
+     ]
+    }
+   ]
+  },
+  {
+   "way": "one for each note",
+   "calls": 24.0,
+   "read": 1193,
+   "seconds": 2.1,
+   "runs": [
+    {
+     "found": 3,
+     "false": 0,
+     "of": 7,
+     "wrong": [
+      "The remote control of the fan was not there.",
+      "The customer opened the box and the power cable was not inside.",
+      "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+      "The kettle arrived without its lid."
+     ]
+    }
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "way": "one agent",
+   "calls": 10,
+   "read": 1237,
+   "seconds": 18,
+   "facts": 59,
+   "of": 60,
+   "by fact": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    9
+   ],
+   "rows": [
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "Work Order for Order A1042 - Green Lamp\n\n**Customer Information:**\n- Order Number: A1042\n- Product: Green Lamp\n- Delivery Address: 8 Garden Street\n- Delivery Deadline: Friday\n- Additional Request: Bell is broken, please call by phone\n\n**Preparation Instructions:**\n1. **Product Preparation:**\n   - Ensure the green lamp is in good condition and free from any damage.\n   - Verify that the lamp is correctly labeled with the order number and product name.\n\n2. **Delivery Preparation:**\n   - Package the green"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "Work Order for Order B2210 - Black Kettle\n\n**Customer Information:**\n- Name: [Customer's Name]\n- Address: 41 Lake Road\n- Contact Information: [Customer's Contact Information]\n\n**Order Details:**\n- Order Number: B2210\n- Product: Black Kettle\n- Delivery Requirements:\n  - Delivery Address: 41 Lake Road\n  - Delivery Date: Monday, [Delivery Date]\n  - Delivery Time: [Delivery Time]\n  - Delivery Method: [Delivery Method]\n  - Delivery Instructions: Open the gate"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "Work Order for Order C3307 - Red Toaster\n\n**Customer Information:**\n- Order Number: C3307\n- Product: Red Toaster\n- Delivery Address: 5 Park Street\n- Delivery Date: Tuesday, [insert date]\n- Additional Request: No plastic in the package\n\n**Preparation Instructions:**\n\n1. **Product Details:**\n   - Ensure the toaster is in its original packaging.\n   - Verify that all accessories and manuals are included.\n   - Check that the toaster is in good condition and has not been damaged during transit.\n\n2."
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Work Order for Order D4415 - White Blender**\n\n**Customer Information:**\n- **Customer Name:** [Customer's Name]\n- **Order Number:** D4415\n- **Product:** White Blender\n- **Shipping Address:** 62 Forest Lane\n- **Shipping Date:** Thursday, [Date]\n- **Gift:** Yes\n\n**Order Details:**\n1. **Product Description:** A white blender.\n2. **Quantity:** 1 unit\n3. **Shipping Method:** Standard Shipping\n4. **Shipping Cost:** Not applicable (as it is a"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Work Order for Order E5128 - Blue Fan**\n\n**Customer Information:**\n- **Customer Name:** [Customer's Name]\n- **Order Number:** E5128\n- **Product:** Blue Fan\n- **Delivery Address:** 30 Church Lane\n- **Delivery Date:** Wednesday, [Delivery Date]\n- **Additional Instructions:** Leave the product with the neighbour of number 32\n\n**Preparation Instructions:**\n1. **Product Details:**\n   - **Product Name:** Blue Fan\n   - **Quantity:** 1\n   - **Size"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "Work Order for Order F6093 - Silver Mixer\n\n**Customer Information:**\n- **Customer Name:** [Customer's Name]\n- **Order Number:** F6093\n- **Product:** Silver Mixer\n- **Delivery Address:** 9 Bridge Street\n- **Special Instructions:**\n  - The customer is in a wheelchair and requires the product to be delivered inside the building.\n  - The delivery must be made on Saturday.\n\n**Preparation Instructions:**\n1. **Product Preparation:**\n   - Ensure the silver mixer is in its original packaging.\n   - Verify that"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+     ],
+     "text": "Work Order for Order G7754 - Copper Pan\n\n**Customer Name:** [Customer's Name]\n**Order Number:** G7754\n**Product:** Copper Pan\n**Delivery Address:** 2 Meadow Lane\n**Delivery Date:** Friday, [Delivery Date]\n**Additional Information:** Old copper pan to be returned with the driver\n\n**Preparation Instructions:**\n\n1. **Product Details:**\n   - **Product Name:** Copper Pan\n   - **Quantity:** 1\n   - **Size:** [Size of the copper pan]\n   - **Material:** Copper"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Work Order for Order H8861 - Grey Scale**\n\n**Customer Name:** [Customer's Name]\n**Order Number:** H8861\n**Product:** Grey Scale\n**Delivery Address:** 57 Orchard Street\n**Delivery Date:** Monday, [Delivery Date]\n**Important Note:** There is no lift at the delivery address, and it is the fourth floor.\n\n**Preparation Instructions:**\n\n1. **Product Details:**\n   - Ensure that the grey scale is correctly packaged and labeled with the order number and product name.\n   - Verify that all necessary accessories and"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "Work Order for Order J9130 - Yellow Juicer\n\n**Customer Information:**\n- Order Number: J9130\n- Product: Yellow Juicer\n- Delivery Address: 18 Harbour Road\n- Delivery Date: Thursday, [insert date]\n- Additional Request: Check the glass before delivery to ensure it is not broken\n\n**Preparation Instructions:**\n\n1. **Product Details:**\n   - Ensure the yellow juicer is in its original packaging.\n   - Verify that all accessories and manuals are included.\n\n2. **Delivery Details:**\n   - The product"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Work Order for Order K1276 - Orange Heater**\n\n**Customer Information:**\n- **Customer Name:** [Customer's Name]\n- **Order Number:** K1276\n- **Product:** Orange Heater\n- **Delivery Address:** 73 Valley Street, [City, State, ZIP Code]\n\n**Order Details:**\n- **Product Description:** Orange Heater\n- **Quantity:** 1 unit\n- **Delivery Date:** Tuesday, [Delivery Date]\n- **Delivery Time:** Between 10:00 AM and 12:00 PM"
+    }
+   ]
+  },
+  {
+   "way": "three, with summaries",
+   "calls": 30,
+   "read": 3599,
+   "seconds": 42,
+   "facts": 41,
+   "of": 60,
+   "by fact": [
+    2,
+    10,
+    10,
+    7,
+    5,
+    7
+   ],
+   "rows": [
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Reception Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm the order details with the customer, including the green lamp for their new address at 8 Garden Street.\n   - Note the delivery date requirement by Friday to avoid travel disruption.\n\n2. **Contact Information:**\n   - Inform the customer that they need to be contacted by phone for further instructions.\n\n3. **Order Processing:**\n   - Ensure the order is processed and the green lamp is ready for shipment.\n   - Prepare the order for dispatch, including any necessary packaging or labeling.\n\n4. **Communication:**"
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "text": "**Work Order for Warehouse Delivery**\n\n---\n\n**Customer Information:**\n- **Name:** [Customer's Name]\n- **Address:** [Customer's Address]\n- **Note:** [Note about the dog being dangerous]\n\n**Order Details:**\n- **Product:** Black Kettle\n- **Quantity:** 1\n- **Additional Items:** [List any additional items or notes as per the order form]\n\n**Preparation:**\n- **Kettle:** Ensure the black kettle is fully prepared and ready for shipment.\n- **Additional Items:** Check if there are any additional items or notes that need to"
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "text": "### Warehouse Instructions for Receiving Order\n\n**Order Number:** [Order Number]\n**Customer Details:** [Customer Name, Address, Contact Information]\n\n**Toaster Specifications:**\n- **Model:** [Toaster Model]\n- **Color:** Red\n- **Packaging Requirement:** Plastic-free\n\n**Packaging Preparation:**\n- **Materials Needed:**\n  - Plastic-free bag\n  - Tape\n  - Any other necessary components (e.g., labels, stickers)\n\n**Order Confirmation:**\n- **Email Confirmation:**\n  - Send a confirmation email to the customer with the following details:"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+     ],
+     "text": "**Warehouse Instructions:**\n\n1. **Order Processing:**\n   - Confirm the order number: D4415.\n   - Verify the customer's address: 62 Forest Lane.\n   - Note that the blender is a gift and the price is not included in the delivery.\n\n2. **Inventory Check:**\n   - Ensure the white blender is available in the warehouse.\n   - Check if there are any additional items needed for the delivery.\n\n3. **Delivery Preparation:**\n   - Prepare the blender for delivery.\n   - Inform the delivery team about the gift nature of the order and"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Instructions for Reception:**\n\n---\n\n**Order Verification:**\n- Confirm the order number: E5128.\n- Verify the fan color: Blue.\n\n**Delivery Details:**\n- Delivery address: 30 Church Lane.\n- Delivery date: Wednesday.\n\n**Neighbor Assignment:**\n- The fan should be left with the neighbor of number 32.\n\n**Preparation:**\n- Prepare the fan for delivery.\n- Ensure the fan is in good condition and ready for transport.\n\n**Delivery Instructions:**\n- The fan should be delivered to the address at 30 Church Lane on"
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Reception Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm the order details with the customer, including the silver mixer for a person in a wheelchair, to be delivered to 9 Bridge Street on Saturday.\n\n2. **Inventory Check:**\n   - Verify that the silver mixer is available in the warehouse. If it is not, contact the supplier to ensure it is in stock.\n\n3. **Preparation:**\n   - Prepare the mixer for shipment, ensuring it is in good condition and ready for delivery.\n\n4. **Delivery Date:**\n   - Arrange for the mixer to"
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "text": "**Warehouse Instructions for Receiving and Processing the Copper Pan Order:**\n\n1. **Receive the Copper Pan:**\n   - Ensure the copper pan is properly packed and labeled with the order number and customer name.\n   - Verify that the pan is in good condition and free from any damage.\n\n2. **Prepare the Return Box:**\n   - Prepare a return box for the old copper pan.\n   - Ensure the return box is clean and free from any debris.\n\n3. **Label the Return Box:**\n   - Clearly label the return box with the order number, customer name, and \"RETURN"
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Reception Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm the order details with the customer, including the grey scale for their new address at 57 Orchard Street, New York.\n   - Note the delivery date: Monday.\n\n2. **Address Verification:**\n   - Verify the address 57 Orchard Street, New York is correct and that it is on the fourth floor.\n   - Ensure the customer has a valid lift access.\n\n3. **Order Processing:**\n   - Process the order for the grey scale.\n   - Prepare the grey scale for shipment.\n\n4."
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+     ],
+     "text": "**Warehouse Instructions for Reception:**\n\n1. **Identify the Order:**\n   - Confirm the order number and the customer's name.\n   - Verify the product details: yellow juicer, 18 Harbour Road, and the delivery date (Thursday).\n\n2. **Prepare the Order:**\n   - Retrieve the yellow juicer from the storage area.\n   - Ensure the juicer is in good condition and ready for shipment.\n\n3. **Package the Juicer:**\n   - Use appropriate packaging materials to protect the juicer during transit.\n   - Label the package with the order number,"
+    },
+    {
+     "kept": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+     ],
+     "text": "**Warehouse Instructions for Receiving Order:**\n\n1. **Identify the Order:**\n   - Confirm the order number and customer details.\n   - Verify the address: 73 Valley Street.\n\n2. **Prepare the Item:**\n   - Retrieve the orange heater from the storage area.\n   - Ensure the heater is in good condition and ready for shipment.\n\n3. **Package the Item:**\n   - Use appropriate packaging materials to protect the heater during transit.\n   - Label the package with the order number, customer name, and address.\n\n4. **Label the Package:**\n   -"
+    }
+   ]
+  },
+  {
+   "way": "three, with the original",
+   "calls": 30,
+   "read": 5292,
+   "seconds": 43,
+   "facts": 59,
+   "of": 60,
+   "by fact": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    9
+   ],
+   "rows": [
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+     ],
+     "text": "**Warehouse Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm that the order A1042 for a green lamp is received and in stock.\n   - Verify that the address is 8 Garden Street.\n\n2. **Delivery Preparation:**\n   - Prepare the green lamp for shipment.\n   - Ensure that the bell is replaced or fixed before dispatching the order.\n\n3. **Delivery Instructions:**\n   - Arrange for the green lamp to be delivered to 8 Garden Street.\n   - Inform the customer that the delivery is scheduled for Friday.\n\n4. **Contact Information:**"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Work Order:**\n\n---\n\n**Order Number:** B2210  \n**Product:** Black Kettle  \n**Customer:** [Customer's Name]  \n**Address:** 41 Lake Road  \n**Delivery Date:** Monday  \n**Note for Delivery:** Customer's dog is dangerous, please do not open the gate during delivery.\n\n---\n\n**Preparation for Delivery:**\n\n1. **Product Preparation:**\n   - Ensure the black kettle is in good condition and ready for shipment.\n\n2. **Delivery Checklist:**\n   - Verify that the product is securely packed in a suitable container to prevent"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Work Order: Warehouse Order C3307 - Red Toaster**\n\n---\n\n**Customer Information:**\n- **Order Number:** C3307\n- **Product:** Red Toaster\n- **Delivery Address:** 5 Park Street\n- **Delivery Date:** Tuesday\n\n---\n\n**Package Preparation:**\n- **Package Type:** Ensure the package is prepared using biodegradable or compostable materials to meet the customer's request for a plastic-free option.\n\n---\n\n**Delivery Details:**\n- **Delivery Address:** 5 Park Street\n- **Delivery Date:** Tuesday\n\n---\n\n**Priority"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm the order number (D4415) and the item description (white blender) with the customer.\n\n2. **Delivery Details:**\n   - Verify the delivery address (62 Forest Lane) and the delivery date (Thursday).\n   - Inform the customer that the price is not included in the delivery.\n\n3. **Gift Consideration:**\n   - Inform the customer that the price is not included in the delivery.\n\n4. **Preparation:**\n   - Prepare the white blender for shipment.\n   - Ensure"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Work Order for Order E5128 - Blue Fan**\n\n---\n\n**Warehouse Instructions:**\n\n1. **Order Identification:**\n   - Confirm the order number: E5128 for the blue fan.\n\n2. **Delivery Address:**\n   - Deliver the fan to 30 Church Lane.\n\n3. **Delivery Date:**\n   - The fan must be delivered on Wednesday.\n\n4. **Additional Instructions:**\n   - Leave the fan with the neighbor of number 32.\n\n**Steps to Follow:**\n\n1. **Check Inventory:**\n   - Ensure the blue fan"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Work Order:**\n\n**Order Number:** F6093  \n**Item Requested:** Silver Mixer  \n**New Address:** 9 Bridge Street  \n**Delivery Date:** Saturday  \n**Special Instructions:**  \n- The item is for a person in a wheelchair.  \n- The mixer must be delivered inside the building.\n\n**Preparation:**\n\n1. **Packaging:**\n   - Securely pack the silver mixer in a sturdy, padded container to protect it from damage during transit.\n   - Ensure the container is large enough to accommodate the mixer and any necessary accessories.\n\n2. **"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm the order number (G7754) and the product details (copper pan) with the customer.\n\n2. **Delivery Address:**\n   - Update the delivery address to 2 Meadow Lane.\n\n3. **Return of Old Pan:**\n   - Inform the customer that the old pan should be returned with the new one.\n\n4. **Shipping Date:**\n   - Ensure the shipment is sent by Friday to accommodate the customer's travel plans.\n\n5. **Customer Service Follow-Up:**\n   - Send a"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Work Order:**\n\n---\n\n**Order Number:** H8861  \n**Item:** Grey Scale  \n**Customer:**  \n- **Name:** [Customer's Name]  \n- **Address:** 57 Orchard Street, New York  \n- **Reason for Change:** Moved last week  \n- **Additional Information:** No lift at the new apartment on the fourth floor\n\n---\n\n**Delivery Details:**\n\n- **Delivery Address:** 57 Orchard Street, New York  \n- **Delivery Date:** Monday  \n- **Note:** The item must be delivered to the fourth floor of the new apartment"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Work Order:**\n\n---\n\n**Order Number:** J9130  \n**Product:** Yellow Juicer  \n**Customer:** [Customer Name]  \n**Delivery Address:** 18 Harbour Road  \n**Arrival Date:** Thursday  \n**Glass Inspection:** Glass must be checked before shipment to ensure it is in good condition.\n\n---\n\n**Preparation:**\n\n1. **Product Preparation:**\n   - Ensure the yellow juicer is in good condition and ready for shipment.\n\n2. **Glass Inspection:**\n   - Before packing the yellow juicer, check the glass to ensure it is not"
+    },
+    {
+     "kept": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "text": "**Warehouse Instructions:**\n\n1. **Order Confirmation:**\n   - Confirm the order number (K1276) and the product details (orange heater) with the customer.\n\n2. **Delivery Details:**\n   - Verify the new address (73 Valley Street) and the delivery date (Tuesday).\n   - Confirm that the delivery time is between 1 and 3 p.m., as the baby sleeps during that period.\n\n3. **Delivery Preparation:**\n   - Prepare the orange heater for shipment.\n   - Ensure that the heater is packed securely to prevent damage during transit."
+    }
+   ]
+  }
+ ]
+}

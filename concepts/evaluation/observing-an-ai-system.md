@@ -6,15 +6,15 @@ last_reviewed: 2026-12-22
 
 # Observing an AI system
 
-![Animated diagram. Five days of an assistant, and three looks. Does it fail? Tuesday has 3 errors. Does it answer? Wednesday has 4 answers not found when 2 are expected. Is it true? Friday has no errors and 2 not found, but an old document came back and the assistant says 60 days when the correct value is 30.](assets/observing-an-ai-system.svg)
+![Animated diagram. Five days of an assistant, and three looks. Does it fail? Tuesday has 3 errors. Does it answer? Wednesday has 4 answers not found when 2 are expected. Is it true? Friday has no errors and 2 not found, but an old document came back and the assistant says 60 days when the correct value is 30.](../assets/observing-an-ai-system.svg)
 
-*Real results of the lab [Find the fault](../labs/find-the-fault/README.md), with faults put there on purpose. [View without animation](assets/observing-an-ai-system-static.svg).*
+*Real results of the lab [Find the fault](../../labs/find-the-fault/README.md), with faults put there on purpose. [View without animation](../assets/observing-an-ai-system-static.svg).*
 
 **In short:** an ordinary service fails with an error. An AI system can also fail with a good sentence. To see it, record what happened inside each answer, and look at the answers and not only at the numbers.
 
 **Use this when** people already use your system, or are about to.
 
-**Try it:** in the [lab](../labs/find-the-fault/lab.ipynb) you look for three faults in five days of answers. It does not need a model.
+**Try it:** in the [lab](../../labs/find-the-fault/lab.ipynb) you look for three faults in five days of answers. It does not need a model.
 
 ## What to remember
 
@@ -67,7 +67,7 @@ No method is enough alone:
 
 - **Known questions, every day.** A few questions with a correct answer that you know, asked to the real system. They would find Friday if one of them is about returns.
 - **A sample that a person reads.** Choose some at random, and some where the risk is higher.
-- **A model as a judge** for all of them, and people for what it rejects. See [A model as a judge](../architectures/model-judge/README.md). It compares the answer with its passage, so on Friday it would find nothing: the passage was false too.
+- **A model as a judge** for all of them, and people for what it rejects. See [A model as a judge](../../architectures/model-judge/README.md). It compares the answer with its passage, so on Friday it would find nothing: the passage was false too.
 - **What users do.** A complaint, the same question again, or a request for a person. Few people press a button to say that an answer is bad.
 
 </details>
@@ -107,7 +107,7 @@ The recorder of the lab has about 50 lines, and it is enough to learn and for a 
 
 </details>
 
-**Keep reading:** [Evaluating a RAG system](evaluating-a-rag-system.md) · [Evaluating an agent](evaluating-an-agent.md) · [State and resumption](state-and-resumption.md)
+**Keep reading:** [Evaluating a RAG system](../evaluating-a-rag-system.md) · [Evaluating an agent](../../architectures/tool-agent/evaluating-an-agent.md) · [State and resumption](../../architectures/tool-agent/state-and-resumption.md)
 
 ## References
 

@@ -67,7 +67,7 @@ The model continues from there, one token each time, until it writes `<|im_end|>
 | What you see | Why |
 |--------------|-----|
 | **It has no memory between calls.** You send the conversation again each time | The text is all that it has. See [A conversation with history](../../architectures/basic-rag/conversation.md) |
-| **An order inside a document can work** | The system, the user, and a document are parts of the same text. The marks are a habit that it learned, not a wall. See [Prompt injection](../prompt-injection.md) |
+| **An order inside a document can work** | The system, the user, and a document are parts of the same text. The marks are a habit that it learned, not a wall. See [Prompt injection](../../architectures/tool-agent/prompt-injection.md) |
 | **The wrong template can give strange answers, without an error** | It is still a text, and the model continues it. We gave `instruct` the question about the lamp without its marks, and it did not answer either: "I have a lamp that I want to return. I have a receipt for it, but…" With others, such as the capital of France, the first sentence was right, and then it went on with Python code. So a quick test may not show it |
 | **A tool is also text** | The model writes the call, and your code runs it. See [Agent with tools](../../architectures/tool-agent/README.md) |
 

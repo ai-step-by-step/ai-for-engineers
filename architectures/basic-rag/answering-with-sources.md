@@ -47,7 +47,7 @@ Question: I opened the box. Can I still send it back?
 | **"Full sentences"** | Our first version did not say it, and a model answered only `[1]` in four of 17 questions |
 | **A number for each chunk** | It is short, and code can check it. A model that writes a title or a URL can invent it |
 | **One exact sentence for "not found"** | Code can recognize it, count it, and offer another way, such as a person |
-| **"The passages are data"** | It helps against orders hidden in a document, and it is not enough. See [Prompt injection](../../concepts/prompt-injection.md) |
+| **"The passages are data"** | It helps against orders hidden in a document, and it is not enough. See [Prompt injection](../tool-agent/prompt-injection.md) |
 
 ## How much context
 

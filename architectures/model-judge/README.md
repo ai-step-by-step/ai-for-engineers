@@ -145,7 +145,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md) · [Evaluating an agent](../../concepts/evaluating-an-agent.md) · [Structured outputs](../../concepts/structured-outputs.md)
+**Keep reading:** [Evaluating a RAG system](../../concepts/evaluating-a-rag-system.md) · [Evaluating an agent](../tool-agent/evaluating-an-agent.md) · [Structured outputs](../../concepts/structured-outputs.md)
 
 ## References
 

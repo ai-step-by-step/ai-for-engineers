@@ -1,150 +1,157 @@
 ---
 area: ai-agents
 level: intermediate
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
+learn: "What an agent is, who decides each thing, and what your code must control before it can act."
 ---
 
-# Reference architecture: agent with tools
+# An agent: a model that chooses the next step
 
-![Animated diagram. A customer asks to return a mug. The model asks for a tool and the code runs it: first the details of the order, then a refund. The code checks the owner and the deadline, and a person approves the refund with facts from the data. The loop ends with an answer, or at a limit of steps.](assets/tool-agent.svg)
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/agent-tall-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/agent-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/agent-dark.svg">
+  <img src="assets/agent-light.svg" width="100%" alt="Technical drawing of an agent in four steps. 1, ask: the model writes the name of a tool, refund_order, and the order A1001. 2, check: code looks if the order is hers, if 30 days have passed, and if a person says yes. 3, return: the tool answers “Refunded 18 euros”, and the model reads it. 4, stop: when it asks for no more tools, after 6 steps, or when a rule says no. In red: it can ask for anything, a rule in the prompt is only a request, it can say something else, and without a limit it can continue.">
+</picture>
 
-*The store and the customers are invented for illustration. [View without animation](assets/tool-agent-static.svg).*
+**Before you start:** read [How a language model writes](../../concepts/language/how-a-language-model-writes.md). For the idea without code, see [What is an agent?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/what-is-an-agent.md)
 
-**In short:** the model chooses the next step and writes a request; your code decides if it runs, and returns the result. They repeat until there is an answer or a limit is reached [[1]](#references) [[2]](#references).
+**In short:** a model only writes text. An **agent** is a loop around it: the model writes the name of a **tool**, your code decides if it runs, and the result goes back to the model, which chooses the next step. They repeat until there is an answer or a limit is reached [[1]](#references) [[2]](#references). So the model proposes, and your code decides. What the agent cannot do has to be impossible in the code, and not forbidden in the prompt.
 
-**Use this when** the steps depend on what the model finds, and you can check or undo what it does.
+## One message, step by step
 
-**Try it:** follow the [notebooks](example/README.md#start-with-the-notebooks), or run the [example](example/README.md) on your computer. **Build yours with your agent:** ask it to follow [AGENTS.md](AGENTS.md).
+A customer of an invented store writes: "I want to return the blue mug". This is a real run of our [example](example/README.md), with a small model on a laptop:
 
-## What to get right
+| Step | Who | What happens |
+|---|---|---|
+| 1 | Code | Gives the model the message, the orders of this customer, and the list of four tools |
+| 2 | **Model** | Writes `refund_order("A1001")`. Nothing has happened yet |
+| 3 | Code | Is it an order of this customer? Yes. Was it delivered in the last 30 days? 10 days ago |
+| 4 | **Person** | Reads "Refund 18 euros to ana for A1001 (Blue mug), delivered 10 days ago", and says yes |
+| 5 | Code | Makes the refund, writes it in the record of actions, and returns "Refunded 18 euros to the original payment method" |
+| 6 | **Model** | Asks for no more tools, and writes the answer for the customer |
 
-- **Rules in the code:** the model can ask for anything, so each tool checks if it is allowed.
-- **Few tools, with few arguments:** see [Designing tools for a model](../../concepts/designing-tools.md).
-- **A person approves what cannot be undone,** and sees facts from the data, not from the model.
-- **Show and measure what it did,** not what it says: see [Evaluating an agent](../../concepts/evaluating-an-agent.md).
+The model did two things: it chose the tool, and it wrote the answer. The text that the person approved was built by code, with the data of the order.
 
-## When NOT to use this architecture
+<!-- web: loop -->
 
-| Situation | Consider first |
-|-----------|----------------|
-| You can write down the steps | [A workflow](../../decisions/workflow-or-agent.md) |
-| It only needs to answer from documents | [Basic RAG](../basic-rag/README.md) |
-| A wrong action is serious and nobody can review it | A process led by a person |
-| You cannot tell if a task ended well | Define that first |
+## The loop is small
 
-## Go deeper
+Without the traces and the limit of time, this is all of it:
 
-<details>
-<summary><b>Full diagram</b></summary>
-
-```mermaid
-flowchart TB
-    U["User message"] --> C["Context:<br/>instructions, tools,<br/>what the code already knows"]
-    C --> M["Model"]
-    M -->|"asks for a tool"| V{"Code: allowed?"}
-    V -->|"no"| E["Error that the<br/>model can read"]
-    V -->|"yes, only reads"| T["Run the tool"]
-    V -->|"yes, but hard to undo"| P{"A person<br/>approves?"}
-    P -->|yes| T
-    P -->|no| E
-    T --> R["Result"]
-    E --> L{"Steps left?"}
-    R --> L
-    L -->|yes| M
-    L -->|no| H["Stop and hand over<br/>to a person"]
-    M -->|"no more tools"| A["Answer"]
-    T -.-> O["Trace: steps and actions"]
-    A -.-> O
+```python
+for _ in range(MAX_STEPS):                       # without a limit, it could continue for ever
+    text, calls, turn = models.chat(messages, tools.DESCRIPTIONS)
+    if not calls:
+        return text                              # no more tools: this is the answer
+    results = [tools.run(store, name, arguments) for name, arguments in calls]
+    messages += [turn, *models.tool_results(turn, calls, results)]
+return "I could not finish this. A person will continue with your request."
 ```
 
-</details>
+The complete version is in [agent.py](example/agent.py). There are libraries for this, and they help with saved state, retries, and long jobs. But the difficult part is not the loop. It is in `tools.run`: what exists, who may use it, and what it returns.
 
-<details>
-<summary><b>Components</b></summary>
+## What the code controls
 
-| Component | What it does | What to watch |
-|-----------|--------------|---------------|
-| **Loop** | Calls the model, runs its requests, and returns the results | Limits on steps, time, and cost |
-| **Tools** | Read data or act on other systems | Each one checks permissions and rules again, because the request comes from a model |
-| **Descriptions** | Tell the model what each tool does and when to use it | They are part of the prompt: a small change can alter other tasks |
-| **Identity** | Says who the user is | It comes from the login, never from the conversation or the model |
-| **Approval** | A person accepts or rejects an action | If it asks for everything, people stop reading |
-| **Record of actions** | What was really done | It is written by the code that acts |
-| **Traces** | The message, each request, and its result | Personal data in the logs |
-
-</details>
-
-<details>
-<summary><b>Key decisions</b></summary>
-
-Record the ones that matter in an [ADR](../../templates/adr.md).
-
-| Decision | Common options | How to choose |
-|----------|----------------|---------------|
-| What the model receives from the start | Only the message, or also data that it almost always needs | If it needs something in most tasks, give it. Asking for it is one more step that can fail |
-| Which actions exist | Read only, reversible, irreversible | Start with reading. Add an action when the tests show that it chooses well |
-| Which actions need a person | None, some, or all | By what an error costs and if it can be undone |
-| How tools connect | Functions in your code, or a protocol such as MCP [[4]](#references) | Functions are simpler for one system. A protocol helps when several applications share the tools |
-| Framework or your own loop | A library, or a loop of a few lines | The loop is small. A framework helps with state, retries, and long tasks |
-
-</details>
-
-<details>
-<summary><b>How it fails, and where to look first</b></summary>
-
-| Failure | What you see | Where to look first |
-|---------|--------------|---------------------|
-| **It asks instead of looking** | "What is your order number?" | The description of the tool, or data to give from the start |
-| **It explains instead of acting** | The task is correct in words, and nothing was done | Instructions, and a test that checks the action |
-| **It acts when it should not** | An action after a question | Instructions, approval, and rules in the tool |
-| **It says that it did or undid something** | The answer and the record of actions differ | Show the user the record of the complete conversation, not only the answer |
-| **It repeats** | The same tool with the same arguments | The error message: does it say what is possible? |
-| **It reaches the limit** | No answer | The trace, before you raise the limit |
-
-</details>
-
-<details>
-<summary><b>Security</b></summary>
+| Part | Rule | In the example |
+|---|---|---|
+| **Who the user is** | It comes from the login, and never from the conversation | The store object has the user. No tool has it as an argument |
+| **What exists** | A tool that is not there cannot be misused | `refund_order` has no amount, so nobody can convince the model to change it |
+| **The rules** | They are checked inside the tool, each time | The owner, the state, and the 30 days |
+| **What is private** | The same error for an order of another person and for one that does not exist | "This customer has no order B2001" |
+| **Approval** | A person says yes to what cannot be undone, and sees facts from the data | The text of step 4 |
+| **The end** | A limit of steps and of time, and somebody who receives the job | 6 steps, 120 seconds, and a person of the store |
+| **The record** | The code that acts writes what it did | `done`, apart from the answer |
 
 OWASP calls the main risk *excessive agency*: more functions, permissions, or autonomy than the task needs [[3]](#references).
 
-- **Limit what exists.** A tool that is not there cannot be misused. `refund_order` has no amount, so nobody can convince the model to change it.
-- **Check in the tool, not in the prompt.** The owner, the state, and the deadline are verified in code each time.
-- **Do not confirm what someone cannot see.** The example gives the same error for an order of another customer and for one that does not exist.
-- **Treat results as untrusted.** A delivery note can contain instructions. In the example, one made the model say that it had cancelled an order. Nothing was cancelled, but the customer read a false answer. See [Prompt injection](../../concepts/prompt-injection.md).
-- **Ask the user to confirm, outside the model.** Rules stop what is forbidden, not an allowed action that nobody asked for. A button cannot be written by an attacker.
-- **Test with a model that obeys the attacker.** The unit tests of the example replace the model with one that asks for forbidden things.
+**What it receives from the start** matters too. In our first version, the model had to use a tool to see the orders. Sometimes it did not, and it asked the customer for the number. Now each message comes with the orders, and that failure disappeared. If it needs something in almost every task, give it.
 
-The [protect notebook](example/protect.ipynb) attacks the example and closes a gap that its rules leave open: the example itself does not ask the customer to confirm.
+## How it fails
 
-</details>
+| You see | Where to look first |
+|---|---|
+| **It asks and does not look**: "What is your order number?" | The description of the tool, or data that it should have from the start |
+| **It explains and does not act.** The words are right, and nothing was done | The instructions, and a test that checks the action |
+| **It acts after a question** | The instructions, the approval, and the rules of the tool |
+| **It says that it did or undid something**, and it did not | Show the user the record of the complete conversation, next to the answer |
+| **It repeats** the same tool with the same arguments | The error: does it say what is possible? |
+| **It reaches the limit** | The trace, before you raise the limit |
+
+**Try it:** in sections 1 to 6 of the notebook [level-1-one-agent.ipynb](example/level-1-one-agent.ipynb), you start with a model that only writes, give it tools, and then say no to a refund.
+
+## Architecture decision: which actions does it have?
+
+| Option | Fits when | Trade-off | Change it when |
+|--------|-----------|-----------|---------------------|
+| **It only reads**, and answers or writes a draft | You are starting, or an error costs a lot | A person does the action | The test shows that its proposals are right, and the action can be undone |
+| **It acts, and a person approves** | The action moves money, sends something, or cannot be undone | Somebody has to be there, and if it asks for everything, people stop reading | Almost all are approved without changes, and an error would be cheap |
+| **It acts alone, with limits in code** | It can be undone, or the limit makes the damage small | You find the errors later, in the record | The record shows an action that nobody asked for |
+
+**A starting point:** let it read. Add one action, with its rules and its approval, when your tasks show that it chooses well. Then add the next one.
+
+**Do not use an agent if** you can write the steps before you start. That is a [workflow](workflow-or-agent.md), and it is easier to test. If it only has to answer from documents, use [basic RAG](../basic-rag/README.md). And if you cannot say when a task ended well, define that first.
+
+**How to connect the tools:** functions in your own code are the simplest for one system. A protocol such as MCP [[4]](#references) helps when several applications share the same tools.
+
+**Signs in production:** more tasks reach the limit of steps, or the answers and the record of actions say different things.
+
+## Ask your agent
+
+```text
+Read architectures/tool-agent/README.md in github.com/ai-systems-atlas/ai-for-engineers.
+Look at the agent of this project: [folder]. Do not change anything yet.
+Make a table of its tools: what each one can do with the worst arguments, where it checks who the user is, if the action can be undone, and who approves it.
+Mark each rule that exists only in the prompt.
+```
+
+**Check its work:** for one tool, open the code and find the line that stops a user who asks for the data of another one. If it shows you a sentence of the prompt, that rule does not exist yet.
+
+## Check that you understood
+
+1. The prompt says "never refund more than 100 euros". What is missing?
+2. The agent answers "I have cancelled your order". Where do you look to know if it is true?
+3. Your agent asks for approval 200 times each day, and the person always says yes. Is it safe?
 
 <details>
-<summary><b>How it can grow</b></summary>
+<summary><b>Answers</b></summary>
 
-Let the evaluation decide the next step:
-
-1. **More tools**, one at a time, measuring the old tasks again.
-2. **Search in documents as a tool**, if the policies no longer fit. It is [basic RAG](../basic-rag/README.md) inside a tool.
-3. **Memory and saved state**, if a task lasts longer than one conversation.
-4. **Several agents**, if one can no longer choose well between its tools.
+1. The limit in the tool. The sentence helps the model to choose, and an error or an attacker can take it to another place.
+2. In the record that the code writes when it acts. The answer is only text.
+3. No. Nobody reads the request number 150. Let the code decide the small ones, with a limit, and ask only for those that matter.
 
 </details>
 
-<details>
-<summary><b>Questions for your design, or for your agent</b></summary>
+## The path
 
-Answer these, or give them to your coding agent along with your project:
+Three levels, with the same three ways to use them as in the guide of [basic RAG](../basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
 
-1. What is the worst thing that each tool can do if the model asks for it with the worst arguments?
-2. Where does the code learn who the user is?
-3. Which actions cannot be undone, and what does the person who approves them see?
-4. How do you know what the agent really did?
-5. Which tool could you remove?
+### Level 1: one agent
 
-</details>
+1. **An agent: a model that chooses the next step.** You are here
+2. **[Designing tools for a model](designing-tools.md).** What to return, what to accept, and how to say no
+3. **[Prompt injection](prompt-injection.md).** When a text gives orders, and what stops it
+4. **[Evaluating an agent](evaluating-an-agent.md).** Look at what it did, and then read what it says
 
-**Keep reading:** [Workflow or agent](../../decisions/workflow-or-agent.md) · [Designing tools for a model](../../concepts/designing-tools.md) · [Evaluating an agent](../../concepts/evaluating-an-agent.md)
+**Try it:** the notebook [level-1-one-agent.ipynb](example/level-1-one-agent.ipynb), and then [evaluate.ipynb](example/evaluate.ipynb) and [protect.ipynb](example/protect.ipynb).
+
+### Level 2: long work
+
+5. **[Workflow or agent](workflow-or-agent.md).** How much freedom the job needs
+6. **[State: continue without repeating](state-and-resumption.md).** What happens if the computer stops in the middle
+7. **[One agent or several](several-agents.md).** What is won and lost when you divide the work
+
+**Try it:** the notebook [level-2-long-work.ipynb](example/level-2-long-work.ipynb).
+
+### Level 3: yours
+
+8. **[Create your own agent](create-your-own.md).** From a sheet with five answers to a test that can fail
+
+**Try it:** the notebook [level-3-yours.ipynb](example/level-3-yours.ipynb) works without a model.
+
+**Build it:** ask your agent: "Follow architectures/tool-agent/[AGENTS.md](AGENTS.md) to build an agent for this job: [job]."
+
+**Then:** two larger examples are the [message desk](../message-desk/README.md), which receives messages of several kinds and saves each step, and the [model judge](../model-judge/README.md), which reviews the answers of another model.
 
 ## References
 
@@ -152,3 +159,9 @@ Answer these, or give them to your coding agent along with your project:
 2. Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). Recommends simple patterns first, and clear stopping conditions.
 3. OWASP, [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Covers minimum permissions, human approval, and checks outside the model.
 4. [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro), an open standard to connect AI applications with tools and data.
+
+*The runs are from the [example](example/README.md), with a small model on one computer. The store and its customers are invented. The recommendations without a source are ours.*
+
+---
+
+**Level 1.** Next: [Designing tools for a model](designing-tools.md)

@@ -21,7 +21,7 @@ last_reviewed: 2026-12-22
 - **Measure the route alone,** because an error there spoils everything that comes after. Then measure the complete job.
 - **"I do not know" is a route.** It goes to a person, with the reason.
 - **Look for several requests** in one message, so that none is forgotten.
-- **Separate the plan from the action,** and save both: see [State and resumption](../../concepts/state-and-resumption.md).
+- **Separate the plan from the action,** and save both: see [State and resumption](../tool-agent/state-and-resumption.md).
 
 ## When NOT to use this architecture
 
@@ -120,7 +120,7 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 |---------|--------------|---------------------|
 | **Wrong route** | A strange answer that is well written | The history: which words did the model copy? |
 | **Forgotten request** | The customer writes again | Show in the answer what the desk understood, so that the customer can see what is missing |
-| **Repeated action** | Two refunds | The [key of the action](../../concepts/state-and-resumption.md), and the rule for two messages about the same thing |
+| **Repeated action** | Two refunds | The [key of the action](../tool-agent/state-and-resumption.md), and the rule for two messages about the same thing |
 | **Right route, wrong person** | An action for the sender, and the message was about a neighbour | The plan: who is it about, and is it the sender? |
 | **Withdrawn request** | The sender wrote "forget it", and the first plan was approved | Show the later messages of the sender next to each plan that waits |
 | **Lost job** | Nobody answered | Jobs that did not change their status for a long time |
@@ -135,7 +135,7 @@ Record the ones that matter in an [ADR](../../templates/adr.md).
 - **The permissions belong to the action.** In the example, each customer can only change their own orders, whatever the route is.
 - **The history has personal data.** Decide who can read it and when it is deleted.
 
-See [Prompt injection](../../concepts/prompt-injection.md).
+See [Prompt injection](../tool-agent/prompt-injection.md).
 
 </details>
 
@@ -152,7 +152,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [State and resumption](../../concepts/state-and-resumption.md) · [Workflow or agent](../../decisions/workflow-or-agent.md) · [Structured outputs](../../concepts/structured-outputs.md)
+**Keep reading:** [State and resumption](../tool-agent/state-and-resumption.md) · [Workflow or agent](../tool-agent/workflow-or-agent.md) · [Structured outputs](../../concepts/structured-outputs.md)
 
 ## References
 

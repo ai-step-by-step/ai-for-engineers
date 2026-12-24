@@ -58,6 +58,16 @@ GUIDES = {"concepts/learning": {
         "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
         "To choose and build": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
     },
+}, "architectures/tool-agent": {
+    "name": "Agents",
+    "simulator": "tool-agent",
+    "art": ["agent", "work", "yours"],
+    "levels": {
+        "Level 1: one agent": ["README.md", "designing-tools.md", "prompt-injection.md", "evaluating-an-agent.md"],
+        "Level 2: long work": ["workflow-or-agent.md", "state-and-resumption.md", "several-agents.md"],
+        "Level 3: yours": ["create-your-own.md"],
+        "To build": [],
+    },
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
 
@@ -84,6 +94,9 @@ ART = {
     "learn": '<path d="M20 8v92h122" class="n t"/><path d="M26 88L138 20" class="n t"/><circle cx="38" cy="70" r="6" class="b"/><circle cx="54" cy="80" r="6" class="b"/><circle cx="68" cy="52" r="6" class="b"/><circle cx="86" cy="60" r="6" class="b"/><circle cx="100" cy="32" r="6" class="b"/><circle cx="122" cy="38" r="6" class="b"/>',
     "words": '<rect x="8" y="34" width="34" height="34" class="s"/><rect x="48" y="34" width="54" height="34" class="h"/><rect x="108" y="34" width="26" height="34" class="b"/><path d="M16 51h18M56 51h38M116 51h10" class="n"/><path d="M25 76v14M75 76v14M121 76v14" class="n"/><path d="M14 98h22M62 98h26M112 98h18" class="n t"/>',
     "limits": '<path d="M12 14h72v36h-44l-12 12v-12h-16z" class="s"/><path d="M24 26h48M24 38h30" class="n"/><rect x="70" y="58" width="78" height="44" rx="4" class="h"/><path d="M82 72h30M82 86h44" class="n"/><path d="M128 66l10 10m0 -10l-10 10" class="n t"/>',
+    "agent": '<circle cx="80" cy="56" r="40" class="n t" stroke-dasharray="188 63"/><path d="M120 44v14h-14" class="n t"/><rect x="58" y="36" width="44" height="34" rx="12" class="h"/><circle cx="72" cy="52" r="5" class="s"/><circle cx="88" cy="52" r="5" class="s"/><rect x="4" y="44" width="28" height="24" class="s"/><rect x="128" y="44" width="28" height="24" class="b"/>',
+    "work": '<path d="M36 56h22M102 56h22" class="n t"/><rect x="4" y="38" width="34" height="36" class="b"/><rect x="60" y="38" width="42" height="36" class="h"/><rect x="124" y="38" width="34" height="36" class="s"/><path d="M12 56l6 7l12 -14M70 56l8 8l14 -16" class="n t"/><path d="M81 74v24h60v-24" class="n" stroke-dasharray="5 5"/>',
+    "yours": '<rect x="24" y="6" width="80" height="98" rx="4" class="s"/><path d="M36 26l5 5l9 -11M36 48l5 5l9 -11M36 70l5 5l9 -11M60 28h32M60 50h32M60 72h32" class="n"/><path d="M112 98l6 -26l26 -44l14 8l-26 44z" class="h"/>',
     "create": '<path d="M30 28L80 16L130 28M30 28L80 55L130 28M30 28L80 94L130 28M30 82L80 16L130 82M30 82L80 55L130 82M30 82L80 94L130 82" class="n"/><circle cx="30" cy="28" r="12" class="s"/><circle cx="30" cy="82" r="12" class="s"/><circle cx="80" cy="16" r="12" class="h"/><circle cx="80" cy="55" r="12" class="h"/><circle cx="80" cy="94" r="12" class="h"/><circle cx="130" cy="28" r="12" class="b"/><circle cx="130" cy="82" r="12" class="b"/>',
 }
 

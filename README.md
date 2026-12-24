@@ -26,12 +26,12 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 | [How a language model writes](concepts/language/how-a-language-model-writes.md) | 🟢 | Why a model writes so well and can still be wrong, with a [small one that you can read](labs/tiny-language-model/lab.ipynb) |
 | [Inside an LLM: the transformer](concepts/transformers/README.md) | 🟡 | What happens inside, and what it changes for you: chats, long contexts, types of models, and when to use, adapt, or train one, with two notebooks |
 | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
-| [Workflow or agent: how to decide](decisions/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
+| [Workflow or agent: how to decide](architectures/tool-agent/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
 | [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | A system that answers from documents, in three levels: a prototype, a chat with history, and a company with permissions and a reranker |
 | [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
 | [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
 | [Reference architecture: message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
-| [Observing an AI system](concepts/observing-an-ai-system.md) | 🟡 | How to find what goes wrong when there is no error, with a [lab to find three faults](labs/find-the-fault/lab.ipynb) |
+| [Observing an AI system](concepts/evaluation/observing-an-ai-system.md) | 🟡 | How to find what goes wrong when there is no error, with a [lab to find three faults](labs/find-the-fault/lab.ipynb) |
 | [Reference architecture: a model as a judge](architectures/model-judge/README.md) | 🟡 | How to review many answers with a model, and when not to trust it |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
@@ -47,16 +47,16 @@ Five small systems for a fictional store. [You choose the model](shared/README.m
 | 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md), then a notebook for each level: [prototype](architectures/basic-rag/example/level-1-prototype.ipynb), [chat](architectures/basic-rag/example/level-2-chat.ipynb), and [company](architectures/basic-rag/example/level-3-company.ipynb) |
 | 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) and section 6 of [the first notebook](architectures/basic-rag/example/level-1-prototype.ipynb) |
 | 3. Decide | Did I need it? | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
-| 4. Protect | What if someone attacks it? | [Prompt injection](concepts/prompt-injection.md) and its [notebook](architectures/basic-rag/example/protect.ipynb) |
+| 4. Protect | What if someone attacks it? | [Prompt injection](architectures/tool-agent/prompt-injection.md) and its [notebook](architectures/basic-rag/example/protect.ipynb) |
 
 **An agent that acts on orders**
 
 | Step | Question | Reading |
 |------|----------|---------|
-| 1. Build | How does it work? | [Agent with tools](architectures/tool-agent/README.md), then its [notebook](architectures/tool-agent/example/build.ipynb) |
-| 2. Design | Why does it choose badly? | [Designing tools for a model](concepts/designing-tools.md) |
-| 3. Evaluate | Does it do what it says? | [Evaluating an agent](concepts/evaluating-an-agent.md) and its [notebook](architectures/tool-agent/example/evaluate.ipynb) |
-| 4. Decide | Did it have to be an agent? | [Workflow or agent](decisions/workflow-or-agent.md) |
+| 1. Build | How does it work? | [Agent with tools](architectures/tool-agent/README.md), then its [notebook](architectures/tool-agent/example/level-1-one-agent.ipynb) |
+| 2. Design | Why does it choose badly? | [Designing tools for a model](architectures/tool-agent/designing-tools.md) |
+| 3. Evaluate | Does it do what it says? | [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md) and its [notebook](architectures/tool-agent/example/evaluate.ipynb) |
+| 4. Decide | Did it have to be an agent? | [Workflow or agent](architectures/tool-agent/workflow-or-agent.md) |
 | 5. Protect | What if someone attacks it? | Its [notebook](architectures/tool-agent/example/protect.ipynb) |
 
 **Invoices that become data**
@@ -71,7 +71,7 @@ Five small systems for a fictional store. [You choose the model](shared/README.m
 
 | Step | Question | Reading |
 |------|----------|---------|
-| 1. Understand | What if it stops in the middle? | [State and resumption](concepts/state-and-resumption.md) |
+| 1. Understand | What if it stops in the middle? | [State and resumption](architectures/tool-agent/state-and-resumption.md) |
 | 2. Build | How does it work? | [Message desk](architectures/message-desk/README.md), then its [notebook](architectures/message-desk/example/build.ipynb) |
 | 3. Evaluate | How many messages go to the wrong place? | Its [notebook](architectures/message-desk/example/evaluate.ipynb) |
 

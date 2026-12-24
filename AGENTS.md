@@ -11,17 +11,17 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Look inside an LLM, understand a chat or a long context, or choose the type of a model | [Inside an LLM: the transformer](concepts/transformers/README.md) and its pages |
 | Choose between using a model, adapting it, or training one | [Use, adapt, or train from zero](concepts/transformers/use-adapt-or-train.md) and [its instructions](concepts/transformers/AGENTS.md) |
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
-| Choose how much autonomy to give a model | [Workflow or agent](decisions/workflow-or-agent.md) |
+| Choose how much autonomy to give a model | [Workflow or agent](architectures/tool-agent/workflow-or-agent.md) |
 | Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
-| Let a model use tools or act on a system | [Agent with tools](architectures/tool-agent/README.md) and [Designing tools for a model](concepts/designing-tools.md) |
-| Know if an agent works | [Evaluating an agent](concepts/evaluating-an-agent.md) |
+| Let a model use tools or act on a system | [Agent with tools](architectures/tool-agent/README.md) and [Designing tools for a model](architectures/tool-agent/designing-tools.md) |
+| Know if an agent works | [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md) |
 | Turn text into data that code can use | [Data extraction](architectures/data-extraction/README.md) and [Structured outputs](concepts/structured-outputs.md) |
-| Send work of different kinds to the right place, and continue after a stop | [Message desk](architectures/message-desk/README.md) and [State and resumption](concepts/state-and-resumption.md) |
+| Send work of different kinds to the right place, and continue after a stop | [Message desk](architectures/message-desk/README.md) and [State and resumption](architectures/tool-agent/state-and-resumption.md) |
 | Review many answers with a model | [A model as a judge](architectures/model-judge/README.md) |
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
-| Know what happens in a system that people already use | [Observing an AI system](concepts/observing-an-ai-system.md) and its [lab](labs/find-the-fault/README.md) |
-| Protect a system that reads untrusted text | [Prompt injection](concepts/prompt-injection.md) |
+| Know what happens in a system that people already use | [Observing an AI system](concepts/evaluation/observing-an-ai-system.md) and its [lab](labs/find-the-fault/README.md) |
+| Protect a system that reads untrusted text | [Prompt injection](architectures/tool-agent/prompt-injection.md) |
 | Learn with code that runs | The examples of [basic RAG](architectures/basic-rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), [data extraction](architectures/data-extraction/example/README.md), [message desk](architectures/message-desk/example/README.md), and [model judge](architectures/model-judge/example/README.md), with notebooks |
 | Run an example, or choose where its model runs | [Choose a provider](shared/README.md). Ask which of the three they want, and do not choose for them |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |

@@ -62,9 +62,9 @@ The saved facts are not magic either: we wrote the pattern that looks for an ord
 | **The state** of the task | What must survive this conversation or a failure, with a name and one value | The order, the address, what was already paid | Your code, when the task ends |
 | **The memory** between conversations | What will help another day | "Prefers answers in Spanish" | The user must be able to see it and delete it |
 
-The state belongs in a database, and the model asks for it or your code puts it in the context. How to continue a task after a failure is in [State and resumption](../state-and-resumption.md).
+The state belongs in a database, and the model asks for it or your code puts it in the context. How to continue a task after a failure is in [State and resumption](../../architectures/tool-agent/state-and-resumption.md).
 
-**Memory between conversations needs more care.** What enters there comes back in all the future contexts. So a wrong fact repeats, a private one can appear in front of another person, and an instruction hidden in a document can stay to live there: see [Prompt injection](../prompt-injection.md). Save facts with their source and their date, separate them by user in code, and do not save what you would not show to that user.
+**Memory between conversations needs more care.** What enters there comes back in all the future contexts. So a wrong fact repeats, a private one can appear in front of another person, and an instruction hidden in a document can stay to live there: see [Prompt injection](../../architectures/tool-agent/prompt-injection.md). Save facts with their source and their date, separate them by user in code, and do not save what you would not show to that user.
 
 ## More space does not solve it
 

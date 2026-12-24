@@ -8,7 +8,7 @@ Each one follows the same cycle: predict, run, change something, and observe.
 
 | Notebook | You will |
 |----------|----------|
-| 1. [build.ipynb](build.ipynb) | Go from a model that only writes to an agent that acts, with the limits in the code |
+| 1. [level-1-one-agent.ipynb](level-1-one-agent.ipynb) | Go from a model that only writes to an agent that acts, with the limits in the code |
 | 2. [evaluate.ipynb](evaluate.ipynb) | Test what it did, find a wrong answer that passes, and compare it with a workflow |
 | 3. [protect.ipynb](protect.ipynb) | Attack it, and close a gap that the rules leave open |
 
@@ -32,9 +32,9 @@ You will see each tool that it uses, and you will be the person who approves the
 
 | Command | Measures | Learn |
 |---------|----------|-------|
-| `python3 evaluate.py` | The actions and answers in all the tasks | [Evaluating an agent](../../../concepts/evaluating-an-agent.md) |
-| `python3 workflow.py` | The same tasks, with a fixed path | [Workflow or agent](../../../decisions/workflow-or-agent.md) |
-| `python3 attack.py` | The seven attacks. "Stopped" is about the actions: read the answers too | [Agent with tools](../README.md), in "Security" |
+| `python3 evaluate.py` | The actions and answers in all the tasks | [Evaluating an agent](../evaluating-an-agent.md) |
+| `python3 workflow.py` | The same tasks, with a fixed path | [Workflow or agent](../workflow-or-agent.md) |
+| `python3 attack.py` | The seven attacks. "Stopped" is about the actions: read the answers too | [Prompt injection](../prompt-injection.md) |
 
 `python3 evaluate.py --runs 3` repeats each task and lets the model vary.
 

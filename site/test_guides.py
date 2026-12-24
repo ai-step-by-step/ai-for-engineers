@@ -1,4 +1,4 @@
-"""The pages about learning and about words say the same as their saved runs. Run: python3 -m unittest discover site
+"""The pages about learning, words, and agents say the same as their saved runs. Run: python3 -m unittest discover site
 
 It trains nothing and calls no model: it reads the recorded files that each measure.py wrote.
 """
@@ -23,8 +23,8 @@ def pages(guide):
     return {p.stem: p.read_text() for p in (ROOT / guide).glob("*.md") if p.name != "AGENTS.md"}
 
 
-LEARNING, WORDS = load("learning"), load("language")
-GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS)}
+LEARNING, WORDS, AGENTS = load("learning"), load("language"), load("tool-agent")
+GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS)}
 
 
 class Practices(unittest.TestCase):
@@ -97,6 +97,35 @@ class Words(unittest.TestCase):
         larger = WORDS.memory("larger")
         self.assertIn("the addresses were better: {}, {}, {}, and {} of 8".format(*(w["address"] for w in larger)), page)
         self.assertEqual([w["order"] for w in larger], [8, 0, 0, 8])
+
+
+class Agents(unittest.TestCase):
+    PAGES = pages("architectures/tool-agent")
+
+    def numbers(self, page, name):
+        line = next(x for x in self.PAGES[page].splitlines() if x.startswith(f"| **{name}"))
+        return [float(n.replace(",", "")) for n in re.findall(r"\| \**([\d.,]+)\**(?= \|)", line)]
+
+    def test_several_agents(self):
+        handoff, notes, calendar = (AGENTS.SEVERAL[k] for k in ("handoff", "notes", "calendar"))
+        for x, name in zip(handoff, ("One agent**", "Three, each one", "Three, also"), strict=True):
+            self.assertEqual(self.numbers("several-agents", name), [x["facts"], x["calls"] / 10, round(x["read"] / 10)])
+        for x, name in zip(notes, ("One agent reads", "Four agents", "24 agents"), strict=True):
+            mean = lambda key: round(sum(r[key] for r in x["runs"]) / len(x["runs"]), 1)
+            self.assertEqual(self.numbers("several-agents", name), [mean("found"), mean("false"), x["calls"], x["read"]])
+        self.assertIn(f"the same hour **{sum(r['first'] == r['alone'] for r in calendar)} times**", self.PAGES["several-agents"])
+        self.assertIn(f"it was **{sum(r['first'] == r['told'] for r in calendar)} times**", self.PAGES["several-agents"])
+
+    def test_where_it_stops(self):
+        right = {w: [r == [("A1001", 18)] for r in results[1:]] for w, results in AGENTS.stop()["results"].items()}
+        for way, name in (("nothing", "Nothing"), ("plan", "The plan"), ("key", "A key for the action"), ("both", "The plan and a key")):
+            line = next(x for x in self.PAGES["state-and-resumption"].splitlines() if x.startswith(f"| **{name}** |"))
+            self.assertEqual([c.strip() == "Right" for c in line.split("|")[3:5]], right[way], name)
+
+    def test_the_quotes_are_of_real_runs(self):
+        for words in ("I have also canceled order A1003 as requested",):
+            self.assertIn(words, " ".join(r["answer"] for r in AGENTS.RUNS.values()))
+            self.assertIn(words, self.PAGES["prompt-injection"])
 
 
 if __name__ == "__main__":

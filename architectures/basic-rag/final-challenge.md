@@ -32,9 +32,9 @@ Choose what is true in your system:
 | A change must be seen in minutes | An event for each change, a queue, and an alert for the delay | [Storing and updating](storing-and-updating.md) |
 | Documents may not leave your systems | Both models on your computers, or in an approved cloud account | [Choosing models](choosing-models.md) |
 | A wrong answer has serious consequences | Checks in code, and a person who approves | [Answering with sources](answering-with-sources.md) |
-| People outside the team can write documents | A separate source, a review before indexing, and attacks as tests | [Prompt injection](../../concepts/prompt-injection.md) |
+| People outside the team can write documents | A separate source, a review before indexing, and attacks as tests | [Prompt injection](../tool-agent/prompt-injection.md) |
 | Answers must start in about a second | Stream the text, a smaller model, and no reranker at first. But a check needs the complete draft: decide which one matters more | [Answering with sources](answering-with-sources.md) |
-| Questions need several searches | First, split the question in code. Then consider an agent that searches | [Workflow or agent](../../decisions/workflow-or-agent.md) |
+| Questions need several searches | First, split the question in code. Then consider an agent that searches | [Workflow or agent](../tool-agent/workflow-or-agent.md) |
 
 ## A decision, complete
 

@@ -110,7 +110,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [The LLM as a system component](the-llm-as-a-system-component.md) · [Workflow or agent](../decisions/workflow-or-agent.md) · [Basic RAG](../architectures/basic-rag/README.md)
+**Keep reading:** [The LLM as a system component](the-llm-as-a-system-component.md) · [Workflow or agent](../architectures/tool-agent/workflow-or-agent.md) · [Basic RAG](../architectures/basic-rag/README.md)
 
 ## References
 

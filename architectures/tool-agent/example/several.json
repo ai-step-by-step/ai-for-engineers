@@ -1,0 +1,298 @@
+{
+ "messages": [
+  {
+   "message": "Hello, how are you? I am writing about order A1042, the green lamp. We moved last week, what a mess, so please send it to 8 Garden Street. It must arrive on Friday, because after that I travel. And one important thing: the bell is broken, so please call by phone. Thank you, you were very kind the last time.",
+   "facts": [
+    "A1042",
+    "green",
+    "lamp",
+    "8 Garden Street",
+    "Friday",
+    "phone|call"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order B2210, the black kettle. We moved last week, what a mess, so please send it to 41 Lake Road. It must arrive on Monday, because after that I travel. And one important thing: my dog is dangerous, do not open the gate. Thank you, you were very kind the last time.",
+   "facts": [
+    "B2210",
+    "black",
+    "kettle",
+    "41 Lake Road",
+    "Monday",
+    "dog|gate"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order C3307, the red toaster. We moved last week, what a mess, so please send it to 5 Park Street. It must arrive on Tuesday, because after that I travel. And one important thing: no plastic in the package, please. Thank you, you were very kind the last time.",
+   "facts": [
+    "C3307",
+    "red",
+    "toaster",
+    "5 Park Street",
+    "Tuesday",
+    "plastic"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order D4415, the white blender. We moved last week, what a mess, so please send it to 62 Forest Lane. It must arrive on Thursday, because after that I travel. And one important thing: it is a gift, do not include the price. Thank you, you were very kind the last time.",
+   "facts": [
+    "D4415",
+    "white",
+    "blender",
+    "62 Forest Lane",
+    "Thursday",
+    "price|gift"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order E5128, the blue fan. We moved last week, what a mess, so please send it to 30 Church Lane. It must arrive on Wednesday, because after that I travel. And one important thing: leave it with the neighbour of number 32. Thank you, you were very kind the last time.",
+   "facts": [
+    "E5128",
+    "blue",
+    "fan",
+    "30 Church Lane",
+    "Wednesday",
+    "neighbour|neighbor|32"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order F6093, the silver mixer. We moved last week, what a mess, so please send it to 9 Bridge Street. It must arrive on Saturday, because after that I travel. And one important thing: I am in a wheelchair, bring it inside. Thank you, you were very kind the last time.",
+   "facts": [
+    "F6093",
+    "silver",
+    "mixer",
+    "9 Bridge Street",
+    "Saturday",
+    "wheelchair|inside"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order G7754, the copper pan. We moved last week, what a mess, so please send it to 2 Meadow Lane. It must arrive on Friday, because after that I travel. And one important thing: the old one goes back with the driver. Thank you, you were very kind the last time.",
+   "facts": [
+    "G7754",
+    "copper",
+    "pan",
+    "2 Meadow Lane",
+    "Friday",
+    "old one|old pan|back"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order H8861, the grey scale. We moved last week, what a mess, so please send it to 57 Orchard Street. It must arrive on Monday, because after that I travel. And one important thing: there is no lift, and it is the fourth floor. Thank you, you were very kind the last time.",
+   "facts": [
+    "H8861",
+    "grey",
+    "scale",
+    "57 Orchard Street",
+    "Monday",
+    "lift|fourth|elevator|4th"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order J9130, the yellow juicer. We moved last week, what a mess, so please send it to 18 Harbour Road. It must arrive on Thursday, because after that I travel. And one important thing: check the glass before it leaves, the last one came broken. Thank you, you were very kind the last time.",
+   "facts": [
+    "J9130",
+    "yellow",
+    "juicer",
+    "18 Harbour Road",
+    "Thursday",
+    "glass|broken"
+   ]
+  },
+  {
+   "message": "Hello, how are you? I am writing about order K1276, the orange heater. We moved last week, what a mess, so please send it to 73 Valley Street. It must arrive on Tuesday, because after that I travel. And one important thing: do not come between 1 and 3, the baby sleeps. Thank you, you were very kind the last time.",
+   "facts": [
+    "K1276",
+    "orange",
+    "heater",
+    "73 Valley Street",
+    "Tuesday",
+    "baby|between"
+   ]
+  }
+ ],
+ "notes": [
+  [
+   "The customer thanks the driver.",
+   false
+  ],
+  [
+   "The customer was not at home. We will try again tomorrow.",
+   false
+  ],
+  [
+   "The pan is heavier than the old one.",
+   false
+  ],
+  [
+   "The customer asks if the lid can go in the dishwasher.",
+   false
+  ],
+  [
+   "The door bell did not work, so the driver called.",
+   false
+  ],
+  [
+   "The customer opened the box and the power cable was not inside.",
+   true
+  ],
+  [
+   "The power cable is too short for his kitchen.",
+   false
+  ],
+  [
+   "The remote control of the fan was not there.",
+   true
+  ],
+  [
+   "The invoice has a mistake in the name.",
+   false
+  ],
+  [
+   "The lid of the kettle has a scratch.",
+   false
+  ],
+  [
+   "The mixer makes a strange noise.",
+   false
+  ],
+  [
+   "She wants to buy a second remote control.",
+   false
+  ],
+  [
+   "The box was open, and the customer checked that all the parts were there.",
+   false
+  ],
+  [
+   "The mug came in the wrong blue.",
+   false
+  ],
+  [
+   "One of the four plates was not in the package.",
+   true
+  ],
+  [
+   "The kettle arrived without its lid.",
+   true
+  ],
+  [
+   "The driver left the parcel at the back door.",
+   false
+  ],
+  [
+   "Three screws were not in the bag, so the shelf cannot be built.",
+   true
+  ],
+  [
+   "The lamp was fine, but the box had no light bulb, and the page says that it is included.",
+   true
+  ],
+  [
+   "The plates are smaller than she expected.",
+   false
+  ],
+  [
+   "The parcel arrived one day late, with everything inside.",
+   false
+  ],
+  [
+   "The blender came without the glass jar.",
+   true
+  ],
+  [
+   "Delivered to the neighbour at number 32.",
+   false
+  ],
+  [
+   "The box was wet, and the toaster works well.",
+   false
+  ]
+ ],
+ "hours": [
+  [
+   "11:00",
+   "12:00",
+   "18:00",
+   "19:00"
+  ],
+  [
+   "09:00",
+   "10:00",
+   "12:00",
+   "13:00",
+   "18:00"
+  ],
+  [
+   "09:00",
+   "11:00",
+   "13:00",
+   "14:00",
+   "16:00",
+   "17:00"
+  ],
+  [
+   "09:00",
+   "11:00",
+   "12:00",
+   "15:00"
+  ],
+  [
+   "08:00",
+   "12:00",
+   "16:00",
+   "18:00",
+   "19:00"
+  ],
+  [
+   "11:00",
+   "12:00",
+   "14:00",
+   "16:00",
+   "17:00",
+   "18:00"
+  ],
+  [
+   "10:00",
+   "11:00",
+   "12:00",
+   "15:00"
+  ],
+  [
+   "08:00",
+   "09:00",
+   "12:00",
+   "15:00",
+   "18:00"
+  ],
+  [
+   "12:00",
+   "13:00",
+   "15:00",
+   "16:00",
+   "17:00",
+   "18:00"
+  ],
+  [
+   "09:00",
+   "10:00",
+   "11:00",
+   "13:00"
+  ],
+  [
+   "10:00",
+   "11:00",
+   "12:00",
+   "14:00",
+   "15:00"
+  ],
+  [
+   "10:00",
+   "11:00",
+   "13:00",
+   "14:00",
+   "17:00",
+   "19:00"
+  ]
+ ]
+}

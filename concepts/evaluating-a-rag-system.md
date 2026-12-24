@@ -27,7 +27,7 @@ last_reviewed: 2026-12-22
 |-----------|-----|
 | Real users ask things you did not imagine | A regular review of real traces |
 | An error has serious consequences | A person who reviews the answer before it is used |
-| Someone may try to deceive the system | [Attacks as tests](prompt-injection.md) |
+| Someone may try to deceive the system | [Attacks as tests](../architectures/tool-agent/prompt-injection.md) |
 
 ## Go deeper
 
@@ -137,7 +137,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [Basic RAG](../architectures/basic-rag/README.md) · [Prompting, RAG, or fine-tuning](../decisions/prompting-rag-or-fine-tuning.md) · [Prompt injection](prompt-injection.md)
+**Keep reading:** [Basic RAG](../architectures/basic-rag/README.md) · [Prompting, RAG, or fine-tuning](../decisions/prompting-rag-or-fine-tuning.md) · [Prompt injection](../architectures/tool-agent/prompt-injection.md)
 
 ## References
 
