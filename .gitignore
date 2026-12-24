@@ -12,3 +12,4 @@ _site/
 reports.jsonl
 baseline.json
 catalog.db
+concepts/transformers/example/model/

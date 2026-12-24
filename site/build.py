@@ -30,6 +30,9 @@ GUIDES = {"architectures/basic-rag": {
         "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
         "To choose and build": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
     },
+}, "concepts/transformers": {
+    "simulator": "transformers",
+    "levels": {"Level 1: understand": ["README.md"]},
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
 
@@ -114,7 +117,9 @@ def menu(guide, name):
             steps += f'<a href="{web(n)}" data-page="{web(n)}" title="{words}" aria-label="{words}"{current}>{number}</a>'
             items += f'<li><a href="{web(n)}" data-page="{web(n)}"{current}>{words}</a></li>'
         book = f"example/{slug(level)}.ipynb"
-        if level.startswith("Level"):
+        if level.startswith("Level") and not (ROOT / guide / book).exists():
+            pass
+        elif level.startswith("Level"):
             steps += f'<a href="{FILES}{guide}/{book}" class="book" title="{book}">Notebook</a>'
             items += f'<li><a href="{FILES}{guide}/{book}">Notebook of this level</a></li>'
         else:

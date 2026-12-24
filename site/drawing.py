@@ -94,17 +94,17 @@ def font(words):
     return base64.b64encode(out.getvalue()).decode()
 
 
-def draw(columns, paper):
-    rows = 4 // columns
+def draw(columns, paper, steps=STEPS, about=ABOUT):
+    rows = len(steps) // columns
     width, height = columns * W + 40, rows * H + 40
     body = ""
-    for i, (name, idea, art, fails) in enumerate(STEPS):
+    for i, (name, idea, art, fails) in enumerate(steps):
         x, y = 20 + i % columns * W, 20 + i // columns * H
         body += (f'<g transform="translate({x} {y})"><g class="step" style="animation-delay:{i * .8}s">{t(20, 40, name, 30)}{t(20, 66, idea, 18, "blue")}{art()}</g>'
                  f'<g class="fail" style="animation-delay:{3.2 + i * .8}s"><path d="M20 388q60 -7 120 -2t112 -3" class="pencil"/>{t(20, 418, fails[0], 19, "red")}{t(20, 442, fails[1], 19, "red")}</g></g>')
         if (i + 1) % columns:
             body += f'<path d="M{x + W} {y + 24}v{H - 40}" class="axis"/>'
-    return sheet(width, height, body, paper, ABOUT)
+    return sheet(width, height, body, paper, about)
 
 
 def sheet(width, height, body, paper, about):
