@@ -35,7 +35,7 @@ The same 26 questions, with two prompts of the page about [answers](answers.md):
 | A program that looks for words says “right” | 20 | 11 |
 
 - **One number would say that the change is bad.** With three, it is a decision about what an error costs.
-- **A better search would repair one answer of the 11.** In the other ten, the model had the text.
+- **In only one of the 11, the text that it needed was missing.** A better search could help that one. In the other ten, the model had the text.
 - **The program accepted five wrong answers.** One says “Yes”, and then explains why not. It has all the expected words.
 - **It also rejected a right one,** because it used other words than the ones that we wrote.
 

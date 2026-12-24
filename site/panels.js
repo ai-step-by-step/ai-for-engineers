@@ -69,7 +69,7 @@ function path(nodes, lines, { columns = 4, height = 276, node = 70, press: click
 }
 
 // A decision: a question, a choice, and a reason. Only then the evidence, and the reader can compare the other choices.
-// d: names, asks, question(i), ways, title, reasons, agent, start, path, view(i, way, open), how(way), left(i, way), answer(i, way), judge(i, way, reason), wide(i, way), sum(i, way), note
+// d: names, asks, question(i), ways, title, reasons, agent, start, path, view(i, way, open), how(way), left(i, way), answer(i, way), judge(i, way, reason) with why: true, false, 'also' (true, and another reason decides), or 'against', wide(i, way), sum(i, way), note
 function decision(box, d) {
   let i = d.first || 0, way = d.start, reason = null, open = false;
   const drawing = path(...d.path), caption = el('span', { role: 'status' }), evidence = el('div', { className: 'ev' }), wide = el('div', { className: 'wide', hidden: true });
@@ -81,13 +81,14 @@ function decision(box, d) {
   const name = () => d.ways.find(w => w[0] === way)[1];
   function tell() {
     const j = d.judge(i, way, reason);
-    right.replaceChildren(...d.answer(i, way), el('div', { className: 'v' }, el('h3', { textContent: j.title, className: j.good ? 'good' : 'bad' }), el('p', { textContent: j.text }), el('p', {}, el('b', { textContent: j.why ? 'Your reason is the one that decides. ' : 'Your reason is weak. ' }), j.because)));
+    right.replaceChildren(...d.answer(i, way), el('div', { className: 'v' }, el('h3', { textContent: j.title, className: j.good ? 'good' : 'bad' }), el('p', { textContent: j.text }), el('p', {}, el('b', { textContent: j.why === 'against' ? 'It is true, and it speaks against your choice. ' : j.why === 'also' ? 'It is true, and it is not what decides here. ' : j.why ? 'Your reason is the one that decides. ' : 'Your reason is weak. ' }), j.because)));
   }
   function draw() {
     question.textContent = d.question(i); caption.textContent = d.how(way); agent.hidden = open; wide.hidden = !open || !d.wide;
     drawing.draw(d.view(i, way, open));
     if (open) { left.replaceChildren(...d.left(i, way)); tell(); if (d.wide) wide.replaceChildren(d.wide(i, way)); }
-    else { reasons.querySelector('legend').textContent = `Why ${name()[0].toLowerCase()}${name().slice(1)}?`; ready(); }
+    else ready();
+    reasons.querySelector('legend').textContent = `Why ${name()[0].toLowerCase()}${name().slice(1)}?`;
     big.textContent = open ? d.sum(i, way) : 'A choice and a reason, and then the evidence.';
   }
   function begin(n) {

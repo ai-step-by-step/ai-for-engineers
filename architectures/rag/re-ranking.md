@@ -32,7 +32,7 @@ The 24 questions about 49 short documents of our invented company, from the page
 | Semantic, and a second look at 10 | 11 | 18 |
 | Hybrid, and a second look at 25 | 11 | 17 |
 
-- **Here the second look made it worse.** With semantic search, seven right documents lost the first place and one won it. In the first three, three left and three arrived.
+- **Here the second look put the right one first fewer times.** With semantic search, seven right documents lost the first place and one won it. In the first three the total did not change: three left and three arrived.
 - **The case for it looked good.** Semantic search had the right document in the first 25 for all the questions, and in the first three for 18. There was something to order, and this model did not order it well.
 - **It repaired a code that was number five.** If you see only that case, you will add it.
 - **It took about 20 ms for 10 candidates and 50 ms for 25,** on a laptop. So the reason to say no is not the time.

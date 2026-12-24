@@ -30,7 +30,7 @@ Fourteen conversations about our handbooks: ten where the second question needs 
 - **Joining only the last one fails when the talk moves.** If the topic is two questions back, it brings the wrong one.
 - **The small model wrote other questions.** From “And at midnight?” it made “How do I check my balance?”. Nothing failed, and it searched for that.
 
-In our other example, an invented store with a model of 4 billion parameters, completing was better: 22 of 24 in the longer conversations, and 20 when code joined all the questions. The answers were also shorter, because they did not repeat the old one. So **the size of the model changes this decision**, and you can only see it with your conversations.
+In our other example, an invented store with a model of 4 billion parameters, completing was better: 22 of 24 in the longer conversations, and 20 when code joined all the questions. The answers were also shorter, because they did not repeat the old one. The model, the documents, and the questions were different, so we cannot say which one made the difference. **Measure it with your conversations.**
 
 **Try it:** in [conversation.ipynb](example/conversation.ipynb), write a conversation and look at what each way searches.
 

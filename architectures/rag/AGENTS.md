@@ -27,7 +27,7 @@ With the case, look first at **whether they need a RAG at all**, and say what yo
 
 If they want the RAG after that, build it: it is their decision. The reasons are in [the entry page](README.md).
 
-**Look for questions about now** in every case, also if nobody mentions them: “is it down?”, “where is my order?”, “how many are left?”. A search finds an old document about the same thing and the model answers with it, in the present tense. So these questions need their own way before the search: a tool that asks the real system, or a clear “I cannot know what happens now”. Raise it as a decision, and put two of them in the test.
+**Look for questions about now** in every case, also if nobody mentions them: “is it down?”, “payment-service is down” (a sentence, and not a question), “where is my order?”, “how many are left?”. A search finds an old document about the same thing and the model answers with it, in the present tense. So these questions need their own way before the search: a tool that asks the real system, or a clear “I cannot know what happens now”. Raise it as a decision, and put two of them in the test.
 
 ## 2. The decisions, only the ones that their case needs
 

@@ -31,7 +31,7 @@ We gave a group to each of the 24 sections, and four people asked the same 26 qu
 | After the search, in code | 0 | 29 | 60 |
 | In the prompt | 61 | 0 | 60 |
 
-- **The three ways give the same right answers.** If you test only the answers, the third one looks good. Count what the model read, apart.
+- **The section that is allowed arrives in the three ways.** If you test only that, the third one looks good. Count what the model read, apart.
 - **After the search is safe for the model, and it wastes the places.** In 29 cases the three pieces were private and nothing was left. In our questions the person could not read the answer in those cases. In the third case of the practice they could, and they lost it.
 - **With more documents it gets worse:** the more private texts are close to the question, the fewer places are left.
 

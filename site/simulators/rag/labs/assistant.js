@@ -16,8 +16,8 @@ lab('assistant', (box, data) => {
     tally.replaceChildren(...[['right', `of ${rows.length} had what they needed`], ['asked', 'asked, and the document exists'], ['unsupported', 'would answer without evidence'], ['calls', 'calls to a model']].map(([k, words]) => el('div', {}, el('b', {}, String(now[k]), change(k)), words)));
     if (!rows.some(r => r.text === chosen)) chosen = (rows.find(r => r.end !== 'right') || rows[0]).text;
     kinds.replaceChildren(...RULES.slice(0, 4).map(([id, name]) => {
-      const mine = rows.filter(r => r.sent === id);
-      return el('li', {}, el('span', { textContent: name }), el('div', { className: 'dots' }, ...mine.map(r => el('button', { type: 'button', className: r.end, textContent: MARK[r.end][0], title: r.text, 'aria-label': `${r.text}. ${MARK[r.end][1]}`, 'aria-pressed': r.text === chosen, onclick: e => { chosen = r.text; kinds.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); show(r); } }))), el('span', { textContent: `${mine.filter(r => r.end === 'right').length} of ${mine.length}` }));
+      const mine = rows.filter(r => r.sent === id), lost = rows.filter(r => r.kind === id && r.sent !== id).length;
+      return el('li', {}, el('span', { textContent: name }), el('div', { className: 'dots' }, ...mine.map(r => el('button', { type: 'button', className: r.end, textContent: MARK[r.end][0], title: r.text, 'aria-label': `${r.text}. ${MARK[r.end][1]}`, 'aria-pressed': r.text === chosen, onclick: e => { chosen = r.text; kinds.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); show(r); } }))), el('span', { textContent: [mine.length || !lost ? `${mine.filter(r => r.end === 'right').length} of ${mine.length}` : '', lost ? `${lost} went to another rule` : ''].filter(Boolean).join(', ') }));
     }));
     show(rows.find(r => r.text === chosen));
     const good = set === 'test' && now.right >= 28 && now.unsupported <= 2;
