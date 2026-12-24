@@ -53,7 +53,7 @@ The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 shor
 - **With all the documents, a small model missed one more.** Once it said that it could not find a fact that was there. The difference is small, and with a larger model there may be none: with a model that reasons before it answers, both got 17 of 17, before we made that check stricter. With so little text, sending it all is simpler. RAG becomes useful when the documents do not fit, or when sending them all is too slow or costly.
 - **RAG lost one right answer in a check.** The model wrote 16 right answers, and our code rejected one because it did not repeat the limit of the source. The other two rows have no checks, so nothing stops an invented number there.
 - **One question failed in the three:** the documents list the countries where the store delivers, and the model did not conclude that Germany is not one of them. More text does not repair that.
-- **Fine-tuning was not tested**, so this example says nothing about it.
+- **Fine-tuning was not tested** here. [Another example](../concepts/transformers/use-adapt-or-train.md) adapts a small model to one task, and compares it with a prompt and with embeddings.
 
 Try some of the questions in the [notebook](../architectures/basic-rag/example/level-1-prototype.ipynb), or run them all with `python3 compare.py`.
 

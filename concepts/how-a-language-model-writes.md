@@ -46,7 +46,7 @@ This is why limits are counted in tokens and not in words, and why a model can f
 
 After "the kettle", the tiny model gives: `arrived` 50%, `is` 25%, `has` 25%. It counted its text, and nothing more.
 
-A modern model does not count. It is a neural network that learned from a very large quantity of text, and it can give a good probability to sentences that it never saw. Many use a design called **transformer**, which decides how much each piece of the context matters for the next one [[2]](#references).
+A modern model does not count. It is a neural network that learned from a very large quantity of text, and it can give a good probability to sentences that it never saw. Many use a design called **transformer**, which decides how much each piece of the context matters for the next one [[2]](#references). To look inside one, see [Inside an LLM](transformers/README.md).
 
 </details>
 
@@ -107,7 +107,7 @@ A model that only completes text can continue a question with another question. 
 
 </details>
 
-**Keep reading:** [The LLM as a system component](the-llm-as-a-system-component.md) · [Prompting, RAG, or fine-tuning](../decisions/prompting-rag-or-fine-tuning.md) · [Structured outputs](structured-outputs.md)
+**Keep reading:** [Inside an LLM: the transformer](transformers/README.md) · [The LLM as a system component](the-llm-as-a-system-component.md) · [Prompting, RAG, or fine-tuning](../decisions/prompting-rag-or-fine-tuning.md) · [Structured outputs](structured-outputs.md)
 
 ## References
 

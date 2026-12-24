@@ -8,6 +8,8 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | --- | --- |
 | Start or review an AI system | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) |
 | Understand how a language model works: tokens, probabilities, context, and hallucinations | [How a language model writes](concepts/how-a-language-model-writes.md) and its [lab](labs/tiny-language-model/README.md) |
+| Look inside an LLM, understand a chat or a long context, or choose the type of a model | [Inside an LLM: the transformer](concepts/transformers/README.md) and its pages |
+| Choose between using a model, adapting it, or training one | [Use, adapt, or train from zero](concepts/transformers/use-adapt-or-train.md) and [its instructions](concepts/transformers/AGENTS.md) |
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
 | Choose how much autonomy to give a model | [Workflow or agent](decisions/workflow-or-agent.md) |
 | Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
