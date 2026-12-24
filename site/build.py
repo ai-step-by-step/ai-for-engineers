@@ -106,6 +106,8 @@ def menu(guide, name):
     """Two menus with the same pages: the numbers, always visible, and the list with the titles, which also shows the progress."""
     numbers, titles, count, here = "", "", 0, name
     pages = [n for names in GUIDES[guide]["levels"].values() for n in names]
+    if len(pages) == 1:  # nothing to choose, and no progress to show
+        return ""
     lessons = [n for level, names in GUIDES[guide]["levels"].items() if level.startswith("Level") for n in names]
     for level, names in GUIDES[guide]["levels"].items():
         steps = items = ""
@@ -144,10 +146,12 @@ def start(guide, name, text, html):
 
 def write(guide, name, html, scripts=()):
     up = "../" * len(pathlib.Path(guide).parts)
+    top = menu(guide, name)
+    shared = [f"{up}copy.js", f"{up}progress.js"] if top else [f"{up}copy.js"]  # the progress lives in the menu
     (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
 <html lang="en" data-guide="{guide}" data-page="{web(name)}"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body><main>{menu(guide, name)}<section id="top">{html}</section></main>
-{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", f"{up}progress.js", *scripts])}</body></html>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body><main>{top}<section id="top">{html}</section></main>
+{"".join(f'<script src="{script}"></script>' for script in [*shared, *scripts])}</body></html>
 ''')
 
 
