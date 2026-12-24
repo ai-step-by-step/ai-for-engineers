@@ -79,7 +79,17 @@ GUIDES = {"concepts/learning": {
         "To build": [],
     },
 }}
-PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
+# Pages that are being tested. They are built, and the home page and the links above do not name them. "topic" is the guide that they belong to.
+DRAFTS = {"decisions/how-to-search": {
+    "name": "How to search",
+    "topic": "architectures/basic-rag",
+    "simulator": "how-to-search",
+    "levels": {
+        "Level 1: decide": ["README.md"],
+    },
+}}
+ALL = {**GUIDES, **DRAFTS}
+PAGES = {(ROOT / guide / name).resolve() for guide, g in ALL.items() for name in sum(g["levels"].values(), [])}
 
 SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models"}
 
@@ -120,7 +130,7 @@ def load(simulator):
     return module
 
 
-DATA = {g["simulator"]: load(g["simulator"]) for g in GUIDES.values()}
+DATA = {g["simulator"]: load(g["simulator"]) for g in ALL.values()}
 
 
 def slug(text):
@@ -178,7 +188,7 @@ def topics(here=""):
     up = "../" * len(pathlib.Path(here).parts)
     links = [("", "AI for Engineers")] + [(guide, g["name"]) for guide, g in GUIDES.items()]
     return '<p class="topics" role="navigation" aria-label="Topics">' + "".join(
-        f'<a href="{up}{guide + "/" if guide else ""}index.html"{" aria-current=true" if guide == here else ""}>{name}</a>' for guide, name in links) + "</p>"
+        f'<a href="{up}{guide + "/" if guide else ""}index.html"{" aria-current=true" if guide == ALL.get(here, {}).get("topic", here) else ""}>{name}</a>' for guide, name in links) + "</p>"
 
 
 def home():
@@ -212,8 +222,8 @@ def home():
 def menu(guide, name):
     """The same for every page: the numbers, at the top, and the list with the titles and the progress, at the end."""
     numbers, titles = "", ""
-    lessons = [n for level, names in GUIDES[guide]["levels"].items() if level.startswith("Level") for n in names]
-    for level, names in GUIDES[guide]["levels"].items():
+    lessons = [n for level, names in ALL[guide]["levels"].items() if level.startswith("Level") for n in names]
+    for level, names in ALL[guide]["levels"].items():
         steps = items = ""
         for n in names:
             words = re.search(r"^# (.*)", (ROOT / guide / n).read_text(), flags=re.M)[1]
@@ -341,7 +351,7 @@ if __name__ == "__main__":
     shutil.copytree(SITE / "fonts", OUT / "fonts")
     home()
     built = 1
-    for guide, g in GUIDES.items():
+    for guide, g in ALL.items():
         shutil.copytree(ROOT / guide / "assets", OUT / guide / "assets")
         for name in sum(g["levels"].values(), []):
             if (ROOT / guide / name).exists():

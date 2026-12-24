@@ -23,8 +23,8 @@ def pages(guide):
     return {p.stem: p.read_text() for p in (ROOT / guide).glob("*.md") if p.name != "AGENTS.md"}
 
 
-LEARNING, WORDS, AGENTS, EVALUATION = load("learning"), load("language"), load("tool-agent"), load("evaluation")
-GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION)}
+LEARNING, WORDS, AGENTS, EVALUATION, SEARCH = map(load, ("learning", "language", "tool-agent", "evaluation", "how-to-search"))
+GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "how-to-search": ("decisions/how-to-search", SEARCH)}
 
 
 class Practices(unittest.TestCase):
@@ -155,6 +155,23 @@ class Evaluation(unittest.TestCase):
         self.assertEqual([tuple(map(int, r)) for r in rows], [(r["found"], r["rejected"], r["found"] + 23 - r["rejected"]) for r in EVALUATION.REVIEWERS])
         found, wrong = self.CHANCE.rejected(1000, .05, 22 / 23, 3 / 23)
         self.assertIn(f"| about {found:.0f} | about {wrong:.0f} |", self.PAGES["a-model-as-a-judge"])
+
+
+class HowToSearch(unittest.TestCase):
+    PAGE = pages("decisions/how-to-search")["README"]
+
+    def test_the_tables_have_the_numbers_of_the_searches(self):
+        ways = ("keyword", "semantic", "hybrid", "by rule")
+        rows = [("With a part number, **first place**", "code", 1, False), ("With the pump and what happens, **first three**", "both", 3, False), ("Only what happens, **first three**", "words", 3, False),
+                ("All, **first place**", "all", 1, False), ("All, **first three**", "all", 3, False), ("Only what happens, before", "words", 3, False), ("Only what happens, after", "words", 3, True),
+                ("With a part number, before", "code", 3, False), ("With a part number, after", "code", 3, True)]
+        for name, kind, k, signs in rows:
+            line = next(x for x in self.PAGE.splitlines() if x.startswith(f"| {name} |"))
+            shown = [int(re.search(r"\d+", cell)[0]) for cell in line.split("|")[2:6]]
+            self.assertEqual(shown, [SEARCH.count(kind, k, signs)[w] for w in ways], name)
+
+    def test_the_drafts_are_not_in_the_home_page(self):
+        self.assertNotIn("how-to-search", (ROOT / "site" / "home.md").read_text())
 
 
 if __name__ == "__main__":
