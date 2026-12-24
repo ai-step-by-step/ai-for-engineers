@@ -233,6 +233,10 @@ class Rag(unittest.TestCase):
         for row, (name, measured) in zip(rows, found.items()):
             count = lambda end: sum(r["end"] == end for r in measured)
             self.assertEqual([int(x) for x in row[1:]], [len(RAG.chunks.CUTS[name]()), count("complete"), count("half"), round(sum(r["characters"] for r in measured) / len(measured))], name)
+        RAG.chunks.SEND = 5
+        five = RAG.chunks.measure(RAG.chunks.CUTS["by sentence, and give the section"]())
+        RAG.chunks.SEND = 3
+        self.assertEqual((sum(r["end"] == "complete" for r in five), f"{sum(r['characters'] for r in five) / 26:,.0f}"), (26, "1,177"))
         facts = RAG.data("extract")["facts"]
         for i, name in enumerate(RAG.extract.FACTS):
             line = next(x for x in self.PAGES["extraction"].splitlines() if x.startswith(f"| {name} |"))

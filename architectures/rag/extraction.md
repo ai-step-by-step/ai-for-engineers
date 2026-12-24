@@ -42,6 +42,8 @@ One PDF of two pages, from our invented company: a table of limits, a text in tw
 - **OCR won here, because the page is clean.** It reads letters that it sees, so it can be wrong in a number and give no warning. With a photo, a stamp, or handwriting, expect less.
 - **Our first try with OCR lost a line, and it was our fault.** We saved the image with fewer colors. The text said “60 cays”. We saw it because we looked.
 
+**Try it:** in [extraction.ipynb](example/extraction.ipynb), look for the same facts in each text, and add yours.
+
 <!-- code: extract-code.json -->
 
 The four ways, over the same PDF.

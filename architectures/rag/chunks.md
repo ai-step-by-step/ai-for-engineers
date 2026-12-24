@@ -44,9 +44,12 @@ Four handbooks of our invented company, with 24 sections of 350 to 580 character
 - **Half of an answer is the dangerous result.** By sentence, the model reads that a refund is for the last 90 days, and not what to do with an older payment. Nothing looks wrong.
 - **Overlap did not decide anything here.** With 200 characters it won one question. With 400 and 800 it lost one.
 - **Section and sentence are almost equal, and the second one reads half.** It lost one question, about how to return to normal when the bank is back.
+- **With five pieces, the sentence with its section arrives at 26**, and it reads 1,177 characters: less than the cut by section with three. The cut and the number of pieces are one decision.
 - **The title inside the chunk did not change the result by section:** 26 of 26 with and without it. Each section is clear alone. It matters more for a heading such as “Exceptions” or “Step 3”.
 
 These sections are short, so each one fits in the model of embeddings. If yours are longer than its maximum input, some tools cut the rest and do not tell you.
+
+**Try it:** in [chunks.ipynb](example/chunks.ipynb), look at the text that each cut gives, and change how many pieces arrive.
 
 <!-- code: chunks-code.json -->
 
