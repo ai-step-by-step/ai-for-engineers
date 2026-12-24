@@ -37,7 +37,7 @@ The model did two things: it chose the tool, and it wrote the answer. The text t
 
 ## The loop is small
 
-Without the traces and the limit of time, this is all of it:
+Without the limit of time and the **trace**, which is the record of each step, this is all of it:
 
 ```python
 for _ in range(MAX_STEPS):                       # without a limit, it could continue for ever
@@ -59,8 +59,8 @@ The complete version is in [agent.py](example/agent.py). There are libraries for
 | **What exists** | A tool that is not there cannot be misused | `refund_order` has no amount, so nobody can convince the model to change it |
 | **The rules** | They are checked inside the tool, each time | The owner, the state, and the 30 days |
 | **What is private** | The same error for an order of another person and for one that does not exist | "This customer has no order B2001" |
-| **Approval** | A person says yes to what cannot be undone, and sees facts from the data | The text of step 4 |
-| **The end** | A limit of steps and of time, and somebody who receives the job | 6 steps, 120 seconds, and a person of the store |
+| **Approval** | A person says yes to what cannot be undone, and sees facts from the data | The text of step 4. To cancel has no confirmation yet: it is a gap that you close in [protect.ipynb](example/protect.ipynb) |
+| **The end** | A limit of steps and of time, and somebody who receives the job | 6 steps, 12 requests in total, and 120 seconds that are checked between steps. The sentence for the user is there; the list for the person is in [An agent in production](in-production.md) |
 | **The record** | The code that acts writes what it did | `done`, apart from the answer |
 
 OWASP calls the main risk *excessive agency*: more functions, permissions, or autonomy than the task needs [[3]](#references).
@@ -85,7 +85,7 @@ OWASP calls the main risk *excessive agency*: more functions, permissions, or au
 | Option | Fits when | Trade-off | Change it when |
 |--------|-----------|-----------|---------------------|
 | **It only reads**, and answers or writes a draft | You are starting, or an error costs a lot | A person does the action | The test shows that its proposals are right, and the action can be undone |
-| **It acts, and a person approves** | The action moves money, sends something, or cannot be undone | Somebody has to be there, and if it asks for everything, people stop reading | Almost all are approved without changes, and an error would be cheap |
+| **It acts, and a person approves** | The action moves money, sends something, or cannot be undone | Somebody has to be there, and if it asks for everything, people stop reading | A second person who checks a sample agrees with almost all the approvals, and an error would be cheap |
 | **It acts alone, with limits in code** | It can be undone, or the limit makes the damage small | You find the errors later, in the record | The record shows an action that nobody asked for |
 
 **A starting point:** let it read. Add one action, with its rules and its approval, when your tasks show that it chooses well. Then add the next one.
@@ -124,7 +124,7 @@ Mark each rule that exists only in the prompt.
 
 ## The path
 
-Three levels, with the same three ways to use them as in the guide of [basic RAG](../basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
+Three levels, and three ways to use them: read a page, try it in the notebook, or build with your coding agent.
 
 ### Level 1: one agent
 
@@ -146,6 +146,8 @@ Three levels, with the same three ways to use them as in the guide of [basic RAG
 ### Level 3: yours
 
 8. **[Create your own agent](create-your-own.md).** From a sheet with five answers to a test that can fail
+
+9. **[An agent in production](in-production.md).** An approval that arrives tomorrow, a service that does not answer, and a switch
 
 **Try it:** the notebook [level-3-yours.ipynb](example/level-3-yours.ipynb) works without a model.
 

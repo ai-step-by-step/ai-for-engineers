@@ -36,6 +36,7 @@ This is what one result can mean. The real value is inside the range in about 95
 | 90 of 100 | 83% to 94% |
 | 900 of 1000 | 88% to 92% |
 
+- **Zero errors is not zero.** With 0 errors in 100 tests, there can still be up to about 4 of each 100. With 0 in 14, up to 22.
 - **14 of 14 is not 100%.** A system that is wrong one time of ten passes them all in 23% of the attempts.
 - **More tests help slowly.** To have half of the doubt, you need about four times more tests.
 - **This is only the doubt of the number.** It supposes that your tests are like the real cases. If they are easier, a thousand of them will not tell you.
@@ -120,14 +121,14 @@ Do not tell me which version is better until you have shown me that.
 <summary><b>Answers</b></summary>
 
 1. You do not know. Run both with the same tests, and count the changes.
-2. No. With 0 of 100, the real value can still be up to about 3 of 100. If one is too many, you need a limit in code and not more tests.
+2. No. With 0 of 100, the real value can still be up to about 4 of 100. If one is too many, you need a limit in code and not more tests.
 3. The result with tests that you did not use to repair it. If you do not have them, say so.
 
 </details>
 
 ## The path
 
-One level, with the same three ways to use it as in the guide of [basic RAG](../../architectures/basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
+One level, and three ways to use it: read a page, try it in the notebook, or build with your coding agent.
 
 ### Level 1: evaluate
 

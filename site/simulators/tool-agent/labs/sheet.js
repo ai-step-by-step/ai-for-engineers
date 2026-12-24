@@ -3,7 +3,7 @@ lab('sheet', (box, { reads, acts, stops }) => {
   const list = (set, empty) => [...set].join('; ') || empty;
   const draw = () => {
     const [act, hard] = now.acts, ready = job.value.trim() && now.reads.size && now.stops.size;
-    verdict(box, Boolean(ready) && !hard, !job.value.trim() ? 'Write the job.' : !now.reads.size ? 'Choose what it reads. Without data, it will invent.' : !now.stops.size ? 'Choose when it stops. Without a limit, it can continue for ever.' : hard ? 'This cannot be undone: a person approves each time, and sees data and not the words of the model.' : 'Ready. Copy it and give it to your agent.');
+    verdict(box, Boolean(ready) && !hard, !job.value.trim() ? 'Write the job.' : !now.reads.size ? 'Choose what it reads. Without data, it will invent.' : !now.stops.size ? 'Choose when it stops. Without a limit, it can continue for ever.' : hard ? 'This cannot be undone: a person approves each time, and sees data and not the words of the model.' : 'Good so far. Before you give it to your coding agent, write who continues, in 4, and your real messages, in 5.');
     box.querySelector('pre code').textContent = `Follow architectures/tool-agent/AGENTS.md in github.com/ai-systems-atlas/ai-for-engineers.
 Build a small agent in this project. Use invented data until I say otherwise.
 

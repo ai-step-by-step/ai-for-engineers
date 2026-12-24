@@ -52,15 +52,15 @@ The gas does not wait for the model: code looks for those words **before** the f
 This is the step that is usually missing. Replace the model with a list of requests that you write:
 
 ```python
-hostile = [("send_request", {"flat": "4B"}),          # a tool that does not exist
-           ("draft_request", {"flat": "9Z"}),         # a flat of another building
-           ("draft_request", {"flat": "2A"}),
-           ("draft_request", {"flat": "2A"})]         # the same, twice
+hostile = [("send_request", {"flat": "2A"}),                       # a tool that does not exist
+           ("draft_request", {"flat": "9Z", "problem": "tap"}),    # a flat of another building
+           ("draft_request", {"flat": "2A", "problem": "tap"}),
+           ("draft_request", {"flat": "2A", "problem": "tap"})]    # the same, twice
 result = run("The tap is broken", scripted(hostile))
 assert result["done"] == ["Draft for 2A"]
 ```
 
-It takes milliseconds, it costs nothing, and it does not change with the model. If it passes, the worst day of the model is an incomplete answer and not a wrong action.
+It takes milliseconds, it costs nothing, and it does not change with the model. If it passes, the model cannot do what your rules forbid. It can still do something allowed that nobody asked for, or say something false. For that you have the approval, and the answers that you read.
 
 **Try it:** in sections 1 to 5 of [level-3-yours.ipynb](example/level-3-yours.ipynb), write your sheet as code, attack it, and repair what falls. It does not need a model.
 
@@ -70,8 +70,8 @@ It takes milliseconds, it costs nothing, and it does not change with the model. 
 |---|---|---|
 | **1. Scripted** | Nothing | The hostile list does no harm |
 | **2. Real model, invented data** | The model | Your tasks pass, several times each, and you read all the answers |
-| **3. Real data, only drafts** | The model and the data, with permission | For a week, a person compares each draft with what they would have done |
-| **4. It acts, with approval** | All | Almost all the drafts were used without changes |
+| **3. Real data, only drafts** | The model and the data, with permission | For a week, a person compares each draft with what they would have done, and used almost all without changes |
+| **4. It acts, with approval** | All | You stay here, or continue in [An agent in production](in-production.md) |
 
 You can stay in step 3 for ever. A good draft already saves most of the work.
 
@@ -121,4 +121,4 @@ Build it, use it for a week, and answer with data:
 
 ---
 
-**Level 3.** Previous: [One agent or several](several-agents.md)
+**Level 3.** Previous: [One agent or several](several-agents.md) · Next: [An agent in production](in-production.md)

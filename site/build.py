@@ -65,7 +65,7 @@ GUIDES = {"concepts/learning": {
     "levels": {
         "Level 1: one agent": ["README.md", "designing-tools.md", "prompt-injection.md", "evaluating-an-agent.md"],
         "Level 2: long work": ["workflow-or-agent.md", "state-and-resumption.md", "several-agents.md"],
-        "Level 3: yours": ["create-your-own.md"],
+        "Level 3: yours": ["create-your-own.md", "in-production.md"],
         "To build": [],
     },
 }, "concepts/evaluation": {

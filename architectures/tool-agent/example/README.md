@@ -11,6 +11,8 @@ Each one follows the same cycle: predict, run, change something, and observe.
 | 1. [level-1-one-agent.ipynb](level-1-one-agent.ipynb) | Go from a model that only writes to an agent that acts, with the limits in the code |
 | 2. [evaluate.ipynb](evaluate.ipynb) | Test what it did, find a wrong answer that passes, and compare it with a workflow |
 | 3. [protect.ipynb](protect.ipynb) | Attack it, and close a gap that the rules leave open |
+| 4. [level-2-long-work.ipynb](level-2-long-work.ipynb) | Follow a fixed path, stop in the worst moment, and pass a message through three agents |
+| 5. [level-3-yours.ipynb](level-3-yours.ipynb) | Attack a small agent without a model, and change it into yours |
 
 Open them in VS Code, with the **Python** and **Jupyter** extensions from Microsoft. In the first section you choose the model, and it prepares what that choice needs.
 
@@ -52,6 +54,8 @@ You will see each tool that it uses, and you will be the person who approves the
 | `tasks.json` | Tasks used to improve the agent |
 | `tasks-fresh.json` | Tasks used only to check it at the end |
 | `attacks.json` | Messages and delivery notes that try to deceive it |
+| `state.py`, `several.py`, `yours.py` | Long work, several agents, and your own agent. Only the second one needs a model |
+| `production.py` | An approval that waits, one key for each action, an unknown result, a budget, and a switch |
 | `prepare.py`, `requirements.txt` | What the notebooks need |
 
 Each run leaves a line in `traces.jsonl` with the message, the tools, the answer, and what was done.

@@ -26,12 +26,12 @@ A customer asks for a refund of 18 euros. The program asks a model for the plan,
 |---|---|---|---|
 | **Nothing** | One refund, of a new plan | One refund, and **not the one of the plan** | **Two refunds**: 18 and 59 euros |
 | **The plan** | One refund, of a new plan | Right | **Two refunds** of 18 euros |
-| **A key for the action** | One refund, of a new plan | One refund, and **not the one of the plan** | Right |
+| **A key for the action** | One refund, of a new plan | One refund, and **not the one of the plan** | Right, but the saved plan is a new one, and says another refund |
 | **The plan and a key** | One refund, of a new plan | Right | Right |
 
 To make the danger visible, the function that stands in for the model answers something else the second time. A real model can do that too.
 
-- **The last column is the difficult one.** The action was done, and nobody wrote it. No order of the steps avoids it: you need the key.
+- **The last column is the difficult one.** The action was done, and nobody wrote it. If the action is in the same database, you can save it and "done" in one transaction. If it is in another service, no order of the steps avoids it: you need the key.
 - **The first column is not a repetition.** Nobody had seen the first plan. But if a person approves, they must approve the plan that will be used.
 - **Each protection repairs a different thing.** The plan keeps what was decided, and the key keeps what was done.
 
@@ -44,8 +44,8 @@ def act(db, key, plan):
     before = db.execute("SELECT result FROM effects WHERE key = ?", (key,)).fetchone()
     if before:
         return before[0]          # it was already done
-    check(db, plan)               # the rules, again
-    with db:                      # the change and its key together, or none
+    with db:                      # all together, or none
+        check(db, plan)           # the rules, again
         result = change(db, plan)
         db.execute("INSERT INTO effects VALUES (?, ?)", (key, result))
     return result
@@ -56,7 +56,7 @@ def act(db, key, plan):
 - **If the other service has no keys,** ask it if the action was done before you repeat it. If you cannot know, send the job to a person.
 - **If two programs can work on the same job,** make the key unique in the database, so that the second one fails and does not act.
 
-**The key comes from the request,** such as the id of the message. If it comes from the time or from the model, each attempt has a different one, and it protects nothing.
+**One key for each action, and it comes from the request:** the id of the message, and the number of the action in the saved plan. "Cancel the apron and refund the blender" is one message with two actions: `message-1/1` and `message-1/2`. With only the id of the message, the second action would look like a repetition, and nobody would do it. If the key comes from the time of the attempt or from the model, each attempt has a different one, and it protects nothing.
 
 The key stops a repetition of the **same** job. Two messages about the same problem have two keys. For them you need a rule of the business, such as "one open repair for each flat and problem".
 
@@ -82,7 +82,7 @@ done       refund A1001 (blue mug), 18 euros
 
 It also shows how long the jobs wait, and in which step they fail.
 
-**For an agent it is the same, with more steps.** Save each request with its result. When it continues, give it that history, and do not run the tools again. The conversation of the model is not the state: it can be summarized or cut, as you saw in [Context and memory](../../concepts/language/context-and-memory.md). The state is in your database.
+**For an agent it is the same, with more steps.** Save each request and its number **before** you run it, and then its result. When it continues, give it that history, and do not run the finished ones again. If one has no result, repeat it with the same key. The conversation of the model is not the state: it can be summarized or cut, as you saw in [Context and memory](../../concepts/language/context-and-memory.md). The state is in your database.
 
 **Try it:** in section 3 of [level-2-long-work.ipynb](example/level-2-long-work.ipynb), stop the program in each place, and count the refunds.
 
@@ -112,7 +112,7 @@ Run it, start the job again, and count the actions. Use invented data and a simu
 ## Check that you understood
 
 1. You write "done" before you act, so that it cannot repeat. What happens if it stops in between?
-2. The key is the time of the request. Does it protect?
+2. The key is the time when each attempt starts. Does it protect?
 3. A person approved a plan yesterday. Do you ask the model again before you act?
 
 <details>

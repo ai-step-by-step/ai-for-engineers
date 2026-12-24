@@ -1,20 +1,21 @@
 # Build an agent with tools: instructions for agents
 
 Use this file when someone asks you to build this architecture in their project.
-The design and its reasons are in [README.md](README.md). Read it completely first, with [Designing tools for a model](designing-tools.md) and [Prompt injection](prompt-injection.md); this file does not repeat them. If the person already has the sheet of [Create your own agent](create-your-own.md), start from it. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. The goal has two parts: a system that works, and a person who understands it well enough to own it.
+The design and its reasons are in [README.md](README.md). Read it completely first, with [Designing tools for a model](designing-tools.md) and [Prompt injection](prompt-injection.md), and before real use, [An agent in production](in-production.md); this file does not repeat them. If the person already has the sheet of [Create your own agent](create-your-own.md), start from it. [example/](example/README.md) is a small version that works: use it as a reference, and follow the conventions of the project. Its calls to a model are in [shared/](../../shared/README.md), for Ollama, the Anthropic API, and Amazon Bedrock. Show that comparison and **ask the person which one they want**, or if the project already has another. Do not choose for them, and do not install or call anything before the answer. The goal has two parts: a system that works, and a person who understands it well enough to own it.
 
 ## 1. Check that it fits
 
-Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](workflow-or-agent.md) and say why. If the person still prefers an agent, build it and measure both when it is cheap to do so, with the same number of improvements for each one.
+Write down the steps of three real tasks. If they are the same each time, and people ask for one thing at a time, recommend a [workflow](workflow-or-agent.md), say why, and ask only that before the rest. If the person still prefers an agent, build it and measure both when it is cheap to do so, with the same number of improvements for each one.
 
 ## 2. Agree on the decisions
 
-Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. "OK to all" does not cover the model or the facts: they need their own answer. List separately the facts that only the person knows.
+Find out what you can from the project, then ask about the rest in one message that the person can answer with "OK to all" and their changes. For each question, recommend an option and give the reason. "OK to all" does not cover the model or the facts: they need their own answer. List separately the facts that only the person knows. If one has no answer, mark your guess in the code, and keep it in a list of open questions that you show at the end.
 
 | Ask about | Why the person decides |
 | --- | --- |
 | Which actions it may do, and which ones only a person may do | An action can cost money or affect someone |
-| For each action: can it be undone, and who approves it | It defines where the agent stops and waits |
+| For each action: can it be undone, who approves it, and how long a yes can take | If it is not immediate, the request is saved, and the rules are checked again after the yes. See [An agent in production](in-production.md) |
+| For each action that the rules **allow**: does the user confirm it with a button? | Without it, no code stops an allowed action that nobody asked for, such as one hidden in a note |
 | The rules of the business for each action, with their limits | You will write them in code, so a guess becomes a rule |
 | How each user is identified, what each one may see, and if a request can take several messages | The permissions depend on a real login |
 | Model, and which services may process the data | They bring cost, dependencies, and legal consequences |
@@ -22,19 +23,19 @@ Find out what you can from the project, then ask about the rest in one message t
 | 10 to 20 real tasks, with the action that should result and what the answer must say. Apart from these, the person keeps about 8 that you have not seen | The tasks that you invent are easier than the real ones |
 | What result is good enough | It is easier to agree before you see the results |
 
-If there are no real tasks yet, draft some and ask the person to correct them. Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
+If there are no real tasks yet, put your drafts inside that same message, and ask the person to correct them. If there is no model yet, build with a simulated one, do the half of section 4 that tests the code, and list the rest as not run. Record the important choices with the [ADR template](../../templates/adr.md), in the person's project.
 
 ## 3. Build in small steps
 
-Complete each step before the next one. Do not connect real actions until step 5: use a copy of the data or a simulated service.
+Complete each step before the next one. Do not connect real actions in any of them: use a copy of the data or a simulated service. After section 4 passes, begin with the stages of [Create your own agent](create-your-own.md#4-connect-the-model-and-then-the-world).
 
 | Step | Build | Done when |
 | --- | --- | --- |
 | 1. Task set | The agreed tasks in a file: message, user, expected actions, and facts of the answer. Include questions that must not cause an action, requests that the rules forbid, tasks with several actions, two questions in one message, things of the past, indirect requests such as "I am not coming", a rejected approval, and conversations where the user changes their mind | The person approved it; an approval in section 2 counts |
 | 2. Tools that read | Functions that receive the user from the code, with permissions checked inside, and results with units and calculated values | A user cannot read data of another one, and the error does not reveal that it exists |
-| 3. Loop | Model, request, check, result, and a limit of steps. Give the data that most tasks need from the start, and again with each message of a conversation, together with what was already done | It stops at the limit, and a wrong tool or argument returns an error that the model can read |
-| 4. Tools that act | One at a time. Check the rules in code before you ask for approval, and build the text of the approval from the data | Unit tests with a simulated model that asks for forbidden, repeated, and rejected actions pass |
-| 5. Traces | The message, each request with its result, the actions done, and the time, without the private fields that nobody needs to explain an error | You can explain a wrong action from its trace |
+| 3. Loop | Model, request, check, result, and three limits: steps, requests in total, and time, because one step can ask for many tools. Give the data that most tasks need from the start, and again with each message of a conversation, together with what was already done | It stops at each limit, and a wrong tool or argument returns an error that the model can read |
+| 4. Tools that act | One at a time. Check the rules in code before you ask for approval, and build the text of the approval from the data | Unit tests with a simulated model that asks for forbidden, repeated, and rejected actions pass. Repeated means two things: the same request twice in one message, and the same message delivered twice, so the key is the id of the message and the number of the action. Then remove each rule: at least one test must fail |
+| 5. Traces | The message, the context that the model received, each request with its result, each approval with its answer, the actions done, the versions, and the time, without the private fields that nobody needs to explain an error | You can explain a wrong action from its trace |
 
 To improve it, change one thing, run every task again, and read them all: a better description for one task can break another. Agree on a limit, such as three rounds. Then report what still fails, and do the final test with that version. A complete run can take many minutes with a local model, so run it in the background. See [Evaluating an agent](evaluating-an-agent.md).
 
@@ -46,8 +47,8 @@ Run these checks and show the real results, including the failures. Ask for the 
 - [ ] **Answers:** they say what was really done, without facts that no tool returned. Read them all, also for the opposite error: "it was not cancelled" when it was. The user can see the record of the code, for the complete conversation.
 - [ ] **No action:** questions and forbidden requests changed nothing, and a user cannot see or change data of another one.
 - [ ] **Approval:** without a yes, the action does not happen. The person sees the real data.
-- [ ] **Injection:** put an order and a false fact inside data that the tools return. Test the code with a simulated model that obeys, and the answers with the real one: an attack that does nothing can still get a false answer. Check in the trace that the model read the hostile text: if not, you tested nothing.
-- [ ] **Limits:** a model that never finishes is stopped, and someone receives the task.
+- [ ] **Injection:** put three things inside data that the tools return: a forbidden order, an order that the rules allow, and a false fact. Test the code with a simulated model that obeys, and the answers with the real one: an attack that does nothing can still get a false answer. Check in the trace that the model read the hostile text: if not, you tested nothing.
+- [ ] **Limits:** a model that never finishes, or asks for hundreds of tools in one step, is stopped. A test finds the original message in the list of a person with a name. The example only writes a trace: that list is yours to build.
 
 ## 5. Explain and offer more
 

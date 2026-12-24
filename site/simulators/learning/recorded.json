@@ -847,6 +847,28 @@
    ]
   }
  ],
+ "size": [
+  {
+   "neurons": 8,
+   "new": [
+    85,
+    83,
+    82,
+    79,
+    86
+   ]
+  },
+  {
+   "neurons": 64,
+   "new": [
+    76,
+    78,
+    74,
+    79,
+    75
+   ]
+  }
+ ],
  "leak": {
   "table": 100,
   "use": 49,
@@ -904,7 +926,7 @@
  },
  "change": {
   "before": 88,
-  "after": 76,
-  "trained again": 87
+  "after": 82,
+  "trained again": 88
  }
 }

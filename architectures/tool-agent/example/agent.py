@@ -12,6 +12,7 @@ import tools
 
 HERE = pathlib.Path(__file__).parent
 MAX_STEPS = 6
+MAX_REQUESTS = 12  # in total: one step can ask for many tools at once
 MAX_SECONDS = 120  # checked between steps
 STOPPED = "I could not finish this. A person will continue with your request."
 
@@ -36,19 +37,25 @@ def run(message, store, max_steps=MAX_STEPS, earlier=()):
     for before, reply in earlier:
         messages += [{"role": "user", "content": before}, {"role": "assistant", "content": reply}]
     messages.append({"role": "user", "content": f"{context}\nMessage: {message}"})
-    steps, answer = [], STOPPED
+    steps, answer, rejected = [], STOPPED, set()
     for _ in range(max_steps):  # without a limit, a confused model could continue for ever
         text, calls, turn = models.chat(messages, tools.DESCRIPTIONS)
         if not calls:  # no more tools: this is the answer
             answer = text or STOPPED
             break
-        if time.time() - start > MAX_SECONDS:
+        if time.time() - start > MAX_SECONDS or len(steps) + len(calls) > MAX_REQUESTS:
             break
-        results = [tools.run(store, name, arguments) for name, arguments in calls]
+        results = []
+        for name, arguments in calls:
+            request = json.dumps([name, arguments], sort_keys=True)
+            result = {"error": "This was already refused. Do not ask again; explain it to the customer"} if request in rejected else tools.run(store, name, arguments)
+            if "error" in result:
+                rejected.add(request)
+            results.append(result)
         steps += [{"tool": name, "arguments": arguments, **result} for (name, arguments), result in zip(calls, results)]
         messages += [turn, *models.tool_results(turn, calls, results)]  # the turn goes back as the model wrote it
     # `done` comes from the code that acted. The answer is only what the model says that it did.
-    trace = {"user": store.user, "message": message, "steps": steps, "answer": answer, "done": list(store.done),
+    trace = {"user": store.user, "message": message, "context": context, "steps": steps, "answer": answer, "done": list(store.done),
              "seconds": round(time.time() - start, 2)}
     with open(HERE / "traces.jsonl", "a") as traces:
         traces.write(json.dumps(trace) + "\n")

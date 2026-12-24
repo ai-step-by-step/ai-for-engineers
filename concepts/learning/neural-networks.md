@@ -47,13 +47,13 @@ The second line looks unimportant, and it is what makes the difference. Without 
 | 8 | 33 | 88%, 88%, 90%, 87%, 89% |
 | 32 | 129 | 88%, 86%, 86%, 88%, 86% |
 
-- **About 92% is the limit,** because 8% of the results is luck. No network of any size can pass it, except by chance.
+- **About 92% is the ceiling,** because 8% of the results is luck. No network of any size can pass it, except by chance.
 - **The start matters.** The weights begin with random numbers. With 4 neurons, one of the five trainings stayed at 67%. That is why a serious comparison trains several times and shows all the results.
 - **32 are not better than 8.** The rule was already learned. The rest of the capacity goes to [remember the surprises](did-it-learn.md).
 
 ## How the error arrives at each weight
 
-The network guesses at the end, and most of its weights are at the start. To know the part of each one, the error goes back: from the output to the row of neurons, and from there to the inputs. It is the chain rule of calculus, applied from the end to the start, and it is called **backpropagation**. In [learn.py](example/learn.py) it is these lines:
+The network guesses at the end, and most of its weights are at the start. To know the part of each one, the error goes back: from the output to the row of neurons, and from there to the inputs. It is called **backpropagation**, and it uses the chain rule of calculus. You can use a network without the next lines, so skip them if you want. In them, `p` is the probability of late: a last function, the *sigmoid*, turns the sum of the output into a number from 0 to 1. `inputs` has the parcels, `row` has what each neuron let pass, `w2` has the weights of the output, and `@` multiplies tables of numbers and adds:
 
 ```python
 wrong = (p - late) / len(late)              # the output was too high, or too low
@@ -86,7 +86,7 @@ With several rows, each one works with what the row before found, and not with t
 | Option | Fits when | Trade-off | Change it when |
 |--------|-----------|-----------|---------------------|
 | **A weighted sum** (linear or logistic regression) | You need to explain each result, or you have few examples | It does not see combinations unless you write them, such as "light and far" | A tree wins by a margin that matters to you |
-| **Trees**, many of them together | Data in columns. A comparison of 45 public sets found them ahead of neural networks with about 10,000 examples [[2]](#references) | Harder to explain than one sum, and they do not answer outside what they saw | Your data is text, image, or sound |
+| **Trees**, many of them together: each one is a chain of yes or no questions, and they vote | Data in columns. A comparison of 45 public sets found them ahead of neural networks with about 10,000 examples [[2]](#references) | Harder to explain than one sum, and outside what they saw they repeat the nearest answer | Your data is text, image, or sound |
 | **A neural network** | Text, image, sound, or many examples | More decisions, more examples, and more machines | You cannot show that it passes the trees |
 
 **A starting point:** the weighted sum, and then trees, with a library that is already tested. We use a small network here because it can be read completely, and because LLMs are made of them. For the parcels of a real store, we would try trees before.

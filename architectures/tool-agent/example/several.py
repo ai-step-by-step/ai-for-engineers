@@ -21,39 +21,42 @@ class Team:
     """Counts the calls and the tokens that all the agents read."""
 
     def __init__(self, model):
-        self.model, self.calls, self.read = model, 0, 0
+        self.model, self.calls, self.read, self.cut = model, 0, 0, 0
 
     def agent(self, role, work, most=120):
         messages = [{"role": "system", "content": role}, {"role": "user", "content": work}]
         self.calls += 1
         self.read += self.model.count(messages)
-        return self.model.reply(messages, most)[0]
+        text, tokens = self.model.reply(messages, most)
+        self.cut += len(tokens) >= most  # it did not end: the limit cut it
+        return text
 
 
 # --- 1. Pass a message along ---
 
-RECEPTION = "You are the reception of a store. Write a short summary of the message of the customer for the planner."
-PLANNER = "You are the planner of a store. Write short instructions for the warehouse."
-WAREHOUSE = "You write the work order for the warehouse of a store. Include every detail that the person who prepares and delivers the order needs."
+DETAILS = "Include every detail that the person who prepares and delivers the order needs."
+RECEPTION = "You are the reception of a store. Write a summary of the message of the customer for the planner."
+PLANNER = "You are the planner of a store. Write the instructions for the warehouse."
+WAREHOUSE = f"You write the work order for the warehouse of a store. {DETAILS}"
+LONGEST = 900  # tokens for each text. With a smaller limit, some of them ended in the middle, and that also loses facts
 
 
 def one(team, message):
-    return team.agent(WAREHOUSE, f"Message of the customer: {message}")
+    return team.agent(WAREHOUSE, f"Message of the customer: {message}", LONGEST)
 
 
-def summaries(team, message):
-    note = team.agent(RECEPTION, f"Message of the customer: {message}")
-    plan = team.agent(PLANNER, f"Summary of the reception: {note}")
-    return team.agent(WAREHOUSE, f"Instructions of the planner: {plan}")
+def chain(team, message, details="", original=""):
+    note = team.agent(f"{RECEPTION} {details}".strip(), f"Message of the customer: {message}", LONGEST)
+    plan = team.agent(f"{PLANNER} {details}".strip(), f"{original}Summary of the reception: {note}", LONGEST)
+    return team.agent(WAREHOUSE, f"{original}Instructions of the planner: {plan}", LONGEST)
 
 
-def with_the_original(team, message):
-    note = team.agent(RECEPTION, f"Message of the customer: {message}")
-    plan = team.agent(PLANNER, f"Message of the customer: {message}\n\nSummary of the reception: {note}")
-    return team.agent(WAREHOUSE, f"Message of the customer: {message}\n\nInstructions of the planner: {plan}")
-
-
-HANDOFFS = {"one agent": one, "three, with summaries": summaries, "three, with the original": with_the_original}
+HANDOFFS = {
+    "one agent": one,
+    "three, with summaries": chain,
+    "three, told to keep every detail": lambda team, message: chain(team, message, DETAILS),
+    "three, with the original": lambda team, message: chain(team, message, original=f"Message of the customer: {message}\n\n"),
+}
 
 
 def kept(text, facts):

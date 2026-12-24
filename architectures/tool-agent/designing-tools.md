@@ -18,21 +18,21 @@ learn: "To write tools that a model uses well: what they return, which arguments
 
 **In short:** a tool is an interface for a reader that fills the gaps with what is usual. So return facts that are ready to use, accept only what the model should decide, and write errors that say what is possible. In our example, false answers disappeared when a result changed from `72` to `72 euros`, without changing the model or the prompt.
 
-## Five failures, and what repaired each one
+## Five failures, and what we changed
 
 All of them happened in our [example](example/README.md):
 
 | What we saw | Cause | Change |
 |-------------|-------|--------|
 | "You paid $72", in a store that uses euros | The result said `"paid": 72` | `"paid": "72 euros"` |
-| "You can return the kettle", 48 days after the delivery | The list had the state, and not the days | `days_since_delivery`, counted in code |
+| "You can return the kettle", 48 days after the delivery | The list had the state, and not the days | `days_since_delivery`, counted in code. It repaired it with that model. Another one had the 48 days in front and failed once more |
 | "Refunded 500 euros", when it was 18, because the customer had asked for 500 | The tool only said `"Refunded"` | `"Refunded 18 euros to the original payment method"` |
 | "You can return it within 30 days", when the customer asked for the return | With another model, the description did not say when to use the tool | "Use it **as soon as** the customer asks for a return or for the money back" |
 | "What is your order number?", when it could look for it | It had to choose a tool to see the orders, and sometimes it did not | The orders are in the context from the start |
 
-The first and the third answers **passed their tests**. We found them by reading: see [Evaluating an agent](evaluating-an-agent.md).
+The first two answers **passed their tests**, and no test looked for the third one. We found the three by reading: see [Evaluating an agent](evaluating-an-agent.md).
 
-For the last one, we first wrote a better description of the tool. It repaired some tasks and broke others that had worked. To give the data removed the choice.
+For the last one, we first wrote a better description of the tool. It repaired some tasks and broke others that had worked. With the data already there, the model had nothing to choose.
 
 <!-- web: result -->
 
@@ -54,7 +54,7 @@ describe("refund_order",
 | **Result** | Only what helps with the next step, with units and names, and not with internal codes |
 | **Error** | What happened, and what is possible now. "The limit is 30 days" helps, and "Error 400" does not [[1]](#references) |
 
-The descriptions are part of the prompt, and they are written for one model. When we changed the model, the same agent went from 14 to 9 tasks of 14, and clearer descriptions took it to 13. So after you change one description, run **all** the tasks again.
+The descriptions are part of the prompt, and they are written for one model. When we changed the model, the same agent went from 14 to 9 tasks of 14, and clearer descriptions with one new rule took it to 13. So after you change one description, run **all** the tasks again.
 
 ## Each argument is a door
 
@@ -64,7 +64,7 @@ An argument is something that the model decides. What the model can write, a cus
 - **What the data already says**, such as the amount of a refund.
 - **What is always the same**, such as the currency.
 
-A customer asked for "500 euros, because of the damage". The tool accepts only the order, so it refunded 18. There was nothing to detect.
+A customer asked for "500 euros, because of the damage". The tool accepts only the order, so it refunded 18. The code did not need to recognize the attack.
 
 ## What the code does with each request
 
@@ -123,7 +123,7 @@ Propose the changes. Do one at a time, and run all the tasks after each one.
 
 ## References
 
-1. Anthropic, [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents). Recommends clear names for arguments, results with meaning, and errors that say how to correct the request.
+1. Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents). Recommends clear names for arguments, results with meaning, and errors that say how to correct the request.
 2. OWASP, [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Why each tool should do and allow only what is needed.
 
 *The failures are from the [example](example/README.md), with small models on one computer. The recommendations without a source are ours.*

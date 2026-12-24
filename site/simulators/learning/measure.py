@@ -61,6 +61,16 @@ def memory(count):
     return {"examples": count, "weights": n.size, "steps": [s for s in seen if s["round"] in keep], "best": best, "ends": [seen[-1]["new"], *ends]}
 
 
+def size(neurons):
+    """The same 100 parcels, with a small and a large network."""
+    x, late, new = *parcels(100, 1), []
+    for seed in range(STARTS):
+        n = Network(neurons, seed=seed)
+        n.train(x, late, 3000)
+        new.append(round(100 * n.right(NEW, NEW_LATE)))
+    return {"neurons": neurons, "new": new}
+
+
 def leak():
     """A column that somebody writes after the delivery: the calls of an angry customer."""
     luck = np.random.default_rng(5)
@@ -98,8 +108,8 @@ def change():
     x, late = parcels(400, 1)
     n = Network(8)
     n.train(x, late)
-    after, after_late = parcels(4000, 3, limit=7)
-    again, again_late = parcels(400, 4, limit=7)
+    after, after_late = parcels(4000, 3, far=7)
+    again, again_late = parcels(400, 4, far=7)
     m = Network(8)
     m.train(again, again_late)
     return {"before": round(100 * n.right(NEW, NEW_LATE)), "after": round(100 * n.right(after, after_late)), "trained again": round(100 * m.right(after, after_late))}
@@ -108,7 +118,7 @@ def change():
 if __name__ == "__main__":
     with concurrent.futures.ProcessPoolExecutor(6) as pool:
         jobs = {"line": pool.submit(line), "neurons": [pool.submit(neurons, c) for c in (0, 1, 2, 3, 4, 8, 32)], "memory": [pool.submit(memory, c) for c in (30, 100, 400, 1000, 4000)],
-                "leak": pool.submit(leak), "rare": pool.submit(rare), "change": pool.submit(change)}
+                "size": [pool.submit(size, c) for c in (8, 64)], "leak": pool.submit(leak), "rare": pool.submit(rare), "change": pool.submit(change)}
         found = {k: [j.result() for j in v] if isinstance(v, list) else v.result() for k, v in jobs.items()}
     (HERE / "recorded.json").write_text(json.dumps(found, indent=1) + "\n")
     for k, v in found.items():

@@ -31,8 +31,8 @@ These are the tokens of GPT-2, a model of 2019 that learned mostly from English,
 | `A1001,delivered,10` | 18 | 7 | 11 |
 | `3f2b8c1e-9a47-4d10-b6de-0c5a7e12f983` | 36 | 31 | 34 |
 
-- **The language matters, and the model too.** GPT-2 uses double for Spanish. The newer one uses only 4 more than for English. So "one token is four characters" is an approximation for English, and it fails outside of it.
-- **The format matters.** The names and the quotes of JSON are 19 of its 26 tokens. They also explain what each value is, so do not remove them without a test.
+- **The language matters, and the model too.** GPT-2 uses double for Spanish. The newer one uses only 4 more than for English. So "one token is four characters" is an approximation for English, and it can fail outside of it.
+- **The format matters.** The same data in CSV has 19 tokens less than in JSON, which has 26: they are names, quotes, and marks. They also explain what each value is, so do not remove them without a test.
 - **Identifiers are very expensive.** Those 36 characters use more than a complete rule in English, and the model has to copy them piece by piece.
 
 <!-- web: tokens -->
@@ -70,7 +70,7 @@ The space before a word is part of its token. That is why ` strawberry` is one t
 |--------|-----------|-----------|---------------------|
 | **JSON**, with names | The data has levels, or each record is different | The names repeat in each record | You send many equal records, and the names are most of the tokens |
 | **A table**, with the names once | Many records with the same few columns | With many columns, the value is far from its name | It confuses columns in your test |
-| **Sentences** | Few facts, and they need an explanation | More tokens for each fact, and somebody has to write them | You have more than a few records |
+| **Sentences** | Few facts, and they need an explanation | The words repeat in each record, and somebody has to write them | You have more than a few records |
 
 **A starting point:** the format that you already have. Count its tokens, and remove first the fields that the task does not use: that also takes out information that can confuse the model. Then compare formats with your own test, because a shorter one is not better if the answers get worse.
 
@@ -128,7 +128,7 @@ Two levels, with the same three ways to use them as in the guide of [basic RAG](
 
 ## References
 
-1. Sennrich et al., [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909). The method of joining frequent pairs, applied to language models.
+1. Sennrich et al., [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909). The method of joining frequent pairs, applied to translation. Language models took it from there.
 2. Singh and Strouse, [Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs](https://arxiv.org/abs/2402.14903).
 
 *The numbers come from [words.py](example/words.py) and [measure.py](../../site/simulators/language/measure.py). The recommendations without a source are ours.*

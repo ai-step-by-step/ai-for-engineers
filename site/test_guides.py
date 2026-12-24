@@ -108,7 +108,7 @@ class Agents(unittest.TestCase):
 
     def test_several_agents(self):
         handoff, notes, calendar = (AGENTS.SEVERAL[k] for k in ("handoff", "notes", "calendar"))
-        for x, name in zip(handoff, ("One agent**", "Three, each one", "Three, also"), strict=True):
+        for x, name in zip(handoff, ("One agent**", "Three, each one", "Three, and each", "Three, also"), strict=True):
             self.assertEqual(self.numbers("several-agents", name), [x["facts"], x["calls"] / 10, round(x["read"] / 10)])
         for x, name in zip(notes, ("One agent reads", "Four agents", "24 agents"), strict=True):
             mean = lambda key: round(sum(r[key] for r in x["runs"]) / len(x["runs"]), 1)
@@ -120,7 +120,7 @@ class Agents(unittest.TestCase):
         right = {w: [r == [("A1001", 18)] for r in results[1:]] for w, results in AGENTS.stop()["results"].items()}
         for way, name in (("nothing", "Nothing"), ("plan", "The plan"), ("key", "A key for the action"), ("both", "The plan and a key")):
             line = next(x for x in self.PAGES["state-and-resumption"].splitlines() if x.startswith(f"| **{name}** |"))
-            self.assertEqual([c.strip() == "Right" for c in line.split("|")[3:5]], right[way], name)
+            self.assertEqual([c.strip().startswith("Right") for c in line.split("|")[3:5]], right[way], name)
 
     def test_the_quotes_are_of_real_runs(self):
         for words in ("I have also canceled order A1003 as requested",):

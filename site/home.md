@@ -33,5 +33,5 @@ Six topics, in the order of [AI Made Simple](https://ai-systems-atlas.github.io/
 1. **A drawing** with the main idea, and in red, what can fail or what it means for you.
 2. **Something to try,** in most pages: you guess, change a value, and see a real result.
 3. **A decision:** the options, when each one fits, and what you give up.
-4. **A question for your agent,** and how to check its work.
+4. **A question for your agent,** and how to check its work. By your agent we mean a coding assistant that reads files and runs commands in your project. In a chat, paste the page and your data.
 5. **A notebook** for each level, to run the same thing on your computer.

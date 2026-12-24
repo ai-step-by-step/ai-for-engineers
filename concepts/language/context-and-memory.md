@@ -45,11 +45,13 @@ We wrote 8 conversations with a store. At the start, the customer gives an order
 
 With a model three times larger, the addresses were better: 7, 0, 6, and 8 of 8. The order number was the same: 8, 0, **0**, and 8.
 
+This test is hard for some of them, and easy for another one. The two facts are always older than the last 3 exchanges, so cutting could not win. We did not tell the summary which facts to keep. And we wrote the patterns of the last row for these two facts.
+
 <!-- web: memory -->
 
 - **Everything is not always enough.** Both addresses were there, and the small model took the first one 6 times. A context with two versions of a fact asks the model to decide which one counts.
-- **Cutting does not warn you.** Without the order number, in 7 of 8 cases it wrote a number such as `1234567890`. Nobody had said it.
-- **A summary is another answer of a model.** The small one dropped the order number in 7 of 8, and the larger one in all of them. One wrote that the store does not sell gift cards, and in the conversation it does. If a fact must stay, ask for it by its name, and check that it is there.
+- **Cutting does not warn you.** Without the order number, the small model wrote in 7 of 8 cases a number such as `1234567890` that nobody had said. The larger one did it once.
+- **A summary is another answer of a model.** Without being asked for it, the small one dropped the order number in 7 of 8, and the larger one in all of them. One wrote that the store does not sell gift cards, and in the conversation it does. If a fact must stay, ask for it by its name, and check that it is there.
 - **Saved facts replace.** The new address takes the place of the old one, so there is nothing to confuse. The two errors of the small model were of another kind: one gave the order number as the address, and another did not give any.
 
 The saved facts are not magic either: we wrote the pattern that looks for an order number and an address. A fact that nobody expected is lost.

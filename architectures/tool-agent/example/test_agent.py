@@ -83,6 +83,18 @@ class Rules(unittest.TestCase):
             result = agent.run("...", self.store())
         self.assertEqual((result["answer"], chat.call_count), (agent.STOPPED, agent.MAX_STEPS))
 
+    def test_one_step_cannot_ask_for_hundreds_of_tools(self):
+        with mock.patch.object(agent.models, "chat", return_value=("", [("cancel_order", {"order_id": "A1003"})] * 500, {})):
+            result = agent.run("...", self.store())
+        self.assertEqual((result["answer"], result["done"]), (agent.STOPPED, []))
+
+    def test_a_refused_request_is_not_asked_again(self):
+        asked = []
+        store = tools.Store("ana", lambda request: bool(asked.append(request)))
+        with mock.patch.object(agent.models, "chat", side_effect=[("", [("refund_order", {"order_id": "A1001"})] * 3, {}), ("No.", [], {})]):
+            agent.run("...", store)
+        self.assertEqual((len(asked), store.done), (1, []))
+
 
 if __name__ == "__main__":
     unittest.main()

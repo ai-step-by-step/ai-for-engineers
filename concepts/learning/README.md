@@ -36,16 +36,19 @@ per_km -= step * 2 * mean(wrong * km)       #    move it a little, the other way
 
 And the fourth is to repeat. This method is called **gradient descent**: the gradient says, for each weight, in which direction the error grows, and the program goes the other way.
 
+The error is the mean of `wrong ** 2`, and the step is 0.01:
+
 | Round | Minutes to prepare | Minutes for each km | Error |
 |------:|-------------------:|--------------------:|------:|
 | 0 | 0.0 | 0.0 | 1,176.3 |
 | 1 | 0.7 | 4.0 | 125.5 |
 | 100 | 4.8 | 5.0 | 17.5 |
 | 1,000 | 12.5 | 3.8 | 4.5 |
+| 3,000 | 12.7 | 3.8 | 4.5 |
 
-The examples are invented by a program, so here we know the true rule: 12 minutes to prepare, 4 for each km, and some luck. The training ends at 12.7 and 3.8. It is not exact, because it only saw 40 deliveries, and the luck of those 40 is also in them. With new deliveries, the mean difference is 2.6 minutes.
+The examples are invented by a program, so here we know the true rule: 12 minutes to prepare, 4 for each km, and some luck. The training ends at 12.7 and 3.8. It is not exact, because it only saw 40 deliveries, and the luck of those 40 is also in them. With new deliveries, it is wrong by 2.6 minutes on average.
 
-Look at round 1: the weight of the distance moved much more than the other. Each weight moves according to its part in the error, and nobody tells it which one matters more.
+Look at round 1: the weight of the distance moved much more than the other. Its part of the error is multiplied by the km, so the same mistake moves it more. It does not mean that it is more important.
 
 ## The error decides what it learns
 
@@ -81,7 +84,7 @@ After the training, all the examples can be deleted: the model is only two numbe
 | **With rewards** | The model tries, and something gives points to the result | A part of [how an assistant is trained](../transformers/from-text-to-assistant.md) |
 | **Without answers** | Only data, to find groups or strange cases | To group tickets by [their embeddings](../../architectures/basic-rag/types-of-embeddings.md) |
 
-The four move weights to improve a number. What changes is where the right answer comes from, and that is usually the part that takes most of the work.
+The first three move weights to improve a number, and some of the last ones do too. What changes is where the right answer comes from, and that is usually the part that takes most of the work.
 
 **Try it:** in sections 2 and 3 of [level-1-learn.ipynb](example/level-1-learn.ipynb), train the line, break it with a large step, and see what one wrong record does.
 
@@ -126,7 +129,7 @@ and a rule in code to compare with. Then write only the rule, and measure it.
 
 ## The path
 
-One level, with the same three ways to use it as in the guide of [basic RAG](../../architectures/basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
+One level, and three ways to use it: read a page, try it in the notebook, or build with your coding agent.
 
 ### Level 1: learn
 

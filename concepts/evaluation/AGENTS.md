@@ -25,10 +25,10 @@ Complete each step before the next one.
 
 | Step | Do | Done when |
 | --- | --- | --- |
-| 1. Cases | A file with the input, the user, the right result, and the kind: usual, without an answer, real failure, never. Start with 20 | The person corrected the right results |
-| 2. Check in code | Values, actions, formats, and forbidden words | It fails with a wrong answer that you wrote, and passes with a right one in other words |
+| 1. Cases | A file with the input, the user, the right result, and the kind: usual, without an answer, real failure, never. Start with 20 | The person corrected the right results. While you wait, continue with step 2, and call the results provisional |
+| 2. Check in code | Values, actions, formats, and forbidden words | It fails with a wrong answer that you wrote, and passes with a right one in other words. If words are not enough to separate them, do not add more words: go to step 4 |
 | 3. Run today's version | Each case at least 3 times, if the model varies. Save every answer with the versions | You have read all the answers, also the ones that passed |
-| 4. A reviewer, only if code is not enough | One precise question, with the source in front. Compare it with at least 30 answers that a person marked before | The two errors are counted apart, and the person accepts them |
+| 4. A reviewer, only if code is not enough | One precise question, with the source in front. Compare it with at least 40 answers that a person marked before, and 20 of them bad | The two errors are counted apart, and the person accepts them |
 | 5. Compare | Both versions with the same cases. Use [chance.py](example/chance.py) on the ones that changed | The person has seen the text of each change |
 
 If you change the system, change one thing each time, and run all the cases.

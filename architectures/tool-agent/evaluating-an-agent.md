@@ -81,7 +81,7 @@ An agent followed our [instructions](AGENTS.md) in another project, the appointm
 - things of the past ("I went last week"),
 - and changes of mind.
 
-The last one is difficult in our example too. It cancelled an order, and the customer wrote "No, wait, leave it". The agent answered that the cancellation was reversed, and it was not. An instruction that says that it cannot undo an action did not change that. The solution was not another sentence: show the record that the code writes.
+The last one is difficult in our example too. It cancelled an order, and the customer wrote "No, wait, leave it". The agent answered that the cancellation was reversed, and it was not. An instruction that says that it cannot undo an action did not change that. Another sentence in the prompt was not the solution. Two things are: ask the customer to confirm with a button before you cancel, and show the record that the code writes.
 
 ## What to measure
 
@@ -133,7 +133,7 @@ flowchart TD
 Read architectures/tool-agent/evaluating-an-agent.md in github.com/ai-systems-atlas/ai-for-engineers.
 Look at how the agent of [folder] is tested. For each test, tell me if it looks at the data or at the words of the agent.
 Add: 3 tasks where nothing must happen, 2 with two requests in one message, and 1 where the user changes their mind.
-Run each one 3 times with a different seed. Show me how many pass every time, and all the answers of those that passed.
+Run each one 3 times with a different seed, which is the number that starts the random choices of the model. Show me how many pass every time, and all the answers of those that passed.
 ```
 
 **Check its work:** break the agent on purpose, for example with a tool that says "Refunded" and does nothing. If the tests still pass, they look at the words.

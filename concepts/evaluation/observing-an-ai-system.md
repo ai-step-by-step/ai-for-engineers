@@ -25,7 +25,7 @@ These are real results of the lab [Find the fault](../../labs/find-the-fault/REA
 | Look | What happened | What finds it |
 |---|---|---|
 | **Does it fail?** | Tuesday: 3 errors, the model did not answer | An ordinary alarm |
-| **Does it answer?** | Wednesday: 4 "not found" when 2 are expected. A section of a document was lost | A count of the answers of each kind |
+| **Does it answer?** | Wednesday: 4 "not found" when 2 are expected. A section of a document was lost | A count of the answers of each kind. With so few, 4 can also be chance: with real users, compare weeks and not one day |
 | **Is it true?** | Friday: "60 days", and the policy says 30. An old document came back | Known questions, reading, or the versions of the documents |
 
 Books about the operation of services already call "a success response with the wrong content" an error, and say that it is harder to find [[2]](#references). Here it is common, because a model writes a good sentence with a bad fact.

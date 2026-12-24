@@ -29,6 +29,8 @@ We trained a network of 64 neurons, more than this rule needs, with only 100 par
 | 500 | 95% | 79% |
 | 3,000 | **99%** | **76%** |
 
+We chose the best round with those 4,000 parcels, so they are our group **to decide**. To know what to promise, we would need others: see the three groups below.
+
 The left column improves until the end. The right one goes up, and then down. After round 100, what is left to learn are the surprises: the parcel that was late because of the rain. The network learns that a parcel of 3.2 km and 7.1 kg is late, and that is not a rule. This is called **overfitting**.
 
 <!-- web: memory -->
@@ -36,7 +38,7 @@ The left column improves until the end. The right one goes up, and then down. Af
 What reduces it, in the order that we would try:
 
 1. **More examples.** With 1,000 parcels and the same 64 neurons, it got 90% and 89%: too many surprises to remember.
-2. **A smaller model.** With 8 neurons and 400 parcels there was less space for memory.
+2. **A smaller model.** With the same 100 parcels and 8 neurons, five trainings got from 79% to 86% in the new ones. With 64 neurons, from 74% to 79%.
 3. **To stop sooner,** at the best round for the examples that you set apart to decide.
 
 ## Three groups, and one that you see only once
@@ -44,7 +46,7 @@ What reduces it, in the order that we would try:
 | Group | You use it to | If you use it for something else |
 |-------|---------------|----------------------------------|
 | **To learn** | Move the weights | |
-| **To decide** | Choose the size, the round, the limit, or the prompt | Each decision adapts a bit to this group, so its number becomes optimistic |
+| **To decide** | Choose the size, the round, the threshold, or the prompt | Each decision adapts a bit to this group, so its number becomes optimistic |
 | **For the end** | Know what to promise. Once | It becomes another group to decide, and you need a new one |
 
 Divide them in the way that you will use the model. If it will predict the future, learn with January to May and test with June. If the same customer has ten orders, put the ten in the same group. If not, the model recognizes the customer, and you believe that it knows the rule.
@@ -63,7 +65,7 @@ In a system with an LLM, it looks like this: the test questions were written wit
 
 ## One of each ten: the total hides it
 
-Now only 10% of the parcels are late. A program that says always "on time" is right in **90%**, and it finds none. So count the two mistakes apart. Our network gives a probability, and you choose the **limit** from which it warns:
+Now only 10% of the parcels are late. A program that says always "on time" is right in **90%**, and it finds none. So count the two mistakes apart. Our network gives a probability, and you choose the **threshold** from which it warns:
 
 | Warns from | Warnings | Late ones that it finds, of 400 | False warnings | Right in total |
 |-----------:|---------:|-----------------------------:|---------------:|---------------:|
@@ -75,13 +77,13 @@ Now only 10% of the parcels are late. A program that says always "on time" is ri
 
 - **Recall** is how many of the late ones it finds: with 30%, 357 of 400, that is 89%.
 - **Precision** is how many of its warnings are true: 357 of 426, that is 84%.
-- **There is no right limit in the table.** If a warning is a message that says "sorry, it can be late", a false one costs little: choose a low limit. If it is a taxi for the parcel, choose a high one. Who knows the price of each mistake is not the model.
+- **There is no right threshold in the table.** If a warning is a message that says "sorry, it can be late", a false one costs little: choose a low one. If it is a taxi for the parcel, choose a high one. Who knows the price of each mistake is not the model.
 
 50% is the usual value in the libraries, and here it is not the best even for the total.
 
 ## The world changes, and the model does not
 
-The store buys faster bikes: now a light parcel is late only from 7 km. The model does not know, and it goes from 88% to **76%** without any error in the code. Trained again with 400 parcels of now, it goes back to 87%.
+The store buys faster bikes: now a light parcel is late only from 7 km. The model does not know, and it goes from 88% to **82%** without any error in the code. Trained again with 400 parcels of now, it goes back to 88%.
 
 For this reason a model needs something that a function does not: a measurement that continues after the launch, with real results, and somebody who looks at it. See [Observing an AI system](../evaluation/observing-an-ai-system.md).
 
@@ -89,7 +91,7 @@ For this reason a model needs something that a function does not: a measurement 
 
 <!-- web: suspicious -->
 
-**Try it:** in sections 5 and 6 of [level-1-learn.ipynb](example/level-1-learn.ipynb), make the network remember, give it a column that knows the future, and choose a limit.
+**Try it:** in sections 5 and 6 of [level-1-learn.ipynb](example/level-1-learn.ipynb), make the network remember, give it a column that knows the future, and choose a threshold.
 
 ## Architecture decision: what do you promise?
 

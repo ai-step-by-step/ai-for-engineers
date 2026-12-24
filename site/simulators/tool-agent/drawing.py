@@ -84,10 +84,10 @@ def bar(y, name, value, most, kind="body"):
     return t(30, y, name, 19) + f'<rect x="30" y="{y + 9}" width="{max(2, 222 * value / most):.0f}" height="16" class="line {kind}"/>' + t(252, y, f"{value:g}", 19, "blue", "end")
 
 
-SEVERAL = (f"Four results with several agents. 1, one agent keeps {score(MESSAGE, 0)} of 60 facts. 2, three agents that pass summaries keep {score(MESSAGE, 1)}, and with the original message {score(MESSAGE, 2)}. 3, to find 7 notes among 24, one agent finds {score(NOTES, 0)}, and groups of 6 find {score(NOTES, 1)}. "
+SEVERAL = (f"Four results with several agents. 1, one agent keeps {score(MESSAGE, 0)} of 60 facts. 2, three agents that pass summaries keep {score(MESSAGE, 1)}, and with the original message {score(MESSAGE, 3)}. 3, to find 7 notes among 24, one agent finds {score(NOTES, 0)}, and groups of 6 find {score(NOTES, 1)}. "
            f"4, two agents that choose an hour alone choose the same one in {score(VAN, 0)} of 12 days, and in {score(VAN, 1)} if the second one knows. In red: start here, each summary loses something, divide only what is independent, and good decisions can be impossible together.", [
     ("1 One agent", "Facts kept, of 60.", lambda: bar(130, "with the message", score(MESSAGE, 0), 60, "head") + words(230, "It has everything in", "its context: one call."), ["Start here. Often it", "is enough."]),
-    ("2 Pass it along", "Three agents, of 60.", lambda: bar(130, "with summaries", score(MESSAGE, 1), 60) + bar(196, "with the original", score(MESSAGE, 2), 60, "head") + words(288, "The original reads 4 times", "more tokens."), ["Each summary loses", "something."]),
+    ("2 Pass it along", "Three agents, of 60.", lambda: bar(130, "with summaries", score(MESSAGE, 1), 60) + bar(196, "with the original", score(MESSAGE, 3), 60, "head") + words(288, "The original reads 5 times", "more tokens."), ["Each summary loses", "something."]),
     ("3 Divide", "Notes found, of 7.", lambda: bar(130, "24 in one agent", score(NOTES, 0), 7) + bar(196, "groups of 6", score(NOTES, 1), 7, "head") + bar(262, "one for each", score(NOTES, 2), 7), ["Only if the parts are", "independent."]),
     ("4 Decide", "The same hour, of 12.", lambda: bar(130, "each one alone", score(VAN, 0), 12) + bar(196, "the second one knows", score(VAN, 1), 12, "head") + words(288, "Fewer is better: there", "is only one van."), ["Good choices, and not", "possible together."]),
 ])
@@ -104,5 +104,12 @@ SHEET = ("The sheet of an agent, in four parts. 1, the job: answer who asks abou
     ("4 The check", "Before you build.", lambda: lines_of("5 real messages", "2 where nothing", "must happen"), ["Later, any result will", "look good."]),
 ])
 
+PRODUCTION = ("Diagram of an action of an agent in real use. The agent proposes, and the code saves the request with its key. A person says yes, perhaps tomorrow. The code checks the rules again and writes “sent” before it calls the service. If there is a result, it is done. "
+              "If the service does not answer, nobody knows if it was done: the code asks again with the same key, or a person looks. A switch stops everything before the call.",
+              ["An action, from the proposal to the end", ""], {
+    (0, 0): ("Proposed", ["saved, with its key:", "message-1/1"], "model"), (1, 0): ("The person", ["says yes or no,", "perhaps tomorrow"], "found"), (2, 0): ("The switch", ["and the rules, again", ""], "found"), (3, 0): ("Sent", ["written before the", "call, not after"], ""),
+    (3, 1): ("No answer", ["was it done? Nobody", "knows"], "private"), (2, 1): ("Again", ["with the same key, or", "a person looks"], "found"), (1, 1): ("Done", ["once", ""], "")},
+    row((0, 0), (1, 0), (2, 0), (3, 0)) + [((3, 0), (3, 1)), ((3, 1), (2, 1)), ((2, 1), (1, 1))])
+
 if __name__ == "__main__":
-    save(HERE.parents[2] / "architectures" / "tool-agent" / "assets", {"agent": AGENT, "tools": TOOLS, "several": SEVERAL, "sheet": SHEET}, {"protect": PROTECT, "evaluate": EVALUATE, "path": PATH, "state": STATE})
+    save(HERE.parents[2] / "architectures" / "tool-agent" / "assets", {"agent": AGENT, "tools": TOOLS, "several": SEVERAL, "sheet": SHEET}, {"protect": PROTECT, "evaluate": EVALUATE, "path": PATH, "state": STATE, "production": PRODUCTION})

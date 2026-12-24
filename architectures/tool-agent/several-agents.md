@@ -11,12 +11,12 @@ learn: "When to divide a job between several agents, what is lost each time that
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/several-tall-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/several-tall-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/several-dark.svg">
-  <img src="assets/several-light.svg" width="100%" alt="Four results with several agents. 1, one agent keeps 59 of 60 facts. 2, three agents that pass summaries keep 41, and with the original message 59. 3, to find 7 notes among 24, one agent finds 3.2, and groups of 6 find 5.0. 4, two agents that choose an hour alone choose the same one in 8 of 12 days, and in 0 if the second one knows. In red: start here, each summary loses something, divide only what is independent, and good decisions can be impossible together.">
+  <img src="assets/several-light.svg" width="100%" alt="Four results with several agents. 1, one agent keeps 59 of 60 facts. 2, three agents that pass summaries keep 51, and with the original message 60. 3, to find 7 notes among 24, one agent finds 3.2, and groups of 6 find 5.0. 4, two agents that choose an hour alone choose the same one in 8 of 12 days, and in 0 if the second one knows. In red: start here, each summary loses something, divide only what is independent, and good decisions can be impossible together.">
 </picture>
 
 **Before you start:** read [Workflow or agent](workflow-or-agent.md). For the idea without code, see [How do many agents work together?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/how-do-many-agents-work-together.md)
 
-**In short:** what separates two agents is not their name or their role. It is their **context**: each one sees only what it receives. So to divide a job is useful when its parts do not need each other, and harmful when one part needs what another one knew. In our tests, three agents that passed summaries lost about a third of the facts, and four that read separate parts found more than one that read everything.
+**In short:** what separates two agents is not their name or their role. It is their **context**: each one sees only what it receives. So to divide a job is useful when its parts do not need each other, and harmful when one part needs what another one knew. In our tests, three agents that passed summaries lost the order number in 7 of 10 messages, and four that read separate parts found more than one that read everything.
 
 ## Three jobs, measured
 
@@ -29,10 +29,13 @@ Ten messages of customers, with six facts each. One agent writes the work order 
 | Way | Facts kept, of 60 | Calls for each message | Tokens read for each message |
 |---|---:|---:|---:|
 | **One agent** | 59 | 1 | 124 |
-| **Three, each one with the summary of the one before** | **41** | 3 | 360 |
-| **Three, also with the original message** | 59 | 3 | 529 |
+| **Three, each one with the summary of the one before** | **51** | 3 | 638 |
+| **Three, and each one must keep every detail** | **50** | 3 | 1,033 |
+| **Three, also with the original message** | 60 | 3 | 619 |
 
-The three did not make errors that you can see: each text was reasonable. But the order number arrived in only 2 of 10, and the day in 5. The reception did not know that the warehouse would need them. With the original message, nothing more was lost than with one, and it read 4 times more to give the same result.
+The three did not make errors that you can see: each text was reasonable. But the order number arrived in only 3 of 10. The reception did not know that the warehouse would need it. To ask each one for "every detail" did not repair it: the texts were longer, and the number was still missing. The original message did, and it read 5 times more than one agent to give almost the same result.
+
+**Our first measurement was not fair.** It asked for *short* summaries, and it cut each text at 120 tokens. Then the three kept 41, and we blamed the number of agents. When you compare two designs, give both the same instructions and the same space.
 
 ### Read many notes
 
@@ -44,7 +47,7 @@ The three did not make errors that you can see: each text was reasonable. But th
 | **Four agents, 6 notes each** | **5.0** | 2.8 | 4 | 560 |
 | **24 agents, one note each** | 3.0 | 0 | 24 | 1,193 |
 
-Here the notes do not need each other, and to divide them helped. But the smallest part was not the best one: alone, each note gave a careful answer, without false ones, and missed four. The size of the part is something to measure.
+Here the notes do not need each other, and to divide them helped. But the smallest part was not the best one: alone, each note gave a careful answer, without false ones, and missed four. The question is also a little different there: "yes or no", and not a list of numbers. The size of the part is something to measure.
 
 ### Share one van
 
@@ -58,7 +61,7 @@ Neither of them was wrong. Each decision was good alone, and impossible together
 
 Anthropic built a research system where one agent divides a question and others search in parallel. In its internal test, it was 90.2% better than one agent alone. It also used about 15 times more tokens than a chat, and one agent about 4 times more. They say that it fits when the paths are independent and the value is high, and that most programming tasks have fewer parts that can be done in parallel [[2]](#references).
 
-A study read more than 1,600 traces of systems with several agents, and found 14 kinds of failure. They are in three groups: the design of the system, agents that do not understand each other, and the check of the result [[3]](#references). With one agent, the second group does not exist.
+A study read 150 traces of systems with several agents to define 14 kinds of failure, and then marked more than 1,600 with them. They are in three groups: the design of the system, agents that do not understand each other, and the check of the result [[3]](#references). With one agent, the second group does not exist.
 
 ## If you divide, write four things
 
@@ -119,7 +122,7 @@ Then do the same job with one agent and all the context. Compare the facts, the 
 
 ## References
 
-1. Cognition, [Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents).
+1. Cognition, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents).
 2. Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system).
 3. Cemri et al., [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
 

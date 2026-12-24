@@ -70,6 +70,8 @@ We asked a small assistant, Qwen2.5 of 494 million weights, about the warranty o
 | 1 | 30 of 30 | 25 |
 | 1.5 | 21 of 30 | 30 |
 
+At 0 we asked each question once, and at the others three times. Ten questions have at least ten different answers. The nine wrong ones at 1.5 are not other years: they are broken text.
+
 Until 1, the words changed and the number did not. The fact was in the context, so its probability was near 100%, and there was almost nothing to choose. When the fact is **not** there, several numbers have a similar probability, and the temperature chooses which false one you read: see [Why a model invents](why-it-invents.md).
 
 So a different answer each time tells you something. If you ask five times and the *fact* changes, the model is choosing between options. If only the words change, it is style. A study used this idea to detect invented facts by comparing the meaning of several answers [[2]](#references).
@@ -116,7 +118,7 @@ Tell me in how many cases the fact changed, and in how many only the words. Do n
 
 1. Probably all, or almost all. A constant answer is not a proof.
 2. You cannot know it with 10 cases and one run. Repeat it, and look at which cases change.
-3. The fact was in the context, so one number had almost all the probability. Dividing the scores does not create a rival.
+3. The fact was in the context, so one number had almost all the probability. At 1 its rivals were too weak to be chosen. At 1.5 they were not, and the text broke.
 
 </details>
 

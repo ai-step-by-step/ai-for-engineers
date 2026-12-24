@@ -25,14 +25,14 @@ Our [example](example/README.md) has both. In the workflow, the model only says 
 | | Agent | Workflow |
 |---|-------|----------|
 | Tasks that passed | 13 of 14 | 11 of 14 |
-| New tasks | 8 of 8 | 6 of 8 |
+| New tasks | 8 of 8 | 6 of 8, and one of them was used to repair it |
 | Actions that nobody asked for | 0 | 0 |
 | What fails | "Return everything that I can still return": it explains, and does not act | Messages with several requests or several orders, and one question. It hands them to a person |
 | Who writes the answer | The model, so it can invent something | The code, always in the same form |
 | Orders hidden in the data | Possible, so it needs more protection | The model does not read the data of the order |
 
 - **The agent gives more when a message combines things.** "Cancel the apron and refund the blender" has no fixed path.
-- **The workflow fails in a better way.** It says that it does not know, and a person continues. The agent can say something false.
+- **The workflow can fail in a better way.** If it detects that a message has several requests, it says so, and a person continues. You have to build that: a simple one does half of the message, and nobody is told. The agent can say something false.
 - **Give both the same care.** The first version of our workflow returned a mug when the customer only asked what would happen. Its instructions were confusing, and we repaired them with one of the new tasks. Before that, it would have been easy to say that workflows are worse.
 
 So the answer is in your real messages. If most of them have one request, the workflow may be enough.

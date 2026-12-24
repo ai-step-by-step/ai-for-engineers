@@ -31,13 +31,13 @@ def train_line(km, minutes, step, rounds):
 
 # --- 2. A neural network: will this parcel arrive late? ---
 
-def parcels(count, seed, limit=5, surprise=0.08):
+def parcels(count, seed, far=5, surprise=0.08):
     """The rule that the model does not see: a light parcel goes by bike, and is late if it is far.
     A heavy one goes by van, which visits the far streets first, and is late if it is near.
-    And 8% of the results change, because of things that the data does not have, such as rain."""
+    And 8% of the results change, because of things that the data does not have, such as rain. `far` is the distance from which a bike is late."""
     luck = np.random.default_rng(seed)
     x = luck.uniform(0, 10, (count, 2))                 # km, kg
-    late = (x[:, 0] > limit) == (x[:, 1] < 5)
+    late = np.where(x[:, 1] < 5, x[:, 0] > far, x[:, 0] <= 5)
     return x, late ^ (luck.random(count) < surprise)
 
 

@@ -111,11 +111,11 @@ def given():
 def way_out():
     row = next(r for r in labs.invent() if r["given"] == "another product" and r["rules"] == "may say no")["count"]
     return (t(30, 112, "The text is of another", 19) + t(30, 136, "product, and it may say", 19) + t(30, 160, "“I do not know”:", 19) + share(206, "It says so", row["does not know"] / 10).replace(">70%", ">7 of 10")
-            + share(266, "A false answer", row["invents"] / 10, "head").replace(">30%", ">3 of 10"))
+            + share(266, "A bad answer", row["invents"] / 10, "head").replace(">30%", ">3 of 10"))
 
 
 INVENTS = (f"Technical drawing of why a model invents, in four cases. 1, it always gives a next token, also when it has nothing to say. 2, without the fact, it gave ten false years of warranty for ten products, with a probability of {LOW}% to {HIGH}% that the sentence does not show. "
-           "3, with the text of the product, ten of ten are right. 4, with the text of another product and permission to say “I do not know”, it said it 7 times of 10, and 3 answers were false. In red: silence is not an option, the sentence hides the doubt, the text must be the right one, and a rule helps but does not guarantee.", [
+           "3, with the text of the product, ten of ten are right. 4, with the text of another product and permission to say “I do not know”, it said it 7 times of 10, and 3 answers were false or about another product. In red: silence is not an option, the sentence hides the doubt, the text must be the right one, and a rule helps but does not guarantee.", [
     ("1 It continues", "That is all its work.", continues, ["To be silent is not", "one of its options."]),
     ("2 Without the fact", "It writes a usual one.", alone, ["The sentence hides", "that it was a guess."]),
     ("3 With the fact", "In its context.", given, ["Only if it is the", "right text."]),

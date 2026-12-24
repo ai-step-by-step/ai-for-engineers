@@ -22,7 +22,7 @@ def handoff(model):
         for case in several.CASES["messages"]:
             text = way(team, case["message"])
             rows.append({"kept": [f in several.kept(text, case["facts"]) for f in case["facts"]], "text": text})
-        out.append({"way": name, "calls": team.calls, "read": team.read, "seconds": round(time.time() - start), "facts": sum(sum(r["kept"]) for r in rows), "of": sum(len(r["kept"]) for r in rows),
+        out.append({"way": name, "calls": team.calls, "read": team.read, "cut": team.cut, "seconds": round(time.time() - start), "facts": sum(sum(r["kept"]) for r in rows), "of": sum(len(r["kept"]) for r in rows),
                     "by fact": [sum(r["kept"][i] for r in rows) for i in range(6)], "rows": rows})
         print({k: v for k, v in out[-1].items() if k != "rows"}, flush=True)
     return out

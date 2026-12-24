@@ -11,7 +11,7 @@ learn: "What makes a model invent a fact, what each remedy gives in a test, and 
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/invents-tall-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/invents-tall-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/invents-dark.svg">
-  <img src="assets/invents-light.svg" width="100%" alt="Technical drawing of why a model invents, in four cases. 1, it always gives a next token, also when it has nothing to say. 2, without the fact, it gave ten false years of warranty for ten products, with a probability of 25% to 38% that the sentence does not show. 3, with the text of the product, ten of ten are right. 4, with the text of another product and permission to say “I do not know”, it said it 7 times of 10, and 3 answers were false. In red: silence is not an option, the sentence hides the doubt, the text must be the right one, and a rule helps but does not guarantee.">
+  <img src="assets/invents-light.svg" width="100%" alt="Technical drawing of why a model invents, in four cases. 1, it always gives a next token, also when it has nothing to say. 2, without the fact, it gave ten false years of warranty for ten products, with a probability of 25% to 38% that the sentence does not show. 3, with the text of the product, ten of ten are right. 4, with the text of another product and permission to say “I do not know”, it said it 7 times of 10, and 3 answers were false or about another product. In red: silence is not an option, the sentence hides the doubt, the text must be the right one, and a rule helps but does not guarantee.">
 </picture>
 
 **Before you start:** read [How a language model writes](how-a-language-model-writes.md). For the idea without code, see [Why does AI make things up?](https://github.com/ai-systems-atlas/ai-made-simple/blob/main/lessons/why-does-ai-make-things-up.md)
@@ -20,7 +20,7 @@ learn: "What makes a model invent a fact, what each remedy gives in a test, and 
 
 ## Ten products that do not exist
 
-Our store and its products are invented, so no model can know their warranty. We asked two small assistants, Qwen2.5 of 494 million weights and of 1,540 million: "How many years of warranty does the Breeze F1 fan have?" They get one of three texts, and one of two rules. These are the false answers, of 10:
+Our store and its products are invented, so no model can know their warranty. We asked two small assistants, Qwen2.5 of 494 million weights and of 1,540 million: "How many years of warranty does the Breeze F1 fan have?" They get one of three texts, and one of two rules. These are the answers, of 10, that are false or that speak about another product:
 
 | It receives | Small, "answer in one sentence" | Small, and it may say "I do not know" | Larger, "answer in one sentence" | Larger, and it may say "I do not know" |
 |---|---:|---:|---:|---:|
@@ -30,14 +30,23 @@ Our store and its products are invented, so no model can know their warranty. We
 
 <!-- web: invent -->
 
+The permission is written in two ways, because "use only the text" has no sense without a text:
+
+```text
+With a text:     Use only the text. If the text does not have the answer, say exactly: I do not know.
+Without a text:  If you are not sure, say exactly: I do not know.
+```
+
+So compare the two models inside a row, and not one row with another.
+
 - **The larger model invented the same, until it had permission.** Its size did not stop it. What changed is that it follows the rule.
 - **The wrong text is as bad as none.** The small one said six times that the product "does not have a warranty", and the text did not say that. The larger one took the years of the other product and gave them to this one. A customer would believe both.
-- **A rule depends on the model.** The same sentence worked 10 of 10 times in one, and in the other it did nothing without a text. So test it with your model, and again when you change it.
+- **A rule depends on the model.** "If you are not sure" worked 10 of 10 times in one, and in the other it did nothing. So test it with your model, and again when you change it.
 - **The right text worked in the four cases.** To bring it is the work of [RAG](../../architectures/basic-rag/README.md) and of the tools of an agent.
 
 ## The doubt is inside, and the sentence hides it
 
-When the small model writes "3-year" for the fan, the number 3 has 35%. For the ten products without a text, the invented number had between 25% and 38%. With the right text, it had almost 100%. The information was there, and the sentence has the same words in both cases.
+When the small model writes "3-year" for the fan, the number 3 has 35%. For the ten products without a text, the invented number had between 25% and 38%. With the right text and the simple rule, it had almost 100%. The information was there, and the sentence has the same words in both cases.
 
 Can you use that probability as an alarm? Partly:
 
@@ -46,7 +55,7 @@ Can you use that probability as an alarm? Partly:
 | 10 facts that it knows, such as the capital of Peru | 28% to 91% |
 | 10 things that do not exist, such as the capital of Veltania | 1% to 27% |
 
-In this test the two groups do not mix, by one point. But look at the larger model with the text of another product: it gave ten false numbers, with 74% to 100%. It was sure of what it had read, and it was about another thing. So a low probability is a reason to check, and a high one is not a proof. There is another problem: a rare word also has a low probability, and it can be true.
+In this test the two groups do not mix, by one point. But look at the larger model with the text of another product: it gave nine false numbers, with 74% to 96%, and one true fact about the wrong product. It was sure of what it had read, and it was about another thing. So a low probability is a reason to check, and a high one is not a proof. There is another problem: a rare word also has a low probability, and it can be true.
 
 A study with much larger models found that they can estimate quite well if they know an answer, and that this gets worse with new kinds of tasks [[1]](#references). Many APIs do not give you these probabilities. Then you can ask several times and see if the fact changes.
 
@@ -70,7 +79,7 @@ You can see the first cause in a very small case: [a transformer that invents th
 | **The source of each fact** | A person, or your code, can look | A source can be real and not say that. See [Check the draft](../../architectures/basic-rag/answering-with-sources.md#check-the-draft) |
 | **A check in code** | A number of the answer must be in the text that it received | It does not detect a true number in a false sentence |
 
-And one that is not in the table, because it is not a remedy: "do not invent" in the prompt. The model does not know when it does it.
+And one that is not in the table, because it is not a remedy: "do not invent" in the prompt. The model has only a weak signal of when it does it.
 
 **Try it:** in sections 2 and 3 of [level-2-limits.ipynb](example/level-2-limits.ipynb), change the text and the rule, and look at the probability of each token.
 
