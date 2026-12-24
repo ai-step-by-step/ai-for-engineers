@@ -103,11 +103,8 @@ def about(text):
 
 
 def menu(guide, name):
-    """Two menus with the same pages: the numbers, always visible, and the list with the titles, which also shows the progress."""
-    numbers, titles, count, here = "", "", 0, name
-    pages = [n for names in GUIDES[guide]["levels"].values() for n in names]
-    if len(pages) == 1:  # nothing to choose, and no progress to show
-        return ""
+    """The same for every page: the numbers, at the top, and the list with the titles and the progress, at the end."""
+    numbers, titles = "", ""
     lessons = [n for level, names in GUIDES[guide]["levels"].items() if level.startswith("Level") for n in names]
     for level, names in GUIDES[guide]["levels"].items():
         steps = items = ""
@@ -115,7 +112,6 @@ def menu(guide, name):
             words = re.search(r"^# (.*)", (ROOT / guide / n).read_text(), flags=re.M)[1]
             number = lessons.index(n) + 1 if n in lessons else SHORT[n]
             current = ' aria-current="page"' if n == name else ""
-            here = f"{f'Lesson {number} of {len(lessons)}' if n in lessons else 'To choose'}: {words}" if n == name else here
             steps += f'<a href="{web(n)}" data-page="{web(n)}" title="{words}" aria-label="{words}"{current}>{number}</a>'
             items += f'<li><a href="{web(n)}" data-page="{web(n)}"{current}>{words}</a></li>'
         book = f"example/{slug(level)}.ipynb"
@@ -126,11 +122,11 @@ def menu(guide, name):
             items += f'<li><a href="{FILES}{guide}/{book}">Notebook of this level</a></li>'
         else:
             steps += f'<a href="{FILES}{guide}/AGENTS.md" class="book" title="Instructions for your agent">AGENTS.md</a>'
-        numbers += f"<div><span>{level}</span>{steps}</div>"
-        titles += f'<div><h2>{level} <small class="count"></small></h2><ol>{items}</ol></div>'
-    return (f'<details class="index"><summary>{here}</summary><div class="titles">{titles}</div>'
-            f'<p class="saved" hidden>Your progress is saved only in this browser. <button type="button" class="forget">Delete my progress</button></p></details>'
-            f'<nav aria-label="Pages, by number">{numbers}</nav>')
+        numbers += f'<div{" class=here" if name in names else ""}><span>{level}</span>{steps}</div>'
+        titles += f'<div><h3>{level} <small class="count"></small></h3><ol>{items}</ol></div>'
+    return (f'<nav aria-label="Pages, by number">{numbers}</nav>',
+            f'<section class="index" id="lessons"><h2>All the lessons</h2><div class="titles">{titles}</div>'
+            f'<p class="saved" hidden>Your progress is saved only in this browser. <button type="button" class="forget">Delete my progress</button></p></section>')
 
 
 def start(guide, name, text, html):
@@ -146,12 +142,11 @@ def start(guide, name, text, html):
 
 def write(guide, name, html, scripts=()):
     up = "../" * len(pathlib.Path(guide).parts)
-    top = menu(guide, name)
-    shared = [f"{up}copy.js", f"{up}progress.js"] if top else [f"{up}copy.js"]  # the progress lives in the menu
+    top, end = menu(guide, name)
     (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
 <html lang="en" data-guide="{guide}" data-page="{web(name)}"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body><main>{top}<section id="top">{html}</section></main>
-{"".join(f'<script src="{script}"></script>' for script in [*shared, *scripts])}</body></html>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body><main>{top}<section id="top">{html}</section>{end}</main>
+{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", f"{up}progress.js", *scripts])}</body></html>
 ''')
 
 

@@ -31,7 +31,7 @@
   const name = () => { const done = state.done.includes(page); mark.textContent = done ? '✓ Completed' : 'Mark as completed'; mark.setAttribute('aria-pressed', done); };
   mark.addEventListener('click', () => { state.done = state.done.includes(page) ? state.done.filter(p => p !== page) : [...state.done, page]; save(); name(); show(); });
   const line = [...document.querySelectorAll('main hr')].pop();
-  if (line) line.before(finish); else document.querySelector('main').append(finish);
+  if (line) line.before(finish); else document.querySelector('.index').before(finish);
 
   document.querySelector('.forget').addEventListener('click', () => { state.seen = []; state.done = []; state.last = undefined; localStorage.removeItem(KEY); name(); show(); });
   if (!state.seen.includes(page)) state.seen.push(page);
