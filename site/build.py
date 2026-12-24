@@ -68,6 +68,14 @@ GUIDES = {"concepts/learning": {
         "Level 3: yours": ["create-your-own.md"],
         "To build": [],
     },
+}, "concepts/evaluation": {
+    "name": "Evaluation",
+    "simulator": "evaluation",
+    "art": ["evaluate"],
+    "levels": {
+        "Level 1: evaluate": ["README.md", "a-model-as-a-judge.md", "observing-an-ai-system.md"],
+        "To build": [],
+    },
 }}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in GUIDES.items() for name in sum(g["levels"].values(), [])}
 
@@ -97,6 +105,7 @@ ART = {
     "agent": '<circle cx="80" cy="56" r="40" class="n t" stroke-dasharray="188 63"/><path d="M120 44v14h-14" class="n t"/><rect x="58" y="36" width="44" height="34" rx="12" class="h"/><circle cx="72" cy="52" r="5" class="s"/><circle cx="88" cy="52" r="5" class="s"/><rect x="4" y="44" width="28" height="24" class="s"/><rect x="128" y="44" width="28" height="24" class="b"/>',
     "work": '<path d="M36 56h22M102 56h22" class="n t"/><rect x="4" y="38" width="34" height="36" class="b"/><rect x="60" y="38" width="42" height="36" class="h"/><rect x="124" y="38" width="34" height="36" class="s"/><path d="M12 56l6 7l12 -14M70 56l8 8l14 -16" class="n t"/><path d="M81 74v24h60v-24" class="n" stroke-dasharray="5 5"/>',
     "yours": '<rect x="24" y="6" width="80" height="98" rx="4" class="s"/><path d="M36 26l5 5l9 -11M36 48l5 5l9 -11M36 70l5 5l9 -11M60 28h32M60 50h32M60 72h32" class="n"/><path d="M112 98l6 -26l26 -44l14 8l-26 44z" class="h"/>',
+    "evaluate": '<path d="M20 8v92h122" class="n t"/><rect x="32" y="40" width="16" height="60" class="b"/><rect x="56" y="26" width="16" height="74" class="b"/><rect x="80" y="34" width="16" height="66" class="b"/><rect x="104" y="16" width="16" height="84" class="h"/><path d="M26 30h108" class="n" stroke-dasharray="6 5"/>',
     "create": '<path d="M30 28L80 16L130 28M30 28L80 55L130 28M30 28L80 94L130 28M30 82L80 16L130 82M30 82L80 55L130 82M30 82L80 94L130 82" class="n"/><circle cx="30" cy="28" r="12" class="s"/><circle cx="30" cy="82" r="12" class="s"/><circle cx="80" cy="16" r="12" class="h"/><circle cx="80" cy="55" r="12" class="h"/><circle cx="80" cy="94" r="12" class="h"/><circle cx="130" cy="28" r="12" class="b"/><circle cx="130" cy="82" r="12" class="b"/>',
 }
 
@@ -184,7 +193,7 @@ def home():
                 line = re.search(rf"^{number}\. \*\*\[.*?\]\({re.escape(n)}\)\.?\*\* ?(.*)$", path, flags=re.M)      # what the path of the guide says about the page
                 items += f'<li><strong><a href="{guide}/{web(n)}">{words}</a></strong><br>{line[1] if line and line[1] and line[1].lower() not in words.lower() else about(text)["learn"]}</li>'
             row += (f'<a href="{guide}/{web(names[0])}"><svg viewBox="0 0 160 110" aria-hidden="true">{ART[art]}</svg>'
-                    f'<b>{level}</b><small>Pages {first}{" and " if number == first + 1 else " to "}{number}</small></a>')
+                    f'<b>{level}</b><small>{f"Page {first}" if number == first else f"Pages {first}{' and ' if number == first + 1 else ' to '}{number}"}</small></a>')
             lists += f'<div><h4>{level}</h4><ol start="{first}">{items}</ol></div>'
         stations += f'<div class="stations"><h3>{g["name"]}</h3>{row}</div>'
         pages += f'<h3>{g["name"]}</h3><div class="lists-home">{lists}</div>'

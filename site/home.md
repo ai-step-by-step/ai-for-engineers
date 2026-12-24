@@ -6,21 +6,25 @@ Tools change fast. Here you learn what lasts longer: how an AI system works insi
 
 **At the end, you will be able to:**
 
-- explain what happens between a prompt and its answer
-- build a system that answers from your documents, and find the part that fails
+- explain what happens between a prompt and its answer, and why it can be false
 - decide with a test when to use a model as it is, adapt it, or train one
+- build a system that answers from your documents, and find the part that fails
+- give a model tools, with limits that hold when it is wrong or deceived
+- know if a new version is better, or only had luck
 
 ## The path
 
 <!-- map -->
 
-Each topic has levels, and each level adds something to the one before. You can start with either topic.
+Six topics, in the order of [AI Made Simple](https://ai-systems-atlas.github.io/ai-made-simple/). Each one has levels, and each level adds something to the one before. You do not need to read them in order.
 
 **Where to start?**
 
+- **Do you want to understand it from the beginning?** Start with [How a model learns from examples](../concepts/learning/README.md).
+- **Do you use LLMs, and they surprise you?** Start with [What a model reads: tokens](../concepts/language/README.md).
 - **Do you want answers from your own documents?** Start with [How RAG works, and when to use it](../architectures/basic-rag/README.md).
-- **Do you use LLMs, and want to know what happens inside?** Start with [Inside an LLM: the transformer](../concepts/transformers/README.md).
-- **Does your system already answer, and sometimes badly?** Read [Test it with 25 questions](../architectures/basic-rag/testing.md).
+- **Do you want a model that acts?** Start with [An agent: a model that chooses the next step](../architectures/tool-agent/README.md).
+- **Does your system already answer, and sometimes badly?** Start with [How do we know that it did well?](../concepts/evaluation/README.md)
 
 <!-- pages -->
 

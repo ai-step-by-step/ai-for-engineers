@@ -7,7 +7,8 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | The person wants to… | Read |
 | --- | --- |
 | Start or review an AI system | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) |
-| Understand how a language model works: tokens, probabilities, context, and hallucinations | [How a language model writes](concepts/language/how-a-language-model-writes.md) and its [lab](labs/tiny-language-model/README.md) |
+| Understand how a model learns from examples, or predict something from a table | [How a model learns from examples](concepts/learning/README.md) and its pages |
+| Understand how a language model works: tokens, probabilities, embeddings, context, memory, and hallucinations | [What a model reads: tokens](concepts/language/README.md) and its pages |
 | Look inside an LLM, understand a chat or a long context, or choose the type of a model | [Inside an LLM: the transformer](concepts/transformers/README.md) and its pages |
 | Choose between using a model, adapting it, or training one | [Use, adapt, or train from zero](concepts/transformers/use-adapt-or-train.md) and [its instructions](concepts/transformers/AGENTS.md) |
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
@@ -17,8 +18,11 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Know if an agent works | [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md) |
 | Turn text into data that code can use | [Data extraction](architectures/data-extraction/README.md) and [Structured outputs](concepts/structured-outputs.md) |
 | Send work of different kinds to the right place, and continue after a stop | [Message desk](architectures/message-desk/README.md) and [State and resumption](architectures/tool-agent/state-and-resumption.md) |
-| Review many answers with a model | [A model as a judge](architectures/model-judge/README.md) |
+| Review many answers with a model | [A model that reviews another](concepts/evaluation/a-model-as-a-judge.md), and to build it, [A model as a judge](architectures/model-judge/README.md) |
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
+| Know if any system with a model works, compare two versions, or know how many tests they need | [How do we know that it did well?](concepts/evaluation/README.md) |
+| Decide between one agent and several | [One agent or several](architectures/tool-agent/several-agents.md) |
+| Plan their own first agent | [Create your own agent](architectures/tool-agent/create-your-own.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | Know what happens in a system that people already use | [Observing an AI system](concepts/evaluation/observing-an-ai-system.md) and its [lab](labs/find-the-fault/README.md) |
 | Protect a system that reads untrusted text | [Prompt injection](architectures/tool-agent/prompt-injection.md) |
@@ -26,6 +30,9 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Run an example, or choose where its model runs | [Choose a provider](shared/README.md). Ask which of the three they want, and do not choose for them |
 | Build basic RAG | [Its build instructions](architectures/basic-rag/AGENTS.md) |
 | Build an agent with tools | [Its build instructions](architectures/tool-agent/AGENTS.md) |
+| Give memory to a chat | [Its build instructions](concepts/language/AGENTS.md) |
+| Train a small model from a table | [Its build instructions](concepts/learning/AGENTS.md) |
+| Evaluate a system | [Its build instructions](concepts/evaluation/AGENTS.md) |
 | Build data extraction | [Its build instructions](architectures/data-extraction/AGENTS.md) |
 | Build a message desk | [Its build instructions](architectures/message-desk/AGENTS.md) |
 | Build a model as a judge | [Its build instructions](architectures/model-judge/AGENTS.md) |

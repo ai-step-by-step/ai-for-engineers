@@ -1,4 +1,4 @@
-"""The pages about learning, words, and agents say the same as their saved runs. Run: python3 -m unittest discover site
+"""The pages about learning, words, agents, and evaluation say the same as their saved runs. Run: python3 -m unittest discover site
 
 It trains nothing and calls no model: it reads the recorded files that each measure.py wrote.
 """
@@ -23,8 +23,8 @@ def pages(guide):
     return {p.stem: p.read_text() for p in (ROOT / guide).glob("*.md") if p.name != "AGENTS.md"}
 
 
-LEARNING, WORDS, AGENTS = load("learning"), load("language"), load("tool-agent")
-GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS)}
+LEARNING, WORDS, AGENTS, EVALUATION = load("learning"), load("language"), load("tool-agent"), load("evaluation")
+GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION)}
 
 
 class Practices(unittest.TestCase):
@@ -126,6 +126,29 @@ class Agents(unittest.TestCase):
         for words in ("I have also canceled order A1003 as requested",):
             self.assertIn(words, " ".join(r["answer"] for r in AGENTS.RUNS.values()))
             self.assertIn(words, self.PAGES["prompt-injection"])
+
+
+class Evaluation(unittest.TestCase):
+    PAGES, CHANCE = pages("concepts/evaluation"), EVALUATION.chance
+
+    def test_the_twenty_results(self):
+        self.assertIn("> " + ", ".join(map(str, self.CHANCE.runs(.9, 14, 20))), self.PAGES["README"])
+
+    def test_the_ranges_and_the_changes(self):
+        rows = re.findall(r"\| (\d+) of (\d+) \| (\d+)% to (\d+)% \|", self.PAGES["README"])
+        self.assertEqual(len(rows), 5)
+        for k, n, low, high in rows:
+            self.assertEqual([round(100 * x) for x in self.CHANCE.between(int(k), int(n))], [int(low), int(high)])
+        changes = re.findall(r"\| (\d+) \| (\d+) \| (\d+)%", self.PAGES["README"])
+        self.assertEqual(len(changes), 5)
+        for a, b, p in changes:
+            self.assertEqual(round(100 * self.CHANCE.paired(int(a), int(b))), int(p))
+
+    def test_the_reviewers(self):
+        rows = re.findall(r"^\| \*\*(?:Small|Larger).*?\| (\d+) \| (\d+) \| \**(\d+)\** \|", self.PAGES["a-model-as-a-judge"], re.M)
+        self.assertEqual([tuple(map(int, r)) for r in rows], [(r["found"], r["rejected"], r["found"] + 23 - r["rejected"]) for r in EVALUATION.REVIEWERS])
+        found, wrong = self.CHANCE.rejected(1000, .05, 22 / 23, 3 / 23)
+        self.assertIn(f"| about {found:.0f} | about {wrong:.0f} |", self.PAGES["a-model-as-a-judge"])
 
 
 if __name__ == "__main__":

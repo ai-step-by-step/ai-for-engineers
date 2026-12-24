@@ -20,19 +20,27 @@ It is vendor- and framework-neutral: **concepts come first; tools are interchang
 
 ## 🚀 Start here
 
+Six guides, in the order of [AI Made Simple](https://github.com/ai-systems-atlas/ai-made-simple), which tells the same ideas without code. Each guide has drawings, notebooks with real results, decisions with their trade-offs, and instructions for your agent.
+
+| Guide | Level | What you'll learn |
+|---------|-------|----------------|
+| 1. [How a model learns from examples](concepts/learning/README.md) | 🟢 | A weighted sum, a neural network, and how to know if it learned or only remembers |
+| 2. [Words](concepts/language/README.md) | 🟢 | Tokens, the choice of each word, embeddings, why a model invents, and what a chat remembers |
+| 3. [Inside an LLM: the transformer](concepts/transformers/README.md) | 🟡 | What happens inside, long contexts, types of models, and when to use, adapt, or train one |
+| 4. [Basic RAG](architectures/basic-rag/README.md) | 🟡 | A system that answers from documents, in three levels: a prototype, a chat, and a company |
+| 5. [Agents](architectures/tool-agent/README.md) | 🟡 | Tools, protection, long work, one agent or several, and how to create your own |
+| 6. [Evaluation](concepts/evaluation/README.md) | 🟢 | How much of a result is luck, a model that reviews another, and what to look at in production |
+
+**To design a complete system:**
+
 | Reading | Level | What you'll learn |
 |---------|-------|----------------|
 | [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) | 🟢 | Seven questions to answer before you build an AI system |
-| [How a language model writes](concepts/language/how-a-language-model-writes.md) | 🟢 | Why a model writes so well and can still be wrong, with a [small one that you can read](labs/tiny-language-model/lab.ipynb) |
-| [Inside an LLM: the transformer](concepts/transformers/README.md) | 🟡 | What happens inside, and what it changes for you: chats, long contexts, types of models, and when to use, adapt, or train one, with two notebooks |
 | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
-| [Workflow or agent: how to decide](architectures/tool-agent/workflow-or-agent.md) | 🟡 | How much autonomy to give the model, with a decision tree |
-| [Reference architecture: basic RAG](architectures/basic-rag/README.md) | 🟡 | A system that answers from documents, in three levels: a prototype, a chat with history, and a company with permissions and a reranker |
-| [Reference architecture: agent with tools](architectures/tool-agent/README.md) | 🟡 | How a model can act through your code, and where to put the limits |
-| [Reference architecture: data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
-| [Reference architecture: message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
-| [Observing an AI system](concepts/evaluation/observing-an-ai-system.md) | 🟡 | How to find what goes wrong when there is no error, with a [lab to find three faults](labs/find-the-fault/lab.ipynb) |
-| [Reference architecture: a model as a judge](architectures/model-judge/README.md) | 🟡 | How to review many answers with a model, and when not to trust it |
+| [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) | 🟡 | What each one changes, and which to try first |
+| [Data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
+| [Message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
+| [A model as a judge](architectures/model-judge/README.md) | 🟡 | How to review many answers with a model, and when not to trust it |
 
 🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
 
