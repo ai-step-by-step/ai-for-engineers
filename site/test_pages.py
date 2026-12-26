@@ -70,7 +70,7 @@ class Pages(unittest.TestCase):
         self.assertTrue(self.panels)
         for name, html in self.panels.items():
             with self.subTest(page=name):
-                self.assertRegex(html, r'<main id="content"><section id="top"><div class="title"><h1>[^<]+</h1>\s*<p>[^<]+</p></div>\s*<div class="lab app"')
+                self.assertRegex(html, r'<main id="content"><section id="top"><div class="title"><h1>[^<]+</h1>\s*<p>[^<]+</p></div>\s*<div class="lab app[^"]*"')
                 self.assertEqual(html.count("<h1"), 1)
                 self.assertEqual(re.search(r'<nav class="steps".*?</nav>', html, re.S)[0].count("aria-current=page"), 1)
                 self.assertNotIn("style.css", html)

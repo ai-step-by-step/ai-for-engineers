@@ -279,6 +279,25 @@ class Rag(unittest.TestCase):
         self.assertIn("From {} to {} of 26 | Right answers: from {} to {}".format(*d["prompt"]["no"], *d["prompt"]["right"]), page)
         self.assertIn("in the first three: from {} to {}".format(*d["model"]["found"]), page)
 
+    def test_the_cuts_that_the_reader_moves(self):
+        y = RAG.your_cuts
+        complete = lambda cuts, questions, whole=False: sum(end == "complete" for end, _ in y.measure(cuts, whole=whole, questions=questions))
+        for q in y.ASKED + y.APART:  # what an answer needs is in one sentence only
+            for need in q["needs"]:
+                self.assertEqual(sum(need in x for _, x in y.SENTENCES), 1, need)
+        self.assertEqual((complete(y.FITTED, y.ASKED), complete(y.FITTED, y.APART)), (7, 4))
+        self.assertIn("with five joins, the seven questions of the page are complete, and four of the seven", self.PAGES["chunks"])
+        self.assertEqual([y.measure(range(38))[2][0], complete(range(38), y.APART, True)], ["half", 7])  # the opening of the page
+
+    def test_the_evidence_of_each_incident(self):
+        d = RAG.data("incident")
+        self.assertNotIn(d["need"]["model"], d["reads"]["model"])
+        self.assertIn(d["need"]["prompt"], d["reads"]["prompt"])
+        self.assertIn(d["need"]["job"], d["reads"]["job"])
+        self.assertIn(d["sentence"], next(s["text"] for s in RAG.chunks.sections() if s["heading"] == d["need"]["prompt"]))
+        self.assertEqual(d["said"], "I did not find it in the documents.")
+        self.assertEqual((d["arrives"], d["job"]["different"]), ({"before": 26, "model": 4, "rebuilt": 25}, 1))
+
     def test_the_code_boxes_show_what_the_scripts_print(self):
         example = ROOT / "architectures" / "rag" / "example"
         for box in example.glob("*-code.json"):

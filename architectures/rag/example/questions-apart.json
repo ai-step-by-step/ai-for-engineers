@@ -1,0 +1,9 @@
+[
+ {"question": "Errors in payments are at 0.4%. Do I open an incident?", "document": "payment-runbook", "needs": ["If the errors are under 1%, it is not an incident"]},
+ {"question": "Can I restart payments right away to stop the errors?", "document": "payment-runbook", "needs": ["Do not restart the service before you save the logs", "between 23:50 and 00:20 the daily settlement is running"]},
+ {"question": "We go from six instances to eight. What do I set in POOL_MAX?", "document": "payment-runbook", "needs": ["a limit of 480 for the company", "the limit divided by the number of instances"]},
+ {"question": "How long does a customer wait for a refund?", "document": "payment-runbook", "needs": ["in three to five working days"]},
+ {"question": "What do I need to make a refund by hand?", "document": "payment-runbook", "needs": ["You need the role payments-operator", "only for payments of the last 90 days"]},
+ {"question": "When does the old key of the bank stop working?", "document": "payment-runbook", "needs": ["Both keys work together for 48 hours", "After that, the old one stops"]},
+ {"question": "The bank is down. What does the customer see, and how long can we hold a payment?", "document": "payment-runbook", "needs": ["the customer sees “We are confirming your payment”", "The queue holds the payments for two hours"]}
+]

@@ -7,15 +7,32 @@ learn: "To see the failures that give no error, and to write down who decides an
 
 # Who answers when it fails?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+Monday, 9:10. Your dashboard is green, and support says that the assistant answers about something else. Find what broke, and decide what to do.
 
-<!-- web: running -->
+<!-- web: incident -->
 
-## An assistant can be wrong with everything green
+## Why was the dashboard green?
 
-A service that fails gives an error. An assistant that fails gives an answer. So the alerts that you already have are necessary, and they do not see the most common failures of a RAG.
+A service that fails gives an error. An assistant that fails gives an answer. The alerts that you already have are necessary, and none of these three incidents made them ring.
 
-## What we measured
+**No signal saw the three.** Fixed questions each night see a search or instructions that got worse. They do not see an old rule, because the test is old too. Only the comparison with the documents sees that.
+
+## What do I write before the next Monday?
+
+| Write | For example |
+|-------|-------------|
+| **The number that rings** | Two sections less than last night in the fixed questions, or one section that is different from its document |
+| **Who receives it** | One name for each alert, and who follows if that person does not answer |
+| **What people see meanwhile** | The sections without a written answer, if the search works. If it does not, a person |
+| **How you go back** | The index, the model of embeddings, and the instructions of one version, together |
+| **When it is over** | The fixed questions are as before, and the first complaint has its answer |
+
+The numbers are an example. Choose yours with what changes on a normal day.
+
+## Before you give it to a whole company
+
+<details>
+<summary><b>The three incidents in numbers, and the code</b></summary>
 
 Three failures in our example. None of them gave an error:
 
@@ -41,7 +58,10 @@ Three failures, and what each signal shows.
 
 <!-- end of code -->
 
-## What a company adds
+</details>
+
+<details>
+<summary><b>What a company adds, and what fails without it</b></summary>
 
 | It adds | Because without it |
 |---------|--------------------|
@@ -53,7 +73,10 @@ Three failures, and what each signal shows.
 | **A date to delete** traces and copies | You keep what you promised to delete |
 | **A name for each alert** | It rings, and nobody knows whose it is |
 
-## Where the time goes
+</details>
+
+<details>
+<summary><b>Where the time goes, and how much capacity you need</b></summary>
 
 In our store example, with small models on a laptop and one person, embedding the question took 10 to 20 ms, comparing it with 22 texts 1 ms, and writing the answer 1.4 seconds. The model that writes takes most of it. So a faster index would not be noticed, and shorter texts would. Measure each part of yours before you change one.
 
@@ -61,7 +84,10 @@ In our store example, with small models on a laptop and one person, embedding th
 
 **A cache of answers** needs in its key the question, the groups of the person, and the versions of the index and the prompt. Without the groups, one person reads the answer of another. Start without it.
 
-## Build it, or use a service
+</details>
+
+<details>
+<summary><b>Build it, or use a service</b></summary>
 
 | You choose | When | Change it when |
 |------------|------|----------------|
@@ -71,7 +97,10 @@ In our store example, with small models on a laptop and one person, embedding th
 
 Ask any of them for three things: the exact texts and scores of an answer, a filter with the permissions of each person, and a way to take your documents and questions out. [AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/introduction.html), [Google Cloud](https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai), and [Microsoft Azure](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide) publish designs that you can compare.
 
-## Write the decision
+</details>
+
+<details>
+<summary><b>A decision written in one page</b></summary>
 
 One page for each important choice, with the [template](../../templates/adr.md). This one is invented:
 
@@ -87,24 +116,17 @@ One page for each important choice, with the [template](../../templates/adr.md).
 
 The last line is the one that is usually missing. Without it, nobody knows when the decision stopped being right.
 
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. All the alerts are green, and people say that the answers are old. What do you compare?
-2. The provider of the model does not answer for ten minutes. What does the person see?
-3. Your agent proposes to change the model of embeddings on Friday, in the same index. What do you say?
+</details>
 
 <details>
-<summary><b>Answers</b></summary>
+<summary><b>The provider of the model does not answer for ten minutes: what do people see?</b></summary>
 
-1. The index with the sources: number of documents, and texts. And ask when the job last finished.
-2. What you decided before. The search still works, so show the sections that it found, and say that there is no written answer.
-3. No. In a second index, with the same questions in both, and a switch that you can undo.
+What you decided before. The search still works, so show the sections that it found, and say that there is no written answer.
 
 </details>
 
-## Your mission: direct your agent
+<details id="your-mission-direct-your-agent">
+<summary><b>Your mission: make your own alerts ring</b></summary>
 
 | Instead of | A person who directs says |
 |------------|---------------------------|
@@ -113,5 +135,9 @@ Decide, and say why, before you open the answers.
 | “Document the system” | “Write the decision in one page, with what we accept and the number that would make us review it. Ask me for the facts that you do not have” |
 
 **You finish when** each of the three failures of this page would ring an alert in your system, and the alert has a name.
+
+*Measured with our [example](example/operation.py). The times and the calculation of capacity are of another example or invented, and the text says which. The recommendations without a source are ours.*
+
+</details>
 
 *Measured with our [example](example/operation.py). The times and the calculation of capacity are of another example or invented, and the text says which. The recommendations without a source are ours.*

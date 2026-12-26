@@ -55,7 +55,7 @@ def examples(*names):
     return found
 
 
-chunks, extract, embeddings, answers, testing, updates, talk, permissions, stages, operation = examples("chunks", "extract", "embeddings", "answers", "testing", "updates", "talk", "permissions", "stages", "operation")
+chunks, extract, embeddings, answers, testing, updates, talk, permissions, stages, operation, your_cuts = examples("chunks", "extract", "embeddings", "answers", "testing", "updates", "talk", "permissions", "stages", "operation", "your_cuts")
 CUTS = {"200": "every 200", "400": "every 400", "800": "every 800", "section": "by section", "sentence": "by sentence", "parent": "by sentence, and give the section"}
 ASKED = ("A customer wants their money back for something they paid four months ago", "Personal data was exposed. When do we write in the status page?", "The bank is back. How do I return to normal?")
 
@@ -69,6 +69,14 @@ def cuts():
     return {"cases": [{"question": q, "needs": chunks.QUESTIONS[questions.index(q)]["needs"],
                        "reads": {id: {"texts": chunks.read(q, c), "end": rows[id][questions.index(q)]["end"], "characters": rows[id][questions.index(q)]["characters"]} for id, c in made.items()}} for q in ASKED],
             "all": {id: {"chunks": len(c), "complete": count(id, "complete"), "half": count(id, "half"), "characters": round(sum(r["characters"] for r in rows[id]) / len(questions))} for id, c in made.items()}, "of": len(questions)}
+
+
+def cutter():
+    """A handbook in sentences, and how near each possible piece is to each question. The page cuts, and it computes nothing else."""
+    y, scores = your_cuts, json.loads(your_cuts.SAVED.read_text())["scores"]
+    ask = lambda q: {"text": q["question"], "needs": q["needs"], "mine": [round(x * 1e5) for x in scores[q["question"]]["mine"].values()], "others": [round(x * 1e5) for x in scores[q["question"]]["others"]]}
+    return {"title": y.MINE[0]["title"], "headings": [s["heading"] for s in y.MINE], "sentences": y.SENTENCES, "sets": [[ask(q) for q in y.ASKED], [ask(q) for q in y.APART]],
+            "others": [[c["give"].split("\n")[0], len(c["give"])] for c in y.OTHERS]}
 
 
 def extraction():
@@ -186,6 +194,25 @@ def second():
             "all": {id: [sum(0 < r["places"][way] <= k for r in rows) for k in (1, 3)] for way, id in SECOND.items()}, "of": len(rows)}
 
 
+def incident():
+    """What each check says in three incidents. In all of them the dashboard is green."""
+    old, new = operation.SAVED["bge-small-en"], operation.SAVED["e5-small-multilingual"]
+    first = lambda saved, sections: operation.first(embeddings.places(saved["english"], sections))
+    headings = [s["give"].split("\n")[0] for s in embeddings.SECTIONS]
+
+    def reads(asked, saved=old):
+        question = saved["english"][QUESTIONS.index(asked)]
+        return [headings[i] for i in sorted(range(len(headings)), key=lambda i: sum(x * y for x, y in zip(question, old["sections"][i])), reverse=True)[:3]]
+
+    prompt, job = operation.prompt_changed(), running()["job"]
+    asked = {"model": "Somebody stole an account. How do I throw the thief out right now?", "prompt": "Can I refund a payment that the customer is disputing?", "job": ASKED[0]}
+    need = lambda q: next(s["heading"] for s in chunks.sections() if any(n in s["text"] for n in chunks.QUESTIONS[QUESTIONS.index(q)]["needs"]))
+    return {"asked": asked, "need": {k: need(q) for k, q in asked.items()}, "reads": {"model": reads(asked["model"], new), "prompt": reads(asked["prompt"]), "job": reads(asked["job"])},
+            "said": answers.SAID["exit"][asked["prompt"]], "sentence": "Never refund a payment that has an open dispute.", "of": len(QUESTIONS), "sections": len(headings),
+            "arrives": {"before": first(old, old["sections"]), "model": first(new, old["sections"]), "rebuilt": first(new, new["sections"])},
+            "right": prompt["fixed questions"], "no": prompt["not found"], "job": job}
+
+
 def running():
     """Three failures without an error, and what each signal shows."""
     prompt, model, job = operation.prompt_changed(), operation.model_changed(), operation.job_stopped()
@@ -193,8 +220,8 @@ def running():
     return {"prompt": {"no": prompt["not found"], "right": prompt["fixed questions"]}, "model": {"found": model["right section in the first 3"]}, "job": {"different": job["sections that are different"], "source": refund(job["source"]), "index": refund(job["index"])}, "of": len(QUESTIONS)}
 
 
-LABS = {"cuts": cuts, "extract": extraction, "cases": cases, "assistant": search_labs.assistant_lab, "need": need, "map": decisions, "models": models, "answering": answering, "tests": tests, "updating": updating,
-        "talking": talking, "using": using, "allowed": allowed, "second": second, "running": running}
+LABS = {"cuts": cuts, "cutter": cutter, "extract": extraction, "cases": cases, "assistant": search_labs.assistant_lab, "need": need, "map": decisions, "models": models, "answering": answering, "tests": tests, "updating": updating,
+        "talking": talking, "using": using, "allowed": allowed, "second": second, "running": running, "incident": incident}
 
 
 def data(name):
