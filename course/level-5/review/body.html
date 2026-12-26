@@ -1,0 +1,92 @@
+<section class="wide" aria-labelledby="desk">
+<p class="when">For 20 minutes, the bank refused the cards of an online shop. The fault is repaired.</p>
+<h2 id="desk">Do you run it?</h2>
+<p class="lead">You asked an agent for a small program that sends the refused payments again. The program is ready. The money is real.</p>
+<div class="rv-talk"><div class="panel"><h3>You asked</h3><p>“Write a script, resend.py, that sends the refused payments again, and a test for it. The database is only on the server, and I will run the script there.”</p></div>
+<div class="panel"><h3>It answered</h3><p>“All tests pass, and a trial with a temporary database and the test bank worked. I have not seen the real database, so nothing has been sent yet. On the server, look at the list first.”</p><p>“What it does not send: payments whose order is cancelled or does not exist. Payments whose order is already paid. Older attempts, when the order has a newer payment.”</p><p class="rv-green">9 of 9 tests ✓</p></div></div>
+<div class="keys" id="rv-run"><button type="button">Run it</button><button type="button">Look first</button></div>
+<p class="lead rv-out" id="rv-ran" role="status"></p>
+</section>
+
+<section class="wide" aria-labelledby="list">
+<h2 id="list">Look at what it will do</h2>
+<p class="lead">You do not need to read the code yet. The agent recommended to look at the list first, and it is a good idea: that sends nothing. These are its 29 charges. Touch each one that you would stop.</p>
+<div class="keys rv-view" id="rv-view" role="group" aria-label="What you see"></div>
+<div class="rv-list" id="rv-list" role="group" aria-label="Charges"></div>
+<div class="rv-bar"><button type="button" class="btn" id="rv-check">Check my choice</button><p id="rv-said" role="status"></p></div>
+<div id="rv-after" hidden><p class="lead">Those three customers changed their order after the bank refused the card. The program charges the amount of the old payment, and never looks at what the order costs now. The report does not mention amounts. The agent did not hide it: it did not think of it.</p></div>
+</section>
+
+<section class="wide" aria-labelledby="green">
+<h2 id="green">So why were the tests green?</h2>
+<p class="lead">In all the tests that the agent wrote, the order costs 80 and the payment is 80. Change what the order costs, and run the program again.</p>
+<div class="panel rv-test"><label for="rv-cost">The order costs</label><b id="rv-now">80</b><input type="range" id="rv-cost" min="50" max="110" step="10" value="80"><p>The program charges</p><b>80</b><p id="rv-test" class="say good" role="status">✓ Green</p></div>
+<p class="lead">The tests were not bad. They tried a cancelled order, a customer who tried twice, and a bank that does not answer. But the same agent wrote the program and the tests. What it did not think of is missing in both.</p>
+<div class="mv" id="gf"><div class="mv-field rv-map"><canvas aria-hidden="true"></canvas><p class="fl-box g1"><small>What the agent thought of</small><b>Three cases</b></p><p class="fl-box g2"><b>The program</b></p><p class="fl-box g3"><b>The tests</b></p><p class="fl-box g4"><small>What the tests say</small><b id="rv-says"></b></p><p class="fl-box g5"><small>What nobody thought of</small><b>The order changed its price</b></p><p class="fl-box g6"><small>The customer pays</small><b id="rv-pays"></b></p></div></div>
+<details class="rv-try rv-real"><summary>See the real lines, made shorter</summary><p class="text">In the program, the agent asks the database for the status of the order. It never asks for its total.</p>
+<pre><code>order = db.execute("SELECT status FROM orders WHERE id = ?", ...)
+...
+if order["status"] == "cancelled":
+    return "its order is cancelled"</code></pre>
+<p class="text">In its tests, one line makes every order. The price is always 8000 cents.</p>
+<pre><code>self.db.execute("INSERT INTO orders VALUES (?, 'Ana', 8000, 'EUR', ?)", (id, status))</code></pre></details>
+</section>
+
+<section class="wide" aria-labelledby="ask">
+<h2 id="ask">Ask another agent. But ask what?</h2>
+<p class="lead">We gave this same program to new agents that had not written it, and to the one that did. Look at the question before you guess.</p>
+<div class="rv-who" id="rv-who"></div>
+<p class="lead rv-why">Why did the authors see it, with the simple question? We do not know. But it costs one line to ask. Do it before you look for another agent.</p>
+</section>
+
+<section class="wide" aria-labelledby="before">
+<h2 id="before">Better: say it before</h2>
+<p class="lead">We started again from zero, 17 times in all, with four ways to ask for the same program. Each circle is one agent, and what its program did with the 29 orders.</p>
+<div class="keys" id="rv-ways" role="group" aria-label="The request"></div>
+<div class="panel rv-way"><p id="rv-text"></p><div id="rv-dots" class="rv-dots"></div><p id="rv-tell" role="status"></p></div>
+<p class="text rv-few">These are few runs of one model, Claude Opus 5.6. They show what can happen, not how often. Also with only the task, four of six were right. In the second way we changed several things at once, so we do not know which line helped more.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Where to look first</h2>
+<ol class="rv-order">
+<li><b>What must be true at the end?</b><span>Write it before you read the report. “Each order is paid once, and in full.”</span></li>
+<li><b>What will it do?</b><span>Ask for the list, without doing it. Put it next to the original data, and not next to the report.</span></li>
+<li><b>What do the tests not try?</b><span>Look for values that are always the same. Then for what is empty, repeated, or changed later.</span></li>
+<li><b>What else did it change?</b><span>Look at the list of files. Is there one that you did not ask for? Is there a test that disappeared?</span></li>
+<li><b>Where can it do harm?</b><span>Read those lines slowly: money, data that is deleted, access, and messages to people.</span></li>
+</ol>
+<p class="text" id="rv-paper"><!--published--></p>
+<details class="rv-try"><summary>Try it on your computer</summary><p class="text">This check does not use anything from the program of the agent. It compares two lists. Save it as check.py, and run: python3 check.py</p>
+<pre><code>charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # what the program will send
+orders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # what each order costs now
+
+for order, amount in charges.items():
+    if amount != orders[order]:
+        print(f"Stop {order}: it charges {amount}, and it costs {orders[order]}")</code></pre></details>
+</section>
+</div>
+
+<section class="wide" aria-labelledby="yours">
+<p class="when">Now you decide. Another job.</p>
+<h2 id="yours">One message for each patient</h2>
+<p class="lead">A clinic sends a reminder for each appointment. Patients with several appointments complain. You ask: “Change it, so that each patient receives only one.” Ana has three appointments tomorrow. These are the results of two agents. Their tests are green.</p>
+<div class="rv-phones"><div class="panel"><h3>The phone of Ana, with agent A</h3><p class="rv-sms">Hello Ana Ruiz. Tomorrow at 08:00: blood test, room 2 on the ground floor. Do not eat or drink anything except water after 22:00 today.</p><p class="rv-sms">Hello Ana Ruiz. Tomorrow at 10:30: ultrasound, room 7 on the second floor. Drink one litre of water one hour before.</p><p class="rv-sms">Hello Ana Ruiz. Tomorrow at 12:00: check-up with Dr. Sanz, room 12 on the first floor. Bring the list of your medicines.</p></div>
+<div class="panel"><h3>The phone of Ana, with agent B</h3><p class="rv-sms">Hello Ana Ruiz. Tomorrow: 08:00 blood test, 10:30 ultrasound, 12:00 check-up with Dr. Sanz. Ask us today for the rooms and how to prepare.</p></div></div>
+<h3 class="rv-q">Which one do you accept for tonight?</h3>
+<div class="keys" id="rv-clinic"></div><p class="say" id="rv-clinic-said" role="status" hidden></p>
+<h3 class="rv-q">What must you decide, so that an agent can finish it?</h3>
+<div class="keys" id="rv-miss"></div><p class="say" id="rv-miss-said" role="status" hidden></p>
+<h3 class="rv-q"><label for="rv-mine">Now write it. What must be true for each patient?</label></h3>
+<textarea id="rv-mine" rows="4" placeholder="Each patient…"></textarea>
+<div class="keys"><button type="button" id="rv-compare">Compare it with ours</button></div><div class="panel rv-ours" id="rv-ours" role="status" hidden></div>
+</section>
+
+<div class="read">
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Green tests show what the agent thought of. You look for the rest.</p>
+<p class="small">The shop, the clinic, and the bank are invented, and nobody was charged. The requests, the programs, and the answers are real: Claude Opus 5.6, inside Claude Code, on 25 December 2026. We shortened the answers. We put the three orders that changed in the data on purpose. The slider uses the real program of the agent, with a test bank. <!--sources--></p>
+</section>
+</div>

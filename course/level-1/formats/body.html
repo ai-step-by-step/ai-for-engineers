@@ -1,0 +1,73 @@
+<section class="wide" aria-labelledby="case">
+<p class="when">10:41. A program waits.</p>
+<h2 id="case">Which button does it press?</h2>
+<p class="lead">An agent reads a report of two lines. A program must then press one of four buttons. We asked: “Which system has the problem, what should we do, and which line shows it?”</p>
+<div class="fm-case"><div class="panel fm-long"><pre id="fm-rep"></pre><p id="fm-free"></p><p class="who">Written by Qwen2.5, a small model of 1.5 billion parameters. Further down you see what a large one of today does.</p></div><div class="fm-btns" role="group" aria-label="The four buttons of the program"><button type="button">Restart it</button><button type="button">Go back to the earlier version</button><button type="button">Renew what expired</button><button type="button">Ask a person</button><p class="say" id="fm-hint" role="status">You can try to press one.</p></div></div>
+<p class="lead">You can read this and choose. A program needs the answer in fixed places, like a form.</p>
+</section>
+
+<section class="wide" aria-labelledby="gate">
+<h2 id="gate">Build the gate</h2>
+<p class="lead">JSON is text with names and values. Here are twelve real answers, asked in two ways: only “Answer as JSON”, and with our form, which gives the three names and the values allowed. Turn on the checks. This page runs them now.</p>
+<div class="fm-top"><div><div class="keys" id="fm-sets" role="group" aria-label="How we asked"></div><div class="keys fm-models" id="fm-models" role="group" aria-label="Which model answered"></div></div><p id="fm-count" role="status"></p></div>
+<div class="mv" id="gf"><div class="mv-field fm-road"><canvas aria-hidden="true"></canvas><ol class="fm-posts" id="fm-posts" aria-hidden="true"><li>JSON</li><li>names</li><li>system</li><li>action</li><li>line</li><li>program</li></ol></div></div>
+<div class="fm-gate"><ol id="fm-checks"></ol><div id="fm-cards"></div></div>
+<p class="lead fm-after" id="fm-after" role="status"></p>
+</section>
+
+<div class="read">
+<section>
+<h2>Six pass. Would you press the button?</h2>
+<p class="text">With our form and the five checks, six answers of the small model pass. Mark the ones that you would let the program do, and then compare.</p>
+<div class="fm-six" id="fm-six"></div>
+<button type="button" class="btn fm-go" id="fm-compare">Compare with what we wanted</button><p class="say" id="fm-told" role="status" hidden tabindex="-1"></p>
+</section>
+
+<section id="fm-write" hidden>
+<h2>What did the form not say?</h2>
+<p class="text">It said that the action is one of four: restart, go back, renew, ask a person. It never said when. Write it yourself, in a few words for each one.</p>
+<div class="fm-when" id="fm-when"></div>
+<button type="button" class="btn fm-go" id="fm-run">See what we wrote, and what changed</button>
+<div id="fm-second" hidden tabindex="-1"><p class="fm-num"><b>2</b><span>of 12 right, with the list alone. One of them did not pass the gate</span><b>7</b><span>of 12 right, when each action is explained</span></p>
+<div class="fm-pairs" id="fm-pairs"></div>
+<p class="text">Nothing else changed: same model, same reports, same checks. The model cannot know your rules if they are only in your head.</p>
+<p class="text">And look at the marks “stopped”. The model copied the line without its hour, so our fifth check stops five of the seven right answers. A gate can be too strict too. This one should accept a line without its hour.</p>
+<p class="text">The most dangerous ones have no mark. For the customer who was charged two times, and for the table that was deleted, it still says “go back”, and the form is correct. A rule of your work can stop them: “go back” is allowed only if the report says that a new version was installed.</p></div>
+</section>
+
+<section>
+<h2>A form needs a way out</h2>
+<p class="text">One report was about the website, and “website” was not in our list. The small model chose “login”, and copied the line that says that login is normal. The large one did not accept our list: one time it left the box empty, and another time it wrote “website”.</p>
+<div class="fm-out"><pre id="fm-web"></pre><pre id="fm-login"></pre><pre id="fm-null"></pre></div>
+<p class="text">All three need a decision that is yours. Add “other” to the list, say when to use it, and decide who receives those reports. We tried it with the small model, and it still wrote “login”. So keep the check.</p>
+</section>
+
+<section>
+<h2>Let the service hold the form</h2>
+<p class="text">You can do more than ask. Many services accept a <b>schema</b>: your form, written for a program. A closed list is called an <b>enum</b> there. Then the model can only write what fits. It is the usual way today, better than asking for JSON and repairing it.</p>
+<ol class="fm-order"><li><b>Is the answer complete?</b><span>It can end early because of a length limit, or be a refusal. Then it may not follow the form.</span></li><li><b>Does it follow the form?</b><span>With a schema, the service takes care of this.</span></li><li><b>Are the values right?</b><span>No schema knows that. It is your gate, and your list of rules.</span></li></ol>
+</section>
+
+<section>
+<h2>Now in a hotel</h2>
+<p class="text">The small model turns the mail of the guests into reservations. In each one, touch the box that you would not accept, or accept the four.</p>
+<div class="fm-mails" id="fm-mails"></div>
+</section>
+
+<section>
+<h2>Who should do it?</h2>
+<p class="text">Six jobs of this lesson. For each one: the model, the code, or a person?</p>
+<div class="fm-who" id="fm-who"></div>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Use the schema of the service, with closed lists where you can. Describe each value: what it means, and when to use it.</p><p>Each box may be empty, and the lists have “other”. Do not fill what the text does not say.</p><p>First check that the answer is complete. Then check the values against the text, and against the rules of our work.</p><p>Show me what did not pass, and why. And show me ten that passed, so that I can see if they are right.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">A correct form can hold a wrong answer.</p>
+<p class="small">The reports, the systems, and the guests are invented. The answers are real. Small model: Qwen2.5-1.5B-Instruct, one answer each, always taking the most likely word (transformers 5.27). Large model: Claude Opus 5.6, inside Claude Code, where one agent answered the twelve reports in one go, two times. That is not the same as twelve separate requests to its API. The right actions were written before the runs, and by us: another team could want others. The page counts how many pass from the recorded answers. The long answer of the beginning ends early because we set a limit of length. Read more: structured outputs of <a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Anthropic</a>, and <a href="https://ai.google.dev/gemini-api/docs/structured-output">Google</a>.</p>
+</section>
+</div>

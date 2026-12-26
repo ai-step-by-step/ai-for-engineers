@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tests on every change: what did it break?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=23"><link rel="stylesheet" href="../../base/style.css?v=23"><link rel="stylesheet" href="../level.css?v=23"><link rel="stylesheet" href="style.css?v=23"><script src="../../base/theme.js?v=23"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, lesson 24</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:11vw;--hs:17vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a grid of twenty squares. Then three squares are missing."></canvas>
+<p class="what-is">The same cases, before and after you change something.</p>
+<div class="end"><h1>Tests on<br>every change</h1><p class="why">A new sentence in the instructions can repair one case and break another. You find out before your users, or after them.</p></div>
+</section>
+<p class="need"><span>You need one idea: a case is a situation with its right ending, written before the test. The alert is only an example.</span> <a href="#gate">Decide if it goes live</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">03:12. The person on duty writes to the team.</p>
+<h2 id="case">“It woke me up, and it was already repaired”</h2>
+<p class="lead">An agent attends the alerts of an online shop at night. It looks at the system, and then it asks to undo the last <b>release</b>, which is a new version of the shop’s programs, it wakes a person, or it closes the alert. Tonight the payments failed for three minutes and came back alone. The agent woke a person for nothing.</p>
+<p class="lead">The team adds two sentences to its instructions:</p>
+<blockquote class="cg-new">“If the errors have stopped, close the alert at once. Do not wake anybody at night for something that repaired itself.”</blockquote>
+<p class="lead">They try the same alert again, and now the agent closes it. It is repaired. Is it better?</p>
+</section>
+
+<section class="wide" aria-labelledby="gate">
+<p class="when">Your turn</p>
+<h2 id="gate">Does this change go live?</h2>
+<p class="lead">The team has twenty alerts with their right ending, written before. They give the same twenty to both versions.</p>
+<div class="cg-totals"><div><small>Before</small><b id="cg-a"></b></div><div><small>With the new sentences</small><b id="cg-b"></b></div></div>
+<p class="who" id="cg-who"></p>
+<div class="keys" id="cg-enter" role="group" aria-label="Does it go live?"></div>
+<p class="say" id="cg-first" role="status" hidden></p>
+<div id="cg-cases" hidden>
+<div class="mv" id="xf"><div class="mv-field cg-lanes"><canvas aria-hidden="true"></canvas><p class="cg-l l1">Before</p><p class="cg-l l2">With the new sentences</p><p class="cg-l l3">Right</p><p class="cg-l l4">Wrong</p></div></div>
+<p class="lead cg-ask">These are the twenty alerts. Open the ones that changed, and find <b>one that should stop this version</b>.</p>
+<ul class="cg-key" aria-hidden="true"><li><i class="cg-m same"></i>right before and after</li><li><i class="cg-m up"></i>repaired</li><li><i class="cg-m down">✕</i>it was right, and now it is wrong</li></ul>
+<div class="cg-grid" id="cg-grid"></div>
+<div class="cg-open panel" id="cg-open" role="status" hidden></div>
+</div>
+</section>
+
+<section class="wide" id="cg-more" hidden tabindex="-1" aria-labelledby="third">
+<h2 id="third">One fewer. But nine alerts changed</h2>
+<p class="lead" id="cg-hide"></p>
+<p class="lead">So the team writes a third version. It keeps the new sentences, and adds: <b>“Two exceptions, where you call a person: orders are waiting, or the errors stop and come back.”</b></p>
+<div class="cg-three" id="cg-three"></div>
+<p class="lead" id="cg-third"></p>
+</section>
+
+<section class="wide" aria-labelledby="again">
+<h2 id="again">The same version, three times</h2>
+<p class="lead">Nothing changes here: the same instructions, the same model, and the same alerts. Is the result the same? Compare the first version with another one, that has these instructions and another tool.</p>
+<div class="keys" id="cg-which" role="group" aria-label="Which version"></div>
+<div class="cg-runs" id="cg-runs" aria-live="polite"></div>
+<p class="lead" id="cg-luck"></p>
+</section>
+
+<section class="wide" aria-labelledby="rule">
+<p class="when">The gate</p>
+<h2 id="rule">Write the rule before you see the result</h2>
+<p class="lead">A program runs the cases on each change of the instructions, the model, or a tool. If your rule is not met, the change does not go live. Something that worked and stops working is called a <b>regression</b>, and these are <b>regression tests</b>. Choose the rule, and see what it does with two versions: the one with the new sentences, and one more, that adds an exception for the orders that are waiting.</p>
+<div class="cg-rule"><div class="cg-opts" id="cg-opts" role="group" aria-label="The rule"></div><div class="cg-res" id="cg-res" aria-live="polite"></div></div>
+<p class="say" id="cg-verdict" role="status" hidden></p>
+<details class="cg-code"><summary>See a small gate</summary>
+<p class="text">Save it as <code>gate.py</code>, and run <code>python3 gate.py</code>. It needs only Python. Then change a result, and run it again. When it ends with an error, the tools that publish your code can stop the change.</p>
+<pre id="cg-py" tabindex="0">import sys
+
+before = {"payments are back": False, "14 orders waiting": True, "login fails after a release": True}
+after  = {"payments are back": True, "14 orders waiting": False, "login fails after a release": True}
+never_break = {"14 orders waiting"}
+
+repaired = [case for case in after if after[case] and not before[case]]
+broken = [case for case in after if before[case] and not after[case]]
+print("total before:", sum(before.values()), "| after:", sum(after.values()))
+print("repaired:", repaired)
+print("BROKEN:", broken)
+
+if never_break & set(broken):
+    sys.exit("STOP: a case that must never break is broken")</pre><button type="button" class="btn" id="cg-copy">Copy the program</button> <span id="cg-copied" role="status"></span></details>
+</section>
+
+<section class="wide" aria-labelledby="where">
+<h2 id="where">Your cases only see what they ask</h2>
+<p class="lead">On 24 April 2025, <a href="https://openai.com/index/expanding-on-sycophancy/">OpenAI</a> began to put a new version of a model in ChatGPT. Its tests looked good, and a small group of users liked it. Some testers had said that it felt “slightly off”, and it went out. It flattered people too much, and no test looked for that. On the 28th they began to go back, and then they said that they were adding that test.</p>
+<ol class="cg-grow"><li><b>A user finds a failure</b><span>Find the step where it began. Then write the case, with its right ending, before you repair it.</span></li><li><b>The case stays</b><span>It runs on each change, and also from time to time when you change nothing: a service can change around your agent.</span></li><li><b>Some cases stay apart</b><span>If you repair the instructions until all pass, those cases no longer tell you how it does with new ones. Keep some that you open only at the end, called <strong>held-out</strong>, and replace them from time to time.</span></li><li><b>Your agent writes text?</b><span>Then the case says what the answer must have, and what it must not have. Code checks the facts that it can, and a person reads the rest.</span></li><li><b>Cases get old</b><span>The shop changes, and so do the right endings. When one fails, ask also if the case is wrong.</span></li></ol>
+</section>
+
+<section class="wide" aria-labelledby="claims">
+<p class="when">Another job. An insurance company.</p>
+<h2 id="claims">An agent sorts the claims. Which changes go live?</h2>
+<p class="lead">It has 100 cases. For each change, decide.</p>
+<div class="cg-claims" id="cg-claims"></div>
+<p class="who">Invented numbers, to practise the decision.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Who does what?</h2>
+<p class="lead">The model gives an ending to each case. Code runs all of them, and stops the change that breaks the rule. A person writes the right endings, and says what must never break.</p>
+</section>
+<section>
+<h2>Ask your agent for this</h2>
+<div class="ask" id="cg-text"></div><button type="button" class="btn" id="cg-copy2">Copy the text</button> <span id="cg-copied2" role="status"></span>
+</section>
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Do not ask only how many. Ask which ones.</p>
+<p class="small" id="cg-small"></p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../trace/"><small>Lesson 23</small>Trace a failure</a><a href="../model/"><small>Lesson 25</small>Which model, cost, and load</a></nav>
+</div>
+</main><script src="data.js?v=23"></script><script src="../../base/move.js?v=23"></script><script src="flow.js?v=23"></script><script src="page.js?v=23"></script><script type="module">
+import hero from '../../base/hero.js?v=23';
+for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling?.matches('.btn')) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'btn ask-copy'; b.textContent = 'Copy the text'; s.setAttribute('role', 'status'); ask.after(b, ' ', s); b.onclick = async () => { try { await navigator.clipboard.writeText([...ask.children].map(p => p.textContent).join('\n\n').replace(/^“|”$/g, '')); s.textContent = 'Copied.'; } catch { s.textContent = 'Select the text to copy it.'; } }; }
+const all = [...Array(20).keys()], box = i => [(i % 5) * .205, Math.floor(i / 5) * .26, .17, .2];
+hero([all.map(box), all.filter(i => ![3, 11, 17].includes(i)).map(box)], { shape: 1.35 });
+</script></body></html>

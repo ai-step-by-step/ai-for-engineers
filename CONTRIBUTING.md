@@ -24,6 +24,7 @@ Folders follow the type of content. The topic area goes in the `area` field at t
 | `concepts/` | Explanations of one idea |
 | `decisions/` | Guides that help choose between alternatives |
 | `architectures/` | Reference architectures, one folder each |
+| `course/` | The lessons of the course, as web pages. [How they are made](course/README.md) |
 
 Add an `AGENTS.md` next to a page only when there is something to build or run, as in [basic RAG](architectures/basic-rag/AGENTS.md). It holds the steps and checks, and links to the page for the explanation.
 
@@ -31,7 +32,7 @@ Use lowercase file names with hyphens, without numbers. Keep images in an `asset
 
 ## Web pages
 
-`site/build.py` turns the guides listed in its `GUIDES` into web pages. One template writes the header of all of them, so do not add a header by hand. The home page comes from `site/home.md`: a cover, the path of each topic, where to start, and the list of the lessons, which the program writes. It names only topics that have web pages.
+`site/build.py` turns the guides listed in its `GUIDES` into web pages. One template writes the header of all of them, so do not add a header by hand. The first page of the guides, `guides.html`, comes from `site/home.md`: a cover, the path of each topic, where to start, and the list of the lessons, which the program writes. It names only topics that have web pages.
 
 Above each page, the same line of links: the home page and each topic. It has no menu that opens. Then each page has, in this order:
 

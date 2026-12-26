@@ -1,0 +1,6 @@
+@media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
+/* Level 3: a small piece of code that opens, a source line, and a phrase next to a number */
+.code{border-block:1px solid var(--l);margin:0 0 28px}.code summary{cursor:pointer;font-weight:600;font-size:22px;padding:20px 0;min-height:56px}.code pre{font:500 17px/1.5 ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;background:var(--p);border-radius:20px;padding:22px 24px;margin:0 0 20px}.code p{margin:0 0 20px;max-width:62ch}
+.say:empty,.lead:empty{display:none}.yes{border:2px solid var(--on)}.pick{display:grid;gap:14px}.pick>div{border-top:1px solid var(--l);padding:22px 0}.pick p.q{font-size:clamp(22px,2.1vw,30px);line-height:1.2;font-weight:600;margin-bottom:14px;max-width:32em}.pick .w{font-size:20px;margin-top:14px;max-width:44em}.pick .w:empty{display:none}
+.now{border-radius:28px;border:1px solid var(--l);padding:clamp(20px,2.6vw,38px);margin:clamp(30px,4vw,56px) 0 0}.now h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1;margin-bottom:12px;font-weight:600}.now p{max-width:46em}.now p+p{margin-top:12px}
+@media(max-width:760px){.code pre{font-size:16px;padding:16px}}

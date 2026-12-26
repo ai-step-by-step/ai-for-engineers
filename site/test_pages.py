@@ -34,7 +34,7 @@ def problems(html):
         found.append("something in the header folds")
     if len(names(html)[1]) != 1:
         found.append("the links above do not show the topic of the page")
-    if not re.search(r'· <a href="[./]+index\.html#the-path">All topics</a></p>\s*</section><section class="index"', html):
+    if not re.search(r'· <a href="[./]+guides\.html#the-path">All topics</a></p>\s*</section><section class="index"', html):
         found.append("the last line has no link to all the topics")
     if html.count("<h1") != 1:
         found.append("the title is not there once")
@@ -51,8 +51,8 @@ class Pages(unittest.TestCase):
     def setUpClass(cls):
         cls.folder = tempfile.TemporaryDirectory()
         subprocess.run([sys.executable, "-B", SITE / "build.py", cls.folder.name], check=True, capture_output=True)
-        cls.home = (pathlib.Path(cls.folder.name) / "index.html").read_text()
-        pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html")}
+        cls.home = (pathlib.Path(cls.folder.name) / "guides.html").read_text()  # the first page of the guides; the one of the course is index.html, see test_course.py
+        pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html") if not p.relative_to(cls.folder.name).parts[0].startswith("level-")}
         cls.panels = {name: html for name, html in pages.items() if "panels.css" in html}  # the new design, with its own format
         cls.pages = {name: html for name, html in pages.items() if name not in cls.panels}
 
@@ -90,7 +90,7 @@ class Pages(unittest.TestCase):
 
     def test_every_link_to_a_page_opens_one(self):
         folder = pathlib.Path(self.folder.name).resolve()
-        for name, html in {"index.html": self.home, **self.pages, **self.panels}.items():
+        for name, html in {"guides.html": self.home, **self.pages, **self.panels}.items():
             for href, anchor in re.findall(r'href="(?!\w+:)([^"#]*\.html)?(?:#([^"]+))?"', html):
                 page = (folder / name).parent / href if href else folder / name
                 self.assertTrue(page.exists(), f"{name}: {href}")

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Several agents: what does the second one bring?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><link rel="stylesheet" href="style.css?v=22"><script src="../../base/theme.js?v=22"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 5<span>, lesson 22</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:12.4vw;--hs:17.4vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as one large square. Then the square divides into three."></canvas>
+<p class="what-is">Sometimes one agent is enough. Sometimes not.</p>
+<div class="end"><h1>Several<br>agents</h1><p class="why">Each agent more has a cost, and it knows only what you give it. Before you add one, say what it brings.</p></div>
+</section>
+<p class="need"><span>You need nothing from the other lessons. The five jobs are examples.</span> <a href="#jobs">Decide in four jobs</a></p>
+<section class="wide" aria-labelledby="bets">
+<p class="when">Five jobs. In each one, one agent did it, or several did.</p>
+<h2 id="bets">Would you add an agent?</h2>
+<p class="lead">With several agents, is the result better? Say first what you think. Then you see what happened when we tried it.</p>
+<div class="sv-bets" id="sv-bets"></div>
+<p class="lead sv-score" id="sv-score" role="status"></p>
+</section>
+
+<section class="wide" aria-labelledby="brings">
+<h2 id="brings">What does the second one bring?</h2>
+<p class="lead">Two agents are not two people with two careers. They can be the same model. What makes them different is what each one has in front of it, its <b>context</b>, and what it is allowed to do. So look for one of these three.</p>
+<ol class="sv-three">
+<li><b>A part of its own</b><span>It reads what the others do not read, and nobody has to know what the others found. Many notes, many files, many pages.</span></li>
+<li><b>Another question</b><span>One does it. Another one, with what must be true at the end, looks for where it fails.</span></li>
+<li><b>Less power</b><span>One reads the messages of strangers, and has no tool to pay. Another one can pay, and does not read them: it receives only checked data, such as the number of an order, and never their words.</span></li>
+</ol>
+<p class="lead">If the second one brings only a title, such as “planner” or “expert”, you probably have one agent that costs more.</p>
+</section>
+
+<section class="wide" aria-labelledby="order">
+<h2 id="order">It knows only what you give it</h2>
+<p class="lead">A helper arrives without the conversation, the alert, or what you tried. You send one to look for orders that arrived late. Choose what your message says, and see what it answers.</p>
+<div class="sv-order"><div class="panel"><h3>Your message says</h3><div class="sv-keys" id="sv-parts"></div></div><div class="panel"><h3>What the helper can do with it</h3><ul class="sv-does" id="sv-does" aria-live="polite"></ul></div></div>
+<h3 class="sv-q"><label for="sv-mine">Now one for a job of yours. Change what is between the brackets, and give it to your assistant.</label></h3>
+<textarea id="sv-mine" rows="6">I need this for: [what you want to know or decide].
+Your part is only: [which files, dates, or places]. Another one does the rest.
+Answer with: [a list, with the proof of each line].
+The original is in: [where]. Read it, and not my summary.</textarea>
+<div class="keys"><button type="button" id="sv-copy">Copy it</button><span id="sv-copied" role="status"></span></div>
+</section>
+
+<div class="read">
+<section>
+<h2>What others found</h2>
+<div id="sv-paper" class="sv-facts"><p><b>+81% to −70%</b>One study compared teams of agents with one agent in six tests. The best team was 81% better in an analysis of companies, and the worst was 70% worse in a game where each step needs the one before.</p><p><b>15 times</b>Anthropic says that its research system with several agents did 90% better than one in its own test, and that such systems use about 15 times more text than a chat. One agent uses about 4 times more.</p><p><b>One writes</b>The company Cognition advised against several agents in 2025. In 2026 it says that they work when one writes and the others help. Several that write at the same time are still a problem.</p></div>
+</section>
+</div>
+
+<section class="wide" aria-labelledby="jobs">
+<p class="when">Now you decide. Other jobs.</p>
+<h2 id="jobs">One, several, or one and another that checks?</h2>
+<div class="sv-jobs" id="sv-jobs"></div>
+</section>
+
+<div class="read">
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Add an agent when you can say what it brings.</p>
+<p class="small">The alert, the review, and the 24 notes and the van of the large model: Claude Opus 5.6, inside Claude Code, on 25 December 2026. The alert is the one of the home page, with the same invented company; the run that the home page shows is another one, with two helpers, 31 steps and 53 seconds. The small model is Qwen2.5 of 1.5 billion parameters, without chance, so the same question gives the same answer: ten messages, 24 notes in five orders, and 12 days. The answers of the helper about the late orders are an example that we wrote. The four last jobs were not measured: they are our opinion. Read more: <a href="https://arxiv.org/abs/2512.08296">the six tests</a>, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic</a>, and <a href="https://cognition.com/blog/multi-agents-working">Cognition</a>. The last two sell agents. More power for one agent, and less for another, is lesson 11.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../plan/"><small>Lesson 21</small>Plan the work</a><a href="../fund/"><small>Challenge</small>The money of the neighbours</a></nav>
+</div>
+</main><script src="data.js?v=22"></script><script src="../../base/move.js?v=22"></script><script src="flow.js?v=22"></script><script src="page.js?v=22"></script><script type="module">
+import hero from '../../base/hero.js?v=22';
+hero([[[.2, .08, .6, .84]], [[.34, 0, .32, .4], [0, .58, .32, .4], [.68, .58, .32, .4]]], { shape: 1.45 });
+</script></body></html>

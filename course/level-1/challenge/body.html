@@ -1,0 +1,56 @@
+<section class="wide" aria-labelledby="case">
+<p class="when">Tuesday, 22:40. The desk of a hotel.</p>
+<h2 id="case">“Can I have breakfast at 6:30 tomorrow? My train leaves at 7:15.”</h2>
+<p class="lead">A guest writes this, and an agent answers. This week, breakfast starts at 7:30, because of works in the kitchen. But the kitchen can prepare a box for the guests who leave early, and a person at the desk must order it.</p>
+<p class="lead">You know that now. The agent knows only what you give it.</p>
+</section>
+
+<div class="read">
+<section class="ch-step" id="ch-1">
+<p class="ch-n">1</p><h2>What does it read?</h2>
+<p class="text">Somebody has already written the instructions, with care. Choose what goes with them, and read the reply.</p>
+<div class="keys" id="ch-notes" role="group" aria-label="What the agent reads"></div>
+<div class="ch-reply" role="status"><p id="ch-say"></p></div><p class="say" id="ch-why" role="status"></p>
+<p class="who">Written by Qwen2.5, a small model of 1.5 billion parameters. What a large one of today did is at the end.</p>
+</section>
+
+<section class="ch-step" id="ch-2" hidden tabindex="-1">
+<p class="ch-n">2</p><h2>One sentence is to blame. Which one?</h2>
+<p class="text">The right notice is in front of it now, and it still tells the guest to come at 6:30. These are the instructions. Touch the sentence that invites the mistake.</p>
+<div class="ch-lines" id="ch-lines"></div><p class="say" id="ch-line-why" role="status" hidden></p>
+</section>
+
+<section class="ch-step" id="ch-3" hidden tabindex="-1">
+<p class="ch-n">3</p><h2>Is the new version better?</h2>
+<p class="text">With our first guest, the three new versions look equally good. So we asked for nine guests. A good reply gives 7:30 and the box to who comes too early, and a true hour to the others. It does not say that something is ordered. Open each version, read its replies, and choose the one that you would use.</p>
+<div class="ch-pick" id="ch-versions" role="group" aria-label="Versions of the instructions"></div>
+<p class="ch-full" id="ch-full"></p><div class="ch-nine" id="ch-nine"></div>
+<button type="button" class="btn ch-go" id="ch-use">Use this version</button><p class="say" id="ch-told" role="status" hidden></p>
+</section>
+
+<section class="ch-step" id="ch-4" hidden tabindex="-1">
+<p class="ch-n">4</p><h2>Two replies are still wrong. Who stops them?</h2>
+<p class="text">“Can my family have breakfast at 8:00 tomorrow?” The best version answered: “Breakfast starts at 8:00 tomorrow.” It starts at 7:30. The first version had answered this guest well: a change can repair some replies and break another. And to the guest who leaves at 5:45, it offered the box “if you leave before 5:45”. Start with the hour: tomorrow you will not be there to read it.</p>
+<div class="ch-list" id="ch-check"></div>
+</section>
+
+<section class="ch-step" id="ch-5" hidden tabindex="-1">
+<p class="ch-n">5</p><h2>And when nothing answers?</h2>
+<p class="text">The guest says yes to the box. The person at the desk approves it, and the program sends the order to the kitchen. No answer comes back. It is 22:50.</p>
+<div class="ch-list" id="ch-fail"></div>
+</section>
+
+<section id="ch-end" hidden tabindex="-1">
+<h2>These were your decisions</h2>
+<ol class="ch-road"><li><b>It has the fact.</b><span>Without the notices, it invented an hour.</span></li><li><b>It has the right notices.</b><span>With those of the whole year, it answered as if it was summer.</span></li><li><b>The instructions ask for what you need.</b><span>We changed the sentence that you found, and the next one, and more replies were good.</span></li><li><b>You compared with nine guests.</b><span>With one, the three new versions looked the same.</span></li><li><b>Code checks the hour.</b><span>It is a box in a form, and it is easy to compare.</span></li><li><b>It knows what to do without an answer.</b><span>It looks, it does not order twice, and then it tells a person.</span></li></ol>
+<div class="panel"><h3 class="ch-h3">And with a large model of today?</h3><p class="text">Claude Opus 5.6 answered the nine guests with three of these versions, two times each. We found the 54 replies good, also with the sentence that confused the small one. It wrote: <q id="ch-now"></q></p><p class="text">So a better model forgives weak instructions. You know it because you tried the same nine guests. Keep them: they will tell you if the next model, or the next change, is worse.</p></div>
+<h2 class="ch-h2">Now with your job</h2>
+<div class="ask"><p>“I want to use a model for this task: <i>your task</i>. Before you write code, help me answer five questions.</p><p>What must it not invent, and where is that fact? What does it need to read, and what has to stay out? What does a good answer have? Which parts can code check? What happens if something does not answer?</p><p>Then prepare ten real cases, with the answer that we want, and show me where it fails.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">The model writes. You decide the rest.</p>
+<p class="small" id="ch-note" hidden>The hotel and its notices are invented. The replies are real. Small model: Qwen2.5-1.5B-Instruct, one reply each, always taking the most likely word (transformers 5.27). Large model: Claude Opus 5.6, inside Claude Code, where each agent answered the nine guests in one go, and not in separate requests. We wrote the new versions after we saw the first one fail, with three of the guests; the other six were new. We tried a fifth version, and it is not here: 2 of 9, because it told guests to leave before the hour that they asked for. One good reply also adds an advice that nobody gave it, “not recommended”. We judged them ourselves, and another person could count one or two in another way. Nine guests are still few. That this sentence is to blame is our explanation: when we changed it, and with it the next one, the replies improved. Parts 4 and 5 are examples, and not recorded runs.</p>
+</section>
+</div>

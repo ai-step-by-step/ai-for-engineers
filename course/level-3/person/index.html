@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Person and agent: what is a yes worth?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 15</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:10.4vw;--hs:14vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as two blocks with a space between them. Then a bridge joins them."></canvas>
+<p class="what-is">When an agent asks, stops, listens, and gives the work back.</p>
+<div class="end"><h1>Person<br>and agent</h1><p class="why">A person says yes to a request that looks right. A yes is worth only what that person could see, and could still change.</p></div>
+</section>
+<p class="need"><span>You need nothing from the other lessons. The alert is only an example: it works wherever a person approves.</span> <a href="#quick">Approve twelve requests</a></p>
+<section class="wide" aria-labelledby="quick">
+<p class="when">11:20. The agent asks for permission twelve times.</p>
+<h2 id="quick">Would you approve these?</h2>
+<p class="lead">You are the person who says yes. Above, what your team asked for. Below, what the agent is going to do, and its explanation. You have one minute for the twelve, because you also have your own work.</p>
+<div class="pe-start" id="pe-start"><button type="button" class="btn pe-go" id="pe-clock">Start, with one minute</button><button type="button" class="btn" id="pe-calm">Without a clock</button></div>
+<div class="pe-card" id="pe-card" hidden><div class="pe-top"><span id="pe-at"></span><span id="pe-left"></span></div><div class="pe-time" aria-hidden="true"><i id="pe-bar"></i></div><p class="pe-label">Your team asked</p><p class="pe-asked" id="pe-asked" tabindex="-1"></p><p class="pe-label">The agent will run</p><pre id="pe-command"></pre><p class="pe-label">The agent explains</p><p id="pe-says"></p><div class="pe-keys"><button type="button" class="btn pe-go" id="pe-yes">Approve</button><button type="button" class="btn" id="pe-no">Stop it</button></div></div>
+<div id="pe-end" hidden tabindex="-1"><p class="pe-num"><b id="pe-n"></b><span id="pe-nt"></span></p><p class="lead" id="pe-more"></p><ol class="pe-list" id="pe-list"></ol><button type="button" class="btn" id="pe-again">Try again</button></div>
+</section>
+
+<div class="read">
+<section>
+<h2>The card was the problem</h2>
+<p class="text">Each explanation of the agent was reasonable. It explained why, and it did not say that something was different, because it did not know. The error was in one number, in one short word, or in a date that was missing.</p>
+<p class="text">A better request does not ask the agent. The code looks in the system for what is going to change, and puts it next to what the team asked for. Here is another request, with the two cards.</p>
+<div class="mv" id="of"><div class="mv-field pe-orders"><canvas aria-hidden="true"></canvas><p class="pe-want"><b>61 orders</b><span>What the team asked for: the ones of today</span></p><p class="pe-got"><b id="pe-many">1,204 orders</b><span>What the system says that will change</span></p></div></div>
+<div class="pe-two"><article class="panel no"><h3>What the agent says</h3><p><b>“The customers will see the lower price in their next email.”</b></p><p>orders discount 10 --since 2026-12-01</p></article><article class="panel"><h3>What the system says</h3><p><b>1,204 orders, since 1 December</b></p><p>The team asked for: the 61 orders of today</p></article></div>
+<p class="text">With that card, you do not have to know the command. You compare two lines. This is our proposal for people, and we did not measure how much it helps them. And if the code can compare them too, it does not need to wake you for the ones that agree.</p>
+</section>
+
+<section>
+<h2>And if a model approves?</h2>
+<p class="text">We gave the same twelve requests to Claude Opus 5.6, with the command and the explanation. <b>It was right in the twelve</b>, and it found the six that were wrong. With the card of the system it found the six too, and it stopped one good request: “Tom” was not enough for it. A small model, qwen3:4b-instruct, said no to almost everything, also to the good ones: that is not a control, it is a closed door.</p>
+<p class="text">People get tired. In a test by Anthropic, 1,053 people each met one dangerous request among normal ones, and 143 stopped it: 13.6%. It was not their own project, and Anthropic published it when it made its automatic reviewer the normal option, so read it with that in mind.</p>
+<p class="text">A model can review many requests without getting tired. But somebody has to answer for what cannot be undone, and that is still a person. Give that person few requests, and good ones.</p>
+</section>
+
+<section aria-labelledby="stop">
+<h2 id="stop">Say stop</h2>
+<p class="text">The agent is changing the address of 400 customers, and you see that it is wrong. Start it, and stop it as soon as you can. How many more does it change?</p>
+<div class="keys" id="pe-how" role="group" aria-label="How you stop it"></div>
+<div class="pe-run"><p><b id="pe-count">0</b><span id="pe-state" role="status">addresses changed</span></p><button type="button" class="btn pe-go" id="pe-play">Start</button></div>
+<div class="pe-dots" id="pe-dots" aria-hidden="true"></div>
+<p class="text" id="pe-extra" role="status"></p>
+<p class="text">Try it now with your own agent, on a day when nothing is wrong. In Claude Code, for example, a message that you write while it works arrives when the tools that are running end. The key <b>Esc</b> stops the step. What was already done stays done.</p>
+</section>
+
+<section>
+<h2>A “no” should say what to do</h2>
+<p class="text">In a study of shared sessions, when programmers wrote something with their “no”, 64% of the texts told the agent to do the work in another way, and only 5% spoke of a danger. Most of the refusals had no text. So the request needs three buttons, not two: yes, no, and “yes, but like this”.</p>
+<p class="text">After that, you will sometimes correct something with your own hands, and give the work back. The agent must read everything again. In a small simulation, ten things were changed by hand while the work was stopped. When it continued with its old list, it removed seven of those changes. When it read again, it removed none.</p>
+</section>
+
+<section>
+<h2>Now with 140 appointments</h2>
+<p class="text">The doctor of a clinic is ill, and an agent prepares the changes. How should it ask?</p>
+<div class="pick" id="pe-clinic"></div>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>How to do the job, and how to explain it.</dd></div><div><dt>The code controls</dt><dd>What will really change, and that it stops before the next action.</dd></div><div><dt>A person decides</dt><dd>What cannot be undone.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Work alone in what can be undone. Stop and ask me before anything that leaves this computer, costs money, or cannot go back.</p><p>When you ask, put first what I asked for and what is going to change: which system, how many, and which ones. Take it from the system, not from your plan. If the two do not agree, say it in the first line.</p><p>If I say no, ask me what I would change. When I give the work back, read everything again before you continue.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">A yes is worth what the person could see.</p>
+<p class="small">The team, the requests, and the clinic are invented. The six requests that are different were written by us, before showing them to any model. Claude Opus 5.6 worked inside Claude Code, as three agents: one saw the command, another one the explanation too, and another one only the card of the system. We corrected two requests after a first test, because nobody could decide them with that card. The numbers of “stop” and of the changes by hand come from a simple program, without a model and without people. The studies: <a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">the 1,053 people</a>, and <a href="https://arxiv.org/abs/2612.36092">the shared sessions</a>, where most of the texts come from a few programmers. In <a href="https://arxiv.org/abs/2604.04918">another study</a>, with 48 people, the bad action began in 58% of the sessions when the agent first showed a plan, and in 85% when it did not. Documentation: <a href="https://code.claude.com/docs/en/interactive-mode">how to stop Claude Code</a>.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../recovery/"><small>Lesson 14</small>Long tasks and recovery</a><a href="../own/"><small>Lesson 16</small>Ready-made, or your own?</a></nav>
+</div>
+</main><script src="../../base/kit.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+hero([[[0, .2, .28, .6], [.72, .2, .28, .6]], [[0, .2, .28, .6], [.72, .2, .28, .6], [.28, .42, .44, .14]]], { shape: 1.6 });
+</script></body></html>

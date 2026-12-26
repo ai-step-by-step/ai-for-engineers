@@ -1,0 +1,80 @@
+<section class="wide" id="you" aria-labelledby="you-h">
+<p class="when">11:00. The payments of an online shop have failed since 8:00.</p>
+<h2 id="you-h">You are the model now.</h2>
+<p class="lead">The support team asks you: “Which customers have a failed payment today? We want to write to them.” You cannot open the log. You can only write a request, and read what comes back.</p>
+<div class="tl-ask panel"><p class="when">Your request</p><p class="quote">Search the log of payments for “failed”</p><button type="button" class="btn" id="tl-send">Send it</button></div>
+<div id="tl-first" hidden><p class="when tl-gap">What comes back</p><ul class="tl-names" id="tl-names" aria-label="Customers with a failed payment"></ul>
+<div class="panel tl-reply"><h3>What do you write to the team?</h3><div id="tl-choice"></div></div></div>
+<div id="tl-open" hidden><p class="when tl-gap">In the log, and not in your list: 24 more</p><ul class="tl-names" id="tl-more" aria-label="Customers that the search did not show"></ul><p class="lead tl-gap">Somebody wrote the search so that it shows 37 results at most, because a result that is too long is also a problem. But it did not say so to you. These people would never get a message.</p>
+<p class="lead">We gave the same job to Claude Opus 5.6, three times. Once it became suspicious, searched hour by hour, and found the 61. The other two times, it gave the 37 names as the complete list:</p>
+<p class="quote tl-said" id="tl-wrong"></p></div>
+</section>
+
+<section class="wide" id="way" aria-labelledby="way-h" hidden>
+<h2 id="way-h">Where were they lost?</h2>
+<p class="lead">The model never touches the log. It writes a request, and your code does the work. What your code leaves out does not exist for the model.</p>
+<div class="keys" id="tl-which" role="group" aria-label="Which tool"><button type="button" aria-pressed="true">The first tool</button><button type="button" aria-pressed="false">The repaired tool</button></div>
+<div class="tl-flow"><div class="tl-heads"><b>The model</b><b>Your code</b><b>The log</b></div><svg id="tl-svg" viewBox="0 0 1000 340" role="img" aria-label="Sixty-one dots leave the log. Thirty-seven get to the model. Twenty-four stay behind."></svg><p class="lead" id="tl-cap"></p></div>
+</section>
+
+<section class="wide" id="repair" aria-labelledby="repair-h" hidden>
+<h2 id="repair-h">Repair it with one line</h2>
+<p class="lead">You can add one line to the end of the result. Which one do you write?</p>
+<div class="tl-line" id="tl-line"></div>
+<div id="tl-done" hidden><p class="lead">With that line, and a way to ask for the rest, the same model gave the 61 names with 2 searches of payments. The time that it became suspicious by itself, it needed 17. In another run, only the description of the tool said how to ask for more, and that was enough too. This idea has a name, <b>pagination</b>. Now you can also see <a href="#way">the repaired tool at work</a>.</p></div>
+</section>
+
+<section class="wide" aria-labelledby="empty">
+<h2 id="empty">“No results” can mean two things</h2>
+<p class="lead">The team also asked about the refunds that failed. That morning, the log of refunds could not be opened. The first tool said this:</p>
+<div class="ch-two tl-two"><div class="panel"><p class="when">The first tool</p><p class="quote">“No results.”</p><p class="when tl-gap">What the model wrote</p><p id="tl-doubt"></p></div><div class="panel"><p class="when">The repaired tool</p><p class="quote" id="tl-closed"></p><p class="when tl-gap">What the model wrote</p><p id="tl-clear"></p></div></div>
+<p class="lead tl-gap">The large model was careful both times, and that is good news. But only the second answer says what to repair. The first one leaves a person to discover it. A tool must say if there is nothing, or if it could not look.</p>
+</section>
+
+<section class="wide" aria-labelledby="card">
+<h2 id="card">What does the model read before it asks?</h2>
+<p class="lead">It does not see your code. It sees a card for each tool, that you write: a name, a description, and what it must send. This company has three logs: payments, refunds, and orders. Repair the card, line by line.</p>
+<div class="tl-card"><pre id="tl-card" tabindex="0" aria-label="The card of the tool"></pre><div id="tl-lines"></div></div>
+<p class="lead tl-gap" id="tl-card-end" hidden>That is a complete definition, in the form that many services use. You will find this with the name <b>tool calling</b>, or function calling. The form can stop a wrong word, but not a wrong idea: “paid” is a permitted value also when the model needed “failed”.</p>
+</section>
+
+<section class="wide" aria-labelledby="doors">
+<h2 id="doors">Every tool is a door</h2>
+<p class="lead">A tool that reads can be general: at worst, it shows too much. A tool that changes something should do one thing. You are preparing an agent that finds the cause of a problem and proposes a repair, as in lesson 6. Which doors do you open?</p>
+<div class="tl-doors" id="tl-doors"></div>
+<p class="lead tl-gap" id="tl-doors-end" role="status"></p>
+<p class="lead tl-gap">The model decides what to ask for. Your code decides what exists, and what comes back. A person decides what changes.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Now you decide: what does the tool say?</h2>
+<p class="text">Three other jobs. In each one, the tool did its work in a special situation. Choose the answer that lets the agent help the person.</p>
+<div class="tl-jobs" id="tl-jobs"></div>
+</section>
+
+<section>
+<h2>How many tools?</h2>
+<p class="text">You will read a different number in each guide: <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06-bp01.html">10 to 15</a>, <a href="https://developers.openai.com/api/docs/guides/function-calling">fewer than 20</a>, or <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">30 to 50</a>. None of those pages shows how it got its number. But one more tool is not free. In <a href="https://arxiv.org/pdf/2609.14157">a test with six models</a>, the models had one more tool that they did not need. The right answers to simple questions went from 98.2% to 63.5% on average. Four models got worse, and two did not.</p>
+<p class="text">So give it the tools of this job, with names that nobody can confuse, and test them in your own job.</p>
+</section>
+
+<section>
+<h2>Try it on your computer</h2>
+<p class="text">The same search, before and after the repair. It needs only Python: no key, and no account.</p>
+@@PIECE@@
+<p class="text">In <a href="../first-agent-notebook/">the notebook of this level</a>, part 2 counts the customers in the real answers, before and after the repair.</p>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Write one tool that searches in our log. In its description, say what it does, when to use it, and what it does not show.</p><p>In the result, say how many there are, how many you show, and how to ask for the rest. If you could not look, say that, and do not say ‘no results’.</p><p>If the model sends something wrong, answer with the values that are possible.</p><p>The agent can only propose a change. After a person says yes, my code does it, and not the agent.”</p></div>
+<p class="text">To build a complete one, give your agent <a href="../first-agent-guide/">the guide of this level</a>. It asks for your case, and you decide.</p>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">An agent knows only what its tools say.</p>
+<p class="small">The shop, its customers, and the refunds are invented. The answers are real, of Claude Opus 5.6 inside Claude Code: three runs with the first tool, and one with the repaired one. It is a small test, and other models can fail more or less. In another run, only the description of the tool said that you can ask for more, and the model also found the 61. The repaired tool says it in both places. The answers of “Now you decide” are our advice, and not a measurement. Most tools run in your code; some, such as a web search, can run at the company of the model. The model itself never runs them. Read more: how tools work at <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic</a> and <a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI</a>.</p>
+</section>
+</div>

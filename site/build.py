@@ -4,6 +4,9 @@ pip install -r site/requirements.txt
 python3 site/build.py            ->   _site/
 python3 site/build.py ../draft   ->   another folder
 
+The first page and its lessons are in course/, which is copied as it is. The guides have their own first page, guides.html.
+To see it all: python3 site/serve.py
+
 Notebooks, scripts, and the other files are not web pages: their links open the file in the repository.
 FILES="vscode://file/<folder of the repository>/" makes a local copy whose links open the files in VS Code.
 """
@@ -213,7 +216,7 @@ def topics(here=""):
 
 
 def home():
-    """The first page: the text of home.md, with the cover, the map of the levels, and the list of the pages."""
+    """The first page of the guides: the text of home.md, with the cover, the map of the levels, and the list of the pages."""
     stations = pages = ""
     for guide, g in GUIDES.items():
         path = (ROOT / guide / "README.md").read_text()
@@ -234,8 +237,8 @@ def home():
     cover = f'<div class="cover"><h1>AI for Engineers</h1><svg viewBox="-20 -30 210 255" aria-hidden="true">{ART["robot"]}</svg></div>'
     for mark, part in (("cover", cover), ("map", f'<div class="map">{stations}</div>'), ("pages", pages)):
         html = html.replace(f"<!-- {mark} -->", part)
-    (OUT / "index.html").write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>AI for Engineers</title><meta name="viewport" content="width=device-width,initial-scale=1">
+    (OUT / "guides.html").write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI for Engineers: the guides</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body class="home">{topics()}<main><section id="top">{html}</section></main></body></html>
 ''')
 
@@ -281,7 +284,7 @@ def start(guide, name, text, html):
 def write(guide, name, html, scripts=()):
     up = "../" * len(pathlib.Path(guide).parts)
     top, end = menu(guide, name)
-    html = re.sub(r"(<hr />\n<p>(?:(?!</p>).)*)</p>\s*$", rf'\1 · <a href="{up}index.html#the-path">All topics</a></p>', html, flags=re.S)
+    html = re.sub(r"(<hr />\n<p>(?:(?!</p>).)*)</p>\s*$", rf'\1 · <a href="{up}guides.html#the-path">All topics</a></p>', html, flags=re.S)
     (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
 <html lang="en" data-guide="{guide}" data-page="{web(name)}"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body>{topics(guide)}<main>{top}<section id="top">{html}</section>{end}</main>
@@ -401,6 +404,7 @@ if __name__ == "__main__":
     for script in ("style.css", "copy.js", "code.js", "progress.js", "lab.js", "panels.css", "panels.js", "theme.js"):
         shutil.copy(SITE / script, OUT)
     shutil.copytree(SITE / "fonts", OUT / "fonts")
+    shutil.copytree(ROOT / "course", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py", "*.md", "body.html", "sources.json", "__pycache__", ".DS_Store"))
     home()
     built = 1
     for guide, g in ALL.items():
@@ -411,4 +415,4 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
-    print("Built", built, "pages in", OUT, "with links to files in", FILES)
+    print("Built the course and", built, "pages of the guides in", OUT, "with links to files in", FILES)

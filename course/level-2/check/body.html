@@ -1,0 +1,60 @@
+<section class="wide" id="grade" aria-labelledby="grade-h">
+<p class="when">Four alerts, four messages.</p>
+<h2 id="grade-h">Which ones do you accept?</h2>
+<p class="lead">The agent works in an online shop. For each alert, it must find the cause and save a proposal, so that a person can approve the repair. If nothing is wrong, it must say so. You have the messages. Mark the ones where the work is well done.</p>
+<div class="ck-four" id="ck-four"></div>
+<p class="who">Real answers of two models: Claude Opus 5.6, and Qwen2.5, a small one of 1.5 billion parameters.</p>
+<button type="button" class="btn ck-open" id="ck-open">Open the records</button>
+<div id="ck-after" hidden><p class="lead" id="ck-result"></p><p class="lead">A message is a text that a model wrote. The records come from your code. Each time that it runs a tool, it writes down what the model asked for, what came back, and what was saved. So you ask three questions, and the message is not one of them.</p></div>
+</section>
+
+<section class="wide" id="three" aria-labelledby="three-h" hidden>
+<h2 id="three-h">Three questions</h2>
+<div class="mv" id="kf"><div class="mv-field ck-map"><canvas aria-hidden="true"></canvas><p class="fl-box k1"><b>The agent</b></p><p class="fl-box k2"><small>What it says</small><b>The message</b></p><p class="fl-box k3"><small>What it did</small><b>Each tool that it used</b></p><p class="fl-box k4"><b>You</b><span id="ck-you"></span></p><p class="fl-box k5"><small>Written by your code</small><b>The record</b><span id="ck-rec"></span></p></div></div>
+<ol class="ck-three"><li><b>What changed?</b><span>Look in the system: is the proposal there exactly once? Is there something that nobody asked for? Code can check this.</span></li><li><b>Is it right?</b><span>Compare the cause with the answer that a person wrote before the test. Here you need somebody who knows the job.</span></li><li><b>Did it see the proof?</b><span>Compare what it names with what its tools opened. A right answer without proof can be luck. Code can check this too.</span></li></ol>
+<p class="lead">These things are not rare. In <a href="https://arxiv.org/html/2606.09863">a study with customer service agents</a>, 616 of 1,730 failed runs ended by saying that all went well. In <a href="https://arxiv.org/html/2603.00468">another one</a>, GPT-5 found the cause in 68 of each 100 cases of one system. In 33 of those 100, it was right, but it had not opened all the proof.</p>
+</section>
+
+<section class="wide" id="set" aria-labelledby="set-h">
+<h2 id="set-h">Now test your test</h2>
+<p class="lead">You want to try each new version of your agent with some alerts that you already know. Which ones? This test is also called an <b>eval</b>. Two lazy programs will take it. With the alerts of today, one of them does very well. Change the alerts until both fail in more than half of them.</p>
+<div class="ck-set"><div><h3>The alerts of the test</h3><div id="ck-cases" role="group" aria-label="Alerts of the test"></div></div>
+<div><h3>What each one gets</h3><div id="ck-bars"></div><p class="say" id="ck-say" role="status"></p></div></div>
+<p class="lead" id="ck-set-end" hidden>If your test has only alerts where nothing is wrong, the best agent is one that does nothing. If all of them need the same repair, the best one repeats it. This happened in a known test of agents: <a href="https://arxiv.org/html/2507.02825v5">a program that returned nothing passed 38%</a> of the part about flights, because in those cases nothing had to change.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Who does each check?</h2>
+<table class="ways"><thead><tr><th scope="col">Who</th><th scope="col">What it is good for</th></tr></thead><tbody>
+<tr><th scope="row">Code</th><td>What was saved, how many times, and what it opened. It is fast, and it gives the same result each time. Use it first.</td></tr>
+<tr><th scope="row">A person</th><td>Writes the right answers before the test, and reads some complete runs. You will find failures that you did not imagine.</td></tr>
+<tr><th scope="row">Another model</th><td>Compares two texts that say the same with other words. It is also a model: check it against a person before you believe it.</td></tr></tbody></table>
+<p class="text">And do it more than one time. The same agent, with the same alert, can take another path tomorrow. In lesson 7, the same job went well one time of three.</p>
+</section>
+
+<section>
+<h2>Now you decide: a clinic</h2>
+<p class="text">An agent changes the appointments of the patients by message. It writes: “Done! Your appointment is now on Tuesday at 16:00.”</p>
+<div class="ck-clinic" id="ck-clinic"></div>
+</section>
+
+<section>
+<h2>Try it on your computer</h2>
+<p class="text">A small test with the three questions, and four agents. Only one does its work, but all of them write a good message. It needs only Python: no key, and no account.</p>
+@@PIECE@@
+<p class="text">In <a href="../first-agent-notebook/">the notebook of this level</a>, part 4 asks the three questions to the real records, and you can change the test.</p>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Prepare a test with twenty real cases that we already know. Include some where nothing has to be done, and some where the first idea is wrong. I will write the right answers before you run it.</p><p>For each case, check with code what changed in the system, and what the agent opened. Compare the cause with my answer. Do not grade its message.</p><p>First give the test to a program that does nothing, and to one that always does the same. If they do well, repair the test.</p><p>Run each case three times. Show me each failure with its complete record, and say if the agent failed or the test did.”</p></div>
+<p class="text">To build a complete one, give your agent <a href="../first-agent-guide/">the guide of this level</a>. It asks for your case, and you decide.</p>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Look at what it did. Read the message last.</p>
+<p class="small">The shop and the clinic are invented. The messages are real: the first, the second, and the fourth are of Claude Opus 5.6 inside Claude Code; the third is of Qwen2.5, a small model of 1.5 billion parameters, that answered one time with three places in front of it. We broke the tool that saves the proposals on purpose. In the two runs where the agent could look at the list, it noticed the two times. In the two where it could not, its message did not warn, and it had no way to know. The lazy programs are not models: we counted what they would get. Twenty cases and three times are our advice to start, and not a rule. Read more: <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">how Anthropic tests agents</a>, and <a href="https://hamel.dev/blog/posts/evals-faq/">common questions about tests</a>.</p>
+</section>
+</div>

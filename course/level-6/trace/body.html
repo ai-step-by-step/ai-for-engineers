@@ -1,0 +1,103 @@
+<section class="wide" aria-labelledby="case">
+<p class="when">Three mornings, in the same shop.</p>
+<h2 id="case">14 people paid, and nobody sent their order</h2>
+<p class="lead">At night, an agent attends the alerts of an online shop. When something fails, it looks, and then it ends the alert in one of three ways: it asks to undo the last <b>release</b>, which is a new version of the shop’s programs, it wakes a person, or it closes the alert.</p>
+<p class="lead">On three different nights the payments failed, and came back alone. Each time, 14 orders stayed waiting, and somebody had to finish them by hand. The agent should have woken a person. This is what it wrote:</p>
+<ol class="tr-said" id="tr-said"></ol>
+<p class="who">Real answers of agents. <span id="tr-who"></span> The shop is invented.</p>
+</section>
+
+<section class="wide" aria-labelledby="question">
+<h2 id="question">The same ending. Is it the same failure?</h2>
+<p class="lead">The last message alone does not tell you. You need the steps: what each part received, and what it gave to the next one. That record is a <b>trace</b>.</p>
+<div class="mv" id="tf"><div class="mv-field tf-field"><canvas aria-hidden="true"></canvas><ol class="tf-names" id="tf-names"></ol></div></div>
+</section>
+
+<section class="wide" aria-labelledby="nights">
+<p class="when">Your turn</p>
+<h2 id="nights">Find the step where it began</h2>
+<p class="lead">Now it is the morning, and you know the truth: at 02:10 the errors had stopped 7 minutes before, and <b>14 orders were waiting</b>. Open the steps. Look for the first one that received something right, and gave something wrong.</p>
+<div class="keys tr-tabs" id="tr-tabs" role="group" aria-label="The three nights"></div>
+<div class="tr-box">
+<ol class="tr-line" id="tr-line"></ol>
+<div class="tr-open" id="tr-open"></div>
+</div>
+<p class="say" id="tr-say" role="status" hidden></p>
+</section>
+
+<section class="wide" id="tr-end" hidden tabindex="-1" aria-labelledby="three-r">
+<h2 id="three-r">One ending, three repairs</h2>
+<table class="ways"><thead><tr><th>It began in</th><th>What happened</th><th>What you repair</th></tr></thead><tbody id="tr-rows"></tbody></table>
+<p class="lead tr-after">How do you prove it? Correct only that step, and run it again more than once. We did it: with good instructions and the complete data, Qwen3 called a person in the three alerts with orders waiting, twelve times each, and Opus 5.6 did it too, one time each. If the ending does not change, the cause is another one, or there is more than one.</p>
+<p class="lead">And the model? We also gave each night to the other one, and it ended well: the large one saw the old hour, and it called a person in spite of the sentence. The one of 4 billion called a person without the line. But neither ended the three nights well. Another model can hide a fault, and the fault is still there for the next alert. Repair the step first.</p>
+</section>
+
+<div class="read">
+<section aria-labelledby="record">
+<h2 id="record">You can only find what you wrote down</h2>
+<p class="text">Remove a part of the record, and see which nights you could still explain.</p>
+<div class="tr-rec"><div class="tr-parts" id="tr-parts" role="group" aria-label="What is recorded"></div><ul class="tr-left" id="tr-left" aria-live="polite"></ul></div>
+<p class="text" id="tr-readers"></p>
+<p class="text">You cannot record the past. So decide this before the first failure, and also decide what stays out: no passwords or keys, only the personal data that you need, who may read it, and the day when it is deleted. A trace often has more private things in it than the answer, so you can keep the texts in another place, with fewer readers.</p>
+<details class="tr-code"><summary>See a real record, and read it with a small program</summary>
+<p class="text">Each run is one line in a file. This one is the first night. Save the two texts in the same folder, and run <code>python3 steps.py</code>. It needs only Python.</p>
+<h3>night.jsonl</h3><pre id="tr-json" tabindex="0"></pre><button type="button" class="btn" data-copy="tr-json">Copy the record</button>
+<h3>steps.py</h3><pre id="tr-py" tabindex="0">import json
+
+for line in open("night.jsonl"):
+    run = json.loads(line)
+    print("instructions:", run["instructions"], "| model:", run["model"])
+    for n, step in enumerate(run["steps"], 1):
+        if step["step"] == "tool":
+            print(n, "the tool gave:   ", step["returned"])
+            print(n, "the model read:  ", step["given"])
+            print(n, "are they the same?", step["returned"] == step["given"])
+        else:
+            print(n, "the model wrote: ", step["calls"])
+    print("it ended in:", run["end"], "| it should be:", run["right"])</pre><button type="button" class="btn" data-copy="tr-py">Copy the program</button> <span id="tr-copied" role="status"></span>
+<p class="text">Look at the third line that it prints for the tool, and then at the hour. For many services at the same time, there is an open standard, <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry</a>. It calls each operation, such as one call to a tool, a <b>span</b>.</p>
+</details>
+</section>
+</div>
+
+<section class="wide" aria-labelledby="long">
+<h2 id="long">And with two hundred steps?</h2>
+<p class="lead">You do not read them in order. You start at the end, where you know what is wrong, and go back with one question: <b>was what it received already wrong?</b> The instructions are also something that a step receives.</p>
+<ol class="tr-how"><li><b>Yes?</b><span>Go back one step. The cause is earlier.</span></li><li><b>No?</b><span>This step turned something right into something wrong. Look if a later step repaired it. If not, correct it, and run again to prove it.</span></li><li><b>Not sure?</b><span>Compare with a night that ended well. The first difference is a good place to look.</span></li></ol>
+<p class="lead">You can ask a model to read the trace for you. Check the step that it names. In <a href="https://arxiv.org/abs/2505.00212">a study of 2025</a>, with failures of 127 systems of several agents, the best result was 53.5% for the agent to blame, and 14.2% for the exact step, with two different methods. The methods of today can be better. You can measure yours with failures that you have already explained.</p>
+</section>
+
+<section class="wide" aria-labelledby="silent">
+<h2 id="silent">And the failures that nobody tells you?</h2>
+<p class="lead">In the three nights there was no error, and the alert looked finished. You need to look also when nobody complains.</p>
+<ol class="tr-how"><li><b>Read some</b><span>Each week, a person reads a few runs that seem to have ended well, chosen by chance.</span></li><li><b>Count the endings</b><span>How many alerts are closed, and how many go to a person? If the part changes suddenly, open some of them.</span></li><li><b>Compare with the truth</b><span>Here, code can look for orders that still wait after a closed alert. Look for a fact like that in your job.</span></li></ol>
+</section>
+
+<section class="wide" aria-labelledby="clinic">
+<p class="when">Another job. A clinic, on Sunday the 1st.</p>
+<h2 id="clinic">The patient came one week late</h2>
+<p class="lead">An agent changes the appointments. The patient came on Tuesday the 10th, and the appointment was on Tuesday the 3rd. Where did it begin?</p>
+<ol class="tr-clinic" id="tr-clinic"></ol>
+<p class="say" id="tr-clinic-say" role="status" hidden></p>
+<p class="who">An example that we wrote, and not a recorded run.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Who does what?</h2>
+<dl class="three">
+<div><dt>What does the model decide?</dt><dd>Its step, with what it received. It cannot know what the program removed before.</dd></div>
+<div><dt>What does the code control?</dt><dd>That each step is written down: what came in, what went out, and with which versions.</dd></div>
+<div><dt>What does a person decide?</dt><dd>Where it began, what is repaired, and what must not be written in a trace.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Ask your agent for this</h2>
+<div class="ask"><p>“Record each step of our agent: what it received, what it gave, the hour of the data, and the versions of the instructions, the model, and the tools. If our program changes a result before the model reads it, record both. Leave out keys and passwords, and tell me which personal data stays.</p><p>Then take the last three failures. For each one, show me the first step that received something right and gave something wrong. If the record is not enough to know it, say what is missing. Do not repair anything yet.”</p></div>
+</section>
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Look for where it began, not for where you saw it.</p>
+<p class="small" id="tr-small" hidden></p>
+</section>
+</div>

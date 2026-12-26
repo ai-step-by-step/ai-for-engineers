@@ -1,0 +1,74 @@
+<section class="wide" aria-labelledby="case">
+<p class="when">10:41. An alert.</p>
+<h2 id="case">“Since today, the invoices do not have the tax number of the company.”</h2>
+<p class="lead">An online shop has 38 places where the cause can be: what each system wrote today, what changed, the jobs of the night, and the notices of other teams and companies. An agent starts to look. Inside, it is three lines that repeat:</p>
+<ol class="ch-loop"><li id="ch-l0"><b>The model</b> asks to look in one place, or in several.</li><li id="ch-l1"><b>Your code</b> looks, and gives back the text.</li><li id="ch-l2"><b>The model</b> reads it, and decides where to look next. Or it stops.</li></ol>
+<div class="mv" id="mp"><div class="mv-field ch-field"><canvas aria-hidden="true"></canvas><p class="fl-box ch-model" id="ch-model"><b>The model</b></p><div class="ch-map" id="ch-map"></div></div><div class="ch-now" id="ch-said"></div></div>
+<p class="lead" id="ch-end" hidden>In the third turn, it opened a notice after a text that said “see our notice”. When you wrote the program, you could not know that today the clue would be in Marketing. That is the reason to use an agent.</p>
+<p class="who">A real run of Claude Opus 5.6, in a shop that we invented. We show the line that mattered in each place.</p>
+</section>
+
+<section class="wide" aria-labelledby="fixed">
+<h2 id="fixed">The same alert, with fixed steps</h2>
+<p class="lead">Now your code decides. For each alert it opens the same three places: the log of the system, its changes, and the general status. Then the same model answers one time.</p>
+<div class="ch-two"><div class="panel"><p class="when">The agent chose eight places</p><p class="quote" id="ch-a"></p></div><div class="panel"><p class="when">Your code chose three</p><p class="quote" id="ch-b"></p></div></div>
+<p class="lead ch-after">The second answer is honest: there are two possible causes, and it cannot choose. The place that decides between them was not in your list. Do you always need an agent, then?</p>
+</section>
+
+<section class="wide" aria-labelledby="five">
+<h2 id="five">Five more alerts</h2>
+<p class="lead">This is what your code finds in the three usual places. Read it, and choose the least that is enough.</p>
+<p class="lead">There is a fourth way: to send all the places to the model, each time. We will compare it after these five.</p>
+<div class="ch-five" id="ch-five"></div>
+</section>
+
+<section class="wide" id="score" aria-labelledby="score-h" hidden>
+<h2 id="score-h">Did the agent win?</h2>
+<p class="lead">We gave nine alerts to the same model, in three ways. In six the shop has a problem, and in three nothing is wrong. We wrote each cause before the runs. The bar shows the text that we sent, in the longest of the nine.</p>
+<div class="ch-score" id="ch-score"></div>
+<p class="lead">Not here. The agent found the nine, and so did one answer with everything in front of it. This shop is small, and its 38 places fit in about six pages of text. In a company with a thousand systems, they do not fit, and somebody must choose where to look.</p>
+<p class="lead">The agent sent less text than the one with everything. But it needed more turns, and each turn takes time. And the model remembers nothing between turns, so your code sends the earlier text again. You will see that in lesson 8.</p>
+</section>
+
+<section class="wide" aria-labelledby="one">
+<h2 id="one">One job, five decisions</h2>
+<p class="lead">You do not choose once for the whole system. You choose for each step. This is how we would build the job of the shop:</p>
+<ol class="ch-chain"><li><small>Code</small><b>Do we know this alert?</b><span>If a rule has the repair, the path is short.</span></li><li class="ag"><small>An agent</small><b>Find the cause</b><span>It can only read. One text can send it to another place.</span><i aria-hidden="true"></i></li><li><small>One answer of a model</small><b>Write the message</b><span>The facts are there. It writes them for the team.</span></li><li class="per"><small>A person</small><b>Yes or no</b><span>Reads the cause, the proof, and the risk.</span></li><li><small>Code</small><b>Do the repair</b><span>Only the one that was approved.</span></li></ol>
+<p class="lead">Fixed steps, with a small agent inside. The model decides where to look. Your code decides when it starts, what it can open, and what is done after. A person decides if the repair is done.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Now you decide: a travel agency</h2>
+<p class="text">Ask the same question each time: can you write the steps in advance?</p>
+<div class="ch-jobs" id="ch-jobs"></div>
+</section>
+
+<section>
+<h2>What have others measured?</h2>
+<table class="ways"><thead><tr><th scope="col">The work</th><th scope="col">What they saw</th></tr></thead><tbody>
+<tr><th scope="row">Changing old programs to a new language</th><td><a href="https://arxiv.org/pdf/2605.09894">With the same tools and instructions</a>, fixed steps used up to 3.5 times fewer tokens. The agent finished 2 to 3 more programs of each hundred. The study does not test if that small difference is only chance.</td></tr>
+<tr><th scope="row">Repairing 300 errors in programs</th><td><a href="https://arxiv.org/html/2407.01489v2">In 2024, with GPT-4o</a>, a fixed process repaired 32%. An agent repaired 18%, with 6 times the tokens. Models have changed since then.</td></tr>
+<tr><th scope="row">Agents that companies use</th><td><a href="https://arxiv.org/html/2512.04123v3">In interviews with 20 teams</a>, 16 used steps with a fixed structure, and not an agent that plans everything.</td></tr></tbody></table>
+<p class="text">No side always wins. “Start with the simple one” is good advice, and most of it comes from experience, not from tests. Another word causes confusion: some companies call the fixed steps a <b>workflow</b>, and others use that word for any job, also the job of an agent.</p>
+</section>
+
+<section>
+<h2>Try it on your computer</h2>
+<p class="text">The three ways in a few lines. It needs only Python: no key, and no account.</p>
+@@PIECE@@
+<p class="text">In <a href="../first-agent-notebook/">the notebook of this level</a>, part 1 has the nine alerts, with the answer of the agent and the one with three places.</p>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Write the steps of this job as a list. For each one, tell me if we know the step before we start.</p><p>If a rule is enough, write code. If the step reads or writes free text, use one answer of a model. Use an agent only where one finding decides where to look next.</p><p>That agent can only read. A person approves what changes something.</p><p>Compare it with the simple way in ten real cases, and show me what each one got right, and how much it read.”</p></div>
+<p class="text">To build a complete one, give your agent <a href="../first-agent-guide/">the guide of this level</a>. It asks for your case, and you decide.</p>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">If you can write the steps in advance, you do not need an agent.</p>
+<p class="small">The shop and its alerts are invented; the answers are real. Claude Opus 5.6 answered inside Claude Code, one time for each alert and each way, so these numbers are an example and not a rate. Each agent did three alerts in the same conversation, and each “one answer” did the nine. In three alerts, the tool that saves its proposal gave an unclear answer; it did not change the search of the cause. We read the answers and decided if each one named the cause. A model of 1.5 billion parameters, Qwen2.5, named none of the causes with three places, and two of the nine with everything in front of it. “It read” counts the text of the places. “Sent again” counts that text in each turn where the model receives it. The five steps of the shop, and the answers of the travel agency, are our advice, and not a measurement.</p>
+</section>
+</div>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Use a ready-made harness, or build your own?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 16</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:11vw;--hs:15vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as one large block. Then the block opens in many small ones."></canvas>
+<p class="what-is">Who looks after everything that is around the model?</p>
+<div class="end"><h1>Ready-made,<br>or your own?</h1><p class="why">Claude Code, Codex, Kiro, LangGraph, Strands, or from zero: with each one, other people look after the permissions, the saved work, and the errors of next year.</p></div>
+</section>
+<p class="need"><span>It is easier after the other lessons of the level, because each one is a part that somebody must look after.</span> <a href="#five">Answer five questions</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">The alert arrives at 3:00. The yes can arrive at 9:00.</p>
+<h2 id="case">Four ways to have an agent</h2>
+<p class="lead">The loop of an agent is small: you saw it in lesson 10. The rest is what you choose here: who looks after the permissions, the saved work, and the record. There are four ways, and none is the best for everything.</p>
+<div class="mv" id="yf"><div class="mv-field ow-map"><canvas aria-hidden="true"></canvas><p class="ow-h h1">It brings</p><p class="ow-h h2">You bring</p><p class="fl-box ow-me now-on"><small>Your agent</small><b id="ow-name"></b></p><p class="fl-box a1"></p><p class="fl-box a2"></p><p class="fl-box a3"></p><p class="fl-box b1"></p><p class="fl-box b2"></p><p class="fl-box b3"></p></div></div>
+<ol class="ow-four"><li><b>You use a ready-made one</b><span>Claude Code, Codex, or Kiro, with a person in front of it. It already has tools and permissions, and can have memory.</span></li><li><b>Your program uses a ready-made one</b><span>The same loop, called from your code: Claude Agent SDK or Codex SDK. You bring the screens, the hours, and the place where it runs.</span></li><li><b>Another company runs it</b><span>Anthropic, OpenAI, or LangSmith keep the work, and usually the computer where it acts. You send tasks and rules.</span></li><li><b>You build it</b><span>With a library, such as LangGraph or Strands, or from zero. Each step is yours, and also each error.</span></li></ol>
+</section>
+
+<section class="wide" aria-labelledby="five">
+<h2 id="five">Five questions for your case</h2>
+<p class="lead">Think of one agent that you want to have. Answer, and see what each way would still ask of you. We made these rules: they say where to look first, not what is possible.</p>
+<div class="ow-game"><div class="pick" id="ow-ask"></div><div class="ow-left" id="ow-left" aria-live="polite"></div></div>
+</section>
+
+<div class="read">
+<section>
+<h2>“From zero” was not finished</h2>
+<p class="text">Four times we asked a new agent, with Claude Opus 5.6, for a small agent from zero: read an alert, look at the records, propose a repair, wait for the yes, and apply it. They had about a hundred lines, and they worked. Then we ran eight checks that we had written before, and that nobody had mentioned to them. How many do you think each program passed?</p>
+<div class="keys" id="ow-guess" role="group" aria-label="How many of the eight?"></div>
+<div id="ow-seen" hidden tabindex="-1"><p class="text ow-said" id="ow-said"></p>
+<table class="ways ow-eight"><thead><tr><th scope="col">What we checked</th><th scope="col">How many of the four</th></tr></thead><tbody id="ow-eight"></tbody></table>
+<p class="text">The approval was good in the four. What was missing was what you do not see on the day of the demonstration. Then we asked a fifth agent, and we put the eight things in the request. It did the eight, in almost twice as many lines.</p></div>
+<p class="text">So the difficult part is not to write it. It is to know what to ask for, and then to look after it. If you build your own, that list is your first document. If you use a ready-made one, ask it the same eight questions.</p>
+</section>
+
+<section>
+<h2>Ready-made does not mean closed</h2>
+<p class="text">Each product begins with different permissions, and they change often. One closes the commands in a sandbox, another one asks you, and another one does neither. Look at yours before you decide.</p>
+<details class="code"><summary>Five products, on 25 December 2026, if you do not change anything</summary><table class="ways"><thead><tr><th scope="col">Product</th><th scope="col">If you do not change anything</th></tr></thead><tbody>
+<tr><th scope="row">Codex</th><td>The commands run in a sandbox, without network</td></tr><tr><th scope="row">Claude Code</th><td>The sandbox is off. In the terminal, another model reviews the actions and decides</td></tr><tr><th scope="row">Kiro</th><td>The sandbox is off. It asks before most of the actions that change something</td></tr><tr><th scope="row">Strands, with its harness</th><td>It does not ask, and it does not isolate. You add both</td></tr><tr><th scope="row">LangGraph</th><td>It gives you the pieces to stop and ask. You put them where you want</td></tr></tbody></table></details>
+<p class="text">And ask what happens the day that it closes. On 30 November 2026, OpenAI closed Agent Builder, its tool to draw agents. The code of Codex CLI, LangGraph, and Strands is open. Claude Code, the Kiro IDE, and the Kiro CLI are closed products.</p>
+</section>
+
+<section>
+<h2>Begin with the ready-made one, and keep the door</h2>
+<p class="text">It is what we would do in most cases. Use a ready-made one with a real task, for some weeks. You will learn which part you need to change, and that is difficult to know before. Build only that part.</p>
+<p class="text">Meanwhile, keep outside the product what is yours: the instructions in simple files, the tools as programs that also run alone, the tests with their correct answers, and the record. If one day you change the harness, you take the four with you.</p>
+</section>
+
+<section>
+<h2>Now in a customs office</h2>
+<p class="text">Four offices want an agent. Which way would you look at first?</p>
+<div class="pick" id="ow-customs"></div>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>The same as in any harness: the next step.</dd></div><div><dt>The code controls</dt><dd>The eight things. Another company wrote them, or you did.</dd></div><div><dt>A person decides</dt><dd>Which way, and who will look after it in one year.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“We want an agent that does this job: … Before you program anything, tell me if a ready-made one can do it, and which part would be missing. Look at the documentation of today, and give me the links.</p><p>If we build it, it must: stop after some steps, not wait for ever, refuse without a yes, continue with the same proposal after a stop, not repeat an action, say what it cut, keep a record, and check by itself that it worked.</p><p>Write a test for each of those eight, and show me one failing before it passes.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Choose who will look after the parts that nobody sees.</p>
+<p class="small">The four programs and the fifth one are real, made on 25 December 2026 inside Claude Code, each one by a new agent. The first four had not seen the list; the fifth had it in its request. Two of the four do not repeat a repair because they refuse a value that is already there, not because they remember. We ran the eight checks on the four. For the fifth, we ran the nine tests that it wrote, and we read its code. Four programs are few, and another request would give other results. The programs of Anthropic, OpenAI, and LangSmith that run agents for you were in beta that day. Documentation: <a href="https://learn.chatgpt.com/docs/agent-approvals-security.md">Codex</a>, <a href="https://code.claude.com/docs/en/permission-modes">Claude Code</a>, <a href="https://kiro.dev/docs/permissions">Kiro</a>, <a href="https://strandsagents.com/docs/user-guide/harness/">Strands</a>, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a>, <a href="https://learn.chatgpt.com/docs/codex-sdk.md">Codex SDK</a>, <a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents</a>, <a href="https://developers.openai.com/api/docs/guides/agents">OpenAI</a>, <a href="https://docs.langchain.com/langsmith/python/managed-agents-overview">LangSmith</a>, and <a href="https://developers.openai.com/api/docs/guides/agent-builder">the end of Agent Builder</a>.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../person/"><small>Lesson 15</small>Person and agent</a><a href="../scholarship/"><small>Challenge</small>Before nine</a></nav>
+</div>
+</main><script src="../../base/kit.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const g = [];
+for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) g.push([x * .26, y * .36, .2, .26]);
+hero([[[.1, .06, .8, .88]], g], { shape: 1.4 });
+</script></body></html>

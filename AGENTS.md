@@ -22,6 +22,7 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Choose between prompting, RAG, and fine-tuning | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
 | Know if any system with a model works, compare two versions, or know how many tests they need | [How do we know that it did well?](concepts/evaluation/README.md) |
 | Decide between one agent and several | [One agent or several](architectures/tool-agent/several-agents.md) |
+| Follow the course, or a lesson about agents, from the model to production | [The course](course/README.md): each lesson is a web page, and its text is in `body.html` |
 | Build their first agent, know if a job needs one, or know why an agent stopped or if it did well | [Your first agent](levels/your-first-agent/README.md) and [its instructions](levels/your-first-agent/AGENTS.md) |
 | Plan their own first agent | [Create your own agent](architectures/tool-agent/create-your-own.md) |
 | Put an agent in the hands of real users | [An agent in production](architectures/tool-agent/in-production.md) |

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Extraction: what gets lost when a program reads a table?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=11"><link rel="stylesheet" href="style.css?v=11"><script src="../../base/theme.js?v=11"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../documents/">Level 4<span>, practice of lesson 18</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" id="hero">
+<canvas role="img" aria-label="Thousands of small spheres gather as a page with a table. Then the words leave the page and become lines of text. The lines of the table and the names of its columns are lost on the way."></canvas>
+<p class="what-is">Turning a document into text that an AI can use.</p>
+<div class="end"><h1>Extraction</h1><p class="why">If something gets lost here, the AI can give a wrong answer, even when the document is right.</p></div>
+</section>
+
+<section class="case" aria-label="An example">
+<div class="asks"><small>A customer asks an assistant</small><p>How fast does support answer in the plan Regulated?</p></div>
+<div class="pair"><div class="says"><small>It says: “The support answers within</small><p>400 days</p><small>and up to 1 hour.”</small></div>
+<div class="true"><small>The document says</small><p>1 hour</p></div></div>
+<p class="so">Vera builds this assistant, for a small software company. She gave it a PDF with the plans, and there were no errors. “400 days” is in that PDF too: it is how long the logs are kept.</p>
+</section>
+
+<section class="title"><h2>What gets lost when a program reads a table?</h2>
+<p>Often, the name of each number. Here is how it happens. If you want to try it first, <a href="#repair">go to the exercise</a>.</p></section>
+
+<section class="blocks" id="blocks" aria-label="How a name gets lost, in three panels"><div class="hold"><div class="track">
+<article id="sheets"><canvas role="img" aria-label="The table of the plans. It opens in layers: the page, the row Regulated, the column Logs are kept, and the value 400 days where they cross."></canvas><h2 class="say">You see a table.</h2></article>
+<article><div class="grid" id="search" role="img" aria-label="The row Regulated leaves the table and becomes one line of text: Regulated 3,000 25 MB 400 days 1 hour. The names of the columns stay behind."></div><h2 class="say">A search brings one line to the assistant.</h2></article>
+<article class="full"><p class="gone" aria-hidden="true"></p><h2 class="what">400 days… of what?</h2></article>
+</div><div class="bar" aria-hidden="true"><i></i></div><div class="keys"><button type="button" id="back" aria-label="Previous panel">←</button><button type="button" id="next" aria-label="Next panel">→</button></div></div></section>
+
+<section class="inside-pdf" id="inside"><div class="hold"><canvas role="img" aria-label="The camera goes into the PDF. Its words float at their real places, one behind the other. A light reads them in order, stops at “400 days”, and a sheet of light joins it to “Logs are kept”, that starts at the same distance from the edge."></canvas>
+<div class="tell"><h2>What is happening?</h2><p>Go inside the PDF to see it.</p></div>
+<div class="tell"><h3>This file has no table.</h3><p>It has letters, and for each one the place where it must be drawn. The lines are only lines.</p></div>
+<div class="tell"><h3>A program takes the words in order.</h3><p>From left to right, and from top to bottom.</p></div>
+<div class="tell"><h3>The name is far behind.</h3><p>It came 20 cells before “400 days”.</p></div>
+<div class="tell"><h3>Your eyes do the rest.</h3><p>They go up from “400 days”, they find “Logs are kept”, and you know what it means. You do it so fast that you do not notice.</p></div>
+<div class="keys"><button type="button" id="out" aria-label="Previous part">←</button><button type="button" id="in" aria-label="Next part">→</button></div></div></section>
+
+<div class="read">
+<section>
+<div class="text"><p><b>Slide to look inside this PDF.</b> Then tap a word.</p></div>
+<div class="scroll"><div class="xray" id="xray"><img src="table.png" alt="A table with four plans and columns: requests per minute, largest file, logs are kept, support answers in."><div class="inside"></div></div></div>
+<label class="slide"><span>What you see</span><input type="range" min="0" max="100" value="38" id="slide" aria-label="How much of the inside of the file is shown"><span>What the file has</span></label>
+<p class="word" id="word" role="status"></p>
+<div class="text"><p>A simple program does not look up. This is the text that it writes:</p></div>
+<pre class="lines"><span>Plan Requests per minuteLargest ﬁle Logs are keptSupport answers in</span><span class="cut" aria-hidden="true"></span><span>Start 60 5 MB 7 days 2 working days</span><span>Team 600 25 MB 30 days 8 hours</span><span>Business 3,000 100 MB 90 days 1 hour</span><span>Regulated 3,000 25 MB 400 days 1 hour</span></pre>
+<div class="text"><p>All the numbers are there, and nothing failed. But an assistant that searches your documents does not read all of this text. It is cut into pieces, and the assistant reads <b>the pieces that the search brings</b>. If the cut falls under the names, as in this drawing, the piece says “400 days 1 hour” and nobody says of what.</p>
+<p>Did the model say “I am missing the names”? No. It guessed.</p></div>
+</section>
+
+<section id="repair">
+<h2>Your turn: repair it</h2>
+<p class="text">This is the real page, and the real text that came out of it. Extract it, find the mistake, and repair one row.</p>
+<div class="game" id="game"></div>
+</section>
+
+<section>
+<h2>The answer, and why</h2>
+<div class="text"><p><b>What was lost?</b> Not one number. We lost what joins “7 days” to “Logs are kept”. The first question of this lesson failed in the same way. Follow its answer, “1 hour”, from the page to the model:</p></div>
+<div class="path" id="path" role="group" aria-label="The way of one value, step by step">
+<div class="lanes"><button type="button" data-lane="a">Words in order</button><button type="button" data-lane="b">Each value with its name</button></div>
+<div class="flow" data-lane="a">
+<div class="node from"><h3>The page</h3><div class="box"><table><tr><td>Plan</td><td>Logs are kept</td><td><i data-at="page-n">Support answers in</i></td></tr><tr><td>Business</td><td>90 days</td><td>1 hour</td></tr><tr><td>Regulated</td><td><i data-at="page-w">400 days</i></td><td><i data-at="page-v">1 hour</i></td></tr></table></div></div>
+<div class="node a a1"><h3>Words in order</h3><div class="box"><div class="chunk">Plan Requests per minuteLargest file Logs are kept<i data-at="a1-n">Support answers in</i> …</div><div class="knife">the cut</div><div>Regulated 3,000 25 MB <i data-at="a1-w">400 days</i> <i data-at="a1-v">1 hour</i></div></div></div>
+<div class="node a a2"><h3>What the model reads</h3><div class="box">Regulated 3,000 25 MB <i data-at="a2-w">400 days</i> <i data-at="a2-v">1 hour</i></div></div>
+<div class="node a a3"><h3>✕ Wrong answer</h3><div class="box loud">The support answers within <i data-at="a3-w">400 days</i> and up to <i data-at="a3-v">1 hour</i>.</div></div>
+<div class="node b b1"><h3>Each value with its name</h3><div class="box"><div class="chunk">Plan: Business. … Support answers in: 1 hour.</div><div class="knife">the cut</div><div>Plan: Regulated. … <i data-at="b1-n">Support answers in:</i> <i data-at="b1-v">1 hour.</i></div></div></div>
+<div class="node b b2"><h3>What the model reads</h3><div class="box">Plan: Regulated. … <i data-at="b2-n">Support answers in:</i> <i data-at="b2-v">1 hour.</i></div></div>
+<div class="node b b3"><h3>✓ Right answer</h3><div class="box loud">Support answers within <i data-at="b3-v">1 hour</i> as per the plan.</div></div>
+<svg class="wires" aria-hidden="true"></svg></div>
+<ul class="legend"><li><svg aria-hidden="true"><path class="pn" d="M2 4H42"/></svg>the name</li><li><svg aria-hidden="true"><path class="pv" d="M2 4H42"/></svg>the value</li><li><svg aria-hidden="true"><path class="px" stroke-dasharray="1 7" d="M2 4H42"/></svg>a value that lost its name</li></ul>
+<div class="steps"><p class="now-say" aria-live="polite"></p><div><div class="moves"><button type="button" class="bwd" aria-label="Previous step">←</button><button type="button" class="play">Pause</button><button type="button" class="fwd" aria-label="Next step">→</button></div><div class="dots" aria-hidden="true"></div></div></div>
+</div>
+<div class="text"><p><b>Which mistake is worse?</b> “Within 400 days” made a customer write to us. “2 working days” sounds normal. The logs of that plan are gone after 7 days, and probably nobody would have complained in time.</p>
+<p><b>How do you give the names back?</b> There are two usual ways. The small model of this page answered both questions well with either one.</p></div>
+<table class="ways"><thead><tr><th scope="col">Repair</th><th scope="col">What a piece says</th><th scope="col">These four rows take</th><th scope="col">It fits when</th></tr></thead><tbody>
+<tr><th scope="row">Each value with its name</th><td><code>Plan: Start. … Logs are kept: 7 days. …</code></td><td data-n="These four rows take">465 characters. The numbers alone take 141.</td><td data-n="It fits when">a cut can fall under any row</td></tr>
+<tr><th scope="row">The names once, at the top of each piece</th><td><code>Plan Requests per minute … Logs are kept …<br>Start 60 5 MB 7 days …</code></td><td data-n="These four rows take">211 characters</td><td data-n="It fits when">the program that cuts knows where the table is, and repeats the names in each piece</td></tr></tbody></table>
+<div class="text"><p>Both need the same first step: a program that finds the cells. Ours found them by the lines of the table. Not all tables have lines.</p></div>
+</section>
+
+<section>
+<h2>Now you decide</h2>
+<p class="text">This is another document, for the team that answers questions about bank transfers. There are four ways to read it. Open the four, compare each one with the page, and then choose.</p>
+<div class="game" id="second"></div>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="text"><p>Your agent can write all of this code. What it needs from you is what you have just decided:</p></div>
+<div class="ask"><p>“Our PDFs have tables with lines and without lines. Find the cells by the lines and, when there are none, by the gaps between the words.</p><p>Write each value with the name of its column, and check that the name is complete, as on the page.</p><p>If a page seems to have a table and no table comes out, tell me. Do not go on in silence.</p><p>Before you build the rest, show me the text of three tables next to their pages.”</p></div>
+<div class="text"><p>The last line is the most important one. In this lesson, no program gave an error. You found each mistake by looking at the page and at the text together.</p>
+<p>And if the page is a photo of a paper, there are no letters inside, and none of these four ways gets a word.</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">The model does not see your page. It reads the text that came out. Look at that text first.</p>
+<p class="small">The companies, the plans, and the people are invented. The rest is real: both PDFs, the text that pypdf 6.0.0 and pdfplumber 0.11.7 took out of them, and the answers, which a small model of 1.5 billion parameters wrote once. We picked questions where it failed, and we chose where the cut falls. With the whole first page in front of it, that same model answered both questions well. Of the second page, we show only the text of its table. For the gaps between the words, we told the program where the table starts. Some PDFs do describe their tables inside; these two do not.</p>
+</section>
+</div>
+</main><script src="page.js?v=11"></script><script src="second.js?v=11"></script><script type="module" src="flow.js?v=11"></script><script type="module" src="lesson.js?v=11"></script></body></html>

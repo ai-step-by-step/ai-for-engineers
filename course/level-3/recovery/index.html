@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Long tasks and recovery: what runs again?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 14</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:14vw;--hs:18vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a line that is cut. Then a second line starts further back than the cut."></canvas>
+<p class="what-is">A job that takes hours will stop in the middle some day.</p>
+<div class="end"><h1>Recovery</h1><p class="why">When it starts again, it does not continue from the same line. Something can run a second time. You decide what.</p></div>
+</section>
+<p class="need"><span>You need one idea: a request that is sent twice can act twice. The alert is only an example.</span> <a href="#plug">See the diagram</a></p>
+<section class="wide" id="plug" aria-labelledby="case">
+<p class="when">02:10, Lena says yes to a repair. 02:11, the computer stops.</p>
+<h2 id="case">At 02:14 it starts again. What does it do?</h2>
+<p class="re-big" id="re-big">The agent works.</p>
+<div class="mv" id="rf">
+<div class="mv-field rf-field">
+<canvas aria-hidden="true"></canvas>
+<p class="rf-row">Before the stop</p><div class="rf-cells" id="rf-a"></div>
+<p class="rf-row">On the disk</p><div class="rf-cells rf-saved" id="rf-d"></div>
+<p class="rf-row">After the stop</p><div class="rf-cells" id="rf-b"></div>
+</div>
+<ul class="mv-key"><li><i class="k-name"></i>Done, saved, or read from the disk</li><li><i class="k-lost"></i>Lost, or not what Lena approved</li></ul>
+<div class="mv-foot"><p class="mv-say"></p><div class="mv-bar"><button type="button">Back</button><button type="button">Pause</button><button type="button">Next</button></div></div>
+</div>
+<p class="lead" id="re-why"></p><p class="mv-hide" id="rf-told" role="status"></p>
+<h2 class="rf-own" id="own">Now pull the plug yourself</h2>
+<p class="lead">Choose what the agent had saved on the disk, and when the computer stops. Guess, and the diagram shows it. This agent proposes another repair when it is asked again. Models can do that. We ran the twelve cases, and really killed the program in each one.</p>
+<div class="re-set"><div><p class="when">What is saved</p><div class="keys" id="re-saved" role="group" aria-label="What is saved"></div></div><div><p class="when">When it stops</p><div class="keys" id="re-when" role="group" aria-label="When it stops"></div></div></div>
+<ol class="re-map" id="re-map" aria-label="The twelve cases"></ol>
+</section>
+
+<div class="read">
+<section>
+<h2>It does not continue. It begins again, a little earlier</h2>
+<p class="text">Many people imagine a book that opens on the same page. The program does not do that. It starts again from the last thing that it saved, and everything after that point can run a second time.</p>
+<p class="text">So the question before a long job is not only “does it save?”. Look at each step, and ask: what happens if this one runs twice? To read a log twice costs a little. To ask the model twice can give another plan. To pay twice is a problem. A step that can run twice without harm is called <b>idempotent</b>.</p>
+<p class="text">Write down the plan before you ask. Write down the yes before you act. And when you do not know if you acted, look at the system before you act again.</p>
+</section>
+
+<section>
+<h2>A tool that saves can surprise you too</h2>
+<p class="text">There are tools that save the work for you. We tried one, LangGraph. When it continues after a yes, it runs again the complete step where it was waiting, from its beginning. We put the question to the model and the wait in the same step, killed the program, and said yes.</p>
+<div class="re-two"><article class="panel no"><h3>The two in one step</h3><p>Lena read: <b>restart payments</b></p><p>It did: <b>go back to version 5.1</b></p></article><article class="panel"><h3>Each one in its own step</h3><p>Lena read: <b>restart payments</b></p><p>It did: <b>restart payments</b></p></article></div>
+<p class="text">It is not an error of the tool. Its documentation says it. Whatever you use, look for that sentence: what runs again?</p>
+<details class="code"><summary>The difference in code, and three other tools</summary><p>Strands runs again the tool that was interrupted. Temporal and the durable functions of AWS Lambda keep the steps that ended, and can repeat one that was cut before it was written down.</p><p>In the first program below, the line of the model runs again after the yes. We used LangGraph 0.6.7; the documentation that we read is from a later version, and it says the same.</p><pre># One step: the model is asked again after the yes
+def work(state):
+    plan = ask_the_model()
+    interrupt("Approve? " + plan)
+    do(plan)
+
+# Two steps: the plan is saved before the wait
+def propose(state):
+    return {"plan": ask_the_model()}
+def act(state):
+    interrupt("Approve? " + state["plan"])
+    do(state["plan"])</pre></details>
+</section>
+
+<section>
+<h2>What if the alert arrives twice?</h2>
+<p class="text">A long job can also begin again from the outside. Six messages arrived that night. Only two needed an investigation. Choose what your program looks at before it starts one.</p>
+<div class="keys" id="re-know" role="group" aria-label="What the program looks at"></div>
+<p class="re-num"><b id="re-n"></b><span>investigations. Two were necessary</span></p>
+<ol class="re-alerts" id="re-alerts"></ol>
+<p class="text">This happens in real services. Stripe, for example, warns that its messages can arrive more than once, and in another order.</p>
+</section>
+
+<section>
+<h2>“Every day at 9.” And if it was off at 9?</h2>
+<p class="text">A job that runs alone will miss an hour some day. Some tools start it later, and others do not.</p>
+<details class="code"><summary>What four tools say that they do, on 25 December 2026</summary><table class="ways"><thead><tr><th scope="col">Tool</th><th scope="col">If nothing was running at 9:00</th></tr></thead><tbody>
+<tr><th scope="row">Claude Code, in an open session</th><td>It does not recover it</td></tr><tr><th scope="row">Claude Code Desktop</th><td>It runs one time, later, if it was in the last seven days</td></tr><tr><th scope="row">Kubernetes CronJob</th><td>It starts the most recent one, unless you gave it a limit of time. Rarely it can start two, or none</td></tr><tr><th scope="row">Temporal Schedule</th><td>It can still start it up to one year late, if you do not change that</td></tr></tbody></table></details>
+<p class="text">None of them is wrong. A summary of the news is useless at 17:00, and the salaries must leave also at 17:00. Decide it for your job, and write it down.</p>
+</section>
+
+<section>
+<h2>Now in a company of parcels</h2>
+<p class="text">Each night, an agent prepares the routes of 80 vans. What would you do?</p>
+<div class="pick" id="re-van"></div>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>The plan, one time.</dd></div><div><dt>The code controls</dt><dd>That the plan and the yes are saved, and what it does after a stop.</dd></div><div><dt>A person decides</dt><dd>The yes, and what happens if the hour was missed.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Make a list of the steps of this job. For each one, tell me what is saved, and what happens if it runs twice.</p><p>Save the plan before you ask for a yes, and save the yes before you act. After a stop, do not ask the model again for something that a person already approved.</p><p>Then try it: stop the program really, just after the action, and show me what it does when it starts again.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">After a stop, something can run twice. Choose what.</p>
+<p class="small">Lena, the payments, and the alerts are invented. In the twelve cases and in LangGraph we really killed the program, on 25 December 2026. For LangGraph we used its store in memory, and our own code wrote it to a file. The model is a script that proposes one repair the first time and another one the second time: we made the worst case on purpose. Documentation: <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph</a>, <a href="https://strandsagents.com/docs/user-guide/sdk/interrupts/">Strands</a>, <a href="https://docs.temporal.io/activity-definition">activities</a> and <a href="https://docs.temporal.io/schedule">schedules</a> of Temporal, <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html">AWS Lambda</a>, <a href="https://docs.stripe.com/webhooks">Stripe</a>, <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes</a>, and Claude Code in <a href="https://code.claude.com/docs/en/scheduled-tasks">a session</a> and in <a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Desktop</a>.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../instructions/"><small>Lesson 13</small>Instructions and skills</a><a href="../person/"><small>Lesson 15</small>Person and agent</a></nav>
+</div>
+</main><script src="../../base/kit.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+hero([[[0, .3, .56, .12], [.7, .3, .3, .12, .3]], [[0, .3, .56, .12], [.34, .6, .66, .12]]], { shape: 1.7 });
+</script></body></html>

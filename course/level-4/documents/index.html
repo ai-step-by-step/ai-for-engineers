@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RAG: answers from your documents</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, lesson 18</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:27vw;--hs:36vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a shelf of papers. Then one of them comes out."></canvas>
+<p class="what-is">Find the right text first. Then let the model answer.</p>
+<div class="end"><h1>RAG</h1><p class="why">A model has not read your guides, your contracts, or your rules. RAG, retrieval-augmented generation, looks for the pages that fit a question and gives them to the model.</p></div>
+</section>
+<p class="need"><span>From lesson 3, one idea: the model answers with what it has in front of it.</span> <a href="#guide">Ask the first question</a></p>
+<section class="wide" id="guide" aria-labelledby="guide-h">
+<p class="when">A colleague of an online shop asks its assistant, Claude Opus 5.6: “The bank refuses all the card payments. What do I do first?”</p>
+<h2 id="guide-h">“Restart the payments program first”</h2>
+<p class="lead">That is the start of its answer. This is the rest, with the guide of the company that it used:</p>
+<div class="dc-answer"><p class="quote" id="dc-first"></p><article class="dc-paper"><h3 id="dc-old-t"></h3><p id="dc-old"></p></article></div>
+<div class="panel dc-ask"><h3>The guide exists, and the answer says the same as the guide. What do you do?</h3><div id="dc-choice"></div></div>
+<div id="dc-open" hidden><div class="dc-two"><article class="dc-paper"><p class="when">12 February 2025</p><h3 id="dc-a-t"></h3><p id="dc-a"></p></article><article class="dc-paper new"><p class="when">3 October 2026</p><h3 id="dc-b-t"></h3><p id="dc-b"></p></article></div>
+<p class="lead dc-gap">With the first guide, the customers pay two times. The assistant never saw the second one. Both were in the same folder, and the search chose the one that looks most like the question.</p></div>
+</section>
+
+<section class="wide" id="shelf" aria-labelledby="shelf-h" hidden>
+<h2 id="shelf-h">Closest is not the same as valid</h2>
+<p class="lead">This is <b>RAG</b> in three steps: search the texts, give some of them to the model, and let it answer. Here you have a real search in 36 short guides. The longer the bar, the closer the search thinks it is.</p>
+<div class="dc-controls"><div><p class="when" id="dc-l1">The question</p><div class="keys" id="dc-qs" role="group" aria-labelledby="dc-l1"></div></div><div><p class="when" id="dc-l2">What the model receives</p><div class="keys" id="dc-ks" role="group" aria-labelledby="dc-l2"></div></div><div><p class="when" id="dc-l3">Where it searches</p><div class="keys" id="dc-fs" role="group" aria-labelledby="dc-l3"></div></div></div>
+<div class="mv" id="df"><div class="mv-field df-field"><canvas aria-hidden="true"></canvas><p class="df-q" id="df-q"></p><p class="df-far">Far from the question</p><p class="df-near">Close</p><div class="df-model fl-box" id="df-model"><small>The model reads</small><b id="df-reads"></b></div><p class="df-old">Taken out by the code</p></div>
+<ul class="mv-key"><li><i class="k-name"></i>The valid guide for this question</li><li><i class="k-lost"></i>An old guide</li><li><i></i>Another guide</li></ul></div>
+<div class="dc-desk"><ol class="dc-list" id="dc-list" aria-label="The guides, in the order of the search"></ol><div class="panel dc-out"><p class="when" id="dc-who"></p><p class="quote" id="dc-say"></p><p id="dc-note" role="status"></p></div></div>
+<p class="lead dc-gap">More texts help only if the valid one is among them. For these four questions, the valid guide was in the second place three times, and once in the sixth. When your code searches only in the valid ones, the old guides cannot arrive. The right one was then first three times. For the refund it was the third, so you still need more than one result. And the search cannot know which one is valid: somebody has to write it when a guide changes.</p>
+<div class="panel dc-mark"><h3>And if the old guide says “Replaced by: Card provider says no”?</h3><p class="text">We wrote that line in the old guides, and we gave the first three results to a small model, Qwen2.5-1.5B. In the nine pairs of our test, its answer still began with the old step. In six of them, the new guide was in front of it too. For the payments, it wrote:</p><p class="quote" id="dc-small-said"></p><p class="text">We did not try this with a current model, that can do better. But a line in the text is something that the model has to understand. A filter is something that your code does before.</p></div>
+<p class="lead">It is not only our example. In <a href="https://arxiv.org/abs/2510.08109">a test with the manuals of programs that have many versions</a>, simple RAG gave 40.5% of right answers. To find first the document and the version, and search only there, gave 85.5% with the same model.</p>
+</section>
+
+<section class="wide" aria-labelledby="who-h">
+<h2 id="who-h">Who may read it?</h2>
+<p class="lead">Some guides are for everybody, and some are not. Four people with different permissions asked the same 26 questions: 104 searches. Where do you put the permission?</p>
+<div class="dc-perm" id="dc-perm"></div>
+<div id="dc-num" hidden><table class="ways dc-gap"><thead><tr><th>Where the permission is</th><th>The model received a private text</th><th>Nothing arrived</th></tr></thead><tbody id="dc-rows"></tbody></table><p class="lead">In the three ways, each person received the answers that they may read. If you test only that, the three look good.</p></div>
+</section>
+
+<section class="wide" aria-labelledby="new-h">
+<h2 id="new-h">On the day that a guide changes</h2>
+<p class="lead">To search fast, many systems make an <b>index</b>: a prepared copy of the texts. One common kind turns each text into numbers that say what it is about, called embeddings. A copy can become old. Choose how your program updates it, and see what stays wrong.</p>
+<div class="keys" id="dc-ups" role="group" aria-label="How to update the index"></div>
+<ul class="dc-changes" id="dc-changes" aria-live="polite"></ul>
+<p class="lead" id="dc-up-say"></p>
+</section>
+
+<section class="wide" aria-labelledby="ways-h">
+<h2 id="ways-h">Three ways to give it your texts</h2>
+<p class="lead">RAG does not always need an index. Start with the simplest one that works for you.</p>
+<table class="ways dc-ways"><thead><tr><th>Way</th><th>Good when</th><th>Look out for</th></tr></thead><tbody>
+<tr><th scope="row">Give it everything</th><td data-n="Good when">Your texts are few. In 2024, <a href="https://www.anthropic.com/research/contextual-retrieval">Anthropic advised it</a> for less than about 200,000 tokens, some 500 pages.</td><td data-n="Look out for">Everybody who asks must be allowed to read everything. And you send it all with each question.</td></tr>
+<tr><th scope="row">The agent searches by itself</th><td data-n="Good when">They are files with clear names, such as code or guides. It opens, reads, and searches again. In our folder of 36 guides, Claude Opus 5.6 read them all, and said in the six questions that two guides disagree.</td><td data-n="Look out for">It takes more turns and more time. In a large folder it cannot read them all.</td></tr>
+<tr><th scope="row">A search with an index of embeddings</th><td data-n="Good when">There are many texts, and people ask with other words than the ones in the text. It answers in one step.</td><td data-n="Look out for">The copy, the permissions, and the versions are now your work.</td></tr>
+</tbody></table>
+<p class="lead dc-gap">And if your texts are in PDF files, for a search you usually have to take the text out well first. That is the practice of this lesson: <a href="../../level-4/extraction/">Extraction</a>.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Now you decide: where does the answer live?</h2>
+<p class="text">A school wants an assistant for the families. Somebody says: “Put everything in a RAG.” For each question, choose where the answer is. A connected system is, for example, the records of the students, or the notices of the day.</p>
+<div class="dc-jobs" id="dc-jobs"></div>
+<p class="lead" id="dc-end" role="status"></p>
+</section>
+
+<section>
+<h2>Try it on your computer</h2>
+<p class="text">Four guides and a search by words, first in all of them and then only in the valid ones. It needs only Python: no key, and no account.</p>
+<details class="piece"><summary>The small program</summary><div><p>Save it as piece.py, and run it with: python3 piece.py</p><pre tabindex="0" aria-label="The program"># RAG in small: search, choose, and give the text to a model.
+# The search counts words in common. A real one is better at meaning,
+# and it does not know either which guide is valid.
+GUIDES = [
+    (&quot;The bank refuses the card payments&quot;, &quot;replaced&quot;, &quot;Restart the payments program first.&quot;),
+    (&quot;Card provider says no&quot;, &quot;valid&quot;, &quot;Do not restart: the payments are sent two times. Stop new charges.&quot;),
+    (&quot;Printer of the office&quot;, &quot;valid&quot;, &quot;Turn it off, wait, and turn it on.&quot;),
+    (&quot;Gift cards&quot;, &quot;valid&quot;, &quot;They are valid for two years.&quot;),
+]
+QUESTION = &quot;The bank refuses all the card payments. What do I do first?&quot;
+
+def words(text):
+    return {w.strip(&quot;.,:?&quot;).lower() for w in text.split()} - {&quot;the&quot;, &quot;of&quot;, &quot;a&quot;, &quot;i&quot;, &quot;do&quot;}
+
+def search(question, guides, how_many=1):
+    near = lambda g: len(words(question) &amp; words(g[0] + &quot; &quot; + g[2]))
+    return sorted(guides, key=near, reverse=True)[:how_many]
+
+def prompt(question, found):             # this is all that the model would receive
+    texts = &quot;\n&quot;.join(f&quot;- {title}: {text}&quot; for title, _, text in found)
+    return f&quot;Answer only with these guides:\n{texts}\nQuestion: {question}&quot;
+
+print(&quot;SEARCH IN ALL THE GUIDES\n&quot; + prompt(QUESTION, search(QUESTION, GUIDES)))
+valid = [g for g in GUIDES if g[1] == &quot;valid&quot;]
+print(&quot;\nSEARCH ONLY IN THE VALID ONES\n&quot; + prompt(QUESTION, search(QUESTION, valid)))</pre><button type="button" class="btn">Copy the program</button><span role="status"></span><p style="margin-top:28px">What it prints:</p><pre tabindex="0" aria-label="What it prints">SEARCH IN ALL THE GUIDES
+Answer only with these guides:
+- The bank refuses the card payments: Restart the payments program first.
+Question: The bank refuses all the card payments. What do I do first?
+
+SEARCH ONLY IN THE VALID ONES
+Answer only with these guides:
+- Card provider says no: Do not restart: the payments are sent two times. Stop new charges.
+Question: The bank refuses all the card payments. What do I do first?</pre></div></details>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>What the texts in front of it say, and if they disagree.</dd></div><div><dt>The code controls</dt><dd>Which texts take part in the search: the valid ones, that this person may read.</dd></div><div><dt>A person decides</dt><dd>Which guide is valid, and who takes care of it.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Take twenty real questions of our users. For each one, say where the answer lives: a document, a connected system, or a person. Use documents only for the first group.</p><p>Give each document an owner, a date, and a mark of valid or replaced. Search only in the valid ones that this person may read.</p><p>In each answer, show the title and the date of the text. If two valid texts disagree, show both, and tell the owner. If there is none, say so.</p><p>Change, delete, and hide a document, and show me that the search notices the three.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">The closest text is not always the valid one.</p>
+<p class="small" id="dc-small">The shop, the guides, and the school are invented. We wrote the old guides with the words of the question, to show this problem: in a real collection it can happen less. In three other pairs, where the new guide had those words, the new one came first or second. The search is real: the embeddings of BAAI/bge-small-en-v1.5, on our computer. The answers are real too, of Claude Opus 5.6 inside Claude Code, one for each question. The guides that it received had no dates. One agent answered several questions together, so for the refund we asked again with a new one. The answers with the 36 guides are shorter here: we took out the names of the files. The numbers of the permissions and of the updates come from an earlier test of ours, with 24 texts. The answers of “Now you decide” are our advice. The 85.5% of the study was measured with one model, in a collection of software manuals.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../connect/"><small>Lesson 17</small>APIs and MCP</a><a href="../outside/"><small>Lesson 19</small>Security</a></nav>
+</div>
+</main><script src="../../base/parts.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const shelf = n => Array.from({ length: 9 }, (_, i) => i === n ? [i * .112, 0, .085, .56] : [i * .112, .36, .085, .6]);
+hero([shelf(-1), shelf(5)], { shape: 1.5 });
+</script></body></html>

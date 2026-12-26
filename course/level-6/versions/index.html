@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Versions and rollback: go back to what?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=23"><link rel="stylesheet" href="../../base/style.css?v=23"><link rel="stylesheet" href="../level.css?v=23"><link rel="stylesheet" href="style.css?v=23"><script src="../../base/theme.js?v=23"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, lesson 26</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:12.4vw;--hs:17vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as three bars, one under the other. Then the bar of the middle moves, and does not fit."></canvas>
+<p class="what-is">Knowing what was running, and being able to put it back.</p>
+<div class="end"><h1>Versions<br>and rollback</h1><p class="why">An agent is its instructions, its model, and its tools, together. If you put back only one of them, you can get a system that nobody tested.</p></div>
+</section>
+<p class="need"><span>You need nothing from the other lessons. The alert is only an example.</span> <a href="#sets">Put the pieces back</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">Friday, 17:00.</p>
+<h2 id="case">“It was better before. Put the old one back”</h2>
+<p class="lead">An agent attends the alerts of an online shop at night. It looks at the system, and it asks to undo the last <b>release</b>, which is a new version of the shop’s programs, wakes a person, or closes the alert. <span id="vs-case"></span></p>
+<p class="lead">So somebody finds the old instructions, and puts them back. It takes one minute, and there is no error. Later, the team gives twenty alerts to each version.</p>
+<div class="vs-night"><div><small>Monday</small><b id="vs-mon"></b></div><div><small>Thursday, the new version</small><b id="vs-thu"></b></div><div><small>Friday, with the old instructions</small><b id="vs-fri"></b></div></div>
+<p class="who" id="vs-who"></p>
+</section>
+
+<section class="wide" aria-labelledby="sets">
+<p class="when">Your turn</p>
+<h2 id="sets">Three pieces. Which ones go together?</h2>
+<p class="lead">On Thursday, two things had changed at the same time. Build a set, give it the twenty alerts, and find out what happened on Friday.</p>
+<div class="vs-build"><div class="vs-pieces" id="vs-pieces"></div>
+<div class="vs-out" id="vs-out" aria-live="polite"></div></div>
+<button type="button" class="btn vs-run" id="vs-run">Give it the twenty alerts</button>
+<table class="vs-tried" id="vs-tried" hidden><thead><tr><th>Instructions</th><th>Tool</th><th>Model</th><th>Right</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="wide" id="vs-why" hidden tabindex="-1" aria-labelledby="why">
+<h2 id="why">Nobody had tested Friday</h2>
+<div class="mv" id="pf"><div class="mv-field vs-fit"><canvas aria-hidden="true"></canvas><p class="fl-box v0 now-on"><small>The set of</small><b id="vs-day"></b></p><p class="fl-box v1"><small id="vs-t1"></small><b id="vs-t2"></b></p><p class="fl-box v2"><small id="vs-i1"></small><b id="vs-i2"></b></p><p class="fl-box v3"><small>For the agent, this time is</small><b id="vs-end"></b></p></div></div>
+<div class="vs-two"><div><small>The old instructions say</small><p>“A normal time is around 0.5. A time of 3 or more is slow.”</p></div><div><small>The new tool answers</small><p>“time: 400”</p></div></div>
+<p class="lead">On Thursday, the tool began to give the time in thousandths of a second, and the instructions changed with it. 400 is a normal time. For the old instructions, it is very slow. So the agent woke a person two more times when nothing was wrong. Each piece was right alone, and the set was not.</p>
+<p class="lead">The version of Thursday was the best one: four alerts were repaired, and two got worse. Somebody remembered one of those two.</p>
+<p class="lead">These are few alerts. Friday is two alerts under Monday, the same two in the three rounds. The other mixture got 16, 16, and 15, almost the same as Monday. So a mixture is not always worse. It is a set that nobody has tested. And small things count: the instructions of Thursday got 16 of 20 in lesson 24, where the only difference was the unit.</p>
+<p class="lead" id="vs-now"></p>
+</section>
+
+<div class="read">
+<section aria-labelledby="one">
+<h2 id="one">One number for the complete set</h2>
+<p class="text">Give one version number to everything that changes an answer, and write that number in the record of each run. Touch what you would put in it.</p>
+<div class="vs-in" id="vs-in"></div><p class="say panel" id="vs-in-say" role="status">Eight things. Some of them are easy to forget.</p>
+<details class="vs-code"><summary>Make a version with a small program</summary>
+<p class="text">Save it as <code>version.py</code>, and run <code>python3 version.py</code>. It needs only Python. Change one letter of the instructions or the unit of the tool, and run it again: the number changes, also if nobody remembers to change it.</p>
+<pre id="vs-py" tabindex="0">import hashlib, json
+
+agent = {
+    "instructions": "A time of 3 or more is slow.",
+    "model": "qwen3:4b-instruct",
+    "settings": {"temperature": 0.7},
+    "tools": {"look": "The state of one system. time: seconds"},
+}
+
+text = json.dumps(agent, sort_keys=True)
+number = hashlib.sha256(text.encode()).hexdigest()[:8]
+with open(f"agent-{number}.json", "w") as file:
+    file.write(text)
+print("version", number, "saved")</pre><button type="button" class="btn" id="vs-copy">Copy the program</button> <span id="vs-copied" role="status"></span>
+<p class="text">It saves what you write in it. If the tool changes and nobody changes its description here, the number stays the same. So the program of the tool needs its own version too, inside this list. Write the settings that your service has: some no longer accept a temperature.</p></details>
+</section>
+</div>
+
+<section class="wide" aria-labelledby="undo">
+<h2 id="undo">You went back. What is still there?</h2>
+<p class="lead">Now imagine a worse week. The version of Thursday really closed alerts that it should not, and you put back the complete set of Monday. Going back is called a <b>rollback</b>. For each thing, say what happens to it.</p>
+<div class="vs-stay" id="vs-stay"></div>
+</section>
+
+<section class="wide" aria-labelledby="slow">
+<h2 id="slow">Go out slowly</h2>
+<ol class="vs-slow"><li><b>First, it only writes</b><span>The new version sees the real alerts, and writes what it would do. The old one still decides. You compare the two. It is called <strong>shadow mode</strong>.</span></li><li><b>Then, a small part</b><span>It attends a few alerts: first the ones that do the least damage, and then some of each kind, with a person who checks. You wrote before what makes it stop. It is called a <strong>canary</strong>.</span></li><li><b>Then, the rest</b><span>The old set stays ready, complete, for some time. Try to go back once, when nothing is wrong.</span></li></ol>
+<p class="lead">Before it goes out, ask: if we go back in three days, what will this version have left behind? You can also make a change that is easy to undo. First the agent learns to read 0.4 and 400, each with its unit. Only later does the tool begin to write the new one. Then the tool can go back alone. The instructions of Monday cannot, while the tool writes 400.</p>
+<p class="lead">Your way back can also expire. Companies retire their models: Anthropic says that it gives <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">at least 60 days</a> of notice for its public ones, and OpenAI publishes <a href="https://developers.openai.com/api/docs/deprecations">a list with dates</a>. After that day, the set of Monday does not run. In some services, <a href="https://ai.google.dev/gemini-api/docs/deprecations">another model answers</a> with the old name, and there is no error. So write down which model says that it answered. Some names of models, called aliases, also point to a new one after some time. Look for the fixed name, and read how your provider does it.</p>
+</section>
+
+<section class="wide" aria-labelledby="school">
+<p class="when">Another job. A school.</p>
+<h2 id="school">“Your daughter has a 7 of 100”</h2>
+<p class="lead">An agent writes to the families each Friday. This week, three things changed: a kinder tone, a new model, and the program that gives it the grades. The program now gives them from 0 to 100, and it forgot one class, that still comes from 0 to 10. The agent has sent 40 messages, and 200 are waiting. What do you do, and in which order?</p>
+<div class="vs-order" id="vs-order"></div><p class="say" id="vs-order-say" role="status" hidden></p>
+<p class="who">An example that we wrote, and not a recorded run.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Who does what?</h2>
+<dl class="three">
+<div><dt>What does the model decide?</dt><dd>The ending of each alert, with the set that it has that day. It does not know that the set changed.</dd></div>
+<div><dt>What does the code control?</dt><dd>That the pieces go out together, that each run has its version, and that the complete set can come back.</dd></div>
+<div><dt>What does a person decide?</dt><dd>When to go back, and what to do with everything that going back does not undo.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Ask your agent for this</h2>
+<div class="ask"><p>“Make a list of everything that changes the answers of our agent: instructions, exact name of the model, settings, tools with their descriptions and units, and the code around them. Give one version to the complete set, and write it in the record of each run.</p><p>Then show me how to go back to the last set with one action, and try it in a copy. Tell me what stays after that: actions already done, messages sent, and data or memories that the new version wrote.</p><p>Look for the retirement date of our model on the page of its maker, and give me the link.”</p></div>
+</section>
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Go back to a set, not to a piece.</p>
+<p class="small" id="vs-small"></p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../model/"><small>Lesson 25</small>Which model, cost, and load</a><a href="../travel/"><small>Challenge</small>The wrong date</a></nav>
+</div>
+</main><script src="data.js?v=23"></script><script src="../../base/move.js?v=23"></script><script src="flow.js?v=23"></script><script src="page.js?v=23"></script><script type="module">
+import hero from '../../base/hero.js?v=23';
+for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling?.matches('.btn')) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'btn ask-copy'; b.textContent = 'Copy the text'; s.setAttribute('role', 'status'); ask.after(b, ' ', s); b.onclick = async () => { try { await navigator.clipboard.writeText([...ask.children].map(p => p.textContent).join('\n\n').replace(/^“|”$/g, '')); s.textContent = 'Copied.'; } catch { s.textContent = 'Select the text to copy it.'; } }; }
+hero([[[.1, .06, .8, .24], [.1, .38, .8, .24], [.1, .7, .8, .24]], [[.1, .06, .8, .24], [.32, .38, .68, .24], [.1, .7, .8, .24]]], { shape: 1.6 });
+</script></body></html>

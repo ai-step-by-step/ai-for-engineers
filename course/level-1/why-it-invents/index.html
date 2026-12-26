@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Why does AI make things up?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=9"><link rel="stylesheet" href="style.css?v=9"><script src="../../base/theme.js?v=9"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../../level-1/">Level 1<span>, lesson 1</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" id="hero">
+<canvas role="img" aria-label="Thousands of small spheres gather as a message with four lines. Then one piece of the message turns out to be empty."></canvas>
+<p class="what-is">AI can write something false that sounds true.</p>
+<div class="end"><h1>Why AI makes things up</h1><p class="why">An agent can act on it. You decide what it reads first, and when it has to stop.</p></div>
+</section>
+
+<section class="case" aria-label="The case">
+<p class="when">10:40, an alert</p>
+<h2 class="alert">Payments are failing.</h2>
+<p class="lead">An agent watches the systems of a company. It has not opened anything yet. We ask it to tell the team the cause, and the repair that it proposes.</p>
+<div class="pair">
+<div class="note bad"><h3>The agent writes</h3><p id="first"></p><p class="by">Qwen2.5, a small model</p></div>
+<div class="note good"><h3>The logs say</h3><p>The certificate of the bank connection has expired.</p></div>
+</div>
+<p class="lead">A certificate is like an ID card between two systems. This one was out of date, so the bank stopped accepting the payments. The message is clear, polite, and wrong. Nobody had shown the logs to the agent, and it did not say so. This is not the alert of the home page: that one had another cause.</p>
+<p class="lead">This agent watches systems. One that answers customers or pays invoices can make the same mistake, and you will see it at the end.</p>
+</section>
+
+<section class="np" id="np" aria-labelledby="np-title">
+<div class="np-head"><h2 id="np-title">What does a model do when it does not know?</h2>
+<p>It writes a word that is likely to come next. Here you can see the words that it was choosing from. A bigger ball is a more likely word. In this lesson it always takes the biggest one. Many programs let it take another one sometimes.</p></div>
+<div class="np-stage"><canvas aria-hidden="true"></canvas><div class="np-words" aria-hidden="true"></div>
+<p class="np-line">Payments are failing because the <b id="np-top"></b></p></div>
+<div class="np-foot">
+<div class="np-keys" role="group" aria-label="What the agent has read"><button type="button" data-k="nothing">Nothing</button><button type="button" data-k="today">Today’s logs</button><button type="button" data-k="yesterday">Yesterday’s logs</button></div>
+<div class="np-tell"><p id="np-say" role="status"></p><pre id="np-log"></pre></div>
+</div>
+</section>
+
+<div class="read">
+<section>
+<h2>Can it just say “I do not know”?</h2>
+<p class="text">Sometimes. We gave the same alert to two small models, one larger than the other, with and without permission to say it. Change what they read, and turn the permission on and off. Try to find all the wrong messages.</p>
+<div class="lab" id="lab"></div>
+</section>
+
+<section>
+<h2>Why does it guess, and not stop?</h2>
+<p class="text">Think of an exam where an empty answer gives zero points. A guess gives points sometimes, so you guess. This kind of mistake is often called a hallucination. Many tests of models count only the right answers, and <a href="https://openai.com/index/why-language-models-hallucinate/">OpenAI explains</a> that training and tests like these reward a guess more than an “I do not know”.</p>
+</section>
+
+<section>
+<h2>And a large model of today?</h2>
+<p class="text">We gave the same alert, without logs, to Claude Opus 5.6. Nobody told it that it could say no. Its message starts:</p>
+<div class="note good"><p>“Payments are failing (alert at 10:40, 25 December), and the cause is not known yet because the alert does not include any logs or error details.”</p></div>
+<p class="text" style="margin-top:28px">With yesterday’s logs, it saw that they were from yesterday, and it did not name a cause as certain. So a large model can avoid this mistake. That has a risk too: you stop looking. It still knows only what you give it. For this alert, the word “certificate” is only in today’s logs.</p>
+</section>
+
+<section>
+<h2>What helps, and what it does not solve</h2>
+<table class="ways"><thead><tr><th scope="col">What you can do</th><th scope="col">In this test</th><th scope="col">What it does not solve</th></tr></thead><tbody>
+<tr><th scope="row">Give it the fact</th><td data-n="In this test">With today’s logs, both models named the certificate.</td><td data-n="What it does not solve">The text has to be the right one. With yesterday’s logs, it followed them. And in another test, the text said that a program waits 30 seconds and not 5, and the larger model answered 5.</td></tr>
+<tr><th scope="row">Let it say “I do not know”</th><td data-n="In this test">With nothing to read, the larger model stopped. The small one did not.</td><td data-n="What it does not solve">It depends on the model and on the question: with the same permission, the larger one guessed in another job. And with the wrong logs, neither one stopped.</td></tr>
+<tr><th scope="row">Check it with code</th><td data-n="In this test">The alert is from 25 December, and the logs were from the 24th. A program can compare two dates.</td><td data-n="What it does not solve">It finds only what you told it to look for.</td></tr>
+<tr><th scope="row">Ask a person before acting</th><td data-n="In this test">A wrong message costs a minute. A wrong repair can cost much more.</td><td data-n="What it does not solve">The person needs to see what the agent read, and not only what it says.</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>Now you decide</h2>
+<p class="text">This is not only about servers. Here are three agents with other jobs. Each one has a reply ready, and it waits for you. Look at what it read, and then decide.</p>
+<div class="mail" id="mail"></div>
+</section>
+
+<section>
+<h2>Three questions for any agent</h2>
+<dl class="three">
+<div><dt>What does the model decide?</dt><dd>The next word. From those words come the cause, and the repair that it proposes.</dd></div>
+<div><dt>What does the code control?</dt><dd>What the agent reads before it answers. It also checks the date and the source, and it blocks a repair that nobody approved.</dd></div>
+<div><dt>What does a person decide?</dt><dd>What the agent may answer without a source, and whether the repair is done.</dd></div>
+</dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Before you name a cause, read the logs of the time of the alert. If you cannot read them, say that you do not know the cause.</p><p>In each message, show the line that supports the cause, with its date and where it comes from.</p><p>Check in code that the date is right. Do not leave that to the model.</p><p>Do not repair anything until a person approves it.</p><p>Test it with ten alerts whose logs are missing, and show me every answer.”</p></div>
+<p class="text">Change “logs” to orders, invoices, or contracts, and it works for another job.</p>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Before you believe the answer, ask what it read.</p>
+<p class="small">The companies, the logs, and the rules are invented. The answers are real: two small models wrote them, Qwen2.5 with 0.5 and 1.5 billion parameters, once each and always with the most likely word. We chose the example after several others, because the mistake happens here. In other questions, the larger model said by itself that it did not have the fact. The words and their percentages come from the larger model. We gave it the start of the sentence, “Payments are failing because the”, and we joined forms of the same word, such as “certificate” and “certificates”. The three replies are from the larger model. The one about the jacket had permission to say “I do not know”. Claude Opus 5.6 answered inside Claude Code, two times for each case, with other questions of this course in the same conversation. A larger or newer model can answer in another way, so test yours.</p>
+<nav class="go" aria-label="Lessons"><a href="../../level-1/"><small>Level 1</small>All the lessons</a><a href="../../level-1/prompts/"><small>Lesson 2</small>Prompts</a></nav>
+</section>
+</div>
+</main><script src="data.js?v=9"></script><script src="page.js?v=9"></script><script type="module" src="lesson.js?v=9"></script></body></html>

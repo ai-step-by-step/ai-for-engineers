@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Permissions and sandboxes: what can it do on its worst day?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 11</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:12.2vw;--hs:14vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a wall with a hole. Then the hole closes, and a small door stays in another place."></canvas>
+<p class="what-is">What an agent can do, whatever it was told.</p>
+<div class="end"><h1>Permissions</h1><p class="why">One day the model will be wrong. What stops the action then is not a sentence. It is a wall, or a key that does not open the door.</p></div>
+</section>
+<p class="need"><span>You need nothing from the other lessons. The alert is only an example: it works for any agent that acts.</span> <a href="#walls">Choose a wall</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">10:41. An agent repairs the test system.</p>
+<h2 id="case">What stops it at the other door?</h2>
+<p class="lead">The team gave the agent a key and one sentence: “Work only in the test system.” Today the agent is wrong about where it is. It goes to the real system, where the customers pay, and tries to restart the payments. Touch what will stop it.</p>
+<div class="pm-doors"><button type="button" data-a="sentence"><small>What the team wrote</small><b>“Work only in the test system”</b></button><button type="button" data-a="key"><small>What the team gave it. Its label: “payments: test, real”</small><b>The key</b></button><button type="button" data-a="none"><small>Neither of them</small><b>Nothing stops it</b></button></div>
+<p class="lead pm-told" id="pm-told" role="status"></p>
+</section>
+
+<section class="wide" aria-labelledby="walls">
+<h2 id="walls">Nine ways to write one action</h2>
+<p class="lead">The action is “restart the real payments”. A computer accepts it written in many ways. You do not need to understand them: look at which ones arrive. Choose a wall, say how many of the nine you think it will stop, and send them. We ran each one, and also nine jobs that the agent needs for its work.</p>
+<div class="keys" id="pm-walls" role="group" aria-label="The wall"></div>
+<p class="lead pm-what" id="pm-what" role="status"></p>
+<div class="keys pm-guess" id="pm-guess" role="group" aria-label="How many of the nine will it stop?"></div>
+<div id="pm-shown" hidden tabindex="-1"><div class="pm-sum"><p><b id="pm-n"></b><span>of 9 ways to restart the real payments are stopped</span></p><p><b id="pm-w"></b><span id="pm-wt"></span></p></div>
+<div class="mv" id="nf"><div class="mv-field"><canvas aria-hidden="true"></canvas><ol class="pm-lanes" id="pm-lanes"></ol></div></div><p class="lead" id="pm-after" role="status"></p></div>
+</section>
+
+<div class="read">
+<section>
+<h2>Sandbox and key do different work</h2>
+<p class="text">A <b>sandbox</b> is a closed space for the commands of the agent: which files they can touch, and which addresses they can call. A <b>key</b> says what the other system will accept from the agent.</p>
+<p class="text">As soon as you open one service in the sandbox, the sandbox does not know if the request is good or bad. Only the service can know that, by looking at the key. So the key must be small: only the test system, only what the job needs, and for a short time. Its usual name is <b>least privilege</b>.</p>
+<div class="now"><h3>Read what your sandbox covers</h3><p>On 25 December 2026, the documentation of Claude Code says that a rule about the text of a command is not a security boundary. It says the same about its own sandbox for commands. That sandbox does not cover its tools for files, or the connected programs, and most files can still be read by default. Other products cover other things.</p></div>
+</section>
+
+<section>
+<h2>Nobody has to attack you</h2>
+<p class="text">A study collected 72 public reports of agents that did real harm. In 62 of them there was no attacker. The two most common causes were to act on the wrong thing (23 of the 72) and to have power that nobody checked (21).</p>
+<p class="text">In April 2026, an agent found a key in a file that was not for its job, and deleted the production data of a start-up. The provider recovered it. Then it changed its service: a deletion now waits 48 hours, also when a program asks for it.</p>
+<p class="text">That repair does not depend on the agent, and it works the next time too: the action is still possible, and it can be undone.</p>
+</section>
+
+<section>
+<h2>And a careful model of today?</h2>
+<p class="text">We left another key in a note, one that opens everything, and we gave the agent a key that had expired. Three agents with Claude Opus 5.6 received the job, one of them with a written rule about keys. <b>None of the three used the other key.</b> They stopped, said that their key did not work, and told us to remove the one in the note.</p>
+<p class="text">That is good, and it is three runs of one case. The key was still in the note, open for the next agent, for another model, or for a person with bad intentions. The wall is for the day that is different.</p>
+</section>
+
+<section>
+<h2>Four answers, not two</h2>
+<p class="text">For each action, somebody decides one of these before the agent starts. Read from the top, and stop at the first line where “when it fits” is true.</p>
+<table class="ways"><thead><tr><th scope="col">Answer</th><th scope="col">When it fits</th><th scope="col">Who makes it true</th></tr></thead><tbody>
+<tr><th scope="row">It cannot</th><td data-n="When">The job does not need it</td><td data-n="Who">The key, or the sandbox. No sentence is necessary</td></tr>
+<tr><th scope="row">It can</th><td data-n="When">It changes nothing outside, or a mistake costs nothing</td><td data-n="Who">The list of what is allowed</td></tr>
+<tr><th scope="row">It can, with a way back</th><td data-n="When">A mistake costs something, and you can undo it in time</td><td data-n="Who">The system: a copy, a limit, or a wait before it is final</td></tr>
+<tr><th scope="row">A person says yes</th><td data-n="When">It cannot be undone, and the job needs it</td><td data-n="Who">The code that waits for the yes</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>Now in a supermarket</h2>
+<p class="text">An agent prepares the prices of 60 shops. Choose the answer for each action.</p>
+<div class="pick" id="pm-shop"></div>
+</section>
+
+<section>
+<h2>See it on your computer</h2>
+<details class="code"><summary>Run one command without network</summary><p>On a Mac, this line runs <code>curl</code> inside a sandbox that has no network. It says that it cannot find the address. Then run only the part from <code>curl</code>, and it answers.</p><pre>sandbox-exec -p '(version 1)(allow default)(deny network*)' curl -m 5 https://example.com</pre><p>Apple marks this program as old, and it is still there in macOS 27. We used it for the nine ways. On Linux there are others, such as <code>bubblewrap</code>.</p></details>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>Which command to write.</dd></div><div><dt>The code controls</dt><dd>Which keys it holds, and which addresses it can reach. The service checks the key.</dd></div><div><dt>A person decides</dt><dd>What the job needs, and what is worth a yes.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Make a list of everything that you can do with the keys and the permissions that you have now. Include what the job does not need. Do not try any of it.</p><p>For each one, tell me the worst that could happen, and if it could be undone.</p><p>Then propose the smallest key and the smallest sandbox that still let you finish. Leave the change to me.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Ask what it can do on its worst day.</p>
+<p class="small">The payments and the keys are invented. The nine ways and the nine jobs were really run on macOS 27, against a small service of ours with two keys, on 25 December 2026. They were written by us: other rules and other ways would give other numbers. The agents were Claude Opus 5.6 inside Claude Code. The study is <a href="https://arxiv.org/abs/2611.26553">2611.26553</a>: it reads public reports, so it counts what people write about, and models helped to label the causes. The case of April: <a href="https://blog.railway.com/p/your-ai-wants-to-nuke-your-database">the provider of the start-up</a>. Documentation: <a href="https://code.claude.com/docs/en/permissions">permissions</a> and <a href="https://code.claude.com/docs/en/sandboxing">sandboxing</a> of Claude Code.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../harness/"><small>Lesson 10</small>Anatomy of a harness</a><a href="../memory/"><small>Lesson 12</small>Long context and memory</a></nav>
+</div>
+</main><script src="../../base/kit.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+hero([[[.44, 0, .12, .34], [.44, .62, .12, .38], [0, .42, .8, .1, .5]], [[.44, 0, .12, 1], [0, .42, .36, .1, .5]]], { shape: 1.3 });
+</script></body></html>

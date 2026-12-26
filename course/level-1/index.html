@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Level 1: the model</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../base/tokens.css?v=21"><link rel="stylesheet" href="../base/style.css?v=21"><link rel="stylesheet" href="index.css?v=21"><script src="../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../">AI for Engineers</a><span>Level 1</span><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:13.6vw;--hs:18vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as five steps, one higher than the other."></canvas>
+<p class="what-is">Level 1. What an agent has inside, before it is an agent.</p>
+<div class="end"><h1>The model</h1><p class="why">Five short lessons and a challenge. At the end, you can write instructions for a model, choose what it reads, check its answer, and know what to do when it fails.</p></div>
+</section>
+<nav class="ix" aria-label="Level 1"><ol>
+<li><a href="why-it-invents/"><small>Lesson 1</small><b>Why AI makes things up</b><span>A model writes a likely word, also when it does not have the fact.</span></a></li>
+<li><a href="prompts/"><small>Lesson 2</small><b>Prompts</b><span>The instructions. If you do not say what a good result is, the model chooses for you.</span></a></li>
+<li><a href="context/"><small>Lesson 3</small><b>Context</b><span>What the model reads, and how much fits. The right lines, and not all the lines.</span></a></li>
+<li><a href="formats/"><small>Lesson 4</small><b>Formatted answers</b><span>A form that code can check. And why a correct form is not enough.</span></a></li>
+<li><a href="failures/"><small>Lesson 5</small><b>When it fails</b><span>It is busy, it is cut, it refuses, or it says that it is done. What does your program do?</span></a></li>
+<li><a href="challenge/"><small>Challenge</small><b>One night in a hotel</b><span>The five ideas together, in another job, with nine guests.</span></a></li>
+</ol></nav>
+<p class="ix-end">The lessons follow one example, an agent that receives an alert: “Payments are failing.” In lesson 3, on another day, it is the refunds. It is only the example. Each lesson ends in another job, such as a clinic, a shop, a school, or a hotel. You can start with any of them. The answers are real, most of them from a small model, that fails more and shows it better. Each lesson also says what a large one of today did.</p>
+</main><script type="module">
+import hero from '../base/hero.js?v=21';
+const steps = [0, 1, 2, 3, 4].map(i => [i * .205, .8 - i * .19, .18, .2 + i * .19]);
+hero([steps.map(([x, , w]) => [x, .88, w, .12]), steps], { shape: 1.5 });
+</script></body></html>

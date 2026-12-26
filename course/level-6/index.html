@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Level 6: production</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../base/tokens.css?v=23"><link rel="stylesheet" href="../base/style.css?v=23"><link rel="stylesheet" href="level.css?v=23"><link rel="stylesheet" href="index.css?v=23"><script src="../base/theme.js?v=23"></script><script type="importmap">{"imports":{"three":"../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../">AI for Engineers</a><span>Level 6</span><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:13vw;--hs:17.4vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a line that goes round and comes back to its start."></canvas>
+<p class="what-is">Level 6. When other people depend on your agent.</p>
+<div class="end"><h1>Production</h1><p class="why">Four lessons, a challenge, and the end of the course. You learn to find what went wrong, to change the agent without breaking it, to choose its model, and to go back.</p></div>
+</section>
+<nav class="ix" aria-label="Level 6"><ol>
+<li><a href="trace/"><small>Lesson 23</small><b>Trace a failure</b><span>The step where you see the failure, and the step where it began.</span></a></li>
+<li><a href="changes/"><small>Lesson 24</small><b>Tests on every change</b><span>The same cases before each change. And why a good total can hide a bad surprise.</span></a></li>
+<li><a href="model/"><small>Lesson 25</small><b>Which model, cost, and load</b><span>Your cases, the tokens of a finished job, and what falls first when everything arrives at once.</span></a></li>
+<li><a href="versions/"><small>Lesson 26</small><b>Versions and rollback</b><span>What was running that day, what to put back, and what stays done.</span></a></li>
+<li><a href="travel/"><small>Challenge</small><b>The wrong date</b><span>The four ideas together, in a travel agency.</span></a></li>
+<li><a href="closing/"><small>The end</small><b>The complete system</b><span>The mission of the first page, with the name of each part.</span></a></li>
+</ol></nav>
+<p class="ix-end">The lessons follow one example: an agent that attends alerts at night, in an invented shop. It is only the example. Each lesson ends in another job, and you can start with any of them. The answers of the agents are real. Most come from a model that is small enough for our computer. It fails more, and shows it better. Each lesson says what a large one of today did.</p>
+</main><script type="module">
+import hero from '../base/hero.js?v=23';
+const ring = [[.08, .1, .84, .14], [.78, .1, .14, .8], [.08, .76, .84, .14], [.08, .1, .14, .8]];
+hero([[[.08, .43, .84, .14]], ring], { shape: 1.4 });
+</script></body></html>

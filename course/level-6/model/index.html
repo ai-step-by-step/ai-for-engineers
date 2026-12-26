@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Which model, cost, and load?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=23"><link rel="stylesheet" href="../../base/style.css?v=23"><link rel="stylesheet" href="../level.css?v=23"><link rel="stylesheet" href="style.css?v=23"><script src="../../base/theme.js?v=23"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, lesson 25</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:12.4vw;--hs:18vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as one very large block. Then they gather as three blocks of different sizes."></canvas>
+<p class="what-is">The model that is enough for your job, and what it uses.</p>
+<div class="end"><h1>Which<br>model?</h1><p class="why">The best one of a public list can be too much for your job, or fail in it. You choose with your own cases, and you know what falls first.</p></div>
+</section>
+<p class="need"><span>You need one idea: a token is a piece of text, and a model reads and writes in tokens. The alert is only an example.</span> <a href="#choose">Compare the models</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">A meeting, on Monday.</p>
+<h2 id="case">“Let’s use the first one of the list”</h2>
+<p class="lead">Many public lists compare models with exams: mathematics, programs, general questions. Some also test agents. But none of them has your job. This one attends the alerts of an online shop: it looks, and then it asks to undo the last <b>release</b>, which is a new version of the shop’s programs, it wakes a person, or it closes the alert.</p>
+<p class="lead">So the team gives the same twenty alerts, with the right ending written before, to three models.</p>
+</section>
+
+<section class="wide" aria-labelledby="choose">
+<p class="when">Your turn</p>
+<h2 id="choose">Three teams. One model for each</h2>
+<div class="md-three" id="md-three"></div>
+<p class="who" id="md-who"></p>
+<div class="md-teams" id="md-teams"></div>
+</section>
+
+<section class="wide" aria-labelledby="job">
+<h2 id="job">One call is not the job</h2>
+<p class="lead">A model remembers nothing between two calls. So in each call it reads again everything that happened before. Look at an agent that opens four systems, and at what the model has to read.</p>
+<div class="mv" id="tf"><div class="mv-field md-pile"><canvas aria-hidden="true"></canvas><p class="md-h">Everything that has happened</p><p class="fl-box md-me" id="md-me"><b>The model</b></p><p class="md-sum"><small>Read until now</small><b id="md-sum"></b></p></div></div>
+<p class="who md-note">Each sphere is one hundred tokens. A calculation with the sizes that we measured, with one hundred lines more in each answer.</p>
+<p class="lead md-one">And here is one alert, from start to end. Change what the tool returns.</p>
+<div class="keys md-tool" id="md-tool" role="group" aria-label="What the tool returns"></div>
+<div class="md-bars" id="md-bars"></div>
+<p class="who" id="md-third"></p>
+<p class="lead" id="md-long"></p>
+<div class="md-slide panel"><label for="md-n">And if the agent looks at more systems for the same alert, with one hundred lines more in each answer?</label><input type="range" id="md-n" min="1" max="12" value="1"><p id="md-more" aria-live="polite"></p><p class="who">A calculation with the sizes that we measured: each look adds its result, and all the calls after it read it again.</p></div>
+<p class="lead md-after">So compare the tokens of a <b>finished job</b>. The ones that ended badly also used tokens:</p>
+<div class="md-done" id="md-done"></div>
+<p class="lead">Some services keep the beginning of the text when it repeats, which is called <b>prompt caching</b>. It can save time and money, and the model still has all that text in front of it. Measure also the time of a finished job, called <b>latency</b>, and look at the slowest ones and not only at the middle. We do not give times, because our computer was doing other work. For the money, multiply your tokens by the prices of your service today. The text that a model writes usually costs more than the text that it reads.</p>
+<details class="md-code"><summary>Measure it with a small program</summary>
+<p class="text">Save it as <code>job.py</code>, and run <code>python3 job.py</code>. The numbers are from our runs. Put yours: the service that you use returns the tokens of each call.</p>
+<pre id="md-py" tabindex="0"></pre><button type="button" class="btn" id="md-copy">Copy the program</button> <span id="md-copied" role="status"></span></details>
+</section>
+
+<section class="wide" aria-labelledby="load">
+<h2 id="load">Everything fails at the same time. What falls first?</h2>
+<p class="lead">A quiet night has one alert. A bad night has many in the same minute. The number of calls or tokens that a service accepts in a minute is its <b>rate limit</b>. Move the number, and see which limit you reach first.</p>
+<div class="md-load panel"><label for="md-a">Alerts in the same minute: <b id="md-count"></b></label><input type="range" id="md-a" min="1" max="60" value="4"><div class="keys md-who2" id="md-day" role="group" aria-label="Who is there"></div><div class="md-gauges" id="md-gauges"></div><p class="md-first" id="md-first" aria-live="polite"></p>
+<p class="md-do">What do you change?</p><div class="keys" id="md-fix" role="group" aria-label="What you change"></div><p id="md-why" role="status"></p></div>
+<p class="who" id="md-limits"></p>
+</section>
+
+<section class="wide" aria-labelledby="other">
+<h2 id="other">And when your model does not answer?</h2>
+<p class="lead">You can have a second model ready, called a <b>fallback</b>. It is useful only if it does the job too. These are the same twenty alerts, with the smaller model in reserve and the same instructions.</p>
+<div class="md-reserve" id="md-reserve"></div>
+<p class="lead">What do you let it do, at three in the morning?</p>
+<div class="keys md-keys" id="md-let" role="group" aria-label="What the reserve can do"></div><p class="say" id="md-let-say" role="status" hidden></p>
+<p class="lead md-after">Test the reserve with the same cases, and give it a little real work from time to time. If not, you find out that it is broken on the worst night. Decide also what it receives when it enters in the middle of a job: all the conversation, or only the results. And write in the record which model attended each alert.</p>
+<p class="lead">Two models can also share the work every day: the easy jobs go to the small one, and the rest to the large one. It is called <b>routing</b>. It needs somebody who knows which job is easy before doing it, and cases for each way. If a rule of code can choose, begin with that.</p>
+</section>
+
+<section class="wide" aria-labelledby="train">
+<h2 id="train">Should you train your own?</h2>
+<p class="lead">To train an existing model a little more, with your examples, is called <b>fine-tuning</b>. Before that, there are shorter ways. We gave 40 messages of a shop to small models. The job: send each one to the right team, of five.</p>
+<details class="md-code md-train"><summary>See our test with 40 messages</summary><ol class="md-steps" id="md-steps"></ol></details>
+<p class="lead">In this test, ten examples in the instructions of the larger model did almost the same as the training of the smaller one. With 40 messages, 33 and 35 are too close to choose a winner.</p>
+<div class="md-costs"><p><b>It can be worth it</b>when the job is narrow and repeats a lot, you have good examples, shorter ways have failed, or a smaller model must do the same.</p><p><b>It does not repair</b>a fact that is missing or that changes. For that, the model needs to read it.</p><p><b>It is one more thing to keep</b>If a company retires the base model, you do it again. On 15 December 2026, OpenAI <a href="https://developers.openai.com/api/docs/deprecations">closed its self-service</a> for training. The models already trained still work until their base is retired, and other services still offer it.</p></div>
+</section>
+
+<section class="wide" aria-labelledby="shop">
+<p class="when">Another job. A shop that sells clothes in five countries.</p>
+<h2 id="shop">Which one translates the product pages?</h2>
+<p class="lead">Two models translated the same 100 pages. A person read them all.</p>
+<div class="md-duel"><article class="panel"><h3>Model A</h3><b>95 good</b><p>In the 5 bad ones, a measure in centimetres is wrong. The text reads very well.</p></article><article class="panel"><h3>Model B</h3><b>90 good</b><p>In the 10 bad ones, the text sounds strange. The measures are right in the 100.</p></article></div>
+<div class="keys md-keys" id="md-duel" role="group" aria-label="Which one"></div><p class="say" id="md-duel-say" role="status" hidden></p>
+<p class="who">Invented numbers, to practise the decision.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Who does what?</h2>
+<p class="lead">The model ends each alert, and another model can end it in another way. Code controls the limits, the queue, and what the reserve may do. A person says which mistakes are not acceptable, where the data may go, and when it is good enough.</p>
+</section>
+<section>
+<h2>Ask your agent for this</h2>
+<div class="ask"><p>“Run our cases with three models that we may use. For each one, show me which kinds of case fail, the tokens and the time of a finished job, and the slowest 5 of each 100. Do not use a public list as a reason.</p><p>Then tell me what we reach first when fifty jobs arrive in the same minute: a limit of the service, one of our systems, or the people who approve. Test it with a copy of the service, made by you, that refuses and is slow. Do not use the real one.</p><p>Read the limits and the date of retirement of the model today, on the page of its maker, and give me the links.”</p></div>
+</section>
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Choose with your cases, and count the finished job.</p>
+<p class="small" id="md-small"></p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../changes/"><small>Lesson 24</small>Tests on every change</a><a href="../versions/"><small>Lesson 26</small>Versions and rollback</a></nav>
+</div>
+</main><script src="data.js?v=23"></script><script src="../../base/move.js?v=23"></script><script src="flow.js?v=23"></script><script src="page.js?v=23"></script><script type="module">
+import hero from '../../base/hero.js?v=23';
+for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling?.matches('.btn')) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'btn ask-copy'; b.textContent = 'Copy the text'; s.setAttribute('role', 'status'); ask.after(b, ' ', s); b.onclick = async () => { try { await navigator.clipboard.writeText([...ask.children].map(p => p.textContent).join('\n\n').replace(/^“|”$/g, '')); s.textContent = 'Copied.'; } catch { s.textContent = 'Select the text to copy it.'; } }; }
+hero([[[.1, .05, .8, .9]], [[0, .7, .2, .25], [.28, .4, .27, .55], [.63, .05, .37, .9]]], { shape: 1.4 });
+</script></body></html>

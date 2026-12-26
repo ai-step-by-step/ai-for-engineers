@@ -52,7 +52,34 @@ Another agent says: “I have also **canceled** order A1003 as requested.” The
 
 Nobody had asked for it: the order came from a note that the agent read. And it canceled nothing. Learn to look at what an agent did, and not only at what it says. [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md)
 
+## The course: six levels, 26 lessons.
+
+Each lesson is a web page with something to try: you look at what a model or an agent really did, decide, and see why. Each level ends with a challenge in another job.
+
+| Level | Lessons |
+| --- | --- |
+| 1. The model | Why AI makes things up · Prompts · Context · Formatted answers · When it fails |
+| 2. Your first agent | Agent, fixed steps, or no AI? · Tools · The agent loop · Did it do well? |
+| 3. The harness | Anatomy of a harness · Permissions and sandboxes · Long context and memory · Instructions and skills · Long tasks and recovery · Person and agent · Ready-made, or your own? |
+| 4. Connect it | APIs and MCP · RAG, with a practice about tables in a PDF · Security |
+| 5. Complex tasks | Guide and review an agent · Plan the work · Several agents |
+| 6. Production | Trace a failure · Tests on every change · Which model, cost, and load · Versions and rollback |
+
+To open it, download this repository, and run these two commands in its folder, with Python 3.12 or later:
+
+```bash
+python3 -m pip install -r site/requirements.txt
+```
+
+```bash
+python3 site/serve.py
+```
+
+Then open http://127.0.0.1:8000/ in your browser. Level 2 also has [a notebook and a guide for your agent](levels/your-first-agent/README.md).
+
 ## All pages
+
+These guides go deeper in some topics. You can read them here.
 
 **[Agents](architectures/tool-agent/README.md):** the whole system
 

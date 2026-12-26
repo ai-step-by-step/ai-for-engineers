@@ -1,0 +1,64 @@
+<section class="wide" aria-labelledby="case">
+<p class="when">10:40, the payments fail. 10:41, they work again.</p>
+<h2 id="case">Which lines did the model do?</h2>
+<p class="lead">This is the complete record of one repair. A small model, qwen3:4b-instruct, ran on our computer. Follow it, mark each line that you think the model did, and then look.</p>
+<div class="mv" id="hf"><div class="mv-field hf-field"><canvas aria-hidden="true"></canvas><ul class="hf-lanes" aria-hidden="true"><li>A person</li><li>The harness</li><li>The model</li><li>A tool</li></ul></div>
+<div class="mv-foot"><p class="mv-say"></p><div class="mv-bar"><button type="button">Back</button><button type="button">Pause</button><button type="button">Next</button></div></div></div>
+<ol class="ha-rec" id="ha-rec"></ol>
+<button type="button" class="btn ha-go" id="ha-look">Look who did each one</button>
+<p class="lead ha-told" id="ha-told" role="status" tabindex="-1"></p>
+</section>
+
+<section class="wide" aria-labelledby="off">
+<h2 id="off">Turn off one part</h2>
+<p class="lead">Everything that is not the model is the <b>harness</b>. Here is another repair, with six parts of it. The agent goes back to an earlier version, and two of ten payments still fail. Turn off one part, and see what gets through. In this test the model is a script that always says the same, so only the part changes.</p>
+<div class="keys" id="ha-parts" role="group" aria-label="The part that is off"></div>
+<div class="ha-out" id="ha-out" aria-live="polite"><p class="ha-bad" id="ha-bad"></p><ol class="ha-log" id="ha-log"></ol></div>
+</section>
+
+<div class="read">
+<section>
+<h2>The same model, two harnesses</h2>
+<div class="ha-two"><p><b>19</b><span>of 100 programming tasks solved, inside one harness</span></p><p><b>63</b><span>of 100 solved by the same model, inside another</span></p></div>
+<p class="text">They are the lowest and the highest of six harnesses in one study, with one try for each task. The limits of time were not equal, so not all of the difference is of the harness. And it is not always so large: in another study, a change between three well-known harnesses often changed the cost, and seldom showed a change in how many tasks were solved.</p>
+<p class="text">So when an agent fails, look at the record before you change anything. Ask who did the line that is wrong.</p>
+</section>
+
+<section>
+<h2>Now with the letters of a clinic</h2>
+<p class="text">An agent writes to the patients to move their appointments. Four things went wrong. Which part was missing?</p>
+<div class="pick" id="ha-clinic"></div>
+</section>
+
+<section>
+<h2>A complete one is small</h2>
+<details class="code"><summary>Open the loop, and run it</summary><p>This is the center of our harness, a little shortened. The model is only one line. The complete file is below. It has about 60 lines, and it runs with <code>python3 harness.py</code>, without a key and without a model. It is not finished: it saves nothing while it works, and it does not limit how long a tool can take.</p>
+<pre>for step in range(MAX_STEPS):                    # step limit
+    text, calls = model(messages)                # the only line of the model
+    if not calls:
+        return text, check_payments()            # check of the end
+    for name, args in calls:
+        if name in NEEDS_A_YES and not person(name, args):   # permission
+            result = "A person said no."
+        else:
+            result = TOOLS[name](**args)         # a tool
+        messages.append(result)                  # it reads it in the next step</pre></details>
+<details class="code"><summary>The complete file, harness.py</summary><pre>@@HARNESS@@</pre></details>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>What to look at, and which repair to propose.</dd></div><div><dt>The code controls</dt><dd>How many steps it has, what waits for a yes, and if the payments really work.</dd></div><div><dt>A person decides</dt><dd>If the repair is applied, and which parts the harness must have.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Take the last job that went wrong, and show me its complete record. Next to each line, write who did it: the model, the harness, a tool, or a person.</p><p>Find the first line that is wrong. Tell me which part could have stopped it, and if we have that part.</p><p>If the record does not say it, tell me what we should write down from now on.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">The model asks. Something else does it.</p>
+<p class="small">The payments are invented, and the record is real: one run on 25 December 2026, where our program answered “yes” in the place of the person. The six parts were tested with a script in the place of the model: each run has one part off. The studies: <a href="https://arxiv.org/abs/2610.32131">19 and 63</a> (Qwen3-Coder-Next), and <a href="https://arxiv.org/abs/2612.05657">the three harnesses</a> (Claude Code, Codex, and Pi, with eight models: the cost changed in 51 of 72 comparisons, and the tasks solved in 2; the test was small, and could miss real differences). They are recent, and not all of them have been reviewed.</p>
+</section>
+</div>

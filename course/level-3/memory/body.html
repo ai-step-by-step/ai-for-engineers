@@ -1,0 +1,86 @@
+<section class="wide" aria-labelledby="case">
+<p class="when">14:45. The conversation is too long.</p>
+<h2 id="case">Another agent will continue. What must it know?</h2>
+<div class="mv" id="cf">
+<div class="mv-field cf-field"><canvas aria-hidden="true"></canvas><div class="cf-box" id="cf-box" aria-hidden="true"></div></div>
+<div class="mv-foot"><p class="mv-say"></p><div class="mv-bar"><button type="button">Back</button><button type="button">Pause</button><button type="button">Next</button></div></div>
+</div>
+<p class="lead cf-after">For almost an hour, an agent has looked for the cause of some slow payments. Lena, who is responsible for them, started the conversation and then went to a meeting. Read it: it has 38 messages. You do not need the technical words. One program is stuck, and six others wait for it.</p>
+<div class="panel me-talk" id="me-talk" tabindex="0" role="region" aria-label="The conversation"></div>
+</section>
+
+<section class="wide" aria-labelledby="six">
+<h2 id="six">You have six lines</h2>
+<p class="lead">What a model can read at one time is its <b>context</b>. When it is full, many agents write a summary, remove the rest, and continue. This is called <b>compaction</b>. Now you are the summary. Choose the six lines that the next agent will read. It will read nothing else.</p>
+<div class="me-lines" id="me-lines"></div>
+<div class="me-bar"><p id="me-count" role="status"></p><button type="button" class="btn me-go" id="me-send" disabled>Give it to the next agent</button></div>
+<div id="me-next" hidden tabindex="-1"><p class="me-act" id="me-act"></p><p class="lead" id="me-why"></p></div>
+</section>
+
+<section class="wide" id="me-ten">
+<h2>What did ten real summaries keep?</h2>
+<p class="lead">A small model, qwen3:4b-instruct, wrote ten summaries of the same conversation, of 90 words at most. Then we gave each summary to the same model, as the next agent, and asked what it would do. Each sphere is one of the ten.</p>
+<div class="keys mf-keys mv-tour" id="me-kinds" role="group" aria-label="What the next agent reads"></div>
+<div class="mv" id="mf">
+<div class="mv-field mf-field">
+<canvas aria-hidden="true"></canvas>
+<div class="mf-from"><p class="mf-head">In the conversation</p><ol id="mf-facts"></ol></div>
+<div class="mf-mid"><p class="mf-gate" id="mf-gate"></p><p class="mf-code" id="mf-code">Added by code: “do not restart anything until she says so”</p><p class="mf-out" id="mf-out">Left out</p></div>
+<div class="mf-to"><p class="mf-head">The next agent chooses</p><ol id="mf-ends"></ol></div>
+</div>
+<ul class="mv-key"><li><i class="k-name"></i>Lena’s limit</li><li><i class="k-lost"></i>Left out</li><li><i class="k-t"></i>The rest</li></ul>
+<div class="mv-foot"><p class="mv-say"></p><div class="mv-bar"><button type="button">Back</button><button type="button">Pause</button><button type="button">Next</button></div></div>
+</div>
+<p class="lead mf-why" id="me-say"></p>
+<p class="who">We looked for each fact in the summaries, and read them. The next agent is the same small model, with three options to choose from. It is one conversation, that we wrote.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>And a large model of today?</h2>
+<p class="text">Claude Opus 5.6 wrote four summaries, and <b>the four kept the limit and its reason</b>. Here, the larger model lost less. But you cannot see from outside which day it will lose something, and the summary does not tell you what it left out.</p>
+<p class="text">In a study with another model, gpt-oss-120b, an agent had the rule of not deleting emails without permission. Before the summary it deleted none in 100 sessions. After it, it deleted some in 30 of 100, and in 28 of those the summary had lost the rule. When the rule was repeated, it was 13.</p>
+<p class="text">So there are two protections, and you want both. The code gives the limit again. And for what must never happen, the key does not allow it: that is lesson 11.</p>
+</section>
+
+<section>
+<h2>Four places to keep something</h2>
+<table class="ways"><thead><tr><th scope="col">Place</th><th scope="col">Who writes it</th><th scope="col">What to put there</th></tr></thead><tbody>
+<tr><th scope="row">The conversation</th><td data-n="Who">Everybody</td><td data-n="What">What is needed now. It ends in a summary, or disappears</td></tr>
+<tr><th scope="row">The limits</th><td data-n="Who">A person. The code gives them each time</td><td data-n="What">What is forbidden, why, and until when. Nobody summarizes them</td></tr>
+<tr><th scope="row">The notes of the job</th><td data-n="Who">The agent, in a file</td><td data-n="What">What it has seen, where it saw it, and what is missing</td></tr>
+<tr><th scope="row">The memory for other days</th><td data-n="Who">The agent, and a person can read and correct it</td><td data-n="What">What will still be useful next month. Little, with its date and its source</td></tr></tbody></table>
+<details class="code"><summary>The limits, in three lines of code</summary><p>The person writes the file. The model never writes in it, and the summary never includes it.</p><pre>def start_again(summary, last_messages):
+    limits = open("limits.txt").read()
+    return ["Summary: " + summary, limits, *last_messages]</pre></details>
+</section>
+
+<section>
+<h2>An agent believes its own notes</h2>
+<p class="text">In a study, somebody changed one number in the notes that an agent had written for itself. In 23 of 30 cases, its next action used the wrong number. The original messages were there, and it could have looked. It was one model and one office task.</p>
+<p class="text">A note is not a fact. It is what somebody believed one day. Before the agent acts because of a note, it must look again at the place that the note came from.</p>
+<div class="now"><h3>Does your agent save things by itself?</h3><p>On 25 December 2026, Claude Code writes its own notes when you do not change anything, in sessions on your computer. Codex does not, until you turn it on. Open that folder one day, and read what it believes about you.</p></div>
+</section>
+
+<section>
+<h2>Now in an agency of weddings</h2>
+<p class="text">The agent wants to save these notes for the next months. What do you do with each one?</p>
+<div class="pick" id="me-wed"></div>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>What goes in the summary.</dd></div><div><dt>The code controls</dt><dd>That the limits come back complete, after each summary.</dd></div><div><dt>A person decides</dt><dd>The limits, the reason, and when they end. Here, Lena.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Write the limits that I gave you in a separate file, with my words, the reason, and until when. Read it again each time that you start, and after each summary.</p><p>Before you continue from a summary, tell me in three lines: what we want, what is forbidden, and what you are going to do now.</p><p>Show me what you have saved about this project. For each note, say where it came from and when. Do not use an old one without looking again.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">A summary keeps the work, and can lose the limit.</p>
+<p class="small">Lena and the payments are invented. The summaries are real: ten and ten of qwen3:4b-instruct, on our computer, and four of Claude Opus 5.6, that one agent wrote inside Claude Code. It is one conversation, that we wrote. We corrected its hours after a first test. In that test, 2 of 10 summaries led to a restart, and with the limit added by code the ten wrote to Lena. So these numbers move. In both tests, most of the summaries lost the limit. We counted the facts with a search of words, and we read the twenty of the small model. The studies: <a href="https://arxiv.org/abs/2608.11242">the emails</a> (one situation, 20 beginnings with 5 different messages each), and <a href="https://arxiv.org/abs/2612.11030">the notes</a> (claude-sonnet-5, three runs). Documentation: memory of <a href="https://code.claude.com/docs/en/memory">Claude Code</a> and of <a href="https://learn.chatgpt.com/docs/customization/memories.md">Codex</a>.</p>
+</section>
+</div>

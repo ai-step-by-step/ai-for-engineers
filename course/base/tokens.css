@@ -1,0 +1,9 @@
+/* The look: black, greys, white and light, no accent color. */
+@font-face{font-family:Gabarito;src:url(vendor/gabarito-latin-wght-normal.woff2);font-weight:400 900}
+:root{color-scheme:light dark;--font:Gabarito,system-ui,sans-serif;--e:cubic-bezier(.22,.8,.2,1);
+--bg:light-dark(#f1f2f9,#050507);--p:light-dark(#fff,#101115);--p2:light-dark(#f1f2f9,#1c1d23);--l:light-dark(#c4c7d4,#3b3e48);--l2:light-dark(#e2e4ee,#24262d);
+--name:light-dark(#1f55e0,#6f9dff);--lost:light-dark(#c63f14,#ff8d6b);   /* only for the lines and key words of a diagram */
+--t:light-dark(#17181e,#f4f6f9);--t2:light-dark(#50535f,#a8aeb8);
+--on:light-dark(#2a2c39,#e4e6f0);--off:light-dark(#f6f7fc,#101116); /* the one thing that is filled */
+--paper:#fff;--ink:#17181e;--ink2:#50535f} /* on the pages of the PDF, that are white in both themes */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

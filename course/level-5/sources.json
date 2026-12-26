@@ -1,0 +1,15 @@
+{
+ "review": {
+  "text": "It is not only our shop. In one study, people who maintain three projects looked at 296 changes made by AI. After a correction for how strict they were, about half of those that passed the tests would not be accepted. In another one, 37 of each 100 work reports of agents had at least one sentence that the record did not support. But a reviewer who knows the goal does not always find more: in our case, the goal and a question about what the tests do not try did. Another small study found no clear difference.",
+  "links": "Read more: the <a href=\"https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/\">296 changes</a> (METR, agents of 2024 and 2025), the <a href=\"https://arxiv.org/abs/2611.25760\">435 reports</a> (a sample, not a general rate), and the <a href=\"https://arxiv.org/abs/2603.12123\">reviewers with and without the goal</a>. An agent reads how your project works in its instruction file, and that is lesson 13. What it is allowed to do is lesson 11."
+ },
+ "plan": {
+  "text": "A plan does not always give a better result. In one test, a tool to plan helped the weakest of four models to solve more tasks (25 of each 100, and not 14). For the two strongest, it mostly made the work cheaper, and the other one had no clear gain. And people do not always read: of ten who work with software and talked with a research team, five had accepted a plan that they did not fully understand.",
+  "links": "Read more: <a href=\"https://arxiv.org/abs/2609.20804\">planning with four models</a>, and the <a href=\"https://arxiv.org/abs/2611.36197\">ten interviews</a>. The tools that run steps in order also ask what happens if one part fails: <a href=\"https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html\">AWS Step Functions</a>, <a href=\"https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html#trigger-rules\">Airflow</a>. To continue a long job after a stop is lesson 14. Who approves is lesson 15."
+ },
+ "several": {
+  "text": "<p><b>+81% to −70%</b>One study compared teams of agents with one agent in six tests. The best team was 81% better in an analysis of companies, and the worst was 70% worse in a game where each step needs the one before.</p><p><b>15 times</b>Anthropic says that its research system with several agents did 90% better than one in its own test, and that such systems use about 15 times more text than a chat. One agent uses about 4 times more.</p><p><b>One writes</b>The company Cognition advised against several agents in 2025. In 2026 it says that they work when one writes and the others help. Several that write at the same time are still a problem.</p>",
+  "links": "Read more: <a href=\"https://arxiv.org/abs/2512.08296\">the six tests</a>, <a href=\"https://www.anthropic.com/engineering/multi-agent-research-system\">Anthropic</a>, and <a href=\"https://cognition.com/blog/multi-agents-working\">Cognition</a>. The last two sell agents. More power for one agent, and less for another, is lesson 11."
+ },
+ "fund": {"text": "", "links": ""}
+}

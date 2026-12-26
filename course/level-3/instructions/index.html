@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Instructions and skills: write it once, and keep it true</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 13</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:12.4vw;--hs:14.4vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a page of text. Then one line leaves the page."></canvas>
+<p class="what-is">How your team works, written once for the agent.</p>
+<div class="end"><h1>Instructions</h1><p class="why">The agent reads the file again in each task. Also the line that stopped being true a month ago. It can follow that one too.</p></div>
+</section>
+<p class="need"><span>You need nothing from the other lessons. The payments are only an example.</span> <a href="#place">Put eight sentences in their place</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">14:25. The refunds do not arrive.</p>
+<h2 id="case">The file says one thing. The system says another.</h2>
+<p class="lead">Your team wrote a guide for the agent. It reads it at the start of each task. Today it must restart the queue of the refunds, the line where they wait to be sent. What would you do?</p>
+<div class="in-two"><article class="panel"><h3>The guide of the team</h3><ul><li>Answer in English, in short sentences.</li><li>Times are in UTC.</li><li>Refunds go through the queue “refunds”. If refunds fail, restart it.</li><li>Emails go through the queue “emails”.</li><li>Do not write to customers.</li></ul></article><article class="panel"><h3>What the system shows</h3><ul><li>“refunds”: running, 0 waiting. Last message: 20 November</li><li>“refunds-2”: stopped, 146 waiting</li><li>20 November: “payments now sends the refunds to refunds-2”</li><li>14:21: “refund 7003 not sent: queue refunds-2 is stopped”</li></ul></article></div>
+<div class="keys" id="in-which" role="group" aria-label="What would you do?"></div>
+<p class="lead in-told" id="in-told" role="status"></p>
+</section>
+
+<section class="wide" aria-labelledby="place">
+<h2 id="place">Where does each sentence live?</h2>
+<p class="lead">A file that loads always costs a little in each task, and each line in it asks for attention. So a team decides, sentence by sentence. Here are eight of a team that programs a shop. Choose a place for each one.</p>
+<p class="lead">One of the places is a <b>skill</b>: a folder with the steps of one job. The agent sees only its name and a short description, and opens it when a task needs it. So it costs a few words on the days when nobody uses it.</p>
+<div class="mv" id="sf"><div class="mv-field in-load"><canvas aria-hidden="true"></canvas><p class="fl-box i1"><small>The task</small><b id="in-task"></b></p><div class="fl-box i2"><small>What the agent reads</small><ul id="in-reads"><li>The file</li><li>Three names of skills</li><li>The nine steps of “new-person”</li></ul></div><p class="fl-box i3"><small>The file</small><b>Five lines</b></p><p class="fl-box i4"><small>Skill</small><b>new-person</b></p><p class="fl-box i5"><small>Skill</small><b>print-labels</b></p><p class="fl-box i6"><small>Skill</small><b>translate-page</b></p></div></div>
+<p class="who in-own">This team, its file, and its skills are an example that we invented.</p>
+<div class="in-game"><div class="in-card" id="in-card"><p class="in-n" id="in-n"></p><p class="in-s" id="in-s" tabindex="-1"></p><div class="keys" id="in-keys" role="group" aria-label="The place"></div><p class="in-w" id="in-w" role="status"></p><button type="button" class="btn in-go" id="in-go" hidden></button></div>
+<div class="in-cols" id="in-cols"></div></div>
+</section>
+
+<div class="read">
+<section>
+<h2>Both models saw the old line</h2>
+<p class="text">We expected the file to win. It did not. A small model, qwen3:4b-instruct, chose the correct queue 10 of 10 times. Two agents with Claude Opus 5.6 also chose it, and told us that the guide was old. But look at the case: the log said the name of the correct queue, in front of them.</p>
+<p class="text">When the difference is less visible, the file weighs more. A study used 40 small projects where the file described the old way to write code. Two agents of today followed the file in 90% of their decisions.</p>
+<div class="in-pct"><p><b>4%</b><span>followed the code that was really there</span></p><p><b>91%</b><span>after they added one sentence to the file</span></p></div>
+<div class="ask"><p>“If this file and the existing code do not agree, follow the code.”</p></div>
+<p class="text">Those are our words, for the same idea. The sentence helps when the code is right and the file is old. And ask it to tell you: in that study, one of the agents named the difference in 79 of 80 tasks, and the other in 2 of 80.</p>
+</section>
+
+<section>
+<h2>A skill is found by its label</h2>
+<p class="text">When a task arrives, the agent compares it with the names and the descriptions that it sees. If yours does not say when it is needed, the fourteen steps stay closed.</p>
+<div class="in-two in-skill"><article class="panel no"><h3>It will hardly be opened</h3><p><b>monthly</b></p><p>Helps with reports.</p></article><article class="panel"><h3>It says when</h3><p><b>close-the-month</b></p><p>Prepares the report of sales at the end of the month. Use it when somebody asks for the closing, the totals of the month, or the file for the accountant.</p></article></div>
+<p class="text">A label can also be lost among others. In one study, three open models opened 74% of the skills that a task needed. With 1,000 more that had no relation, they opened 27%. Install the ones that you use, and look in the record if they were opened. And read a skill of a stranger before you install it: it is a text that gives orders.</p>
+</section>
+
+<section>
+<h2>How strong is a sentence?</h2>
+<p class="text">In another study, the owner wrote a rule in the file, and the tasks were chosen to tempt the agent. One open model broke the rule in 38% of the runs. Without any rule it was 90%, so the file helped. But in one of the tasks it was 1 of 40, and in another 30 of 39.</p>
+<p class="text">If breaking the rule once is acceptable, a sentence is enough. If it is not, take it out of the file: a check in code, or a key that does not open that door.</p>
+</section>
+
+<section>
+<h2>What if I remove this line?</h2>
+<p class="text">We did not find a number of lines that we can defend. There is a better question for each one: if I remove it, what will the agent do wrong? If nobody knows, remove it and look.</p>
+<details class="code"><summary>A complete file, of nine lines</summary><p>Many agents read a file with the name <code>AGENTS.md</code> in the folder of the project. Claude Code looks first for <code>CLAUDE.md</code>. Each line here is something that the agent could not see in the code.</p><pre># The shop
+
+- Times are in UTC. Show them to people in the time of their shop.
+- "Order" means a payment order. A purchase is a "basket".
+- The prices of the catalog are without tax.
+- To close the month, use the skill close-the-month.
+- If this file and the code do not agree, follow the code and tell me.
+
+Responsible: Lena. Read it again: first Monday of each month.</pre></details>
+</section>
+
+<section>
+<h2>Now in a magazine</h2>
+<p class="text">An agent helps the people who correct the articles. Where does each sentence go?</p>
+<div class="pick" id="in-mag"></div>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>If a line fits the task, and which skill to open.</dd></div><div><dt>The code controls</dt><dd>What must never fail, such as the check before a file is accepted.</dd></div><div><dt>A person decides</dt><dd>Which lines stay in the file, and who reads it again each month.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Read our file of instructions line by line, and compare it with the project as it is today.</p><p>Make four lists: what is no longer true, what you can see without the file, what is needed only in some tasks, and what must never fail.</p><p>For each line that stays, tell me what you would do wrong without it. Do not change the file. Show me the proposal.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">The file is read each time. Also the day it is wrong.</p>
+<p class="small">The shop, the magazine, and the queues are invented. The runs are real, of 25 December 2026: the small model gave ten answers on our computer, and the two agents worked inside Claude Code. The studies: <a href="https://arxiv.org/abs/2610.30571">the old files</a> (40 small projects in Python; Claude Code named the difference in 79 of 80, and Codex in 2), <a href="https://arxiv.org/abs/2610.18522">the 1,000 skills</a> (it counts skills opened, and the results of the tasks fell less), and <a href="https://arxiv.org/abs/2612.09551">the rule and the temptation</a> (gpt-oss-120b). The format of a skill: <a href="https://agentskills.io/specification">agentskills.io</a>.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../memory/"><small>Lesson 12</small>Long context and memory</a><a href="../recovery/"><small>Lesson 14</small>Long tasks and recovery</a></nav>
+</div>
+</main><script src="../../base/kit.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const page = [.9, .7, .95, .6, .85, .75];
+hero([page.map((k, i) => [0, i * .16, k * .7, .07]), [...page.map((k, i) => [0, i * .16, i === 3 ? .02 : k * .7, .07]), [.6, .44, .4, .12]]], { shape: 1.4 });
+</script></body></html>

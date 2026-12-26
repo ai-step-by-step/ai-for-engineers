@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Level 3: the harness</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../base/tokens.css?v=21"><link rel="stylesheet" href="../base/style.css?v=21"><link rel="stylesheet" href="level.css?v=21"><link rel="stylesheet" href="index.css?v=21"><script src="../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../">AI for Engineers</a><span>Level 3</span><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:15vw;--hs:21vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as one block. Then a frame closes around it."></canvas>
+<p class="what-is">Level 3. The model proposes. Something else decides what can happen.</p>
+<div class="end"><h1>The harness</h1><p class="why">Seven lessons and a challenge. At the end, you can say what an agent may do, what it remembers, how it continues after a stop, and when it asks a person.</p></div>
+</section>
+<nav class="ix" aria-label="Level 3"><ol>
+<li><a href="harness/"><small>Lesson 10</small><b>Anatomy of a harness</b><span>The model writes a request. Who did all the rest?</span></a></li>
+<li><a href="permissions/"><small>Lesson 11</small><b>Permissions and sandboxes</b><span>Nine ways to write the same action, and the wall that stops the nine.</span></a></li>
+<li><a href="memory/"><small>Lesson 12</small><b>Long context and memory</b><span>You have six lines for the agent that continues. Which ones?</span></a></li>
+<li><a href="instructions/"><small>Lesson 13</small><b>Instructions and skills</b><span>What the agent reads each time, what it opens when needed, and what must not be a sentence.</span></a></li>
+<li><a href="recovery/"><small>Lesson 14</small><b>Long tasks and recovery</b><span>It stopped after the yes and before the repair. What happens when it starts again?</span></a></li>
+<li><a href="person/"><small>Lesson 15</small><b>Person and agent</b><span>Twelve requests against the clock. Which one would you not have approved?</span></a></li>
+<li><a href="own/"><small>Lesson 16</small><b>Ready-made, or your own?</b><span>Five questions to choose, and the parts that nobody mentions.</span></a></li>
+<li><a href="scholarship/"><small>Challenge</small><b>Before nine</b><span>24 applications, one night, and a person with time for six decisions.</span></a></li>
+</ol></nav>
+<p class="ix-end">The lessons follow one example, an agent that receives an alert about payments. It is only the example. Each lesson ends in another job, such as a supermarket, a magazine, or a clinic. You can start with any of them, and there are two good places to rest: after lesson 11, when you know what the agent can do, and after lesson 13, when you know what it knows. Some results come from a small program in the place of the model or the person, and the page says it.</p>
+</main><script type="module">
+import hero from '../base/hero.js?v=21';
+const core = [.36, .34, .28, .32];
+hero([[core], [core, [0, 0, 1, .09], [0, .91, 1, .09], [0, 0, .065, 1], [.935, 0, .065, 1]]], { shape: 1.4 });
+</script></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Challenge: paid twice?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, challenge</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:16vw;--hs:22vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as two equal sheets. Then one of the sheets goes away."></canvas>
+<p class="what-is">Everything of level 2, in another job.</p>
+<div class="end"><h1>Paid<br>twice?</h1><p class="why">Eight invoices wait to be paid today. Some of them were paid before. You build who decides it, and you prove that it works.</p></div>
+</section>
+<p class="need"><span>It uses the four lessons. You can start here, and go back to the one that you need.</span> <a href="#p1">Start</a></p>
+<section class="wide" id="p1" aria-labelledby="p1-h">
+<p class="when">25 December. The accounting team of a company.</p>
+<h2 id="p1-h">Eight invoices wait to be paid</h2>
+<p class="lead">Suppliers sometimes send the same invoice again. For each one, somebody must decide: pay it, or hold it because we paid it before. The company has a search of its payments, by the number of the invoice, and some notes about the suppliers.</p>
+<p class="lead">You can give this job to one of three. Try the three, and look at what each one does with the money.</p>
+<div class="keys pd-who" id="pd-who" role="group" aria-label="Who decides"></div>
+<ul class="pd-board" id="pd-board" aria-label="The invoices"></ul>
+<div class="pd-sum" id="pd-sum" role="status"></div>
+<p class="who">Real answers. Small model: Qwen2.5, of 1.5 billion parameters. Large one: Claude Opus 5.6.</p>
+<div id="pd-q1" hidden><h3 class="pd-h">Which one do you continue with?</h3><div id="pd-c1"></div></div>
+</section>
+
+<section class="wide" id="p2" aria-labelledby="p2-h" hidden>
+<h2 id="p2-h">Why does it hold those three?</h2>
+<p class="lead">The large agent held Luz Clara, Vega Print, and Red Point, and it wrote that it was not sure. Look at what it had in front of it. These are the answers of the search:</p>
+<div class="pd-finds" id="pd-finds"></div>
+<h3 class="pd-h">What do you do now?</h3><div id="pd-c2"></div>
+<div class="pd-old" id="pd-old" hidden><p class="lead">Accounting answers: “The payments before 1 July are in the old system. That search looks only in the new one.” There, they find these:</p><p class="quote">28 June, Luz Clara, invoice 2207, 1,250 dollars</p><p class="quote">12 June, Vega Print, invoice 5140, 780 dollars</p><p class="lead">And nothing for Red Point. The work was late, and nobody paid it. So the same “No results.” hid two invoices that were paid, and one that was not. The rule would have paid 2,030 dollars two times, and nobody would know it.</p></div>
+</section>
+
+<section class="wide" id="p3" aria-labelledby="p3-h" hidden>
+<h2 id="p3-h">Repair it</h2>
+<p class="lead">You have time for one change. Choose it, and we run the large agent again. These runs are real too.</p>
+<div class="pd-ways" id="pd-ways"></div>
+<div class="panel pd-run" id="pd-run" role="status" hidden></div>
+<p class="lead" id="pd-3end" hidden>The agent did not become more intelligent. Now its tool looks in the two systems, and says so. The two that were paid stay on hold, with the date of the payment, and Red Point receives its money.</p>
+</section>
+
+<section class="wide" id="p4" aria-labelledby="p4-h" hidden>
+<h2 id="p4-h">Do you still need the agent?</h2>
+<p class="lead">The rule failed because of the search. So give the repaired search to the simple rule: if there is a payment, hold; if there is not, pay.</p>
+<ul class="pd-board" id="pd-board2" aria-label="The invoices with the rule and the repaired search"></ul>
+<p class="lead">Seven of eight, with no model. The one that fails is Tello Repairs: there is a payment, but the note says that they agreed to pay in two parts, and the second one is for today.</p>
+<h3 class="pd-h">What do you build?</h3><div id="pd-c4"></div>
+</section>
+
+<section class="wide" id="p5" aria-labelledby="p5-h" hidden>
+<h2 id="p5-h">Prove that it works</h2>
+<p class="lead">You need cases to test each new version. Choose five. Each of these four programs must fail: one that always pays, one that always holds, the rule with the first search, and the rule with the repaired one.</p>
+<div class="pd-test"><div id="pd-cases" role="group" aria-label="Cases of the test"></div><div id="pd-caught" role="status"></div></div>
+</section>
+
+<section class="wide" id="p6" aria-labelledby="p6-h" hidden>
+<h2 id="p6-h">Tomorrow there are 200 invoices</h2>
+<p class="lead">Suppose that the work ends with this message: “I checked all the invoices of today. 9 are on hold, and the rest can be paid.” The record of your code has 140 searches.</p>
+<h3 class="pd-h">What do you send to accounting?</h3><div id="pd-c6"></div>
+</section>
+
+<section class="wide" id="p7" aria-labelledby="p7-h" hidden>
+<h2 id="p7-h">Who presses “pay”?</h2>
+<p class="lead">Now the 200 are checked, and the list is ready.</p>
+<h3 class="pd-h">How do you put it to work?</h3><div id="pd-c7"></div>
+<div id="pd-end" hidden></div>
+</section>
+
+<div class="read" id="pd-last">
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Before you change the model, look at what it can see.</p>
+<p class="small">The company, its suppliers, and the invoices are invented. The answers are real. Large agent: Claude Opus 5.6 inside Claude Code, one run for each version. Small model: Qwen2.5-1.5B-Instruct, one answer for each invoice, always taking the most likely word (transformers 5.27); it had the search and the notes in front of it, also three notes that the large one did not have, and with other instructions it held the eight again. The rule is a line of code. No payment was made: the amounts are what would happen if somebody did what each one decided. For Tello Repairs, the large agent said to pay only the second part, 1,200 dollars. It is one example with eight invoices, and it does not say which model is better.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../check/"><small>Lesson 9</small>Did it do well?</a><a href="../"><small>Level 2</small>All the lessons</a></nav>
+</div>
+</main><script src="../../base/parts.js?v=21"></script><script src="data.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const sheet = x => [[x, 0, .4, .1], [x, .2, .3, .06], [x, .34, .36, .06], [x, .48, .26, .06], [x, .62, .33, .06], [x + .22, .84, .18, .12]];
+hero([[...sheet(0), ...sheet(.56)], sheet(.28)], { shape: 1.25 });
+</script></body></html>

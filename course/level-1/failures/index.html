@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>When it fails: try again, look, or tell a person?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, lesson 5</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:13.4vw;--hs:15.4vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a line that is broken. Then the line divides into three ways."></canvas>
+<p class="what-is">Something will go wrong. What does your system do then?</p>
+<div class="end"><h1>When it fails</h1><p class="why">Some failures give an error. Others look like a good answer. You decide what happens with each one, before it happens.</p></div>
+</section>
+<p class="need"><span>From lesson 4, one idea: code can check a form before a program uses it.</span> <a href="#desk">Decide the first five</a></p>
+<section class="wide" aria-labelledby="desk">
+<p class="when">Five requests to a model. Five things that came back.</p>
+<h2 id="desk">What does your program do now?</h2>
+<p class="lead">None of these is a good answer. Some of them look like one. For each one, choose what the program does next.</p>
+<div class="fl-inbox" id="fl-inbox"></div>
+<p class="who">Numbers 2 to 5 are real answers of Qwen2.5, a small model of 1.5 billion parameters. Number 1 is an example, with the words of a typical service.</p>
+</section>
+
+<section class="wide" aria-labelledby="look">
+<h2 id="look">Only one of the five looks like an error</h2>
+<p class="lead">The first one arrives as an error, and your program notices it. The others arrive as text. If nobody looks for them, they go on as if they were good.</p>
+<ol class="fl-signs"><li><b>Busy</b><span>The service sends an error. If it says how long to wait, wait that long. If it does not, wait longer each time.</span></li><li><b>Cut</b><span>The service says why the model stopped. If the reason is the length, do not use the answer.</span></li><li><b>Refused</b><span>Some services mark it. If yours does not, and you asked for a form, the gate of lesson 4 stops it. In a chat, you have to look for it.</span></li><li><b>Wrong</b><span>The gate stops what it can check. The rest needs a person, or a test with known cases.</span></li><li><b>Says that it is done</b><span>Nothing marks it. Look in the system where it had to happen.</span></li></ol>
+<p class="lead">There is a sixth one that is easy to confuse with “busy”: you reached the limit of what you can spend. It fails again until a person changes something. Do not repeat it.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>“Try again” is not a plan</h2>
+<div class="fl-facts"><p><b>0 of 10</b>We took ten answers that the gate of lesson 4 stopped, and sent the same request again. The model always took the most likely word, so it made the same mistakes.</p><p><b>2 of 10</b>Then we told it the reason. Two passed the gate, and neither was the answer that we wanted.</p><p><b>4 damaged</b>In another test, a model corrected five invoices that code had stopped. It repaired one value, and damaged four records that were right in that part.</p></div>
+<p class="text">So change something before you ask again: a longer answer, only the box that failed, or another model. Then run all the checks again. And count: the library that calls the model may already try again by itself. Three tries of yours and three of the library can be nine.</p>
+</section>
+</div>
+
+<section class="wide" aria-labelledby="try">
+<h2 id="try">And if it was an action?</h2>
+<p class="lead">To ask a model twice costs a little. To charge a customer twice is another thing. The agent asks the bank to charge 80 dollars, and something fails. Choose the failure and what the program does, and follow the money.</p>
+<div class="fl-pick"><div><h3>The bank</h3><div class="keys" id="fl-fault" role="group" aria-label="What happens in the bank"></div></div><div><h3>Your program</h3><div class="keys" id="fl-way" role="group" aria-label="What the program does"></div></div></div>
+<div class="fl-flow"><div class="mv" id="bf"><div class="mv-field"><canvas aria-hidden="true"></canvas><div class="fl-heads" aria-hidden="true"><b>Your program</b><b>The bank</b></div><ol id="fl-steps" class="mv-grow" aria-live="polite"></ol></div></div>
+<div class="fl-sum"><p id="fl-money"></p><p id="fl-told"></p></div></div>
+<p class="fl-key" aria-hidden="true"><span class="a">a message that arrives</span><span class="b">an answer that is lost</span></p>
+<p class="lead fl-end">To look first helps, and it can be too early: the bank may still be working. A number for the request, that engineers call an <b>idempotency key</b>, protects better, if the other side accepts it, and for the time that it keeps it. If you do not have that, a person decides.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>Write your rule</h2>
+<p class="text">Choose each part. The text is ready to give to your agent.</p>
+<div class="fl-rule" id="fl-rule"></div>
+<div class="ask" id="fl-text" role="status"></div>
+<button type="button" class="btn" id="fl-copy">Copy the rule</button> <span id="fl-copied" role="status"></span>
+</section>
+
+<section>
+<h2>What changes with a better model?</h2>
+<p class="text">In our few tests, a large model of today, Claude Opus 5.6, did not invent that something was done, and it filled the forms almost always well. So you will see fewer of the last three. A service that is busy, an answer that is cut, and a bank that does not reply do not depend on how good the model is.</p>
+<dl class="three">
+<div><dt>What does the model decide?</dt><dd>As little as possible here. In a failure, its words are not a proof.</dd></div>
+<div><dt>What does the code control?</dt><dd>How long it waits, how many times it tries, and the record of what was really done.</dd></div>
+<div><dt>What does a person decide?</dt><dd>Which actions must not happen twice, and who receives what the program could not finish.</dd></div>
+</dl>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Before you try again, ask what really happened.</p>
+<p class="small">The bank, the customer, and the clinic are invented. The runs of the bank are real: a small program and a small bank on one computer, that failed as we told them to. The steps and the money come from the record of those runs; “Tell a person” was not a run. The answers of the small model (Qwen2.5-1.5B-Instruct, transformers 5.27) are real, and always took the most likely word. The second one is cut because we set a limit of 30 tokens. The invoices are from a test of the handbook, with other instructions. The large model answered inside Claude Code. Read more: the errors of <a href="https://developers.openai.com/api/docs/guides/error-codes">OpenAI</a> and <a href="https://platform.claude.com/docs/en/api/errors">Anthropic</a>, the <a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons">reasons to stop</a>, <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">trying again at AWS</a>, and the <a href="https://docs.stripe.com/api/idempotent_requests">number of a request at Stripe</a>, that can be deleted after 24 hours. To continue a long task after a stop is a later lesson.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../formats/"><small>Lesson 4</small>Formatted answers</a><a href="../challenge/"><small>Challenge</small>One night in a hotel</a></nav>
+</div>
+</main><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+hero([[[0, .46, .4, .08], [.62, .46, .38, .08]], [[0, .46, .4, .08], [.4, .08, .05, .84], [.45, .08, .55, .08], [.45, .46, .55, .08], [.45, .84, .55, .08]]], { shape: 1.6 });
+</script></body></html>

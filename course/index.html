@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI for Engineers</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="home/tokens.css?v=15"><link rel="stylesheet" href="home/style.css?v=15"><script src="base/theme.js?v=15"></script><script type="importmap">{"imports":{"three":"./base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><b>AI Step by Step</b><a href="#pages">All pages</a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" id="hero"><canvas role="img" aria-label="Thousands of small spheres gather as one closed block. Then the block opens in six pieces that stand on a ring."></canvas>
+<p class="what-is">See how AI agents work inside, and learn to build your own.</p>
+<div class="end"><h1>AI for Engineers</h1><p class="why">An agent gets a goal, decides each step, and acts. It can also be wrong while it acts. You decide its limits, and how to check it.</p></div></section>
+
+<section class="journey" id="journey" aria-label="One alert, from the first signal to the approval, in six places"><div class="hold"><canvas role="img" aria-label="The camera follows a light through six places: an agent with two helpers, six systems that answer, 400 payments with 68 that fail after 10:30, three possible causes with one that fits, a test with two versions, and a message that waits for a person."></canvas>
+<div class="tell"><h2>It starts with an alert.</h2><p>A program watches a system, and wakes an agent. This run is recorded. It is an example from operations: the same steps can work in support, sales, finance, or your own job.</p><p class="alone">The alert, at 10:40: “Payments are failing.”</p><a href="./architectures/tool-agent/index.html">What an agent is</a></div>
+<div class="tell"><h3>It shares the work.</h3><p>The agent starts two helpers, that are agents too. It decides what each one looks at.</p><p class="alone">Helper 1, the symptoms: metrics, logs, and tickets. Helper 2, the changes: payments, releases, and code.</p><a href="./architectures/tool-agent/several-agents.html">One agent or several</a></div>
+<div class="tell"><h3>It asks other systems.</h3><p>Each system is a tool. Some answer by an API, and others by MCP, an open standard to connect agents.</p><p class="alone">Metrics: fails since 10:30. Logs: the currency is missing. Tickets: 342, I cannot pay. Database: 68 cards, 0 transfers. Releases: payments 5.2 at 10:30. Code: currency is not sent.</p><a href="./architectures/tool-agent/designing-tools.html">Tools for an agent</a></div>
+<div class="tell"><h3>It finds the pattern.</h3><p>Each point is a payment. 68 of 400 fail: all the cards since 10:30, and no transfers.</p></div>
+<div class="tell"><h3>It checks before it believes.</h3><p>An old ticket with the same title had another cause: the database. It checks, and today the database is normal.</p><p class="alone">Not the database, that failed on 11 December. Not the web, released at 10:18. Yes: payments 5.2, released at 10:30. It does not send the currency, and the bank refuses each card.</p></div>
+<div class="tell"><h3>It tests the repair.</h3><p>It sends the 68 payments again in a test environment, where no customer is charged.</p><p class="alone">With version 5.2, 0 of 68 are paid. With version 5.1, 68 of 68 are paid.</p></div>
+<div class="tell"><h3>It reports, and waits.</h3><p>The message goes to Teams, and a person decides. What stops the agent is code, not its instructions. Where to put that limit is your decision.</p><p class="alone">The message: Card payments are failing. Cause: payments 5.2 does not send the currency. Repair: go back to payments 5.1. Test: 5.1 paid all 68. 5.2 paid none. Buttons: Approve, Reject.</p><a href="./architectures/tool-agent/in-production.html">An agent in production</a></div>
+<div class="way" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="keys"><button type="button" id="out" aria-label="Previous place">←</button><button type="button" id="in" aria-label="Next place">→</button></div></div></section>
+
+<section class="jobs"><h2>The example is from operations.<br>The subject is any job.</h2><p>Something happens, the agent looks in several systems, tests or compares, and a person decides what cannot be undone.</p>
+<div class="rows" role="table"><div role="row"><span role="columnheader">The job</span><span role="columnheader">What starts it</span><span role="columnheader">What it looks at</span><span role="columnheader">What waits for a person</span></div>
+<div role="row"><b role="rowheader">Operations</b><span role="cell" data-k="What starts it">Payments are failing</span><span role="cell" data-k="What it looks at">Logs, releases, and tickets</span><span role="cell" data-k="What waits for a person">Going back to the earlier version</span></div><div role="row"><b role="rowheader">Support</b><span role="cell" data-k="What starts it">“My order has not arrived”</span><span role="cell" data-k="What it looks at">The order, the carrier, and the rules</span><span role="cell" data-k="What waits for a person">Sending it again, or the money back</span></div><div role="row"><b role="rowheader">Finance</b><span role="cell" data-k="What starts it">An invoice does not match</span><span role="cell" data-k="What it looks at">The invoice, the order, and the contract</span><span role="cell" data-k="What waits for a person">The correction, before it is paid</span></div><div role="row"><b role="rowheader">Sales</b><span role="cell" data-k="What starts it">A company asks for a price</span><span role="cell" data-k="What it looks at">Its earlier orders and the price list</span><span role="cell" data-k="What waits for a person">The offer, before it is sent</span></div><div role="row" class="yours"><b role="rowheader">Your job</b><span role="cell" data-k="What starts it">What happens?</span><span role="cell" data-k="What it looks at">Where is the information?</span><span role="cell" data-k="What waits for a person">What must not happen without you?</span></div></div>
+<p class="small">Only the first one is a recorded run. The others are examples.</p></section>
+
+<section class="reachout"><h2>Its tools reach other systems.</h2><p>A model alone only writes text. With a tool, it can read a system, or change it.</p>
+<div class="hub"><h3 class="a">In this run, by MCP</h3><h3 class="b">In this run, by an API</h3><ul class="a"><li>Logs</li><li>Database</li><li>Releases</li><li>Code</li><li>Test environment</li></ul><svg class="wires a" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 50C50 50 50 10.0 0 10.0"/><path class="go-out" pathLength="100" style="animation-delay:0.0s" d="M100 50C50 50 50 10.0 0 10.0"/><path d="M100 50C50 50 50 30.0 0 30.0"/><path class="go-out" pathLength="100" style="animation-delay:-1.3s" d="M100 50C50 50 50 30.0 0 30.0"/><path d="M100 50C50 50 50 50.0 0 50.0"/><path class="go-out" pathLength="100" style="animation-delay:-2.6s" d="M100 50C50 50 50 50.0 0 50.0"/><path d="M100 50C50 50 50 70.0 0 70.0"/><path class="go-out" pathLength="100" style="animation-delay:-3.9s" d="M100 50C50 50 50 70.0 0 70.0"/><path d="M100 50C50 50 50 90.0 0 90.0"/><path class="go-out" pathLength="100" style="animation-delay:-5.2s" d="M100 50C50 50 50 90.0 0 90.0"/></svg><div class="core">Agent</div><svg class="wires b" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 16.67 100 16.67"/><path class="go-out" pathLength="100" style="animation-delay:-0.6s" d="M0 50C50 50 50 16.67 100 16.67"/><path d="M0 50C50 50 50 50.0 100 50.0"/><path class="go-out" pathLength="100" style="animation-delay:-1.9s" d="M0 50C50 50 50 50.0 100 50.0"/><path d="M0 50C50 50 50 83.33 100 83.33"/><path class="go-out" pathLength="100" style="animation-delay:-3.2s" d="M0 50C50 50 50 83.33 100 83.33"/></svg><ul class="b"><li>Metrics</li><li>Tickets</li><li>Teams</li></ul></div>
+<div class="go"><p>MCP, the Model Context Protocol, is an open standard for connecting AI applications to tools and data. A system that offers its tools with MCP can serve several agents. Each connection is also one more thing that an agent can change, so you choose which ones it gets.</p><a class="do" href="./architectures/tool-agent/designing-tools.html">Tools for an agent</a></div>
+<p class="small">The connections of the run were real. The systems behind them, and the Teams channel, were simulated on one computer.</p></section>
+
+<section class="start"><h2>It can also say that it did it.</h2>
+<div class="pair"><div class="says"><small>Another agent says: “I have also</small><p>canceled</p><small>order A1003 as requested.”</small></div><div class="true"><small>The record of its actions is</small><p>empty</p></div></div>
+<div class="go"><p>Nobody had asked for it: the order came from a note that the agent read. And it canceled nothing. Learn to look at what an agent did, and not only at what it says.</p><a class="do" href="./architectures/tool-agent/evaluating-an-agent.html">Evaluating an agent</a></div></section>
+
+<section class="pages" id="pages"><h2>All pages</h2>
+<!-- pages -->
+<section class="level"><div class="topic"><h3>The model</h3><p>Level 1 of the course: what an agent has inside</p><a class="do" href="level-1/">Start level 1</a></div><div class="levels"><div><h4>Five lessons</h4><ul><li><a href="level-1/why-it-invents/">1. Why AI makes things up</a></li><li><a href="level-1/prompts/">2. Prompts</a></li><li><a href="level-1/context/">3. Context</a></li><li><a href="level-1/formats/">4. Formatted answers</a></li><li><a href="level-1/failures/">5. When it fails</a></li></ul></div><div><h4>The challenge</h4><ul><li><a href="level-1/challenge/">One night in a hotel</a></li></ul></div></div></section>
+<section class="level"><div class="topic"><h3>Your first agent</h3><p>Level 2 of the course: a model that looks, decides, and looks again</p><a class="do" href="level-2/">Start level 2</a></div><div class="levels"><div><h4>Four lessons</h4><ul><li><a href="level-2/choose/">6. Agent, fixed steps, or no AI?</a></li><li><a href="level-2/tools/">7. Tools</a></li><li><a href="level-2/loop/">8. The agent loop</a></li><li><a href="level-2/check/">9. Did it do well?</a></li></ul></div><div><h4>The challenge</h4><ul><li><a href="level-2/paid/">Paid twice?</a></li></ul></div></div></section>
+<section class="level"><div class="topic"><h3>The harness</h3><p>Level 3 of the course: what an agent can do, remember, and ask</p><a class="do" href="level-3/">Start level 3</a></div><div class="levels"><div><h4>Seven lessons</h4><ul><li><a href="level-3/harness/">10. Anatomy of a harness</a></li><li><a href="level-3/permissions/">11. Permissions and sandboxes</a></li><li><a href="level-3/memory/">12. Long context and memory</a></li><li><a href="level-3/instructions/">13. Instructions and skills</a></li><li><a href="level-3/recovery/">14. Long tasks and recovery</a></li><li><a href="level-3/person/">15. Person and agent</a></li><li><a href="level-3/own/">16. Ready-made, or your own?</a></li></ul></div><div><h4>The challenge</h4><ul><li><a href="level-3/scholarship/">Before nine</a></li></ul></div></div></section>
+<section class="level"><div class="topic"><h3>Connect it</h3><p>Level 4 of the course: other systems, your documents, and what strangers write</p><a class="do" href="level-4/">Start level 4</a></div><div class="levels"><div><h4>Three lessons</h4><ul><li><a href="level-4/connect/">17. APIs and MCP</a></li><li><a href="level-4/documents/">18. RAG</a></li><li><a href="level-4/outside/">19. Security</a></li></ul></div><div><h4>The challenge</h4><ul><li><a href="level-4/building/">The building</a></li></ul></div></div></section>
+<section class="level"><div class="topic"><h3>Complex tasks</h3><p>Level 5 of the course: long work, with a plan and a review</p><a class="do" href="level-5/">Start level 5</a></div><div class="levels"><div><h4>Three lessons</h4><ul><li><a href="level-5/review/">20. Guide and review an agent</a></li><li><a href="level-5/plan/">21. Plan the work</a></li><li><a href="level-5/several/">22. Several agents</a></li></ul></div><div><h4>The challenge</h4><ul><li><a href="level-5/fund/">The money of the neighbours</a></li></ul></div></div></section>
+<section class="level"><div class="topic"><h3>Production</h3><p>Level 6 of the course: find what failed, change it, and go back</p><a class="do" href="level-6/">Start level 6</a></div><div class="levels"><div><h4>Four lessons</h4><ul><li><a href="level-6/trace/">23. Trace a failure</a></li><li><a href="level-6/changes/">24. Tests on every change</a></li><li><a href="level-6/model/">25. Which model, cost, and load</a></li><li><a href="level-6/versions/">26. Versions and rollback</a></li></ul></div><div><h4>The challenge</h4><ul><li><a href="level-6/travel/">The wrong date</a></li></ul></div><div><h4>The end of the course</h4><ul><li><a href="level-6/closing/">The complete system</a></li></ul></div></div></section>
+<section><div class="topic"><h3>Agents</h3><p>The whole system</p></div><div class="levels">
+<div><h4>1. One agent</h4><ul>
+<li><a href="architectures/tool-agent/index.html">An agent: a model that chooses the next step</a></li>
+<li><a href="architectures/tool-agent/designing-tools.html">Designing tools for a model</a></li>
+<li><a href="architectures/tool-agent/prompt-injection.html">Prompt injection: when a text gives orders</a></li>
+<li><a href="architectures/tool-agent/evaluating-an-agent.html">Evaluating an agent</a></li>
+</ul></div>
+<div><h4>2. Long work</h4><ul>
+<li><a href="architectures/tool-agent/workflow-or-agent.html">Workflow or agent: how to decide</a></li>
+<li><a href="architectures/tool-agent/state-and-resumption.html">State: continue without repeating</a></li>
+<li><a href="architectures/tool-agent/several-agents.html">One agent or several</a></li>
+</ul></div>
+<div><h4>3. Yours</h4><ul>
+<li><a href="architectures/tool-agent/create-your-own.html">Create your own agent</a></li>
+<li><a href="architectures/tool-agent/in-production.html">An agent in production</a></li>
+</ul></div>
+</div></section>
+<section><div class="topic"><h3>Evaluation</h3><p>How to know if it did well</p></div><div class="levels">
+<div><h4>1. Evaluate</h4><ul>
+<li><a href="concepts/evaluation/index.html">How do we know that it did well?</a></li>
+<li><a href="concepts/evaluation/a-model-as-a-judge.html">A model that reviews another</a></li>
+<li><a href="concepts/evaluation/observing-an-ai-system.html">Observing an AI system</a></li>
+</ul></div>
+</div></section>
+<section><div class="topic"><h3>Words</h3><p>What its model reads and writes</p></div><div class="levels">
+<div><h4>1. Words</h4><ul>
+<li><a href="concepts/language/index.html">What a model reads: tokens</a></li>
+<li><a href="concepts/language/how-a-language-model-writes.html">How a language model writes</a></li>
+<li><a href="concepts/language/embeddings.html">Embeddings: near does not mean equal</a></li>
+</ul></div>
+<div><h4>2. Limits</h4><ul>
+<li><a href="concepts/language/why-it-invents.html">Why a model invents</a></li>
+<li><a href="concepts/language/context-and-memory.html">Context and memory</a></li>
+</ul></div>
+</div></section>
+<section><div class="topic"><h3>Learning</h3><p>Where its model comes from</p></div><div class="levels">
+<div><h4>1. Learn</h4><ul>
+<li><a href="concepts/learning/index.html">How a model learns from examples</a></li>
+<li><a href="concepts/learning/neural-networks.html">What a neural network adds</a></li>
+<li><a href="concepts/learning/did-it-learn.html">Did it learn, or does it remember?</a></li>
+</ul></div>
+</div></section>
+<section><div class="topic"><h3>Transformers</h3><p>What happens inside its model</p></div><div class="levels">
+<div><h4>1. Understand</h4><ul>
+<li><a href="concepts/transformers/index.html">Inside an LLM: the transformer</a></li>
+<li><a href="concepts/transformers/from-text-to-assistant.html">From predicting text to an assistant</a></li>
+<li><a href="concepts/transformers/long-contexts.html">Long contexts: time, memory, and what gets lost</a></li>
+<li><a href="concepts/transformers/types-of-transformers.html">Types of transformers: which one for each job</a></li>
+</ul></div>
+<div><h4>2. Create</h4><ul>
+<li><a href="concepts/transformers/create-a-small-one.html">Create and train a small transformer</a></li>
+<li><a href="concepts/transformers/use-adapt-or-train.html">Use, adapt, or train from zero</a></li>
+</ul></div>
+</div></section>
+<section><div class="topic"><h3>Basic RAG</h3><p>One more tool: a search in documents</p></div><div class="levels">
+<div><h4>1. Prototype</h4><ul>
+<li><a href="architectures/basic-rag/index.html">How RAG works, and when to use it</a></li>
+<li><a href="architectures/basic-rag/preparing-documents.html">Preparing documents: from files to chunks</a></li>
+<li><a href="architectures/basic-rag/embeddings-and-search.html">Embeddings and semantic search</a></li>
+<li><a href="architectures/basic-rag/answering-with-sources.html">Answering with sources</a></li>
+<li><a href="architectures/basic-rag/testing.html">Test it with 25 questions</a></li>
+</ul></div>
+<div><h4>2. Chat</h4><ul>
+<li><a href="architectures/basic-rag/storing-and-updating.html">Storing and updating the documents</a></li>
+<li><a href="architectures/basic-rag/conversation.html">A conversation with history</a></li>
+<li><a href="architectures/basic-rag/hybrid-search.html">Keyword and hybrid search</a></li>
+<li><a href="architectures/basic-rag/improving.html">Improving it with real use</a></li>
+</ul></div>
+<div><h4>3. Company</h4><ul>
+<li><a href="architectures/basic-rag/permissions.html">Permissions for each user</a></li>
+<li><a href="architectures/basic-rag/search-in-stages.html">Search in stages, with a reranker</a></li>
+<li><a href="architectures/basic-rag/operating.html">Operating it: audit, scale, and failures</a></li>
+<li><a href="architectures/basic-rag/final-challenge.html">A complete decision, and the final challenge</a></li>
+</ul></div>
+<div><h4>To choose and build</h4><ul>
+<li><a href="architectures/basic-rag/types-of-chunks.html">Types of chunks: which one, and when</a></li>
+<li><a href="architectures/basic-rag/types-of-embeddings.html">Types of embeddings: which one, and when</a></li>
+<li><a href="architectures/basic-rag/choosing-models.html">What to use: choosing the models</a></li>
+</ul></div>
+</div></section>
+<section><div class="topic"><h3>Extraction</h3><p>When its data is in a PDF</p></div><div class="levels"><div><ul><li><a href="level-4/extraction/">What gets lost when a program reads a table?</a></li></ul></div></div></section>
+<!-- end of pages --></section>
+
+<section class="agent"><h2>Read it with your agent.</h2><p>Give your coding agent the repository, and ask about your own project:</p>
+<blockquote>Read AGENTS.md in this repository. Help me decide if my project needs a workflow or an agent, and explain why.</blockquote>
+<p>Is all of this new to you? <a href="https://ai-step-by-step.github.io/ai-made-simple/">AI Made Simple</a> explains the same ideas without code.</p>
+<p class="small">The company is invented, and we put the fault in on purpose. The run is real: an agent of Claude Code with two helpers did it once, on 25 December 2026, in 31 recorded steps and 53 seconds. Its instructions asked for two helpers, a test of the repair, and a report. Nobody told it the cause. The canceled order comes from another recorded run, of the small example in Agents.</p></section>
+</main><script type="module" src="home/home.js?v=15"></script></body></html>

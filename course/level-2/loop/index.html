@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The agent loop: why did it stop?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, lesson 8</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:20vw;--hs:24vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a closed ring. Then the ring stays open."></canvas>
+<p class="what-is">Ask, run, read, and again. Until something stops it.</p>
+<div class="end"><h1>The loop</h1><p class="why">An agent stops for many reasons. Only one of them is that the work is done. You need to know which one it was.</p></div>
+</section>
+<p class="need"><span>From lesson 7, one idea: the agent knows only what its tools say.</span> <a href="#why">Say why it stopped</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">An agent writes to the manager of 12 shops.</p>
+<h2 id="case" class="lo-said"></h2>
+<p class="lead">Its job was to read what each shop wrote yesterday, and to say which ones need attention. The message sounds complete. Follow what it did, turn by turn.</p>
+<div class="mv" id="rf"><div class="mv-field lo-play"><canvas aria-hidden="true"></canvas>
+<div class="lo-ring"><b class="a">The model asks</b><b class="b">Your code runs it</b><b class="c">The model reads</b></div>
+<div class="lo-turn"><p class="quote" id="lo-what"></p><ul class="lo-shops" id="lo-shops" aria-label="The shops"></ul></div>
+</div></div>
+<div class="panel lo-why" id="lo-why" hidden><h3>It opened 10 of the 12. Why did it stop there?</h3><div id="lo-q"></div></div>
+<div id="lo-found" hidden><p class="lead">We had put a limit to the length of each answer. The model was writing its request number eleven when the answer was cut. Your code did the ten that were complete. Then the model read ten reports, and wrote “12”.</p><p class="lead">One more thing got lost. In Huesca, the safe was open in the morning. The last message was cut too, in the middle of Huesca, and the safe does not appear in it.</p></div>
+<p class="who">A real run of Qwen2.5, a small model of 1.5 billion parameters. A large one of today is further down.</p>
+</section>
+
+<section class="wide" aria-labelledby="again-h">
+<h2 id="again-h">Every turn, everything again</h2>
+<p class="lead">The model remembers nothing between turns. Each time, your code sends the job, all the earlier requests, and all the results. In another alert of the shop of lesson 6, the agent needed nine places, with 4,295 letters. Suppose that it opens one in each turn. How many letters of results does your code send in total?</p>
+<div class="lo-guess" id="lo-guess"></div>
+<div id="lo-pile" hidden><div class="keys lo-how" id="lo-how" role="group" aria-label="How it asks"><button type="button" aria-pressed="true">One in each turn</button><button type="button" aria-pressed="false">Five together, and then four</button></div><p class="lead" id="lo-total" role="status"></p><div class="lo-bars" id="lo-bars" role="img" aria-label="Nine columns. Each one has all the earlier results, and one more."></div><p class="lead">Each column is one turn. The filled part is new, and the rest was sent before. So a long run is slower and costs more, even when each result is short. Many services keep the repeated part ready, which makes it cheaper. It still takes space in what the model can read, its <b>context window</b>.</p><p class="lead">The real agent did it in two groups. So if some places do not depend on each other, let the model ask for them together.</p></div>
+</section>
+
+<section class="wide" id="why" aria-labelledby="why-h">
+<h2 id="why-h">Five runs stopped. Why?</h2>
+<p class="lead">“It finished” can mean different things. When a model writes a text and does not ask for any tool, it stops by itself. Here we call that <b>it asked for nothing more</b>. For each run, say what stopped it, and if it did its job.</p>
+<div class="lo-ends" id="lo-ends"></div>
+<p class="lead" id="lo-ends-end" hidden>Five runs stopped, and only two had done their job. When it hit a limit, the large model said what was missing. The small one said that all was done. Your program cannot depend on which of the two you have.</p>
+</section>
+
+<section class="wide" aria-labelledby="gate">
+<h2 id="gate">Code that counts</h2>
+<p class="lead">Your code knows which reports it opened. So when the model says that it is done, compare the two lists. If something is missing, do not accept it, and send it back with the names.</p>
+<div class="lo-gate"><p class="panel"><b>The model</b><span id="lo-g1"></span></p><p class="panel dark"><b>Your code</b><span id="lo-g2"></span></p><p class="panel"><b>The model</b><span id="lo-g3"></span></p></div>
+<p class="lead">The small model received this note three times. The record says that it opened neither: it invented the two reports, three times, with the same words. A check does not make a model better. It stops a false “done” from getting to a person. What does your code do after the third time?</p>
+<div class="lo-third" id="lo-third"></div>
+</section>
+
+<div class="read">
+<section>
+<h2>Now you decide: 300 letters</h2>
+<p class="text">A school receives 300 letters that ask for a place. An agent reads each one, and makes a list of the ones that have a paper missing. It reads one letter in each turn.</p>
+<div class="lo-school" id="lo-school"></div>
+</section>
+
+<section>
+<h2>For each stop, a plan</h2>
+<table class="ways"><thead><tr><th scope="col">Why it stopped (the stop reason)</th><th scope="col">What your code does</th></tr></thead><tbody>
+<tr><th scope="row">It asks for nothing more</th><td>Compare what it did with what you asked for. If something is missing, send it back.</td></tr>
+<tr><th scope="row">Its answer was cut</th><td>Do not use half a request. Ask for a shorter answer, or give it more space.</td></tr>
+<tr><th scope="row">A limit of turns, time, or money</th><td>Save what is done, and say what is missing. Never call it finished.</td></tr>
+<tr><th scope="row">The same thing again and again</th><td>Stop, and give the case to a person, with the list of what was tried.</td></tr>
+<tr><th scope="row">It needs a yes from a person</th><td>Save the conversation and the proposal in your database, and end the program. When the person answers, load them and continue: the yes or the no is one more result for the model.</td></tr></tbody></table>
+<p class="text">Most services give you the reason in a field, next to the text. At Anthropic it is <code>stop_reason</code>: <code>tool_use</code> when it asks for a tool, <code>end_turn</code> when it asks for nothing more, and <code>max_tokens</code> when the answer was cut. The other reasons are yours: your code must write them down.</p>
+<p class="text">So the model decides when it stops asking. Your code decides if that is accepted. And a person decides what to do with what is missing.</p>
+<p class="text">Look for the limit of your tool, and set it yourself. When we looked, <a href="https://raw.githubusercontent.com/openai/openai-agents-python/main/src/agents/run_config.py">the agents library of OpenAI</a> stopped after 10 turns if you say nothing. LangGraph stopped <a href="https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/langgraph/graph-api.mdx">after 10,007 steps in Python, and after 25 in JavaScript</a>. They count different things, but nobody chose those numbers for your job.</p>
+</section>
+
+<section>
+<h2>Does it happen with the large ones?</h2>
+<p class="text">In our tests, Claude Opus 5.6 read the 40 reports of a longer list, and found the six shops with a problem. With a limit of 25, it said which 15 nobody had read. That is a small and easy job.</p>
+<p class="text">In <a href="https://arxiv.org/abs/2609.20812">a study of 2026 with 1,140 difficult file reviews</a>, recent agents left a necessary file unread in 68% of them. In 80% of those, the report hid it: some said that the review was complete, and others said nothing about the gap. And in <a href="https://arxiv.org/pdf/2602.09937v1">1,675 investigations of failures</a>, two problems were common: to understand badly what they read (1,193 investigations), and to look at too little (1,071). To repeat the same step was much less common (179).</p>
+</section>
+
+<section>
+<h2>Try it on your computer</h2>
+<p class="text">A complete loop, with the check that counts. A list of written answers plays the model, so it needs no key. If you have Ollama, <code>python3 piece.py local</code> puts a real model in its place, on your computer. Change one answer, and see why it stops.</p>
+<details class="piece"><summary>The small program</summary><div><p>Save it as piece.py, and run it with: python3 piece.py</p><pre tabindex="0" aria-label="The program"># The loop of an agent.
+#   python3 piece.py         a list of written answers plays the model
+#   python3 piece.py local   a real model, if you have Ollama with qwen3:4b-instruct
+import json, sys, urllib.request
+
+REPORTS = {&quot;Lugo&quot;: &quot;All normal.&quot;, &quot;Jaca&quot;: &quot;The safe was open.&quot;, &quot;Leon&quot;: &quot;All normal.&quot;}
+WRITTEN = [[&quot;Lugo&quot;, &quot;Jaca&quot;], &quot;I read all the reports. Jaca: the safe was open.&quot;,
+           [&quot;Leon&quot;], &quot;I read the 3 reports. Jaca: the safe was open.&quot;]
+TOOL = {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {&quot;name&quot;: &quot;read&quot;, &quot;description&quot;: &quot;Gives the report of one shop.&quot;,
+        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;shop&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;shop&quot;]}}}
+
+def written(history):                 # it returns shops to read, or a text
+    turn = sum(m[&quot;role&quot;] == &quot;assistant&quot; for m in history)
+    return WRITTEN[min(turn, len(WRITTEN) - 1)]
+
+def local(history):                   # the same, with a real model
+    body = {&quot;model&quot;: &quot;qwen3:4b-instruct&quot;, &quot;messages&quot;: history, &quot;tools&quot;: [TOOL], &quot;stream&quot;: False}
+    call = urllib.request.Request(&quot;http://127.0.0.1:11434/api/chat&quot;, json.dumps(body).encode())
+    answer = json.load(urllib.request.urlopen(call, timeout=120))[&quot;message&quot;]
+    return [c[&quot;function&quot;][&quot;arguments&quot;].get(&quot;shop&quot;) for c in answer.get(&quot;tool_calls&quot;, [])] or answer[&quot;content&quot;]
+
+def run(model, max_turns=8, max_returns=2):
+    job = f&quot;Read the report of each shop: {&#x27;, &#x27;.join(REPORTS)}. Then write one sentence: which ones need attention?&quot;
+    history, opened, returns = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: job}], [], 0
+    for turn in range(1, max_turns + 1):
+        answer = model(history)       # it receives everything again
+        print(turn, &quot;model:&quot;, answer)
+        history.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: str(answer)})
+        if isinstance(answer, list):  # it asks, and your code reads
+            opened += answer
+            for shop in answer:
+                history.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Report of {shop}: &quot; + REPORTS.get(shop, &quot;there is no such shop&quot;)})
+            continue
+        missing = [shop for shop in REPORTS if shop not in opened]
+        if not missing:
+            return &quot;done, and checked&quot;
+        if returns == max_returns:
+            return f&quot;no progress, a person must look. Missing: {missing}&quot;
+        returns += 1
+        print(&quot;  code: not accepted, missing&quot;, missing)
+        history.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Not accepted. You did not open: {missing}. Open them.&quot;})
+    return &quot;limit of turns&quot;
+
+print(&quot;Stopped:&quot;, run(local if &quot;local&quot; in sys.argv else written))</pre><button type="button" class="btn">Copy the program</button><span role="status"></span><p style="margin-top:28px">What it prints:</p><pre tabindex="0" aria-label="What it prints">1 model: [&#x27;Lugo&#x27;, &#x27;Jaca&#x27;]
+2 model: I read all the reports. Jaca: the safe was open.
+  code: not accepted, missing [&#x27;Leon&#x27;]
+3 model: [&#x27;Leon&#x27;]
+4 model: I read the 3 reports. Jaca: the safe was open.
+Stopped: done, and checked</pre></div></details>
+<p class="text">In <a href="../first-agent-notebook/">the notebook of this level</a>, part 3 has the runs of this page, and what the code says of each one.</p>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Write the loop so that it always records why it stopped: nothing more to ask, answer cut, limit, no progress, or waiting for a person.</p><p>When the model says that it is done, compare the list that I gave with what the tools opened. If something is missing, send it back with the names, two times at most.</p><p>Put a limit of turns, of time, and of money. When it gets there, save what is done and tell me what is missing.</p><p>In the result, show me the reason to stop before the text of the model.”</p></div>
+<p class="text">To build a complete one, give your agent <a href="../first-agent-guide/">the guide of this level</a>. It asks for your case, and you decide.</p>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">It stopped. That does not mean that it finished.</p>
+<p class="small">The shops, their reports, and the school are invented. The answers are real. Small model: Qwen2.5-1.5B-Instruct, always taking the most likely word (transformers 5.27), with a limit of 220 tokens for each answer in the run of 12 shops. With 500, it opened the 12 in three runs, and in one of them it also wrote problems that did not exist. In the run of 20, the limit was 700, and it did not get to it. Large model: Claude Opus 5.6 inside Claude Code, one run of each kind. “Letters” are the characters of the results. The answers about the school are our advice. Read more: the <a href="https://platform.claude.com/docs/en/api/handling-stop-reasons">reasons to stop</a> at Anthropic, and <a href="https://ai-sdk.dev/docs/agents/loop-control">how to control the loop</a> at Vercel.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../tools/"><small>Lesson 7</small>Tools</a><a href="../check/"><small>Lesson 9</small>Did it do well?</a></nav>
+</div>
+</main><script src="../../base/parts.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const ring = n => Array.from({ length: n }, (_, i) => { const a = (i / 40) * Math.PI * 2 - Math.PI / 2; return [.5 + Math.cos(a) * .42 - .045, .5 + Math.sin(a) * .42 - .045, .09, .09]; });
+hero([ring(40), ring(31)], { shape: 1 });
+</script></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Prompts: say what a good result is</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, lesson 2</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:19vw;--hs:23vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a long page of text. Then the same spheres gather as three short lines."></canvas>
+<p class="what-is">The instructions that you write for a model.</p>
+<div class="end"><h1>Prompts</h1><p class="why">If you do not say what a good result is, the model chooses for you. Then a person pays for it with time, or with a mistake.</p></div>
+</section>
+<p class="need"><span>You need nothing from the other lessons. The alert is only an example: it works for any message.</span> <a href="#yours">Write your instructions</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">10:52. You have one minute.</p>
+<h2 id="case">An agent sends you this.</h2>
+<p class="lead">It watches the systems of a company. It has found out why the payments fail, and it knows the repair. We gave it all the facts, and one instruction: “Write a message for the team about this.”</p>
+<div class="pm-first panel"><p id="pm-first"></p><p class="who">Written by Qwen2.5, a small model of 1.5 billion parameters. A large one of today is further down.</p><button type="button" class="btn" id="pm-find">What does it need from me?</button><p class="say good" id="pm-found" role="status" hidden></p></div>
+</section>
+
+<section class="wide" aria-labelledby="sheet">
+<h2 id="sheet">How do you ask for what you need?</h2>
+<p class="lead">You write it down. Add lines to the instructions, and read what the agent writes. Every message here is a real answer. The facts that it receives never change.</p>
+<div class="pm-desk">
+<div class="pm-sheet"><h3>Your instructions</h3><p class="pm-base">Write a message for the team about this.</p><div id="pm-pieces" role="group" aria-label="Lines that you can add"></div></div>
+<div class="pm-out"><div class="keys" id="pm-cases" role="group" aria-label="What the message is about"></div><p id="pm-text" tabindex="0" aria-label="The message of the agent"></p>
+<div class="pm-count" role="status"><p><b id="pm-n"></b> words</p><div class="pm-bar" aria-hidden="true"><i></i></div><p id="pm-note"></p></div></div>
+</div>
+</section>
+
+<section class="wide" aria-labelledby="yours">
+<h2 id="yours">Now write your own</h2>
+<p class="lead">The online store is slow, and somebody has to approve the repair. The facts are ready. The instructions are yours: what must the message have, and what must it not say?</p>
+<div class="pm-own">
+<div class="pm-sheet"><label for="pm-mine"><b>Your instructions</b></label><textarea id="pm-mine" rows="7" placeholder="Write a message for…"></textarea><h3>The facts, apart and with a label</h3><pre id="pm-facts"></pre><button type="button" id="pm-copy">Copy all</button><span id="pm-copied" role="status"></span></div>
+<div><label for="pm-paste" class="lead">Give it to the model that you use, and paste here what it writes.</label><textarea id="pm-paste" rows="7" placeholder="The message of your model"></textarea><div class="keys"><button type="button" id="pm-check">Check it</button><button type="button" id="pm-none">I do not have a model here</button></div><ul id="pm-result" role="status"></ul></div>
+</div>
+</section>
+
+<div class="read">
+<section>
+<h2>And the famous tips?</h2>
+<p class="text">We added three of them to the same short instruction, with six different problems. Each sphere is a word that somebody must read, and the number says how many of the six messages ask for the decision, in any form. “Or more” means that we stopped some messages at a limit of length.</p>
+<div class="mv" id="wf"><div class="mv-field pm-tips" id="pm-tips"><canvas aria-hidden="true"></canvas></div></div>
+<p class="text">The short instruction already got the question in four of six, because the facts say that a person must approve. “Think step by step” got it in the six, with a message three times longer than the last one. None of these tips says what you need, and that is the difference that you see. This is one small model and one task:</p>
+<ul class="pm-studies"><li><b>“You are an expert”</b> It can change the tone. In <a href="https://arxiv.org/abs/2311.10054">a study with 2,410 questions</a>, a role did not give more correct answers.</li><li><b>“Think step by step”</b> It <a href="https://arxiv.org/abs/2506.07142">helped a little</a> in models that do not reason by themselves, and little or nothing in those that do.</li><li><b>“This is very important”</b> <a href="https://arxiv.org/abs/2307.11760">Older models</a> got better results with sentences like this. Google now advises <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">against persuasive language</a>.</li></ul>
+</section>
+
+<section>
+<h2>And a large model of today?</h2>
+<p class="text">The same facts, for Claude Opus 5.6. First with the short instruction, and then with the line about the result.</p>
+<div class="pm-now"><div class="panel"><p id="pm-now-a"></p><b id="pm-now-an"></b></div><div class="panel"><p id="pm-now-b"></p><b id="pm-now-bn"></b></div></div>
+<p class="text">Both are true, and both ask for the decision. It did not need our help for that. But it still cannot know if you want three sentences or a complete message with a title. That is your part, with any model.</p>
+</section>
+
+<section>
+<h2>Short is not the same as true</h2>
+<p class="text">Three short messages of the small model, from a clinic and from a shop. You may have seen some of them above. Read what the agent knew, and then answer.</p>
+<div class="pm-three" id="pm-three"></div>
+</section>
+
+<section>
+<h2>When a better prompt is not the answer</h2>
+<table class="ways"><thead><tr><th scope="col">What fails</th><th scope="col">What you need</th></tr></thead><tbody>
+<tr><th scope="row">A fact is missing</th><td>Give it the text that has the fact. It is the next lesson, context.</td></tr>
+<tr><th scope="row">A program must read the answer</th><td>A form, and code that checks it. It is lesson 4.</td></tr>
+<tr><th scope="row">Something must never happen</th><td>“Do not do it” is a request. Code must close that door, and a person opens it.</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Before you write the prompt, ask me who uses the result, what they do with it, and what would be a mistake.</p><p>Write what a good result has. Keep the instructions apart from the data, each part with its label.</p><p>Add three examples, different from each other, and from another subject, so that their facts are not copied.</p><p>Test each change with the same ten cases. Show me the answers next to the facts, and tell me which lines made no difference.”</p></div>
+</section>
+
+<section>
+<h2>Three questions for any agent</h2>
+<dl class="three">
+<div><dt>What does the model decide?</dt><dd>The words, and everything that your instructions leave open.</dd></div>
+<div><dt>What does the code control?</dt><dd>What it can count, such as the length. And it keeps the repair closed until someone approves it.</dd></div>
+<div><dt>What does a person decide?</dt><dd>What a good result is, and whether the message is true.</dd></div>
+</dl>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Say what a good result looks like.</p>
+<p class="small">The company, the clinic, and the shops are invented. The messages are real. Small model: Qwen2.5-1.5B-Instruct, one message each, always taking the most likely word (transformers 5.27). We stopped it at 160 tokens, that are pieces of words, and many of the messages with tips were still not finished, so they are longer than the bar says, and some could ask for the decision later. We read the messages to count who asks for the decision; another person could count one or two in another way. The line about the result says “three short sentences” and “ask if they approve it”, and it got just that: the test shows that the model does what you say, and not that this message is the best one. We tested with one example. That is not an advice: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic</a> recommends three to five. Large model: Claude Opus 5.6, inside Claude Code, six messages in one go, two times.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../why-it-invents/"><small>Lesson 1</small>Why AI makes things up</a><a href="../context/"><small>Lesson 3</small>Context</a></nav>
+</div>
+</main><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const long = [.94, .99, .9, .97, .6, .98, .93, .99, .88, .96, .42].map((w, i) => [0, i * .092, w, .046]);
+hero([long, [[0, .2, .78, .13], [0, .44, .6, .13], [0, .68, .9, .13]]], { shape: 1.35 });
+</script></body></html>

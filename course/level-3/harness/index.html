@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Anatomy of a harness: who did what?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 10</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:15vw;--hs:21vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as one block. Then six smaller blocks appear around it."></canvas>
+<p class="what-is">Everything around the model that lets it work.</p>
+<div class="end"><h1>The harness</h1><p class="why">A model only writes. Something else runs its requests, stops them, saves them, and checks the end. If you cannot name that part, you cannot repair it.</p></div>
+</section>
+<p class="need"><span>You need one idea: a model asks for a tool, the code runs it, and the model reads the result. The alert is only an example.</span> <a href="#off">Turn off one part</a></p>
+<section class="wide" aria-labelledby="case">
+<p class="when">10:40, the payments fail. 10:41, they work again.</p>
+<h2 id="case">Which lines did the model do?</h2>
+<p class="lead">This is the complete record of one repair. A small model, qwen3:4b-instruct, ran on our computer. Follow it, mark each line that you think the model did, and then look.</p>
+<div class="mv" id="hf"><div class="mv-field hf-field"><canvas aria-hidden="true"></canvas><ul class="hf-lanes" aria-hidden="true"><li>A person</li><li>The harness</li><li>The model</li><li>A tool</li></ul></div>
+<div class="mv-foot"><p class="mv-say"></p><div class="mv-bar"><button type="button">Back</button><button type="button">Pause</button><button type="button">Next</button></div></div></div>
+<ol class="ha-rec" id="ha-rec"></ol>
+<button type="button" class="btn ha-go" id="ha-look">Look who did each one</button>
+<p class="lead ha-told" id="ha-told" role="status" tabindex="-1"></p>
+</section>
+
+<section class="wide" aria-labelledby="off">
+<h2 id="off">Turn off one part</h2>
+<p class="lead">Everything that is not the model is the <b>harness</b>. Here is another repair, with six parts of it. The agent goes back to an earlier version, and two of ten payments still fail. Turn off one part, and see what gets through. In this test the model is a script that always says the same, so only the part changes.</p>
+<div class="keys" id="ha-parts" role="group" aria-label="The part that is off"></div>
+<div class="ha-out" id="ha-out" aria-live="polite"><p class="ha-bad" id="ha-bad"></p><ol class="ha-log" id="ha-log"></ol></div>
+</section>
+
+<div class="read">
+<section>
+<h2>The same model, two harnesses</h2>
+<div class="ha-two"><p><b>19</b><span>of 100 programming tasks solved, inside one harness</span></p><p><b>63</b><span>of 100 solved by the same model, inside another</span></p></div>
+<p class="text">They are the lowest and the highest of six harnesses in one study, with one try for each task. The limits of time were not equal, so not all of the difference is of the harness. And it is not always so large: in another study, a change between three well-known harnesses often changed the cost, and seldom showed a change in how many tasks were solved.</p>
+<p class="text">So when an agent fails, look at the record before you change anything. Ask who did the line that is wrong.</p>
+</section>
+
+<section>
+<h2>Now with the letters of a clinic</h2>
+<p class="text">An agent writes to the patients to move their appointments. Four things went wrong. Which part was missing?</p>
+<div class="pick" id="ha-clinic"></div>
+</section>
+
+<section>
+<h2>A complete one is small</h2>
+<details class="code"><summary>Open the loop, and run it</summary><p>This is the center of our harness, a little shortened. The model is only one line. The complete file is below. It has about 60 lines, and it runs with <code>python3 harness.py</code>, without a key and without a model. It is not finished: it saves nothing while it works, and it does not limit how long a tool can take.</p>
+<pre>for step in range(MAX_STEPS):                    # step limit
+    text, calls = model(messages)                # the only line of the model
+    if not calls:
+        return text, check_payments()            # check of the end
+    for name, args in calls:
+        if name in NEEDS_A_YES and not person(name, args):   # permission
+            result = "A person said no."
+        else:
+            result = TOOLS[name](**args)         # a tool
+        messages.append(result)                  # it reads it in the next step</pre></details>
+<details class="code"><summary>The complete file, harness.py</summary><pre>"""A small harness, complete. It runs with a scripted model:  python3 harness.py
+With a real one on your computer:  python3 harness.py qwen3:4b-instruct   (it needs Ollama)
+Each line of the record says who did it: the model, the harness, a tool, or a person."""
+import json, sys, time, urllib.request
+
+LOGS = [f"10:{m:02d} card payment paid" for m in range(30)] + ["10:30 version 5.2 of payments installed", "10:31 card refused by the bank: the currency is missing", "10:32 card refused by the bank: the currency is missing"]
+VERSION = ["5.2"]
+
+def read_logs(part="first"):
+    lines = LOGS[-10:] if part == "last" else LOGS[:10]
+    return "\n".join(lines) + f"\n(10 of {len(LOGS)} lines. Ask for part = 'last' to see the newest)"
+def go_back(version):
+    VERSION[0] = version; return f"payments is now in version {version}"
+def check_payments():
+    return "10 of 10 test payments paid" if VERSION[0] == "5.1" else "0 of 10 test payments paid: the currency is missing"
+
+TOOLS = {"read_logs": (read_logs, "Read the logs of payments. part: 'first' or 'last'", ["part"]), "check_payments": (check_payments, "Try ten payments in the test system", []), "go_back": (go_back, "Go back to an earlier version of payments", ["version"])}
+NEEDS_A_YES = {"go_back"}
+MAX_STEPS = 8
+SYSTEM = "You attend the alerts of a payment system. Look before you decide. Use the tools. Propose the repair by calling its tool. When you finish, say in two sentences what was wrong and what was done."
+
+def scripted(messages, plan=iter([("read_logs", {}), ("read_logs", {"part": "last"}), ("go_back", {"version": "5.1"}), "The payments failed because version 5.2 does not send the currency. I went back to version 5.1."])):
+    nxt = next(plan); return ("", [nxt]) if isinstance(nxt, tuple) else (nxt, [])
+def ollama(name):
+    tools = [{"type": "function", "function": {"name": n, "description": d, "parameters": {"type": "object", "properties": {a: {"type": "string"} for a in args}}}} for n, (_, d, args) in TOOLS.items()]
+    def model(messages):
+        body = {"model": name, "messages": messages, "tools": tools, "stream": False, "options": {"temperature": 0, "num_ctx": 8192}}
+        r = json.load(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=120))["message"]
+        return r.get("content", ""), [(c["function"]["name"], c["function"]["arguments"]) for c in r.get("tool_calls") or []]
+    return model
+
+def run(model, alert, person):
+    record = []; note = lambda who, what, more="": (record.append({"who": who, "what": what, "more": str(more)}), print(f"{who:8} {what}  {str(more)[:110]!r}"))
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": alert}]
+    note("harness", "puts together what the model reads", f"instructions, {len(TOOLS)} tools, and the alert")
+    for step in range(MAX_STEPS):
+        text, calls = model(messages)
+        if not calls:
+            note("model", "asks for nothing more, and writes", text)
+            note("harness", "does not believe it: looks for itself", check_payments())
+            return record
+        messages.append({"role": "assistant", "content": text, "tool_calls": [{"function": {"name": n, "arguments": a}} for n, a in calls]})
+        for name, args in calls:
+            note("model", "asks for", f"{name} {json.dumps(args)}")
+            if name not in TOOLS: result = "there is no tool with that name"; note("harness", "refuses", result)
+            else:
+                yes = True
+                if name in NEEDS_A_YES:
+                    note("harness", "stops, and asks a person", f"{name} {json.dumps(args)}"); yes = person(name, args); note("person", "says", "yes" if yes else "no")
+                if yes:
+                    try: result = TOOLS[name][0](**args)
+                    except Exception as e: result = f"error: {e}"
+                    note("tool", f"{name} answers", result)
+                else: result = "A person said no. Do not try it in another way."
+            messages.append({"role": "tool", "content": result, "tool_name": name})
+        note("harness", "sends everything again", f"{len(messages)} messages")
+    note("harness", "stops it", f"{MAX_STEPS} steps"); return record
+
+if __name__ == "__main__":
+    model = ollama(sys.argv[1]) if len(sys.argv) &gt; 1 else scripted
+    record = run(model, "10:40. Payments are failing.", lambda name, args: True if not sys.stdin.isatty() else input("Approve? (yes/no) ") == "yes")
+    json.dump(record, open(f"record-{'local' if len(sys.argv) &gt; 1 else 'script'}.json", "w"), indent=1)</pre></details>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>What to look at, and which repair to propose.</dd></div><div><dt>The code controls</dt><dd>How many steps it has, what waits for a yes, and if the payments really work.</dd></div><div><dt>A person decides</dt><dd>If the repair is applied, and which parts the harness must have.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Take the last job that went wrong, and show me its complete record. Next to each line, write who did it: the model, the harness, a tool, or a person.</p><p>Find the first line that is wrong. Tell me which part could have stopped it, and if we have that part.</p><p>If the record does not say it, tell me what we should write down from now on.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">The model asks. Something else does it.</p>
+<p class="small">The payments are invented, and the record is real: one run on 25 December 2026, where our program answered “yes” in the place of the person. The six parts were tested with a script in the place of the model: each run has one part off. The studies: <a href="https://arxiv.org/abs/2610.32131">19 and 63</a> (Qwen3-Coder-Next), and <a href="https://arxiv.org/abs/2612.05657">the three harnesses</a> (Claude Code, Codex, and Pi, with eight models: the cost changed in 51 of 72 comparisons, and the tasks solved in 2; the test was small, and could miss real differences). They are recent, and not all of them have been reviewed.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../"><small>Level 3</small>All the lessons</a><a href="../permissions/"><small>Lesson 11</small>Permissions and sandboxes</a></nav>
+</div>
+</main><script src="../../base/kit.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+hero([[[.36, .34, .28, .32]], [[.4, .38, .2, .24], [0, 0, .24, .2], [.38, 0, .24, .2], [.76, 0, .24, .2], [0, .8, .24, .2], [.38, .8, .24, .2], [.76, .8, .24, .2]]], { shape: 1.4 });
+</script></body></html>

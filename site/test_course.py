@@ -1,0 +1,59 @@
+"""The pages of the course are the ones that their programs write, and their links open. Run: python3 -m unittest discover site
+What needs a browser is in course/check.py."""
+import importlib.util
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LESSONS = {1: "why-it-invents prompts context formats failures challenge", 2: "choose tools loop check paid first-agent-notebook first-agent-guide", 3: "harness permissions memory instructions recovery person own scholarship",
+           4: "connect documents extraction outside building", 5: "review plan several fund", 6: "trace changes model versions travel closing"}
+PAGES = ["index.html"] + [f"level-{n}/{x}index.html" for n, names in LESSONS.items() for x in ["", *(f"{name}/" for name in names.split())]]
+
+
+class Course(unittest.TestCase):
+    def test_every_page_exists_and_no_other(self):
+        found = {str(p.relative_to(ROOT / "course")) for p in (ROOT / "course").rglob("index.html")}
+        self.assertEqual(found, set(PAGES))
+
+    def test_the_pages_are_the_ones_that_their_programs_write(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = pathlib.Path(folder) / "course"
+            shutil.copytree(ROOT / "course", copy)
+            for name in ("levels", "site", "concepts", "architectures"):
+                os.symlink(ROOT / name, pathlib.Path(folder) / name)
+            programs = [*sorted(copy.glob("level-*/pages.py")), copy / "home/list.py"]
+            if importlib.util.find_spec("markdown"):   # the notebook and the guide, as pages
+                programs.append(copy / "level-2/books.py")
+            for program in programs:
+                subprocess.run([sys.executable, "-B", program], check=True, capture_output=True)
+            for page in PAGES:
+                self.assertEqual((copy / page).read_text(), (ROOT / "course" / page).read_text(), page)
+
+    def test_every_link_opens_something(self):
+        guides = {"architectures", "concepts", "decisions"}
+        for page in PAGES:
+            text = (ROOT / "course" / page).read_text()
+            for link in re.findall(r'(?:href|src)="(?!https?:|data:)([^"]+)"', text) + re.findall(r"from '(\.[^']+)'", text):
+                path, _, anchor = link.split("?")[0].partition("#")
+                if anchor and not path:
+                    self.assertIn(f'id="{anchor}"', text, f"{page}: {link}")
+                target = pathlib.Path(os.path.normpath((ROOT / "course" / page).parent / path))
+                inside = target.relative_to(ROOT / "course")
+                if inside.parts and inside.parts[0] in guides:   # a guide: site/build.py writes it from its Markdown
+                    target = ROOT / inside.with_name("README.md" if inside.name == "index.html" else inside.stem + ".md")
+                self.assertTrue((target / "index.html").exists() if target.is_dir() else target.exists(), f"{page}: {link}")
+
+    def test_no_page_has_an_address_of_one_computer(self):
+        for file in (ROOT / "course").rglob("*"):
+            if file.suffix in (".html", ".js", ".css", ".py", ".json", ".md") and "vendor" not in file.parts:
+                self.assertIsNone(re.search(r"127\.0\.0\.1:41\d\d|/Users/|\b192\.168\.", file.read_text()), file)
+
+
+if __name__ == "__main__":
+    unittest.main()

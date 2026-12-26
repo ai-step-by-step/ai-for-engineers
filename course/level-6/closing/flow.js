@@ -1,0 +1,3 @@
+// When the reader has named the eight parts, the recorded work goes through them, one moment after the other
+window.WHOLE = M => { const EACH = 3.4, at = i => '.cl-' + M[i][2]; FLOW('#wf', () => ({ phases: M.map((m, i) => [i * EACH, `${m[0]}. ${m[1]}`, at(i)]), end: M.length * EACH + .5,
+  trips: M.slice(1).map((m, i) => ({ a: (i + 1) * EACH - .9, b: (i + 1) * EACH + .4, off: i === M.length - 2 ? 1e9 : (i + 2) * EACH - .9, from: at(i), to: at(i + 1), keep: true, width: 7, size: 1.4, rail: false })), on: M.map((m, i) => [at(i), 'here', i * EACH + (i ? .4 : 0), (i + 1) * EACH - .5]) }), { rest: 4 }); };

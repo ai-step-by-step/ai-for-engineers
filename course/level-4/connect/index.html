@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>APIs and MCP: connect an agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, lesson 17</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:15vw;--hs:21vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a plug and a socket, apart. Then they join."></canvas>
+<p class="what-is">How an agent reaches the systems around it.</p>
+<div class="end"><h1>APIs<br>and MCP</h1><p class="why">An agent alone cannot see your sales, your logs, or your calendar. A connection lets it ask them, and sometimes change them. Learn which ones to make.</p></div>
+</section>
+<p class="need"><span>From lesson 7, one idea: the model asks for a tool, and your code runs it.</span> <a href="#alarm">Read its message</a></p>
+<section class="wide" id="alarm" aria-labelledby="alarm-h">
+<p class="when">10:41. An alert arrives from an online shop: “Payments are failing.”</p>
+<h2 id="alarm-h">“It looks like a false alarm”</h2>
+<p class="lead">An agent looks at the number of payments, at the logs, and at the latest releases. Then it writes this to the team:</p>
+<blockquote class="cn-said"><p id="cn-first"></p><cite>Claude Opus 5.6, in a real run</cite></blockquote>
+<div class="cn-shop"><p class="lead">At the same time, in the shop, this is what happened to the last 100 people who tried to pay:</p><div class="cn-people" id="cn-people" role="img" aria-label="One hundred dots. Sixty-eight are empty: they could not pay."></div><p class="cn-key"><b>68</b> could not pay</p></div>
+<div class="panel cn-ask"><h3>You read the message of the agent. What do you do first?</h3><div id="cn-choice"></div></div>
+</section>
+
+<section class="wide" id="place" aria-labelledby="place-h" hidden>
+<h2 id="place-h">Right answer, wrong place</h2>
+<p class="lead">The agent read a copy of the shop where the developers try their changes. Nobody buys there, so nothing fails. Developers call each copy an <b>environment</b>: this one is <i>test</i>, and the real shop is <i>production</i>.</p>
+<p class="lead">We repeated the same job with new agents. Change what is connected, and see what they wrote:</p>
+<div class="keys cn-three" id="cn-which" role="group" aria-label="What is connected"></div>
+<div class="cn-case"><div class="panel"><p class="when">What comes back</p><pre id="cn-back" tabindex="0" aria-label="What comes back"></pre></div><div class="panel"><p class="when">What the agent wrote</p><p id="cn-wrote" class="cn-text"></p></div></div>
+<p class="cn-score" role="status"><b id="cn-n"></b> <span id="cn-means"></span></p>
+<p class="lead">With two connections that did not agree, the agents saw it and asked. With only one, and silent, they had nothing to compare. A word in each answer was enough: “test”.</p>
+</section>
+
+<section class="wide" aria-labelledby="path-h">
+<h2 id="path-h">What is a connection?</h2>
+<p class="lead">The model cannot reach a system. It writes what it wants, and a program does the trip. There are two usual ways to build that trip. Follow the same question in both.</p>
+<div class="keys" id="cn-way" role="group" aria-label="Way to connect"><button type="button" aria-pressed="true">With an API</button><button type="button" aria-pressed="false">With MCP</button></div>
+<div class="mv cn-trip" id="qf"><div class="mv-field cn-road"><canvas aria-hidden="true"></canvas><div class="cn-names" id="cn-names"></div><pre id="cn-msg" tabindex="0" aria-label="The message of this step"></pre></div></div>
+<dl class="three cn-two"><div><dt>API</dt><dd>The door that a system has for other programs. Each system has its own: its address, its key, its words. Somebody writes the part that knows them.</dd></div><div><dt>MCP</dt><dd>The Model Context Protocol: one common way for an agent’s program to ask “what can you do?” and then “do this”. The part that knows the system is a separate program, the server. It can run on your computer or at another company, and other agents can use it too. It often calls the API behind it.</dd></div></dl>
+</section>
+
+<section class="wide" aria-labelledby="count-h">
+<h2 id="count-h">When does MCP save work?</h2>
+<p class="lead">Suppose that each agent needs all the systems, and that they share no code. Move the numbers, and count the parts that somebody has to write.</p>
+<div class="cn-count panel"><div class="cn-ranges"><label>Agents <output id="cn-ao">1</output><input type="range" id="cn-a" min="1" max="5" value="1"></label><label>Systems <output id="cn-so">3</output><input type="range" id="cn-s" min="1" max="6" value="3"></label></div>
+<div class="cn-nets"><figure><svg id="cn-net1" viewBox="0 0 400 260" aria-hidden="true"></svg><figcaption><b id="cn-c1"></b> parts, each agent with its own API code</figcaption></figure><figure><svg id="cn-net2" viewBox="0 0 400 260" aria-hidden="true"></svg><figcaption><b id="cn-c2"></b> parts with MCP: one for each agent, and one for each system</figcaption></figure></div>
+<p class="lead" id="cn-so-what" role="status"></p></div>
+<p class="lead cn-gap">Many programs for agents already speak MCP, and many systems already have a server. Then you write less. But somebody still has to maintain it, and you still have to choose what it can do.</p>
+</section>
+
+<section class="wide" id="choose" aria-labelledby="choose-h">
+<h2 id="choose-h">Choose the connections</h2>
+<p class="lead">Your agent has to answer five questions when an alert arrives, and change nothing. For each question, choose one option. The panel says what your agent can do with them.</p>
+<div class="cn-build"><div id="cn-rows"></div><aside class="panel cn-has" aria-label="What your agent has now"><h3>Your agent now</h3><dl><dt>Can answer</dt><dd id="cn-can"></dd><dt>Can also change or see</dt><dd id="cn-power"></dd><dt>Strangers can write here</dt><dd id="cn-strange"></dd></dl><button type="button" class="btn" id="cn-try" disabled>Send the alert</button></aside></div>
+<div id="cn-result" class="cn-result" role="status"></div>
+</section>
+
+<div class="read">
+<section>
+<h2>Now you decide: what do you build?</h2>
+<p class="text">Four other jobs. A function is code of your own program that calls the API, with an agent or without one. An MCP server is a separate piece that several agents can use. And sometimes the answer is to wait.</p>
+<div class="cn-jobs" id="cn-jobs"></div>
+</section>
+
+<section>
+<h2>Before you connect a server that somebody else made</h2>
+<p class="text">In September 2026, <a href="https://arxiv.org/abs/2609.10962">one study</a> took 400 servers at random from the official list of MCP, only of the kind that runs on your own computer, and tried each one once, without passwords or repairs. 48.8% started and answered the first greeting of the earlier protocol. Another 13.3% needed a password. In <a href="https://arxiv.org/abs/2607.14642">another study</a>, of 515 servers, 54.6% of the tools of the first version were later changed or retired. Sometimes the change was only a new description.</p>
+<ul class="cn-ask-list"><li>Which copy does it read: the real one, or a test?</li><li>Who maintains it, and how do I know when a tool changes?</li><li>What is the most that it can do with this key?</li><li>Whose key is it: of the agent, of a person, or of the whole company?</li></ul>
+<p class="text">A server can say that a tool “only reads”. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">The specification</a> says not to trust that label unless you trust the server. The key is what limits it.</p>
+</section>
+
+<section>
+<h2>Try it on your computer</h2>
+<p class="text">The messages of MCP, between two functions of the same file, and a check of the environment before the model reads the answer. It needs only Python: no key, and no account.</p>
+<details class="piece"><summary>The small program</summary><div><p>Save it as piece.py, and run it with: python3 piece.py</p><pre tabindex="0" aria-label="The program"># The two questions of MCP: &quot;what can you do?&quot; and &quot;do this&quot;.
+# A small imitation: a real server is another program, and it uses the official SDK.
+import json
+
+PLACE = &quot;test&quot;                       # change it to &quot;production&quot;, and run it again
+
+def server(message):
+    &quot;&quot;&quot;The part that knows the system.&quot;&quot;&quot;
+    if message[&quot;method&quot;] == &quot;tools/list&quot;:
+        result = {&quot;tools&quot;: [{&quot;name&quot;: &quot;count_payments&quot;, &quot;description&quot;: &quot;Payments of the last ten minutes.&quot;,
+                             &quot;inputSchema&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {}}}],
+                  &quot;ttlMs&quot;: 0, &quot;cacheScope&quot;: &quot;private&quot;}
+    else:
+        data = {&quot;environment&quot;: PLACE, &quot;payments&quot;: 100, &quot;failed&quot;: 0 if PLACE == &quot;test&quot; else 68}
+        result = {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: json.dumps(data)}], &quot;isError&quot;: False}
+    return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: message[&quot;id&quot;], &quot;result&quot;: {&quot;resultType&quot;: &quot;complete&quot;, **result}}
+
+def ask(number, method, **params):
+    &quot;&quot;&quot;The program of the agent. Each message says its version.&quot;&quot;&quot;
+    params[&quot;_meta&quot;] = {&quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
+                       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {}}
+    message = {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: number, &quot;method&quot;: method, &quot;params&quot;: params}
+    print(&quot;agent :&quot;, method, params.get(&quot;name&quot;, &quot;&quot;))
+    answer = server(message)[&quot;result&quot;]
+    print(&quot;server:&quot;, json.dumps(answer.get(&quot;tools&quot;) or answer[&quot;content&quot;]))
+    return answer
+
+tools = ask(1, &quot;tools/list&quot;)[&quot;tools&quot;]                       # the model receives this list
+name = tools[0][&quot;name&quot;]                                     # here, the model would choose
+data = json.loads(ask(2, &quot;tools/call&quot;, name=name, arguments={})[&quot;content&quot;][0][&quot;text&quot;])
+
+if data[&quot;environment&quot;] != &quot;production&quot;:                     # your code looks at the place first
+    print(&quot;STOP: these numbers are of&quot;, data[&quot;environment&quot;], &quot;and not of the real shop.&quot;)
+else:
+    print(&quot;For the model:&quot;, data)</pre><button type="button" class="btn">Copy the program</button><span role="status"></span><p style="margin-top:28px">What it prints:</p><pre tabindex="0" aria-label="What it prints">agent : tools/list 
+server: [{&quot;name&quot;: &quot;count_payments&quot;, &quot;description&quot;: &quot;Payments of the last ten minutes.&quot;, &quot;inputSchema&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {}}}]
+agent : tools/call count_payments
+server: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;{\&quot;environment\&quot;: \&quot;test\&quot;, \&quot;payments\&quot;: 100, \&quot;failed\&quot;: 0}&quot;}]
+STOP: these numbers are of test and not of the real shop.</pre></div></details>
+</section>
+
+<section>
+<h2>Who decides what?</h2>
+<dl class="three"><div><dt>The model decides</dt><dd>Which tool to ask for, and with which words.</dd></div><div><dt>The code controls</dt><dd>Which systems exist for it, with which key, and that each answer says its place.</dd></div><div><dt>A person decides</dt><dd>What is worth connecting, and who maintains it.</dd></div></dl>
+</section>
+
+<section>
+<h2>What you can ask your agent for</h2>
+<div class="ask"><p>“Before you write code, make a list: which questions must our agent answer, and which system has each answer?</p><p>For each connection, use a key that can only do that. Keep test and production in separate connections, with separate keys.</p><p>Put in each answer the environment and the time of the data. If the environment is not the expected one, stop and say it.</p><p>Tell me if a function is enough, or if we need an MCP server, and who else would use it.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Ask each answer where it comes from.</p>
+<p class="small">The shop, its systems, and its connections are invented. The answers of the agent are real, of Claude Opus 5.6 inside Claude Code, on 25 December 2026: three runs with only the test copy, two when each answer said “test”, and two with both copies. It is a small test, and another model or another alert can give other results. In one more run, with both copies and each answer with its environment, the agent also found the cause, and it did not say that the two disagreed. The runs used a real MCP server, with version 1.17 of the Python SDK and the protocol of 2025-06-18. The messages on this page follow <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">the current version, 2026-07-28</a>, checked on 25 December 2026. We made them shorter. In version 2 of that SDK some names changed: read <a href="https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/migration.md">its guide</a> before you copy an old example. Command-line programs are a third way to connect an agent, and this lesson does not compare them.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../../level-3/"><small>Level 3</small>The harness</a><a href="../documents/"><small>Lesson 18</small>RAG</a></nav>
+</div>
+</main><script src="../../base/parts.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const plug = [[0, .24, .3, .52], [.3, .34, .12, .08], [.3, .58, .12, .08]], socket = x => [[x, .24, .1, .1], [x, .42, .1, .16], [x, .66, .1, .1], [x + .1, .24, .24, .52]];
+hero([[...plug, ...socket(.62)], [...plug, ...socket(.32)]], { shape: 1.7 });
+</script></body></html>

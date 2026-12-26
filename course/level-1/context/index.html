@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Context: what should a model read?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, lesson 3</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:19vw;--hs:23vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a long column of lines. Then only four lines of the column stay."></canvas>
+<p class="what-is">What a model has in front of it when it answers.</p>
+<div class="end"><h1>Context</h1><p class="why">Too little, and the cause is missing. Too much, and it can follow the wrong thing. You choose what goes in.</p></div>
+</section>
+<p class="need"><span>From lesson 1, one idea: a model follows what it reads. The alert is only an example.</span> <a href="#day">Move the window</a></p>
+<section class="wide" aria-labelledby="day">
+<p class="when">Another day, 14:40. Refunds are failing.</p>
+<h2 id="day">How far back should it read?</h2>
+<p class="lead">An agent must find the cause in the logs, the lines that each system writes. Here is the day; the tall lines are errors. The agent reads only what is lit. Move the start to the left, and stop where you would leave it.</p>
+<div class="cx-day"><svg id="cx-svg" aria-hidden="true" preserveAspectRatio="none"></svg>
+<input type="range" id="cx-from" min="0" max="7" step="1" value="7" aria-label="The agent reads from"><div class="cx-hours" id="cx-hours" aria-hidden="true"></div></div>
+<div class="mv" id="lf"><div class="mv-field cx-feed"><canvas aria-hidden="true"></canvas><p class="fl-box cx-reads" id="cx-reads"><b>The model</b></p></div></div>
+<div class="cx-out"><div role="status"><p class="cx-know" id="cx-know"></p><p class="cx-say" id="cx-say"></p><p class="cx-why" id="cx-why"></p><p class="who">Written by Qwen2.5, a small model of 1.5 billion parameters. A large one of today is further down.</p></div>
+<div><h3 id="cx-lab"></h3><ol id="cx-lines" tabindex="0" aria-labelledby="cx-lab"></ol></div></div>
+<div class="cx-test"><p id="cx-count" role="status"></p><div class="cx-dots" id="cx-dots" aria-hidden="true"></div></div>
+</section>
+
+<section class="wide" aria-labelledby="repair">
+<h2 id="repair">What if it must read the whole day?</h2>
+<p class="lead">In the morning there was another problem with refunds, and it was repaired at 11:05. With the whole day, the small model named that old problem in 9 of 12 tests, and never the real cause. What would you change?</p>
+<div class="cx-ways" id="cx-ways"></div>
+<p class="lead" id="cx-ways-end" role="status" hidden>In this test, to mark the old problem did not help: its lines were still there. To take them out removed that mistake. But a day is still long, and 4 of 12 is not good. Starting at 13:00 gave 6.</p>
+</section>
+
+<div class="read">
+<section>
+<h2>The line that explains it</h2>
+<p class="text">Half of the tests failed also with the best start. The cause was in the logs each time, and we had written it in four ways. Which ones did the model use? Touch the two that you think.</p>
+<div class="cx-write" id="cx-write"></div><p class="say good" id="cx-write-end" role="status" hidden>✓ It found the cause with “wrong” and with “failed”, in the three days. “A new address” and “was changed” look like a normal day, and a new person in your team would perhaps pass over them too. So part of the context is written long before the question: in what your systems say about themselves.</p>
+</section>
+
+<section>
+<h2>What it reads has a size</h2>
+<p class="text">A model does not read words. It reads <b>tokens</b>: pieces of words, numbers, and signs. This line has 20 of them, for this model:</p>
+<p class="cx-tok" id="cx-tok" aria-label="14:14 network: the weekly update changed the address of the bank to a wrong one"></p>
+<p class="text">Each model has a limit, its <b>context window</b>. This one admits 32,768 tokens. Everything uses the same space: your instructions, the logs, the earlier messages of a chat, that are sent again each time, and the answer.</p>
+<div class="cx-size" id="cx-size"></div>
+<p class="text">Our invented day is small. The logs of a real company can be much longer than the limit. And you wait and pay for each token that it reads, also for the ones that do not help.</p>
+</section>
+
+<section>
+<h2>And a large model of today?</h2>
+<p class="text">We gave the whole day to Claude Opus 5.6, with the clear line, with a vague one, and with the old problem marked. It found the cause each time:</p>
+<p class="cx-big" id="cx-full"></p>
+<p class="text">Then we gave it only the lines from 14:30:</p>
+<p class="cx-big" id="cx-cut"></p>
+<p class="text">It does not get lost like the small one. But it cannot read a line that you did not send. Here it said so; the second time that we asked, it only repeated the error. The size, the wait, and the cost of the complete day are also still there.</p>
+<p class="text">Is a long text always worse? No. In a <a href="https://arxiv.org/abs/2611.04169">study with small models</a>, neutral text did almost no harm, and lines that looked like the answer did a lot. In <a href="https://research.trychroma.com/context-rot">another one</a>, with 18 models, the length also counted. So look first for what can be confused with the answer.</p>
+</section>
+
+<section>
+<h2>Now you decide</h2>
+<p class="text">Three other jobs. Choose what the agent reads, and see what the small model answered. Try more than one: the last one may surprise you.</p>
+<div class="cx-jobs" id="cx-jobs"></div>
+</section>
+
+<section>
+<h2>Who chooses what it reads?</h2>
+<div class="cx-trio"><p><b>The model</b>picks one line among those that it has. You do not see it choose.</p><p><b>The code</b>brings the lines: from when, from which systems, and without what is closed.</p><p><b>A person</b>writes that rule, and says what to do when the cause is not there: go back one hour more.</p></div>
+<div class="ask"><p>“Start one hour before the first error, and include the other systems. Leave out the problems that are already closed.</p><p>If the cause is not in the text, say so. Then read one more hour, two times at most.</p><p>With each answer, show me what you read: from when, which systems, and how many tokens.</p><p>In a long text, put the logs first and the question at the end. Test it with old problems whose cause we know.”</p></div>
+</section>
+
+<section class="last">
+<h2>Remember one thing</h2>
+<p class="big">Give it the right lines, not all the lines.</p>
+<p class="small">The systems, the shop, the contract, and the school are invented. The answers are real. Small model: Qwen2.5-1.5B-Instruct, always taking the most likely word (transformers 5.27). Twelve tests for each choice: the line of the cause written in four ways, on three different days. You see the answers of one of those days. We read the 132 answers and decided if each one named the cause; another person could count a few in another way. It is one problem, and with others the best start will be another. “One hour before the first error” is an advice, and not one of the starts that we tested. In an earlier test about emails, the longer text did no harm. The scale of the day is not even: the last hour takes more space. Large model: Claude Opus 5.6, inside Claude Code, six tests of the whole day (two for each case) and two of the short one; it had other questions of this course in the same conversation. The advice to put the question at the end of long texts is from <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic</a>; we did not measure it.</p>
+</section>
+<nav class="go" aria-label="Lessons"><a href="../prompts/"><small>Lesson 2</small>Prompts</a><a href="../formats/"><small>Lesson 4</small>Formatted answers</a></nav>
+</div>
+</main><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
+import hero from '../../base/hero.js?v=21';
+const w = [.9, .7, .96, .6, .85, .98, .74, .9, .66, .94, .8, .7, .97, .62], line = (i, t) => [0, i * .072, w[i], .036, t];
+hero([w.map((_, i) => line(i, 1)), [8, 9, 10, 11].map(i => line(i, 1))], { shape: 1.35 });
+</script></body></html>
