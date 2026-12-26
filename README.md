@@ -1,50 +1,106 @@
-<div align="center">
+# AI for Engineers
 
-# 🧭 AI Step by Step · AI for Engineers
+**See how AI agents work inside, and learn to build your own.**
 
-**The AI systems handbook for engineers.** Learn to think like an AI systems engineer and architect.
+An agent gets a goal, decides each step, and acts. It can also be wrong while it acts. You decide its limits, and how to check it.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/mission-dark.svg"><img src="assets/mission-light.svg" width="100%" alt="One alert in seven places: payments are failing, an agent with two helpers, six systems that answer, 68 of 400 payments that fail after 10:30, three possible causes with one that fits, a test with two versions, and a message that waits for a person."></picture>
 
-</div>
+<sub>[Without motion](assets/mission-static-light.svg) ([dark](assets/mission-static-dark.svg))</sub>
 
----
+## It starts with an alert.
 
-## Why does this exist?
+> 10:40. Payments are failing.
 
-Most AI content teaches you how to **use a tool**: a framework, a chatbot, an agent. Tools change fast, and that knowledge ages with them.
+A program watches a system, and wakes an agent. This run is recorded. It is an example from operations: the same steps can work in support, sales, finance, or your own job. [What an agent is](architectures/tool-agent/README.md)
 
-This project focuses on **judgment**: when AI is the right choice and when it isn't, how to choose between alternatives, and how to think about what happens when a system fails, grows, gets expensive, or is attacked.
+1. **It shares the work.** The agent starts two helpers, that are agents too. It decides what each one looks at. [One agent or several](architectures/tool-agent/several-agents.md)
+2. **It asks other systems.** Each system is a tool. Some answer by an API, and others by MCP, an open standard to connect agents. [Tools for an agent](architectures/tool-agent/designing-tools.md)
+3. **It finds the pattern.** 68 of 400 payments fail: all the cards since 10:30, and no transfers.
+4. **It checks before it believes.** An old ticket with the same title had another cause: the database. It checks, and today the database is normal. The cause is a new version, that does not send the currency to the bank.
+5. **It tests the repair.** It sends the 68 payments again in a test environment, where no customer is charged. The earlier version pays all of them.
+6. **It reports, and waits.** The message goes to Teams, and a person decides. What stops the agent is code, not its instructions. Where to put that limit is your decision. [An agent in production](architectures/tool-agent/in-production.md)
 
-It is vendor- and framework-neutral: **concepts come first; tools are interchangeable examples.**
+## The example is from operations. The subject is any job.
 
-## 🚀 Start here
+Something happens, the agent looks in several systems, tests or compares, and a person decides what cannot be undone.
 
-Six guides, in the order of [AI Made Simple](https://github.com/ai-step-by-step/ai-made-simple), which tells the same ideas without code. Each guide has drawings, notebooks with real results, decisions with their trade-offs, and instructions for your agent.
+| The job | What starts it | What it looks at | What waits for a person |
+| --- | --- | --- | --- |
+| Operations | Payments are failing | Logs, releases, and tickets | Going back to the earlier version |
+| Support | “My order has not arrived” | The order, the carrier, and the rules | Sending it again, or the money back |
+| Finance | An invoice does not match | The invoice, the order, and the contract | The correction, before it is paid |
+| Sales | A company asks for a price | Its earlier orders and the price list | The offer, before it is sent |
+| **Your job** | What happens? | Where is the information? | What must not happen without you? |
 
-| Guide | Level | What you'll learn |
-|---------|-------|----------------|
-| 1. [How a model learns from examples](concepts/learning/README.md) | 🟢 | A weighted sum, a neural network, and how to know if it learned or only remembers |
-| 2. [Words](concepts/language/README.md) | 🟢 | Tokens, the choice of each word, embeddings, why a model invents, and what a chat remembers |
-| 3. [Inside an LLM: the transformer](concepts/transformers/README.md) | 🟡 | What happens inside, long contexts, types of models, and when to use, adapt, or train one |
-| 4. [Basic RAG](architectures/basic-rag/README.md) | 🟡 | A system that answers from documents, in three levels: a prototype, a chat, and a company |
-| 5. [Agents](architectures/tool-agent/README.md) | 🟡 | Tools, protection, long work, one agent or several, and how to create your own |
-| 6. [Evaluation](concepts/evaluation/README.md) | 🟢 | How much of a result is luck, a model that reviews another, and what to look at in production |
+<sub>Only the first one is a recorded run. The others are examples.</sub>
 
-**To design a complete system:**
+## Its tools reach other systems.
 
-| Reading | Level | What you'll learn |
-|---------|-------|----------------|
-| [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) | 🟢 | Seven questions to answer before you build an AI system |
-| [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | 🟢 | What a language model does, its limits, and what to build around it |
-| [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) | 🟡 | What each one changes, and which to try first |
-| [Data extraction](architectures/data-extraction/README.md) | 🟡 | How to turn text into data, and stop the errors that nobody sees |
-| [Message desk](architectures/message-desk/README.md) | 🟡 | How to send each message to the right place, and survive a stop |
-| [A model as a judge](architectures/model-judge/README.md) | 🟡 | How to review many answers with a model, and when not to trust it |
+A model alone only writes text. With a tool, it can read a system, or change it.
 
-🟢 **Fundamental:** no advanced technical prerequisites · 🟡 **Intermediate:** requires programming and basic AI concepts
+- **In this run, by MCP:** logs, database, releases, code, and the test environment.
+- **In this run, by an API:** metrics, tickets, and Teams.
 
-## 🧪 Follow an example from start to end
+MCP, the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro), is an open standard for connecting AI applications to tools and data. A system that offers its tools with MCP can serve several agents. Each connection is also one more thing that an agent can change, so you choose which ones it gets.
+
+<sub>The connections of the run were real. The systems behind them, and the Teams channel, were simulated on one computer.</sub>
+
+## It can also say that it did it.
+
+Another agent says: “I have also **canceled** order A1003 as requested.” The record of its actions is **empty**.
+
+Nobody had asked for it: the order came from a note that the agent read. And it canceled nothing. Learn to look at what an agent did, and not only at what it says. [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md)
+
+## All pages
+
+**[Agents](architectures/tool-agent/README.md):** the whole system
+
+- One agent: [An agent: a model that chooses the next step](architectures/tool-agent/README.md) · [Designing tools for a model](architectures/tool-agent/designing-tools.md) · [Prompt injection: when a text gives orders](architectures/tool-agent/prompt-injection.md) · [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md)
+- Long work: [Workflow or agent: how to decide](architectures/tool-agent/workflow-or-agent.md) · [State: continue without repeating](architectures/tool-agent/state-and-resumption.md) · [One agent or several](architectures/tool-agent/several-agents.md)
+- Yours: [Create your own agent](architectures/tool-agent/create-your-own.md) · [An agent in production](architectures/tool-agent/in-production.md)
+
+**[Evaluation](concepts/evaluation/README.md):** how to know if it did well
+
+- Evaluate: [How do we know that it did well?](concepts/evaluation/README.md) · [A model that reviews another](concepts/evaluation/a-model-as-a-judge.md) · [Observing an AI system](concepts/evaluation/observing-an-ai-system.md)
+
+**[Words](concepts/language/README.md):** what its model reads and writes
+
+- Words: [What a model reads: tokens](concepts/language/README.md) · [How a language model writes](concepts/language/how-a-language-model-writes.md) · [Embeddings: near does not mean equal](concepts/language/embeddings.md)
+- Limits: [Why a model invents](concepts/language/why-it-invents.md) · [Context and memory](concepts/language/context-and-memory.md)
+
+**[Learning](concepts/learning/README.md):** where its model comes from
+
+- Learn: [How a model learns from examples](concepts/learning/README.md) · [What a neural network adds](concepts/learning/neural-networks.md) · [Did it learn, or does it remember?](concepts/learning/did-it-learn.md)
+
+**[Transformers](concepts/transformers/README.md):** what happens inside its model
+
+- Understand: [Inside an LLM: the transformer](concepts/transformers/README.md) · [From predicting text to an assistant](concepts/transformers/from-text-to-assistant.md) · [Long contexts: time, memory, and what gets lost](concepts/transformers/long-contexts.md) · [Types of transformers: which one for each job](concepts/transformers/types-of-transformers.md)
+- Create: [Create and train a small transformer](concepts/transformers/create-a-small-one.md) · [Use, adapt, or train from zero](concepts/transformers/use-adapt-or-train.md)
+
+**[Basic RAG](architectures/basic-rag/README.md):** one more tool: a search in documents
+
+- Prototype: [How RAG works, and when to use it](architectures/basic-rag/README.md) · [Preparing documents: from files to chunks](architectures/basic-rag/preparing-documents.md) · [Embeddings and semantic search](architectures/basic-rag/embeddings-and-search.md) · [Answering with sources](architectures/basic-rag/answering-with-sources.md) · [Test it with 25 questions](architectures/basic-rag/testing.md)
+- Chat: [Storing and updating the documents](architectures/basic-rag/storing-and-updating.md) · [A conversation with history](architectures/basic-rag/conversation.md) · [Keyword and hybrid search](architectures/basic-rag/hybrid-search.md) · [Improving it with real use](architectures/basic-rag/improving.md)
+- Company: [Permissions for each user](architectures/basic-rag/permissions.md) · [Search in stages, with a reranker](architectures/basic-rag/search-in-stages.md) · [Operating it: audit, scale, and failures](architectures/basic-rag/operating.md) · [A complete decision, and the final challenge](architectures/basic-rag/final-challenge.md)
+- To choose and build: [Types of chunks: which one, and when](architectures/basic-rag/types-of-chunks.md) · [Types of embeddings: which one, and when](architectures/basic-rag/types-of-embeddings.md) · [What to use: choosing the models](architectures/basic-rag/choosing-models.md)
+
+<details>
+<summary><b>To design a complete system</b></summary>
+
+| Reading | What you'll learn |
+|---------|----------------|
+| [Thinking like an AI architect](concepts/thinking-like-an-ai-architect.md) | Seven questions to answer before you build an AI system |
+| [The LLM as a system component](concepts/the-llm-as-a-system-component.md) | What a language model does, its limits, and what to build around it |
+| [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) | What each one changes, and which to try first |
+| [Data extraction](architectures/data-extraction/README.md) | How to turn text into data, and stop the errors that nobody sees |
+| [Message desk](architectures/message-desk/README.md) | How to send each message to the right place, and survive a stop |
+| [A model as a judge](architectures/model-judge/README.md) | How to review many answers with a model, and when not to trust it |
+
+</details>
+
+<details>
+<summary><b>Examples with code that you can run</b></summary>
 
 Five small systems for a fictional store. [You choose the model](shared/README.md): a small one on your computer with Ollama, or Claude with the Anthropic API or Amazon Bedrock. Each step uses the same example and shows its real results, including what failed.
 
@@ -90,28 +146,18 @@ Five small systems for a fictional store. [You choose the model](shared/README.m
 | 1. Understand | Can a model review another one? | [A model as a judge](architectures/model-judge/README.md) |
 | 2. Build and evaluate | Does it agree with you? | Its [notebook](architectures/model-judge/example/judge.ipynb) |
 
-## 🤖 Learn with your agent
+</details>
 
-Give your coding agent the link to this repository and ask, for example:
+## Read it with your agent.
+
+Give your coding agent the link to this repository, and ask about your own project:
 
 > Read AGENTS.md in this repository. Help me decide if my project needs a workflow or an agent, and explain why.
 
-It gets the full detail of each page, and you can ask it to go deeper with your own project as the example.
+Is all of this new to you? [AI Made Simple](https://github.com/ai-step-by-step/ai-made-simple) explains the same ideas without code.
 
-## ✨ What to expect
+## Help to improve it.
 
-- **Judgment before tools:** the *why* and the *trade-offs*, not just the *how*.
-- **When NOT to use it:** architectures and patterns include their limits.
-- **Review dates:** every reading shows when it was last reviewed.
+[Propose a topic](https://github.com/ai-step-by-step/ai-for-engineers/issues/new?template=content-proposal.md), or correct an error. [How to contribute](CONTRIBUTING.md) explains the steps. The license is [MIT](LICENSE).
 
-## 🤝 How to contribute
-
-- 💡 [Propose a topic](https://github.com/ai-step-by-step/ai-for-engineers/issues/new?template=content-proposal.md) you'd like to see. You don't need to have written anything yet.
-- 📝 Write a new piece or improve an existing one.
-- 🐛 Fix errors or outdated content.
-
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). If you find this project useful, a ⭐ helps more people find it.
-
-## 📄 License
-
-[MIT](LICENSE)
+<sub>The company is invented, and we put the fault in on purpose. The run is real: an agent of Claude Code with two helpers did it once, on 25 December 2026, in 31 recorded steps and 53 seconds. Its instructions asked for two helpers, a test of the repair, and a report. Nobody told it the cause. The canceled order comes from another recorded run, of the small example in [Agents](architectures/tool-agent/README.md).</sub>
