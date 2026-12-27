@@ -89,6 +89,7 @@ def main(folder, pictures):
         ok(f"Chrome can install it: {problems}", not problems)
         ok("says that it is saved, in Spanish", says("Listo."))
         ok("has every file", saved() == len(set(files.values())))
+        ok("the bar has a color", (page.evaluate("document.querySelector('meta[name=theme-color]')?.content") or "").startswith("rgb("))
         # Another site at the same address. Its files must stay
         page.evaluate("async () => (await caches.open('ai-made-simple/files')).put('/other', new Response('x'))")
 

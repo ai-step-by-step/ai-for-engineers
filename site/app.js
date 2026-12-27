@@ -8,14 +8,16 @@
   const root = new URL('.', document.currentScript.src).href;
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-  // The bar of the phone has the color of the page, also when the reader changes the theme.
-  const bar = document.createElement('meta');
-  bar.name = 'theme-color';
-  const paint = () => { bar.content = getComputedStyle(document.body).backgroundColor; };
-  paint();
-  document.head.append(bar);
-  document.getElementById('theme')?.addEventListener('click', () => setTimeout(paint));
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  // The bar of the phone has the color of the page, also when the reader changes the theme. In a normal visit the browser chooses it.
+  if (installed) {
+    const bar = document.createElement('meta');
+    bar.name = 'theme-color';
+    const paint = () => { bar.content = getComputedStyle(document.body).backgroundColor; };
+    paint();
+    document.head.append(bar);
+    document.getElementById('theme')?.addEventListener('click', () => setTimeout(paint));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  }
 
   // One message at a time, at the bottom of the window. The course and the guides have different styles, so it brings its own.
   const note = document.createElement('div');
