@@ -1,0 +1,379 @@
+{
+ "text": {
+  "Extraction: what gets lost when a program reads a table?": "Extracción: ¿qué se pierde cuando un programa lee una tabla?",
+  "<a>AI for Engineers</a><a>Level 4<span>, practice of lesson 18</span></a>": "<a>AI for Engineers</a><a>Nivel 4<span>, práctica de la lección 18</span></a>",
+  "Turning a document into text that an AI can use.": "Convertir un documento en texto que una IA pueda usar.",
+  "Extraction": "Extracción",
+  "If something gets lost here, the AI can give a wrong answer, even when the document is right.": "Si algo se pierde aquí, la IA puede dar una respuesta equivocada, aunque el documento esté bien.",
+  "A customer asks an assistant": "Un cliente le pregunta a un asistente",
+  "How fast does support answer in the plan Regulated?": "¿Qué tan rápido responde el soporte en el plan Regulado?",
+  "It says: “The support answers within": "Dice: “El soporte responde en un plazo de",
+  "400 days": "400 días",
+  "and up to 1 hour.”": "y hasta en 1 hora”.",
+  "The document says": "El documento dice",
+  "1 hour": "1 hora",
+  "Vera builds this assistant, for a small software company. She gave it a PDF with the plans, and there were no errors. “400 days” is in that PDF too: it is how long the logs are kept.": "Vera construye este asistente, para una empresa pequeña de software. Le dio un PDF con los planes, y no hubo errores. “400 días” también está en ese PDF: es el tiempo que se guardan los logs.",
+  "What gets lost when a program reads a table?": "¿Qué se pierde cuando un programa lee una tabla?",
+  "Often, the name of each number. Here is how it happens. If you want to try it first, <a>go to the exercise</a>.": "A menudo, el nombre de cada número. Así es como ocurre. Si quieres probarlo primero, <a>ve al ejercicio</a>.",
+  "You see a table.": "Tú ves una tabla.",
+  "A search brings one line to the assistant.": "Una búsqueda le trae una línea al asistente.",
+  "400 days… of what?": "400 días… ¿de qué?",
+  "What is happening?": "¿Qué está pasando?",
+  "Go inside the PDF to see it.": "Entra en el PDF para verlo.",
+  "This file has no table.": "Este archivo no tiene una tabla.",
+  "It has letters, and for each one the place where it must be drawn. The lines are only lines.": "Tiene letras, y para cada una, el lugar donde hay que dibujarla. Las líneas son solo líneas.",
+  "A program takes the words in order.": "Un programa toma las palabras en orden.",
+  "From left to right, and from top to bottom.": "De izquierda a derecha, y de arriba abajo.",
+  "The name is far behind.": "El nombre quedó muy atrás.",
+  "It came 20 cells before “400 days”.": "Pasó 20 celdas antes de “400 días”.",
+  "Your eyes do the rest.": "Tus ojos hacen el resto.",
+  "They go up from “400 days”, they find “Logs are kept”, and you know what it means. You do it so fast that you do not notice.": "Suben desde “400 días”, encuentran “Los logs duran”, y sabes lo que significa. Lo haces tan rápido que no te das cuenta.",
+  "<b>Slide to look inside this PDF.</b> Then tap a word.": "<b>Desliza para mirar dentro de este PDF.</b> Después toca una palabra.",
+  "What you see": "Lo que ves",
+  "What the file has": "Lo que tiene el archivo",
+  "A simple program does not look up. This is the text that it writes:": "Un programa sencillo no mira hacia arriba. Este es el texto que escribe:",
+  "<span>Plan Requests per minuteLargest ﬁle Logs are keptSupport answers in</span><span></span><span>Start 60 5 MB 7 days 2 working days</span><span>Team 600 25 MB 30 days 8 hours</span><span>Business 3,000 100 MB 90 days 1 hour</span><span>Regulated 3,000 25 MB 400 days 1 hour</span>": "<span>Plan Solicitudes por minutoArchivo máximoLos logs duran Soporte responde en</span><span></span><span>Inicio 60 5 MB 7 días 2 días hábiles</span><span>Equipo 600 25 MB 30 días 8 horas</span><span>Negocio 3,000 100 MB 90 días 1 hora</span><span>Regulado 3,000 25 MB 400 días 1 hora</span>",
+  "All the numbers are there, and nothing failed. But an assistant that searches your documents does not read all of this text. It is cut into pieces, and the assistant reads <b>the pieces that the search brings</b>. If the cut falls under the names, as in this drawing, the piece says “400 days 1 hour” and nobody says of what.": "Están todos los números, y nada falló. Pero un asistente que busca en tus documentos no lee todo este texto. Se corta en fragmentos, y el asistente lee <b>los fragmentos que trae la búsqueda</b>. Si el corte cae debajo de los nombres, como en este dibujo, el fragmento dice “400 días 1 hora” y nadie dice de qué.",
+  "Did the model say “I am missing the names”? No. It guessed.": "¿Dijo el modelo “me faltan los nombres”? No. Adivinó.",
+  "Your turn: repair it": "Tu turno: arréglalo",
+  "This is the real page, and the real text that came out of it. Extract it, find the mistake, and repair one row.": "Esta es la página real, y el texto real que salió de ella. Extráelo, encuentra el error, y arregla una fila.",
+  "The answer, and why": "La respuesta, y por qué",
+  "<b>What was lost?</b> Not one number. We lost what joins “7 days” to “Logs are kept”. The first question of this lesson failed in the same way. Follow its answer, “1 hour”, from the page to the model:": "<b>¿Qué se perdió?</b> Ni un solo número. Perdimos lo que une “7 días” con “Los logs duran”. La primera pregunta de esta lección falló de la misma forma. Sigue su respuesta, “1 hora”, desde la página hasta el modelo:",
+  "Words in order": "Las palabras en orden",
+  "Each value with its name": "Cada valor con su nombre",
+  "The page": "La página",
+  "Logs are kept": "Los logs duran",
+  "Support answers in": "Soporte responde en",
+  "Business": "Negocio",
+  "90 days": "90 días",
+  "Regulated": "Regulado",
+  "Plan Requests per minuteLargest file Logs are kept<i>Support answers in</i> …": "Plan Solicitudes por minutoArchivo máximoLos logs duran <i>Soporte responde en</i> …",
+  "the cut": "el corte",
+  "Regulated 3,000 25 MB <i>400 days</i> <i>1 hour</i>": "Regulado 3,000 25 MB <i>400 días</i> <i>1 hora</i>",
+  "What the model reads": "Lo que lee el modelo",
+  "✕ Wrong answer": "✕ Respuesta equivocada",
+  "The support answers within <i>400 days</i> and up to <i>1 hour</i>.": "El soporte responde en un plazo de <i>400 días</i> y hasta en <i>1 hora</i>.",
+  "Plan: Business. … Support answers in: 1 hour.": "Plan: Negocio. … Soporte responde en: 1 hora.",
+  "Plan: Regulated. … <i>Support answers in:</i> <i>1 hour.</i>": "Plan: Regulado. … <i>Soporte responde en:</i> <i>1 hora.</i>",
+  "✓ Right answer": "✓ Respuesta correcta",
+  "Support answers within <i>1 hour</i> as per the plan.": "El soporte responde en un plazo de <i>1 hora</i>, según el plan.",
+  "the name": "el nombre",
+  "the value": "el valor",
+  "a value that lost its name": "un valor que perdió su nombre",
+  "<b>Which mistake is worse?</b> “Within 400 days” made a customer write to us. “2 working days” sounds normal. The logs of that plan are gone after 7 days, and probably nobody would have complained in time.": "<b>¿Qué error es peor?</b> “En un plazo de 400 días” hizo que un cliente nos escribiera. “2 días hábiles” suena normal. Los logs de ese plan desaparecen después de 7 días, y probablemente nadie se habría quejado a tiempo.",
+  "<b>How do you give the names back?</b> There are two usual ways. The small model of this page answered both questions well with either one.": "<b>¿Cómo se devuelven los nombres?</b> Hay dos formas habituales. El modelo pequeño de esta página respondió bien las dos preguntas con cualquiera de ellas.",
+  "Repair": "Arreglo",
+  "What a piece says": "Lo que dice un fragmento",
+  "These four rows take": "Estas cuatro filas ocupan",
+  "It fits when": "Conviene cuando",
+  "Plan: Start. … Logs are kept: 7 days. …": "Plan: Inicio. … Los logs duran: 7 días. …",
+  "465 characters. The numbers alone take 141.": "494 caracteres. Los números solos ocupan 142.",
+  "a cut can fall under any row": "un corte puede caer debajo de cualquier fila",
+  "The names once, at the top of each piece": "Los nombres una vez, al principio de cada fragmento",
+  "Plan Requests per minute … Logs are kept …<br>Start 60 5 MB 7 days …": "Plan Solicitudes por minuto … Los logs duran …<br>Inicio 60 5 MB 7 días …",
+  "211 characters": "218 caracteres",
+  "the program that cuts knows where the table is, and repeats the names in each piece": "el programa que corta sabe dónde está la tabla, y repite los nombres en cada fragmento",
+  "Both need the same first step: a program that finds the cells. Ours found them by the lines of the table. Not all tables have lines.": "Los dos necesitan el mismo primer paso: un programa que encuentre las celdas. El nuestro las encontró por las líneas de la tabla. No todas las tablas tienen líneas.",
+  "Now you decide": "Ahora decides tú",
+  "This is another document, for the team that answers questions about bank transfers. There are four ways to read it. Open the four, compare each one with the page, and then choose.": "Este es otro documento, para el equipo que responde preguntas sobre transferencias bancarias. Hay cuatro formas de leerlo. Abre las cuatro, compara cada una con la página, y después elige.",
+  "Your agent can write all of this code. What it needs from you is what you have just decided:": "Tu agente puede escribir todo este código. Lo que necesita de ti es lo que acabas de decidir:",
+  "“Our PDFs have tables with lines and without lines. Find the cells by the lines and, when there are none, by the gaps between the words.": "“Nuestros PDF tienen tablas con líneas y sin líneas. Encuentra las celdas por las líneas y, cuando no haya, por los espacios entre las palabras.",
+  "Write each value with the name of its column, and check that the name is complete, as on the page.": "Escribe cada valor con el nombre de su columna, y comprueba que el nombre esté completo, como en la página.",
+  "If a page seems to have a table and no table comes out, tell me. Do not go on in silence.": "Si una página parece tener una tabla y no sale ninguna, dímelo. No sigas en silencio.",
+  "Before you build the rest, show me the text of three tables next to their pages.”": "Antes de construir el resto, muéstrame el texto de tres tablas junto a sus páginas”.",
+  "The last line is the most important one. In this lesson, no program gave an error. You found each mistake by looking at the page and at the text together.": "La última línea es la más importante. En esta lección, ningún programa dio un error. Encontraste cada fallo mirando la página y el texto a la vez.",
+  "And if the page is a photo of a paper, there are no letters inside, and none of these four ways gets a word.": "Y si la página es la foto de un papel, no hay letras dentro, y ninguna de estas cuatro formas obtiene una palabra.",
+  "The model does not see your page. It reads the text that came out. Look at that text first.": "El modelo no ve tu página. Lee el texto que salió de ella. Mira primero ese texto.",
+  "The companies, the plans, and the people are invented. The rest is real: both PDFs, the text that pypdf 6.0.0 and pdfplumber 0.11.7 took out of them, and the answers, which a small model of 1.5 billion parameters wrote once. We picked questions where it failed, and we chose where the cut falls. With the whole first page in front of it, that same model answered both questions well. Of the second page, we show only the text of its table. For the gaps between the words, we told the program where the table starts. Some PDFs do describe their tables inside; these two do not.": "Las empresas, los planes y las personas son inventados. El resto es real: los dos PDF, el texto que sacaron de ellos pypdf 6.0.0 y pdfplumber 0.11.7, y las respuestas, que un modelo pequeño de 1.5 mil millones de parámetros escribió una vez. Las respuestas están traducidas: el modelo leyó los mismos documentos en inglés y contestó en inglés. Elegimos preguntas en las que falló, y elegimos dónde cae el corte. Con toda la primera página delante, ese mismo modelo respondió bien las dos preguntas. De la segunda página, mostramos solo el texto de su tabla. Para los espacios entre las palabras, le dijimos al programa dónde empieza la tabla. Algunos PDF sí describen sus tablas por dentro; estos dos no.",
+  "Thousands of small spheres gather as a page with a table. Then the words leave the page and become lines of text. The lines of the table and the names of its columns are lost on the way.": "Miles de esferas pequeñas se reúnen como una página con una tabla. Después las palabras salen de la página y se convierten en líneas de texto. Las líneas de la tabla y los nombres de sus columnas se pierden en el camino.",
+  "An example": "Un ejemplo",
+  "How a name gets lost, in three panels": "Cómo se pierde un nombre, en tres paneles",
+  "The table of the plans. It opens in layers: the page, the row Regulated, the column Logs are kept, and the value 400 days where they cross.": "La tabla de los planes. Se abre en capas: la página, la fila Regulado, la columna Los logs duran, y el valor 400 días donde se cruzan.",
+  "The row Regulated leaves the table and becomes one line of text: Regulated 3,000 25 MB 400 days 1 hour. The names of the columns stay behind.": "La fila Regulado sale de la tabla y se convierte en una línea de texto: Regulado 3,000 25 MB 400 días 1 hora. Los nombres de las columnas se quedan atrás.",
+  "Previous panel": "Panel anterior",
+  "Next panel": "Panel siguiente",
+  "The camera goes into the PDF. Its words float at their real places, one behind the other. A light reads them in order, stops at “400 days”, and a sheet of light joins it to “Logs are kept”, that starts at the same distance from the edge.": "La cámara entra en el PDF. Sus palabras flotan en su lugar real, una detrás de otra. Una luz las lee en orden, se detiene en “400 días”, y una lámina de luz lo une con “Los logs duran”, que empieza a la misma distancia del borde.",
+  "Previous part": "Parte anterior",
+  "Next part": "Parte siguiente",
+  "A table with four plans and columns: requests per minute, largest file, logs are kept, support answers in.": "Una tabla con cuatro planes y sus columnas: solicitudes por minuto, archivo máximo, los logs duran, soporte responde en.",
+  "How much of the inside of the file is shown": "Cuánto se muestra del interior del archivo",
+  "The way of one value, step by step": "El camino de un valor, paso a paso",
+  "Previous step": "Paso anterior",
+  "Next step": "Paso siguiente",
+  "On the page, “1 hour” is under its name. Your eyes join them.": "En la página, “1 hora” está debajo de su nombre. Tus ojos los unen.",
+  "A simple program writes the words in order. The name goes on another line.": "Un programa sencillo escribe las palabras en orden. El nombre va en otra línea.",
+  "The text is cut into pieces. Here the name stays behind.": "El texto se corta en fragmentos. Aquí el nombre se queda atrás.",
+  "The model gets two times with no names, and answers with both.": "El modelo recibe dos tiempos sin nombre, y responde con los dos.",
+  "The repair: write each value next to its name.": "El arreglo: escribir cada valor junto a su nombre.",
+  "The text is cut the same way, but the cut no longer separates them.": "El texto se corta igual, pero el corte ya no los separa.",
+  "The model reads the name, and the answer is right.": "El modelo lee el nombre, y la respuesta es correcta.",
+  "Again": "Otra vez",
+  "Go on": "Seguir",
+  "Requests per minute": "Solicitudes por minuto",
+  "Largest file": "Archivo máximo",
+  "Start": "Inicio",
+  "7 days": "7 días",
+  "2 working days": "2 días hábiles",
+  "Team": "Equipo",
+  "30 days": "30 días",
+  "8 hours": "8 horas",
+  "The table of the plans": "La tabla de los planes",
+  "<b class=\"who\">Assistant</b>": "<b class=\"who\">Asistente</b>",
+  "<b class=\"who\">You</b>": "<b class=\"who\">Tú</b>",
+  "The file says: draw ": "El archivo dice: dibuja ",
+  " across and ": " hacia la derecha y ",
+  " down. ": " hacia abajo. ",
+  "It does not say “column”, “row”, or what the word belongs to.": "No dice “columna”, ni “fila”, ni a qué pertenece la palabra.",
+  "Plan Requests per minuteLargest ﬁle Logs are keptSupport answers in": "Plan Solicitudes por minutoArchivo máximoLos logs duran Soporte responde en",
+  "Nothing yet.": "Nada todavía.",
+  "The text that comes out": "El texto que sale",
+  "This is the page. Press the button, and look at where the words go.": "Esta es la página. Pulsa el botón, y mira adónde van las palabras.",
+  "Extract the text": "Extraer el texto",
+  "All the words came out. Compare: on the page each number is under its name. Now a search needs small pieces, so we cut.": "Salieron todas las palabras. Compara: en la página cada número está debajo de su nombre. Ahora una búsqueda necesita fragmentos pequeños, así que cortamos.",
+  "Cut the text": "Cortar el texto",
+  "The names stayed in one piece, and the numbers in another. The search brings the piece that says “Start”.": "Los nombres quedaron en un fragmento, y los números en otro. La búsqueda trae el fragmento que dice “Inicio”.",
+  "Ask the assistant": "Preguntar al asistente",
+  "How long are the logs kept in the plan “Start”?": "¿Cuánto tiempo se guardan los logs en el plan “Inicio”?",
+  "The logs for the \"Start\" plan are kept for 2 working days.": "Los logs del plan “Inicio” se guardan 2 días hábiles.",
+  "It says “2 working days”. Is that true? On the page, tap how long the logs of “Start” are kept.": "Dice “2 días hábiles”. ¿Es verdad? En la página, toca cuánto tiempo se guardan los logs de “Inicio”.",
+  " Slide the page to see all of it.": " Desliza la página para verla toda.",
+  "Start 60 5 MB 7 days <mark>2 working days</mark>": "Inicio 60 5 MB 7 días <mark>2 días hábiles</mark>",
+  "Yes, 7 days. The assistant took the time of support. In its piece there are two times, and no names to tell them apart. Let’s give them back.": "Sí, 7 días. El asistente tomó el tiempo del soporte. En su fragmento hay dos tiempos, y ningún nombre para distinguirlos. Vamos a devolvérselos.",
+  "Repair the row": "Arreglar la fila",
+  "That is the name of a column. Go down from “Logs are kept” to the row of “Start”.": "Ese es el nombre de una columna. Baja desde “Los logs duran” hasta la fila de “Inicio”.",
+  "“${0}” is in the row of “${1}”. Look for “Start”.": "“${0}” está en la fila de “${1}”. Busca “Inicio”.",
+  "That is the plan. Move to the right in its row.": "Ese es el plan. Muévete a la derecha en su fila.",
+  "“${0}” is under “${1}”. Look for “Logs are kept”.": "“${0}” está debajo de “${1}”. Busca “Los logs duran”.",
+  "You write the row again": "Tú escribes la fila otra vez",
+  "its name?": "¿su nombre?",
+  "The names of the columns": "Los nombres de las columnas",
+  "Not that one. On the page, go up from “${0}”: what is at the top?": "Ese no es. En la página, sube desde “${0}”: ¿qué hay arriba?",
+  "Which name does “${0}” have? Go up from its cell on the page.": "¿Qué nombre tiene “${0}”? Sube desde su celda en la página.",
+  "You did one row by hand. A program can do the same: it uses the lines of the table to find each cell, and the first row for the names.": "Hiciste una fila a mano. Un programa puede hacer lo mismo: usa las líneas de la tabla para encontrar cada celda, y la primera fila para los nombres.",
+  "Do the other rows": "Hacer las otras filas",
+  "The repaired text": "El texto arreglado",
+  "Each row now says what each number is, also if somebody cuts under it. Ask the same question.": "Ahora cada fila dice qué es cada número, aunque alguien corte por debajo. Haz la misma pregunta.",
+  "Ask again": "Preguntar otra vez",
+  "Before, with the numbers alone": "Antes, con los números solos",
+  "The logs are kept for 7 days in the \"Start\" plan.": "Los logs se guardan 7 días en el plan “Inicio”.",
+  "Now, with each number and its name": "Ahora, con cada número y su nombre",
+  "The same model and the same question. You only changed the text that it reads.": "El mismo modelo y la misma pregunta. Solo cambiaste el texto que lee.",
+  "Play again": "Jugar otra vez",
+  "What is the largest payment to Brazil?": "¿Cuál es el mayor pago a Brasil?",
+  "Country": "País",
+  "Last hour": "Última hora",
+  "Arrives in": "Llega en",
+  "Mexico": "México",
+  "1 day": "1 día",
+  "Spain": "España",
+  "2 days": "2 días",
+  "Brazil": "Brasil",
+  "3 days": "3 días",
+  "Japan": "Japón",
+  "4 days": "4 días",
+  "Canada": "Canadá",
+  "In the order of the file": "En el orden del archivo",
+  "It takes the words in the order in which they were saved.": "Toma las palabras en el orden en que se guardaron.",
+  "Country\nMexico\nSpain\nBrazil\nJapan\nCanada\nLast hour\n16:30\n14:00\n15:00\n11:30\n17:00\nArrives in\n1 day\n2 days\n3 days\n4 days\n1 day\nLargest payment\n50,000\n80,000\n20,000\n60,000\n90,000": "País\nMéxico\nEspaña\nBrasil\nJapón\nCanadá\nÚltima hora\n16:30\n14:00\n15:00\n11:30\n17:00\nLlega en\n1 día\n2 días\n3 días\n4 días\n1 día\nMayor pago\n50,000\n80,000\n20,000\n60,000\n90,000",
+  "The largest payment to Brazil is 80,000.": "El mayor pago a Brasil es 80,000.",
+  "With the whole text": "Con todo el texto",
+  "80,000 is the one of Spain. This file was saved column by column, so “Brazil” and “20,000” are far from each other. Choose another one.": "80,000 es el de España. Este archivo se guardó columna por columna, así que “Brasil” y “20,000” están lejos uno del otro. Elige otra.",
+  "By position on the page": "Por la posición en la página",
+  "It joins the words that are at the same height.": "Une las palabras que están a la misma altura.",
+  "Country Last hour Arrives in Largest payment": "País Última hora Llega en Mayor pago",
+  "The largest payment to Brazil was $20,000.": "El mayor pago a Brasil fue de $20,000.",
+  "With the whole page. There is no “$” on it: the model added it.": "Con toda la página. No hay ningún “$” en ella: lo agregó el modelo.",
+  "The document does not provide information about the largest payment to Brazil.": "El documento no da información sobre el mayor pago a Brasil.",
+  "With the row of Brazil alone": "Con la fila de Brasil sola",
+  "It works while the names travel with the rows. It is the same problem as before: one cut, and they are lost. Is there a text where each value has its name?": "Funciona mientras los nombres viajen con las filas. Es el mismo problema de antes: un corte, y se pierden. ¿Hay un texto donde cada valor tenga su nombre?",
+  "By the lines of the table": "Por las líneas de la tabla",
+  "It looks for lines, and it takes what is between them. It is the one that worked with the first document.": "Busca líneas, y toma lo que hay entre ellas. Es la que funcionó con el primer documento.",
+  "There is nothing to give. This table has no lines between its cells, so the program found no table. It gave no error either.": "No hay nada que darle. Esta tabla no tiene líneas entre sus celdas, así que el programa no encontró ninguna tabla. Tampoco dio un error.",
+  "By the gaps between the words": "Por los espacios entre las palabras",
+  "It looks for the empty space between the columns. Then we write each value with its name.": "Busca el espacio vacío entre las columnas. Después escribimos cada valor con su nombre.",
+  "The largest payment to Brazil was made last hour at 15:00 and arrives in 3 days, with a total of 20,000 people involved.": "El mayor pago a Brasil se hizo en la última hora, a las 15:00, y llega en 3 días, con un total de 20,000 personas involucradas.",
+  "With the whole table": "Con toda la tabla",
+  "Good choice: here each value has its name, and still the answer is wrong. One name came out badly. Compare with the page, and tap that name.": "Buena elección: aquí cada valor tiene su nombre, y aun así la respuesta está mal. Un nombre salió mal. Compara con la página, y toca ese nombre.",
+  "Ways to read the page": "Formas de leer la página",
+  "(nothing came out)": "(no salió nada)",
+  "Compare this text with the page. Can you still tell which payment belongs to Brazil? ${0} more to open.": "Compara este texto con la página. ¿Todavía puedes saber qué pago es de Brasil? Te falta abrir: ${0}.",
+  "You have seen the four. Now choose the one that you would give to the assistant.": "Ya viste las cuatro. Ahora elige la que le darías al asistente.",
+  "Choose": "Elegir",
+  "Someone will ask: “${0}” Which text do you give to the assistant?": "Alguien preguntará: “${0}” ¿Qué texto le das al asistente?",
+  "Give it this one": "Darle este",
+  "“${0}” is the same on the page. Try another name.": "“${0}” es igual en la página. Prueba otro nombre.",
+  "Yes. The page says “Largest payment”. The program cut the name, and the model invented the people. Nothing gave an error.": "Sí. La página dice “Mayor pago”. El programa cortó el nombre, y el modelo inventó a las personas. Nada dio un error.",
+  "Correct the name": "Corregir el nombre",
+  "Largest payment": "Mayor pago",
+  "Before, with the name “Largest”": "Antes, con el nombre “Mayor”",
+  "The largest payment to Brazil was 20,000.": "El mayor pago a Brasil fue de 20,000.",
+  "Now, with the name “Largest payment”": "Ahora, con el nombre “Mayor pago”",
+  "One word was missing in the names, and the answer changed. You found it because you looked at the page.": "Faltaba una palabra en los nombres, y la respuesta cambió. Lo encontraste porque miraste la página.",
+  "Start again": "Empezar otra vez",
+  "A table without lines between its cells. Country, last hour, arrives in, largest payment. Mexico 16:30, 1 day, 50,000. Spain 14:00, 2 days, 80,000. Brazil 15:00, 3 days, 20,000. Japan 11:30, 4 days, 60,000. Canada 17:00, 1 day, 90,000.": "Una tabla sin líneas entre sus celdas. País, última hora, llega en, mayor pago. México 16:30, 1 día, 50,000. España 14:00, 2 días, 80,000. Brasil 15:00, 3 días, 20,000. Japón 11:30, 4 días, 60,000. Canadá 17:00, 1 día, 90,000.",
+  "Four ways to read it": "Cuatro formas de leerla",
+  "Largest": "Mayor",
+  " · seen": " · vista",
+  " at ": " en "
+ },
+ "same": [
+  "translate3d(${0}px,0,0)",
+  "blur(${0}px)",
+  "left:${0}%;top:${1}%;width:${2}%;height:${3}%",
+  "Plan:",
+  "out named",
+  "coc = coc * 2. + 5.;",
+  "coc = min(coc, 3.5);",
+  "Archivo",
+  "Equipo",
+  "Inicio",
+  "Los",
+  "MB",
+  "Negocio",
+  "Regulado",
+  "Solicitudes",
+  "Soporte",
+  "duran",
+  "días",
+  "en",
+  "hora",
+  "horas",
+  "hábiles",
+  "logs",
+  "minuto",
+  "máximo",
+  "por",
+  "responde",
+  "Plan"
+ ],
+ "code": {
+  "page.js": [
+   [
+    "const WORDS = [[\"Plan\",60.3,162.2,82.4,172.7],[\"Requests\",130.2,162.2,177.4,172.7],[\"per\",180.4,162.2,196.7,172.7],[\"minute\",199.6,162.2,234.0,172.7],[\"Largest\",259.7,162.2,297.7,172.7],[\"file\",300.6,162.2,315.8,172.7],[\"Logs\",338.3,162.2,363.4,172.7],[\"are\",366.3,162.2,382.1,172.7],[\"kept\",385.0,162.2,406.6,172.7],[\"Support\",430.0,162.2,470.2,172.7],[\"answers\",473.1,162.2,515.2,172.7],[\"in\",518.1,162.2,527.4,172.7],[\"Start\",60.3,192.2,82.4,202.7],[\"60\",130.2,192.2,141.9,202.7],[\"5\",259.7,192.2,265.6,202.7],[\"MB\",268.5,192.2,284.2,202.7],[\"7\",338.3,192.2,344.2,202.7],[\"days\",347.1,192.2,369.3,202.7],[\"2\",430.0,192.2,435.8,202.7],[\"working\",438.7,192.2,474.9,202.7],[\"days\",477.8,192.2,500.0,202.7],[\"Team\",60.3,221.4,85.9,231.9],[\"600\",130.2,221.4,147.7,231.9],[\"25\",259.7,221.4,271.4,231.9],[\"MB\",274.3,221.4,290.1,231.9],[\"30\",338.3,221.4,350.0,231.9],[\"days\",352.9,221.4,375.1,231.9],[\"8\",430.0,221.4,435.8,231.9],[\"hours\",438.7,221.4,465.0,231.9],[\"Business\",60.3,250.7,102.9,261.2],[\"3,000\",130.2,250.7,156.4,261.2],[\"100\",259.7,250.7,277.3,261.2],[\"MB\",280.2,250.7,295.9,261.2],[\"90\",338.3,250.7,350.0,261.2],[\"days\",352.9,250.7,375.1,261.2],[\"1\",430.0,250.7,435.8,261.2],[\"hour\",438.7,250.7,459.7,261.2],[\"Regulated\",60.3,280.7,108.1,291.2],[\"3,000\",130.2,280.7,156.4,291.2],[\"25\",259.7,280.7,271.4,291.2],[\"MB\",274.3,280.7,290.1,291.2],[\"400\",338.3,280.7,355.9,291.2],[\"days\",358.8,280.7,380.9,291.2],[\"1\",430.0,280.7,435.8,291.2],[\"hour\",438.7,280.7,459.7,291.2]];",
+    "const WORDS = [[\"Plan\",60.2,162.6,79.2,171.6],[\"Solicitudes\",129.2,162.6,177.2,171.6],[\"por\",179.7,162.6,194.2,171.6],[\"minuto\",196.7,162.6,226.7,171.6],[\"Archivo\",253.7,162.6,287.2,171.6],[\"máximo\",289.7,162.6,323.8,171.6],[\"Los\",348.2,162.6,364.2,171.6],[\"logs\",366.7,162.6,385.2,171.6],[\"duran\",387.7,162.6,412.7,171.6],[\"Soporte\",436.7,162.6,470.7,171.6],[\"responde\",473.2,162.6,513.7,171.6],[\"en\",516.2,162.6,526.7,171.6],[\"Inicio\",60.2,192.6,81.2,201.6],[\"60\",129.2,192.6,139.2,201.6],[\"5\",253.7,192.6,258.7,201.6],[\"MB\",261.2,192.6,274.7,201.6],[\"7\",348.2,192.6,353.2,201.6],[\"días\",355.7,192.6,372.8,201.6],[\"2\",436.7,192.6,441.7,201.6],[\"días\",444.2,192.6,461.3,201.6],[\"hábiles\",463.8,192.6,492.3,201.6],[\"Equipo\",60.2,221.8,88.3,230.8],[\"600\",129.2,221.8,144.3,230.8],[\"25\",253.7,221.8,263.7,230.8],[\"MB\",266.2,221.8,279.7,230.8],[\"30\",348.2,221.8,358.2,230.8],[\"días\",360.7,221.8,377.8,230.8],[\"8\",436.7,221.8,441.7,230.8],[\"horas\",444.2,221.8,466.8,230.8],[\"Negocio\",60.2,251.1,93.3,260.1],[\"3,000\",129.2,251.1,151.8,260.1],[\"100\",253.7,251.1,268.8,260.1],[\"MB\",271.3,251.1,284.8,260.1],[\"90\",348.2,251.1,358.2,260.1],[\"días\",360.7,251.1,377.8,260.1],[\"1\",436.7,251.1,441.7,260.1],[\"hora\",444.2,251.1,462.3,260.1],[\"Regulado\",60.2,281.1,98.8,290.1],[\"3,000\",129.2,281.1,151.8,290.1],[\"25\",253.7,281.1,263.7,290.1],[\"MB\",266.2,281.1,279.7,290.1],[\"400\",348.2,281.1,363.3,290.1],[\"días\",365.8,281.1,382.8,290.1],[\"1\",436.7,281.1,441.7,290.1],[\"hora\",444.2,281.1,462.3,290.1]];"
+   ],
+   [
+    "COLS = [51.4, 121.3, 250.9, 329.4, 421, 544.1]",
+    "COLS = [51.4, 120.4, 244.9, 339.4, 427.9, 544.1]"
+   ]
+  ],
+  "lesson.js": [
+   [
+    "EDGES = [51.4, 121.3, 250.9, 329.4, 421, 544.1]",
+    "EDGES = [51.4, 120.4, 244.9, 339.4, 427.9, 544.1]"
+   ]
+  ],
+  "sheets.js": [
+   [
+    "'338, 281'",
+    "'348, 281'"
+   ],
+   [
+    "NAME = TALL ? .37 : .27",
+    "NAME = TALL ? .34 : .24"
+   ]
+  ],
+  "words.js": [
+   [
+    "{ text: \"Plan\", x: 60.3, y: 162.2, w: 22.1 }",
+    "{ text: \"Plan\", x: 60.2, y: 162.6, w: 19.0 }"
+   ],
+   [
+    "{ text: \"Requests per minute\", x: 130.2, y: 162.2, w: 103.8 }",
+    "{ text: \"Requests per minute\", x: 129.2, y: 162.6, w: 97.5 }"
+   ],
+   [
+    "{ text: \"Largest file\", x: 259.7, y: 162.2, w: 56.1 }",
+    "{ text: \"Largest file\", x: 253.7, y: 162.6, w: 70.1 }"
+   ],
+   [
+    "{ text: \"Logs are kept\", x: 338.3, y: 162.2, w: 68.3 }",
+    "{ text: \"Logs are kept\", x: 348.2, y: 162.6, w: 64.5 }"
+   ],
+   [
+    "{ text: \"Support answers in\", x: 430.0, y: 162.2, w: 97.4 }",
+    "{ text: \"Support answers in\", x: 436.7, y: 162.6, w: 90.0 }"
+   ],
+   [
+    "{ text: \"Start\", x: 60.3, y: 192.2, w: 22.1 }",
+    "{ text: \"Start\", x: 60.2, y: 192.6, w: 21.0 }"
+   ],
+   [
+    "{ text: \"60\", x: 130.2, y: 192.2, w: 11.7 }",
+    "{ text: \"60\", x: 129.2, y: 192.6, w: 10.0 }"
+   ],
+   [
+    "{ text: \"5 MB\", x: 259.7, y: 192.2, w: 24.5 }",
+    "{ text: \"5 MB\", x: 253.7, y: 192.6, w: 21.0 }"
+   ],
+   [
+    "{ text: \"7 days\", x: 338.3, y: 192.2, w: 31.0 }",
+    "{ text: \"7 days\", x: 348.2, y: 192.6, w: 24.6 }"
+   ],
+   [
+    "{ text: \"2 working days\", x: 430.0, y: 192.2, w: 70.0 }",
+    "{ text: \"2 working days\", x: 436.7, y: 192.6, w: 55.6 }"
+   ],
+   [
+    "{ text: \"Team\", x: 60.3, y: 221.4, w: 25.6 }",
+    "{ text: \"Team\", x: 60.2, y: 221.8, w: 28.1 }"
+   ],
+   [
+    "{ text: \"600\", x: 130.2, y: 221.4, w: 17.5 }",
+    "{ text: \"600\", x: 129.2, y: 221.8, w: 15.1 }"
+   ],
+   [
+    "{ text: \"25 MB\", x: 259.7, y: 221.4, w: 30.4 }",
+    "{ text: \"25 MB\", x: 253.7, y: 221.8, w: 26.0 }"
+   ],
+   [
+    "{ text: \"30 days\", x: 338.3, y: 221.4, w: 36.8 }",
+    "{ text: \"30 days\", x: 348.2, y: 221.8, w: 29.6 }"
+   ],
+   [
+    "{ text: \"8 hours\", x: 430.0, y: 221.4, w: 35.0 }",
+    "{ text: \"8 hours\", x: 436.7, y: 221.8, w: 30.1 }"
+   ],
+   [
+    "{ text: \"Business\", x: 60.3, y: 250.7, w: 42.6 }",
+    "{ text: \"Business\", x: 60.2, y: 251.1, w: 33.1 }"
+   ],
+   [
+    "{ text: \"3,000\", x: 130.2, y: 250.7, w: 26.2 }",
+    "{ text: \"3,000\", x: 129.2, y: 251.1, w: 22.6 }"
+   ],
+   [
+    "{ text: \"100 MB\", x: 259.7, y: 250.7, w: 36.2 }",
+    "{ text: \"100 MB\", x: 253.7, y: 251.1, w: 31.1 }"
+   ],
+   [
+    "{ text: \"90 days\", x: 338.3, y: 250.7, w: 36.8 }",
+    "{ text: \"90 days\", x: 348.2, y: 251.1, w: 29.6 }"
+   ],
+   [
+    "{ text: \"1 hour\", x: 430.0, y: 250.7, w: 29.7 }",
+    "{ text: \"1 hour\", x: 436.7, y: 251.1, w: 25.6 }"
+   ],
+   [
+    "{ text: \"Regulated\", x: 60.3, y: 280.7, w: 47.8 }",
+    "{ text: \"Regulated\", x: 60.2, y: 281.1, w: 38.6 }"
+   ],
+   [
+    "{ text: \"3,000\", x: 130.2, y: 280.7, w: 26.2 }",
+    "{ text: \"3,000\", x: 129.2, y: 281.1, w: 22.6 }"
+   ],
+   [
+    "{ text: \"25 MB\", x: 259.7, y: 280.7, w: 30.4 }",
+    "{ text: \"25 MB\", x: 253.7, y: 281.1, w: 26.0 }"
+   ],
+   [
+    "{ text: \"400 days\", x: 338.3, y: 280.7, w: 42.6 }",
+    "{ text: \"400 days\", x: 348.2, y: 281.1, w: 34.6 }"
+   ],
+   [
+    "{ text: \"1 hour\", x: 430.0, y: 280.7, w: 29.7 }",
+    "{ text: \"1 hour\", x: 436.7, y: 281.1, w: 25.6 }"
+   ]
+  ]
+ }
+}

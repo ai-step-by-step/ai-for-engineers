@@ -8,17 +8,20 @@ In a JSON file: "text" has each English text with its Spanish ("data.js: system"
 and "code" the few lines of a script that depend on the language, such as a search of words in what the reader writes.
 A line of "code" can use window.ORIGINAL, that has the English of each recorded text: the words that a page counts are the ones of the original.
 ${0}, ${1}... are the values that a script puts in a text. In HTML, a tag keeps its attributes: <a> is the first link of the text.
+A picture with words has its Spanish version beside the JSON file, with the same name: level-4/extraction/table.png.
 If an English text changes, its Spanish is not found, and the build stops until someone writes the new one."""
 import json
 import os
 import pathlib
 import re
+import shutil
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 COURSE = HERE.parent
 INLINE = "a abbr b br cite code em i kbd mark q s small span strong sub sup".split()
 WORD = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
+CONTENT = re.compile(r"""(content: ?)"([^"]*[A-Za-z]{2,}[^"]*)\"""")
 BASE = ["kit.js", "theme.js", "parts.js", "move.js"]   # the shared scripts that have words
 
 
@@ -205,7 +208,6 @@ def script(code, words, where, address=lambda s: None):
 # --- HTML: each block of text, with its small tags inside.
 def html(text, words, where, address=lambda s: None):
     out, group = [], []
-    raw = None
     code_box = 0
 
     def flush():
@@ -215,23 +217,16 @@ def html(text, words, where, address=lambda s: None):
         group.clear()
         out.append(block(whole, words, where, bool(code_box)))
 
-    for token in re.findall(r"<!--[\s\S]*?-->|<[^>]+>|[^<]+", text):
+    # A script or a style is one piece: a "<" inside it does not begin a tag
+    for token in re.findall(r"<!--[\s\S]*?-->|<(?:script|style)\b[^>]*>[\s\S]*?</(?:script|style)>|<[^>]+>|[^<]+", text):
         name = re.match(r"</?([\w-]+)", token)
-        if raw:
-            if token == f"</{raw[0]}>":
-                body = "".join(raw[1])
-                out.append((script(body, words, where, address) if raw[0] == "script" else body) + token)
-                raw = None
-            else:
-                raw[1].append(token)
-            continue
         if token.startswith(("<!--", "<!")):
             flush()
             out.append(token)
         elif name and name[1] in ("script", "style"):
             flush()
-            out.append(token)
-            raw = (name[1], [])
+            start, body, end = re.match(r"(<[^>]*>)([\s\S]*)(</\w+>)$", token).groups()
+            out.append(start + (script(body, words, where, address) if name[1] == "script" else body) + end)
         elif name and name[1] not in INLINE:
             flush()
             code_box += (name[1] == "pre") * (-1 if token[1] == "/" else 1)
@@ -300,6 +295,12 @@ def split(link):
     return re.match(r"([^?#]*)(.*)", link).groups()
 
 
+def styles_of(page):
+    """The styles of a page that write words, such as content: "the cut" """
+    folder = COURSE / (page or "home")
+    return [f.name for f in sorted(folder.glob("*.css")) if CONTENT.search(f.read_text())]
+
+
 def scripts_of(page):
     folder = COURSE / (page or "home")
     return [] if re.fullmatch(r"level-\d", page) else sorted(f.name for f in folder.glob("*.js"))
@@ -309,7 +310,7 @@ def make(page, pages, strict=True):
     """{file of es/: its text} for one page"""
     words, files = words_of(page), {}
     here = pathlib.PurePosixPath(page)
-    spanish = {f"base/{f}" for f in BASE} | {(f"{p}/" if p else "home/") + f for p in pages for f in scripts_of(p)}
+    spanish = {f"base/{f}" for f in BASE} | {(f"{p}/" if p else "home/") + f for p in pages for f in scripts_of(p) + styles_of(p)}
 
     def place(link, folder):
         """The same link, from es/. What has a Spanish version is at the same distance; the rest is one folder further."""
@@ -320,7 +321,7 @@ def make(page, pages, strict=True):
         if target.startswith(".."):
             return None
         page_of = "" if target == "." else target.removesuffix("index.html").rstrip("/")
-        if target in spanish or page_of in pages and (path.endswith(("/", "index.html")) or path in (".", "..")):
+        if target in spanish or path.endswith(".png") and (HERE / target).exists() or page_of in pages and (path.endswith(("/", "index.html")) or path in (".", "..")):
             return link
         new = os.path.relpath(target, os.path.join("es", folder))
         return ("" if new.startswith(".") else "./") + new + ("/" if path.endswith("/") else "") + rest
@@ -352,6 +353,8 @@ def make(page, pages, strict=True):
     for name in scripts_of(page):
         source = words.code(name, (COURSE / folder / name).read_text())
         files[f"{folder}/{name}"] = script(source, words, name, address(folder))
+    for name in styles_of(page):
+        files[f"{folder}/{name}"] = CONTENT.sub(lambda m: f'{m[1]}"{words.find(m[2], name)}"', (COURSE / folder / name).read_text())
     if any("ORIGINAL" in t for t in files.values()):   # what the models wrote in English, for the pages that count its words
         known = {p[2] for p in pieces((COURSE / folder / "data.js").read_text()) if p[0] == "string"}
         pairs = {es: en for en, es in words.page["text"].items() if en in known}
@@ -387,6 +390,8 @@ def build(out):
             target = out / "es" / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(language(text, f"{up}../{other or 'index.html'}", "en", "English", "English version") if name.endswith(".html") else text)
+        for picture in (HERE / page).glob("*.png") if page else ():
+            shutil.copy(picture, out / "es" / page)
         english = out / page / "index.html"
         english.write_text(language(english.read_text(), f"{up}es/{other}", "es", "Español", "Versión en español"))
     return pages, old

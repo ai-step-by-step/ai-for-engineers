@@ -1,0 +1,24 @@
+{
+ "text": {
+  "Level 4: connect it": "Nivel 4: conéctalo",
+  "<a>AI for Engineers</a><span>Level 4</span>": "<a>AI for Engineers</a><span>Nivel 4</span>",
+  "Level 4. Give an agent your systems, your documents, and your messages.": "Nivel 4. Dale a un agente tus sistemas, tus documentos y tus mensajes.",
+  "Connect<br>it": "Conéctalo<br>",
+  "Three lessons, a practice, and a challenge. At the end, you can choose what to connect, find the text that is valid, and limit the damage of a lie.": "Tres lecciones, una práctica y un reto. Al final, podrás elegir qué conectar, encontrar el texto que es válido, y limitar el daño de una mentira.",
+  "<small>Lesson 17</small><b>APIs and MCP</b><span>How an agent reaches other systems, and how to choose which ones to connect.</span>": "<small>Lección 17</small><b>APIs y MCP</b><span>Cómo llega un agente a otros sistemas, y cómo elegir cuáles conectar.</span>",
+  "<small>Lesson 18</small><b>RAG</b><span>Answers from your documents: when you need them, and how to search them.</span>": "<small>Lección 18</small><b>RAG</b><span>Respuestas a partir de tus documentos: cuándo las necesitas, y cómo buscar en ellos.</span>",
+  "<small>Practice of lesson 18</small><b>Extraction</b><span>Before you can search a PDF, you must take the text out of it. Two decisions: its tables, and where to cut.</span>": "<small>Práctica de la lección 18</small><b>Extracción</b><span>Antes de poder buscar en un PDF, tienes que sacarle el texto. Dos decisiones: sus tablas, y dónde cortar.</span>",
+  "<small>Lesson 19</small><b>Security</b><span>The agent reads what strangers write. How to limit what a lie or an order in a text can do.</span>": "<small>Lección 19</small><b>Seguridad</b><span>El agente lee lo que escriben desconocidos. Cómo limitar lo que puede hacer una mentira o una orden en un texto.</span>",
+  "<small>Challenge</small><b>The building</b><span>The three ideas together. You prepare an assistant for a building of 60 homes, and then its week begins.</span>": "<small>Reto</small><b>El edificio</b><span>Las tres ideas juntas. Preparas un asistente para un edificio de 60 viviendas, y después empieza su semana.</span>",
+  "The lessons follow one example, an agent that looks for the cause of an alert in an online shop. It is only the example. Each lesson ends in another job, such as a library, a school, or a company that reads job applications, and the challenge is about a building. The systems are invented, and the answers of the models are real. Each lesson has a small program that you can run without a key. If you want to see first what a tool is, start with <a>lesson 7</a>.": "Las lecciones siguen un ejemplo, un agente que busca la causa de una alerta en una tienda en línea. Es solo el ejemplo. Cada lección termina en otro trabajo, como una biblioteca, una escuela, o una empresa que lee solicitudes de empleo, y el reto trata de un edificio. Los sistemas son inventados, y las respuestas de los modelos son reales, traducidas del inglés. Cada lección tiene un programa pequeño que puedes ejecutar sin clave. Si quieres ver primero qué es una herramienta, empieza por la <a>lección 7</a>.",
+  "Thousands of small spheres gather as one block. Then lines join it to three others.": "Miles de esferas pequeñas se reúnen en un bloque. Después unas líneas lo unen a otros tres."
+ },
+ "code": {
+  "index.html": [
+   [
+    "class=\"hero\" style=\"--h:16vw;--hs:21vw\"",
+    "class=\"hero\" style=\"--h:14vw;--hs:21vw\""
+   ]
+  ]
+ }
+}

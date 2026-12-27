@@ -67,6 +67,9 @@ class Course(unittest.TestCase):
                 self.assertIn('<html lang="es"', spanish, page)
                 self.assertIn('class="lang"', english, page)
                 self.assertEqual(re.findall(r'\bid="([^"]+)"', english), re.findall(r'\bid="([^"]+)"', spanish), page)
+                # The scripts inside a page are the same, except for their words
+                code = [[["".join(p[1] for p in translate.pieces(x) if p[0] == "code")] for x in re.findall(r"<script[^>]*>([\s\S]*?)</script>", text)] for text in (english, spanish)]
+                self.assertEqual(*code, page)
 
     def test_no_page_has_an_address_of_one_computer(self):
         for file in (ROOT / "course").rglob("*"):
