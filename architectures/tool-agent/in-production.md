@@ -133,7 +133,7 @@ Tell me how I turn it off, and how long it takes.
 
 1. Stripe, [Idempotent requests](https://docs.stripe.com/api/idempotent_requests).
 
-*The example is in [production.py](example/production.py), with a simulated service. The recommendations are ours. For the operation of a system that answers from documents, see [Operating it](../basic-rag/operating.md).*
+*The example is in [production.py](example/production.py), with a simulated service. The recommendations are ours. For the operation of a system that answers from documents, see [Operation](../rag/operation.md).*
 
 ---
 

@@ -66,7 +66,7 @@ The model continues from there, one token each time, until it writes `<|im_end|>
 
 | What you see | Why |
 |--------------|-----|
-| **It has no memory between calls.** You send the conversation again each time | The text is all that it has. See [A conversation with history](../../architectures/basic-rag/conversation.md) |
+| **It has no memory between calls.** You send the conversation again each time | The text is all that it has. See [Conversation](../../architectures/rag/conversation.md) |
 | **An order inside a document can work** | The system, the user, and a document are parts of the same text. The marks are a habit that it learned, not a wall. See [Prompt injection](../../architectures/tool-agent/prompt-injection.md) |
 | **The wrong template can give strange answers, without an error** | It is still a text, and the model continues it. We gave `instruct` the question about the lamp without its marks, and it did not answer either: "I have a lamp that I want to return. I have a receipt for it, but…" With others, such as the capital of France, the first sentence was right, and then it went on with Python code. So a quick test may not show it |
 | **A tool is also text** | The model writes the call, and your code runs it. See [Agent with tools](../../architectures/tool-agent/README.md) |
@@ -79,7 +79,7 @@ If you use an API, or Ollama with its chat, the template is already applied. If 
 
 We asked both for the warranty of the "Tidal K20 kettle", a product that we invented. `base` wrote "typically 1" before our limit of tokens cut it, and `instruct`: "The Tidal K20 kettle is covered by a 1-year manufacturing warranty." The second one is better written, and equally invented.
 
-Learning to answer includes learning that a question gets an answer. If the examples have few cases of "I do not know", the model learns to say something. That can be improved with training, and it changes between models. For your system, do not count on it: give the fact, ask for the source, and check in code what you can. See [Answering with sources](../../architectures/basic-rag/answering-with-sources.md).
+Learning to answer includes learning that a question gets an answer. If the examples have few cases of "I do not know", the model learns to say something. That can be improved with training, and it changes between models. For your system, do not count on it: give the fact, ask for the source, and check in code what you can. See [Answers](../../architectures/rag/answers.md).
 
 ## Architecture decision: base, assistant, or one that reasons first?
 

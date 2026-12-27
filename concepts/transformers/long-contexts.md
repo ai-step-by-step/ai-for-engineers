@@ -109,7 +109,7 @@ Repeating the question did not help here. In the study of 2023 it helped a lot i
 |--------|-----------|-----------|---------------------|
 | **Send everything** | It fits, and your test passes with the fact at the start, in the middle, and at the end | Time and memory in each call | The answers fail only with long inputs, or the first word takes too long |
 | **Send everything, with the same start** | Many questions about the same documents | The start cannot change | The documents are different for each user |
-| **Search first, and send a few parts** ([RAG](../../architectures/basic-rag/README.md)) | The answer is in a few parts | What the search does not find, the model cannot use | The questions need the complete text, such as a summary |
+| **Search first, and send a few parts** ([RAG](../../architectures/rag/README.md)) | The answer is in a few parts | What the search does not find, the model cannot use | The questions need the complete text, such as a summary |
 | **In parts, and then join** | A summary, or data from each page | More calls, and what joins two parts can be lost | The parts depend much on each other |
 | **A query in code** | The question has an exact key, such as an order | It needs structured data | The question is in free words |
 

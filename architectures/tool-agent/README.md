@@ -90,7 +90,7 @@ OWASP calls the main risk *excessive agency*: more functions, permissions, or au
 
 **A starting point:** let it read. Add one action, with its rules and its approval, when your tasks show that it chooses well. Then add the next one.
 
-**Do not use an agent if** you can write the steps before you start. That is a [workflow](workflow-or-agent.md), and it is easier to test. If it only has to answer from documents, use [basic RAG](../basic-rag/README.md). And if you cannot say when a task ended well, define that first.
+**Do not use an agent if** you can write the steps before you start. That is a [workflow](workflow-or-agent.md), and it is easier to test. If it only has to answer from documents, use [RAG](../rag/README.md). And if you cannot say when a task ended well, define that first.
 
 **How to connect the tools:** functions in your own code are the simplest for one system. A protocol such as MCP [[4]](#references) helps when several applications share the same tools.
 

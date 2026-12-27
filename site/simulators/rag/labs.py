@@ -1,4 +1,4 @@
-"""The data of the practices about RAG. The searches are of decisions/assistant-search, and the map is the text of the entry page."""
+"""The data of the practices about RAG. The searches are in search_labs.py, and the map is the text of the entry page."""
 import importlib.util
 import json
 import pathlib
@@ -7,7 +7,7 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[2]
-_spec = importlib.util.spec_from_file_location("assistant_search_labs", HERE.parent / "assistant-search" / "labs.py")
+_spec = importlib.util.spec_from_file_location("search_labs", HERE / "search_labs.py")
 search_labs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(search_labs)
 search = search_labs.search

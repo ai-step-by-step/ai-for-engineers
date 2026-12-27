@@ -1,6 +1,6 @@
 # Evaluate an AI system: instructions for agents
 
-Use this file when someone asks you to evaluate a system with a model, to compare two versions, or to find out why people complain about it. If they ask only for an explanation, answer that with their case, and change nothing. The ideas and their reasons are in [README.md](README.md), [a-model-as-a-judge.md](a-model-as-a-judge.md), and [observing-an-ai-system.md](observing-an-ai-system.md): read them first, because this file does not repeat them. For a RAG, read also [Testing](../../architectures/basic-rag/testing.md). For an agent, read [Evaluating an agent](../../architectures/tool-agent/evaluating-an-agent.md). The goal has two parts: a result that the person can trust, and a person who can repeat it without you.
+Use this file when someone asks you to evaluate a system with a model, to compare two versions, or to find out why people complain about it. If they ask only for an explanation, answer that with their case, and change nothing. The ideas and their reasons are in [README.md](README.md), [a-model-as-a-judge.md](a-model-as-a-judge.md), and [observing-an-ai-system.md](observing-an-ai-system.md): read them first, because this file does not repeat them. For a RAG, read also [Testing](../../architectures/rag/testing.md). For an agent, read [Evaluating an agent](../../architectures/tool-agent/evaluating-an-agent.md). The goal has two parts: a result that the person can trust, and a person who can repeat it without you.
 
 ## 1. Know what is asked
 

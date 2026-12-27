@@ -54,7 +54,7 @@ The same question with the five searches: `users have to log in again`.
 
 <!-- end of code -->
 
-The notebook [level-1-decide.ipynb](../../decisions/assistant-search/example/level-1-decide.ipynb) opens each search from the inside.
+The notebook [level-1-decide.ipynb](example/short-documents/level-1-decide.ipynb) opens each search from the inside.
 
 ## Sometimes the document is the problem
 
@@ -116,4 +116,4 @@ In this work a similar answer can be dangerous. So the most important decision i
 1. Thakur et al., [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663). Why BM25 is a baseline to compare with.
 2. Cormack, Clarke, and Büttcher, [Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods](https://doi.org/10.1145/1571941.1572114). How the two lists are joined.
 
-*Measured with our [example](../../decisions/assistant-search/example/search.py) and the model `BAAI/bge-small-en-v1.5`. In the assistant, no model writes: “had what it needed” means that the right document, or the live status, was in what a model would read. We count the calls, we do not measure time or cost. We wrote the documents and the questions, one title uses the same words as a question, and we chose the limit of “similar enough”, 0.6, after we saw the results. These are few questions: another model, or your data, can give another order. The recommendations without a source are ours.*
+*Measured with our [example](example/short-documents/search.py) and the model `BAAI/bge-small-en-v1.5`. In the assistant, no model writes: “had what it needed” means that the right document, or the live status, was in what a model would read. We count the calls, we do not measure time or cost. We wrote the documents and the questions, one title uses the same words as a question, and we chose the limit of “similar enough”, 0.6, after we saw the results. These are few questions: another model, or your data, can give another order. The recommendations without a source are ours.*

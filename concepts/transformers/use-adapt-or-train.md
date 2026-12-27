@@ -96,7 +96,7 @@ It is rare for one team, and there are good reasons:
 - **You must control all that it read,** by law or by contract.
 - **It has to be very small,** for one narrow task inside a device.
 
-"To know our documents" is not one of them. For that there is [RAG](../../architectures/basic-rag/README.md).
+"To know our documents" is not one of them. For that there is [RAG](../../architectures/rag/README.md).
 
 ## Architecture decision: use, adapt, or train?
 

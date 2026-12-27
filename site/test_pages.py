@@ -53,6 +53,7 @@ class Pages(unittest.TestCase):
         subprocess.run([sys.executable, "-B", SITE / "build.py", cls.folder.name], check=True, capture_output=True)
         cls.home = (pathlib.Path(cls.folder.name) / "guides.html").read_text()  # the first page of the guides; the one of the course is index.html, see test_course.py
         pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html") if not p.relative_to(cls.folder.name).parts[0].startswith(("level-", "es"))}
+        cls.moved = {name: pages.pop(name) for name in [*pages] if 'http-equiv="refresh"' in pages[name]}
         cls.panels = {name: html for name, html in pages.items() if "panels.css" in html}  # the new design, with its own format
         cls.pages = {name: html for name, html in pages.items() if name not in cls.panels}
 
@@ -85,8 +86,16 @@ class Pages(unittest.TestCase):
         self.assertNotIn("<!--", self.home)
         self.assertEqual(self.home.count("<h1"), 1)
         listed = re.findall(r'<li><strong><a href="([^"]+)">', self.home)
-        lessons = {name for name, html in self.pages.items() if '<strong>Level ' in html[html.rindex("<hr />"):]}
+        lessons = {name for name, html in self.pages.items() if '<strong>Level ' in html[html.rindex("<hr />"):]} | set(self.panels)
         self.assertEqual(sorted(listed), sorted(lessons))
+
+    def test_an_old_address_opens_the_page_that_has_its_topic(self):
+        self.assertEqual(len(self.moved), 16)
+        for name, html in self.moved.items():
+            place = pathlib.Path(self.folder.name) / name
+            new = re.search(r'content="0;url=([^"]+)"', html)[1]
+            self.assertIn("panels.css", (place.parent / new).read_text(), name)
+            self.assertIn(f'<a href="{new}">', html)
 
     def test_every_link_to_a_page_opens_one(self):
         folder = pathlib.Path(self.folder.name).resolve()
@@ -109,7 +118,7 @@ class Pages(unittest.TestCase):
                 for file, code in editors:
                     path = SITE.parent / pathlib.Path(name).parent / "example" / file
                     if not path.exists():
-                        path = SITE.parent / "decisions/assistant-search/example" / file
+                        path = SITE.parent / "architectures/rag/example/short-documents" / file
                     self.assertEqual(html.unescape(re.sub(r"<[^>]+>", "", code)), path.read_text().rstrip("\n"), file)
         self.assertTrue(found)
 

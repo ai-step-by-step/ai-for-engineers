@@ -105,7 +105,7 @@ Then show the three fields or texts that I could remove, and what test would tel
 
 ## The path
 
-Two levels, with the same three ways to use them as in the guide of [basic RAG](../../architectures/basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
+Two levels, with the same three ways to use them as in the guide of [RAG](../../architectures/rag/README.md): read a page, try it in the notebook, or build with your agent.
 
 ### Level 1: words
 

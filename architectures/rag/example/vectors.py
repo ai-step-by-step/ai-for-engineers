@@ -9,7 +9,7 @@ import answers
 import chunks
 import permissions
 
-SHARED = chunks.HERE.parents[2] / "decisions" / "assistant-search" / "example" / "vectors.py"
+SHARED = chunks.HERE / "short-documents" / "vectors.py"
 scope = {"__name__": "shared", "__file__": str(SHARED)}
 exec(SHARED.read_text(), scope)  # the same model of the other example, with the same function
 

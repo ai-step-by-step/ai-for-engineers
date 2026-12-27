@@ -41,7 +41,7 @@ They can be combined: a RAG system also needs a good prompt.
 <details>
 <summary><b>The same questions, answered in three ways</b></summary>
 
-The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 short documents from a fictional store. The same model answered the same 17 questions:
+The [RAG example](../architectures/rag/example/store/README.md) has 8 short documents from a fictional store. The same model answered the same 17 questions:
 
 | What the model received | Answers with the right fact |
 |-------------------------|-----------------------------|
@@ -55,7 +55,7 @@ The [basic RAG example](../architectures/basic-rag/example/README.md) has 8 shor
 - **One question failed in the three:** the documents list the countries where the store delivers, and the model did not conclude that Germany is not one of them. More text does not repair that.
 - **Fine-tuning was not tested** here. [Another example](../concepts/transformers/use-adapt-or-train.md) adapts a small model to one task, and compares it with a prompt and with embeddings.
 
-Try some of the questions in the [notebook](../architectures/basic-rag/example/level-1-prototype.ipynb), or run them all with `python3 compare.py`.
+Try some of the questions in the [notebook](../architectures/rag/example/store/level-1-prototype.ipynb), or run them all with `python3 compare.py`.
 
 </details>
 
@@ -113,7 +113,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [Basic RAG](../architectures/basic-rag/README.md) · [Evaluating a RAG system](../concepts/evaluating-a-rag-system.md) · [Workflow or agent](../architectures/tool-agent/workflow-or-agent.md)
+**Keep reading:** [RAG](../architectures/rag/README.md) · [Evaluating a RAG system](../concepts/evaluating-a-rag-system.md) · [Workflow or agent](../architectures/tool-agent/workflow-or-agent.md)
 
 ## References
 

@@ -69,7 +69,7 @@ The cylinders are saved steps. After a stop, each job continues from its last on
 | **State** | The status of each job and its history | The status and its history are saved together |
 | **Person** | Chooses a route, or approves a plan | What waits for days without anyone looking, and what is urgent and looks normal |
 
-Each route can use another architecture of this handbook: [basic RAG](../basic-rag/README.md) for the questions, the [agent with tools](../tool-agent/README.md) for the orders, and [data extraction](../data-extraction/README.md) for the invoices. The desk only needs to know that each one returns a plan.
+Each route can use another architecture of this handbook: [RAG](../rag/README.md) for the questions, the [agent with tools](../tool-agent/README.md) for the orders, and [data extraction](../data-extraction/README.md) for the invoices. The desk only needs to know that each one returns a plan.
 
 </details>
 

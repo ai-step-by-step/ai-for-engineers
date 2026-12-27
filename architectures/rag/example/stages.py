@@ -13,7 +13,7 @@ import chunks
 HERE = pathlib.Path(__file__).parent
 SAVED = HERE / "scores.json"
 MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-spec = importlib.util.spec_from_file_location("rag_search", HERE.parents[2] / "decisions" / "assistant-search" / "example" / "search.py")
+spec = importlib.util.spec_from_file_location("rag_search", HERE / "short-documents" / "search.py")
 search = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(search)
 

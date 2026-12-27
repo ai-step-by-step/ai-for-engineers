@@ -25,8 +25,9 @@ def pages(guide):
     return {p.stem: p.read_text() for p in (ROOT / guide).glob("*.md") if p.name != "AGENTS.md"}
 
 
-LEARNING, WORDS, AGENTS, EVALUATION, SEARCH, ASSISTANT, RAG = map(load, ("learning", "language", "tool-agent", "evaluation", "how-to-search", "assistant-search", "rag"))
-GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "how-to-search": ("decisions/how-to-search", SEARCH), "assistant-search": ("decisions/assistant-search", ASSISTANT), "rag": ("architectures/rag", RAG)}
+LEARNING, WORDS, AGENTS, EVALUATION, RAG = map(load, ("learning", "language", "tool-agent", "evaluation", "rag"))
+ASSISTANT = RAG.search_labs
+GUIDES = {"learning": ("concepts/learning", LEARNING), "language": ("concepts/language", WORDS), "tool-agent": ("architectures/tool-agent", AGENTS), "evaluation": ("concepts/evaluation", EVALUATION), "rag": ("architectures/rag", RAG)}
 
 
 class Practices(unittest.TestCase):
@@ -160,25 +161,8 @@ class Evaluation(unittest.TestCase):
         self.assertIn(f"| about {found:.0f} | about {wrong:.0f} |", self.PAGES["a-model-as-a-judge"])
 
 
-class HowToSearch(unittest.TestCase):
-    PAGE = pages("decisions/how-to-search")["README"]
-
-    def test_the_tables_have_the_numbers_of_the_searches(self):
-        ways = ("keyword", "semantic", "hybrid", "by rule")
-        rows = [("With a part number, **first place**", "code", 1, False), ("With the pump and what happens, **first three**", "both", 3, False), ("Only what happens, **first three**", "words", 3, False),
-                ("All, **first place**", "all", 1, False), ("All, **first three**", "all", 3, False), ("Only what happens, before", "words", 3, False), ("Only what happens, after", "words", 3, True),
-                ("With a part number, before", "code", 3, False), ("With a part number, after", "code", 3, True)]
-        for name, kind, k, signs in rows:
-            line = next(x for x in self.PAGE.splitlines() if x.startswith(f"| {name} |"))
-            shown = [int(re.search(r"\d+", cell)[0]) for cell in line.split("|")[2:6]]
-            self.assertEqual(shown, [SEARCH.count(kind, k, signs)[w] for w in ways], name)
-
-    def test_the_drafts_are_not_in_the_home_page(self):
-        self.assertNotIn("how-to-search", (ROOT / "site" / "home.md").read_text())
-
-
 class AssistantSearch(unittest.TestCase):
-    PAGE = pages("decisions/assistant-search")["README"]
+    PAGE = pages("architectures/rag")["search"]
 
     def test_the_tables_have_the_numbers_of_the_searches(self):
         five, three = ("exact", "keyword", "semantic", "hybrid", "filtered"), ("keyword", "semantic", "hybrid")
@@ -203,7 +187,6 @@ class AssistantSearch(unittest.TestCase):
         self.assertEqual((place[False]["semantic"], place[False]["hybrid"], place[True]["hybrid"]), (1, 9, 1))
         self.assertEqual(ASSISTANT.title(ASSISTANT.search.semantic("Is payment-service down right now?")[0]), "Payments down on 12 November")
         self.assertEqual([bool(x) for x in ASSISTANT.data("cases")["unknown"].values()], [False, True, True, True, True])
-        self.assertNotIn("assistant-search", (ROOT / "site" / "home.md").read_text())
 
 
 class Rag(unittest.TestCase):
@@ -319,7 +302,7 @@ class Rag(unittest.TestCase):
         self.assertEqual([len(x["decisions"]) for x in levels], [6, 3, 3])
         for d in (d for x in levels for d in x["decisions"]):
             self.assertTrue((ROOT / "architectures" / "rag" / d["href"].split("#")[0]).exists(), d["href"])
-        self.assertNotIn("architectures/rag", (ROOT / "site" / "home.md").read_text())
+        self.assertIn("architectures/rag/README.md", (ROOT / "site" / "home.md").read_text())
 
 
 if __name__ == "__main__":

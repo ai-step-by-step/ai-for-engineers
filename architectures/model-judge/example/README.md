@@ -51,7 +51,7 @@ The results are explained in [A model as a judge](../README.md), in "What happen
 - Mark the answers yourself before you look at `good`. In which ones do you disagree with us?
 - Tell the judge which products are kitchen appliances. Which false alarms disappear, and does a new error appear?
 - Use another model as the judge, with `CHAT_MODEL`.
-- Judge the answers of the [basic RAG example](../../basic-rag/example/README.md).
+- Judge the answers of the [RAG example](../../rag/example/store/README.md).
 
 ## Limits
 

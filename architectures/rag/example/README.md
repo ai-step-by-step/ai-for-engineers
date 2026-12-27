@@ -1,6 +1,10 @@
 # Example: a RAG for an invented software company
 
-Four handbooks and two PDFs, 26 questions in English and Spanish, and a script for each decision. The searches over short documents are in [another example](../../../decisions/assistant-search/example/README.md).
+Three examples, from the smallest one:
+
+- **This folder:** four handbooks and two PDFs, 26 questions in English and Spanish, and a script for each decision of [the guide](../README.md).
+- **[short-documents/](short-documents/README.md):** 49 short documents of the same company, and the searches of [Search](../search.md) and [Re-ranking](../re-ranking.md).
+- **[store/](store/README.md):** a complete RAG for an invented online store, with its chat, its permissions, and attacks. You run it with a model of your choice, and it grows in three notebooks.
 
 | Decision | Script | Step by step |
 |----------|--------|--------------|

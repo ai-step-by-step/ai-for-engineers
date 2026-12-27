@@ -51,7 +51,7 @@ def main(folder, pictures):
     global connection, broken
     site = folder / "ai-for-engineers"
     subprocess.run([sys.executable, "-B", ROOT / "site/build.py", site], check=True, capture_output=True)
-    drafts = [name for name in ("decisions/how-to-search", "decisions/assistant-search", "architectures/rag") if (site / name).exists()]
+    drafts = [name for name in ("architectures/basic-rag",) if (site / name).exists()]
     server = serve.Server(("127.0.0.1", 0), functools.partial(Handler, directory=folder))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     root, files = f"http://127.0.0.1:{server.server_port}/ai-for-engineers/", listed(site)

@@ -51,7 +51,7 @@ What reduces it, in the order that we would try:
 
 Divide them in the way that you will use the model. If it will predict the future, learn with January to May and test with June. If the same customer has ten orders, put the ten in the same group. If not, the model recognizes the customer, and you believe that it knows the rule.
 
-**It is the same with a prompt.** If you change your prompt until your 25 questions pass, they are your group to decide. That is why [the guide of RAG](../../architectures/basic-rag/testing.md) keeps some questions apart until the end.
+**It is the same with a prompt.** If you change your prompt until your 25 questions pass, they are your group to decide. That is why [the guide of RAG](../../architectures/rag/testing.md) keeps some questions apart until the end.
 
 ## A column that knows the future
 

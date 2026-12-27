@@ -140,7 +140,7 @@ One level, and three ways to use it: read a page, try it in the notebook, or bui
 
 **Build it:** ask your agent: "Follow concepts/evaluation/[AGENTS.md](AGENTS.md) to evaluate this system: [project]."
 
-**For your kind of system:** [testing a RAG](../../architectures/basic-rag/testing.md), where the search and the answer are tested apart, and [evaluating an agent](../../architectures/tool-agent/evaluating-an-agent.md), where you look at what it did.
+**For your kind of system:** [testing a RAG](../../architectures/rag/testing.md), where the search and the answer are tested apart, and [evaluating an agent](../../architectures/tool-agent/evaluating-an-agent.md), where you look at what it did.
 
 ## References
 

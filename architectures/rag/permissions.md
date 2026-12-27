@@ -105,4 +105,4 @@ A separate index for each client is also a good option, because mixing two would
 
 More about this risk: OWASP, [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
 
-*Measured with our [example](example/permissions.py). We invented the groups. The times of PostgreSQL are of our test for the first version of this guide, and you can repeat it with [pgvector.sql](../basic-rag/example/pgvector.sql). The recommendations without a source are ours.*
+*Measured with our [example](example/permissions.py). We invented the groups. The times of PostgreSQL are of our test for the first version of this guide, and you can repeat it with [pgvector.sql](example/store/pgvector.sql). The recommendations without a source are ours.*

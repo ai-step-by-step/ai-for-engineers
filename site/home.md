@@ -22,7 +22,7 @@ Six topics, in the order of [AI Made Simple](https://ai-step-by-step.github.io/a
 
 - **Do you want to understand it from the beginning?** Start with [How a model learns from examples](../concepts/learning/README.md).
 - **Do you use LLMs, and they surprise you?** Start with [What a model reads: tokens](../concepts/language/README.md).
-- **Do you want answers from your own documents?** Start with [How RAG works, and when to use it](../architectures/basic-rag/README.md).
+- **Do you want answers from your own documents?** Start with [How should my assistant answer from our own documents?](../architectures/rag/README.md).
 - **Do you want a model that acts?** Start with [An agent: a model that chooses the next step](../architectures/tool-agent/README.md).
 - **Does your system already answer, and sometimes badly?** Start with [How do we know that it did well?](../concepts/evaluation/README.md)
 

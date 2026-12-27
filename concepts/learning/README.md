@@ -71,7 +71,7 @@ With 0.03 the error does not go down slowly: it grows in each round, until the n
 After the training, all the examples can be deleted: the model is only two numbers. That explains things that you will see in much larger models:
 
 - **It does not look up its examples.** It cannot tell you which delivery taught it something.
-- **To correct one fact, you cannot edit a line.** You train again, or you give the fact from outside, as in [RAG](../../architectures/basic-rag/README.md).
+- **To correct one fact, you cannot edit a line.** You train again, or you give the fact from outside, as in [RAG](../../architectures/rag/README.md).
 - **It answers far from its examples.** Ours saw deliveries up to 10 km. Ask it for 60 km and it says 240 minutes, with the same confidence.
 - **It does not learn while you use it.** Its weights change only if somebody trains it again.
 
@@ -82,7 +82,7 @@ After the training, all the examples can be deleted: the model is only two numbe
 | **Supervised** | An input and its right answer, that a person or the past gave | These deliveries |
 | **Self-supervised** | Only data. A part is hidden, and that part is the answer | [A model that predicts the next word](../transformers/create-a-small-one.md#the-exercise-repeated-400-times) |
 | **With rewards** | The model tries, and something gives points to the result | A part of [how an assistant is trained](../transformers/from-text-to-assistant.md) |
-| **Without answers** | Only data, to find groups or strange cases | To group tickets by [their embeddings](../../architectures/basic-rag/types-of-embeddings.md) |
+| **Without answers** | Only data, to find groups or strange cases | To group tickets by [their embeddings](../../architectures/rag/embeddings.md) |
 
 The first three move weights to improve a number, and some of the last ones do too. What changes is where the right answer comes from, and that is usually the part that takes most of the work.
 

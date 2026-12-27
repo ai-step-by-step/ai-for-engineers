@@ -107,12 +107,11 @@ These guides go deeper in some topics. You can read them here.
 - Understand: [Inside an LLM: the transformer](concepts/transformers/README.md) · [From predicting text to an assistant](concepts/transformers/from-text-to-assistant.md) · [Long contexts: time, memory, and what gets lost](concepts/transformers/long-contexts.md) · [Types of transformers: which one for each job](concepts/transformers/types-of-transformers.md)
 - Create: [Create and train a small transformer](concepts/transformers/create-a-small-one.md) · [Use, adapt, or train from zero](concepts/transformers/use-adapt-or-train.md)
 
-**[Basic RAG](architectures/basic-rag/README.md):** one more tool: a search in documents
+**[RAG](architectures/rag/README.md):** one more tool: a search in documents
 
-- Prototype: [How RAG works, and when to use it](architectures/basic-rag/README.md) · [Preparing documents: from files to chunks](architectures/basic-rag/preparing-documents.md) · [Embeddings and semantic search](architectures/basic-rag/embeddings-and-search.md) · [Answering with sources](architectures/basic-rag/answering-with-sources.md) · [Test it with 25 questions](architectures/basic-rag/testing.md)
-- Chat: [Storing and updating the documents](architectures/basic-rag/storing-and-updating.md) · [A conversation with history](architectures/basic-rag/conversation.md) · [Keyword and hybrid search](architectures/basic-rag/hybrid-search.md) · [Improving it with real use](architectures/basic-rag/improving.md)
-- Company: [Permissions for each user](architectures/basic-rag/permissions.md) · [Search in stages, with a reranker](architectures/basic-rag/search-in-stages.md) · [Operating it: audit, scale, and failures](architectures/basic-rag/operating.md) · [A complete decision, and the final challenge](architectures/basic-rag/final-challenge.md)
-- To choose and build: [Types of chunks: which one, and when](architectures/basic-rag/types-of-chunks.md) · [Types of embeddings: which one, and when](architectures/basic-rag/types-of-embeddings.md) · [What to use: choosing the models](architectures/basic-rag/choosing-models.md)
+- Prototype: [How should my assistant answer from our own documents?](architectures/rag/README.md) · [What text is really in our files?](architectures/rag/extraction.md) · [Where do I cut a document?](architectures/rag/chunks.md) · [Which model decides what is similar?](architectures/rag/embeddings.md) · [How should my AI assistant search for technical answers?](architectures/rag/search.md) · [How do I know where an answer comes from?](architectures/rag/answers.md) · [How do I prove that it works?](architectures/rag/testing.md)
+- Chat: [Where do the documents live, and who updates them?](architectures/rag/storage.md) · [What does “and that one?” mean?](architectures/rag/conversation.md) · [How does it get better with use?](architectures/rag/real-use.md)
+- Company: [Who may read what?](architectures/rag/permissions.md) · [Is a second look worth the wait?](architectures/rag/re-ranking.md) · [Who answers when it fails?](architectures/rag/operation.md)
 
 <details>
 <summary><b>To design a complete system</b></summary>
@@ -137,10 +136,10 @@ Five small systems for a fictional store. [You choose the model](shared/README.m
 
 | Step | Question | Reading |
 |------|----------|---------|
-| 1. Build | How does it work? | [Basic RAG](architectures/basic-rag/README.md), then a notebook for each level: [prototype](architectures/basic-rag/example/level-1-prototype.ipynb), [chat](architectures/basic-rag/example/level-2-chat.ipynb), and [company](architectures/basic-rag/example/level-3-company.ipynb) |
-| 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) and section 6 of [the first notebook](architectures/basic-rag/example/level-1-prototype.ipynb) |
+| 1. Build | How does it work? | [RAG](architectures/rag/README.md), then a notebook for each level: [prototype](architectures/rag/example/store/level-1-prototype.ipynb), [chat](architectures/rag/example/store/level-2-chat.ipynb), and [company](architectures/rag/example/store/level-3-company.ipynb) |
+| 2. Evaluate | Does it work? | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) and section 6 of [the first notebook](architectures/rag/example/store/level-1-prototype.ipynb) |
 | 3. Decide | Did I need it? | [Prompting, RAG, or fine-tuning](decisions/prompting-rag-or-fine-tuning.md) |
-| 4. Protect | What if someone attacks it? | [Prompt injection](architectures/tool-agent/prompt-injection.md) and its [notebook](architectures/basic-rag/example/protect.ipynb) |
+| 4. Protect | What if someone attacks it? | [Prompt injection](architectures/tool-agent/prompt-injection.md) and its [notebook](architectures/rag/example/store/protect.ipynb) |
 
 **An agent that acts on orders**
 

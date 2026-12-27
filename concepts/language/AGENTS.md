@@ -1,6 +1,6 @@
 # Give a chat its memory: instructions for agents
 
-Use this file when someone asks you to add memory to a chat or an assistant, or to repair one that forgets, repeats, or uses an old fact. If they ask only for an explanation, answer that with their case, and change nothing. The ideas and their reasons are in [context-and-memory.md](context-and-memory.md) and [why-it-invents.md](why-it-invents.md): read them first, because this file does not repeat them. If the facts are in documents and not in the conversation, follow the instructions of [basic RAG](../../architectures/basic-rag/AGENTS.md). The goal has two parts: a chat that uses the last value of each fact, and a person who knows what is saved and why.
+Use this file when someone asks you to add memory to a chat or an assistant, or to repair one that forgets, repeats, or uses an old fact. If they ask only for an explanation, answer that with their case, and change nothing. The ideas and their reasons are in [context-and-memory.md](context-and-memory.md) and [why-it-invents.md](why-it-invents.md): read them first, because this file does not repeat them. If the facts are in documents and not in the conversation, follow the instructions of [RAG](../../architectures/rag/AGENTS.md). The goal has two parts: a chat that uses the last value of each fact, and a person who knows what is saved and why.
 
 ## 1. Look at what is sent now
 

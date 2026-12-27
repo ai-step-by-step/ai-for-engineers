@@ -11,7 +11,7 @@ Open it in VS Code, with the **Python** and **Jupyter** extensions from Microsof
 | `tracer.py` | Records the steps of an answer, one inside the other, and prints them |
 | `week.jsonl` | The traces of the five days |
 | `test_tracer.py` | Checks the recorder: `python3 -m unittest` |
-| `week.py` | Creates the five days, with [Ollama](https://ollama.com) and the [basic RAG example](../../architectures/basic-rag/example/README.md). **It says the solution** |
+| `week.py` | Creates the five days, with [Ollama](https://ollama.com) and the [RAG example](../../architectures/rag/example/store/README.md). **It says the solution** |
 
 The ideas are explained in [Observing an AI system](../../concepts/evaluation/observing-an-ai-system.md).
 

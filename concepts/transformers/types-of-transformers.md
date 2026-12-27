@@ -48,7 +48,7 @@ The same question, "I opened the box. Can I still send it back?", with three tex
 
 Both put the right one first. The first model makes the vector of each text **once**, before any question, so it can search in a large collection. The second reads each pair, so it sees how they fit, and it has to read again for each question. For that reason search finds, and a reranker orders the few that remain. A study made the difference concrete: to find the most similar pair among 10,000 sentences, reading pairs took about 65 hours, and comparing vectors took about 5 seconds [[4]](#references).
 
-The guide of RAG measures both with a larger collection: [types of embeddings](../../architectures/basic-rag/types-of-embeddings.md) and [search in stages](../../architectures/basic-rag/search-in-stages.md).
+The guide of RAG measures both with a larger collection: [Embeddings](../../architectures/rag/embeddings.md) and [Re-ranking](../../architectures/rag/re-ranking.md).
 
 ## Images and sound
 

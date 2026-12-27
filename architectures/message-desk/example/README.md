@@ -60,7 +60,7 @@ The results are explained in [Message desk](../README.md), in "What happened in 
 - Add a route for complaints. Which messages change their route without being complaints?
 - Split a message with two requests into two jobs, instead of sending it to a person.
 - Make the desk show the jobs that have waited for more than two days.
-- Connect a complete example to a route: [basic RAG](../../basic-rag/example/README.md) for questions, the [tool agent](../../tool-agent/example/README.md) for orders, or [data extraction](../../data-extraction/example/README.md) for invoices.
+- Connect a complete example to a route: [RAG](../../rag/example/store/README.md) for questions, the [tool agent](../../tool-agent/example/README.md) for orders, or [data extraction](../../data-extraction/example/README.md) for invoices.
 
 ## Limits
 

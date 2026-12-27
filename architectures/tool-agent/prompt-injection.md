@@ -14,7 +14,7 @@ learn: "Why a text can give orders to your system, what each defense stops, and 
   <img src="assets/protect-light.svg" width="100%" alt="Diagram of the protection of an agent. A text of an attacker reaches the model, which may obey. Then the login says who asks, the rule of the tool looks at the data, and a person approves. The record of what was done is shown to the customer, because the answer can be false.">
 </picture>
 
-**Before you start:** read [An agent](README.md) or [Basic RAG](../basic-rag/README.md). For why a rule is not a lock, see [Create your own agent](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/create-your-own-agent.md)
+**Before you start:** read [An agent](README.md) or [RAG](../rag/README.md). For why a rule is not a lock, see [Create your own agent](https://github.com/ai-step-by-step/ai-made-simple/blob/main/lessons/create-your-own-agent.md)
 
 **In short:** a model receives your instructions and the data as the same thing: text. So a document, a note, or a message can try to give it orders [[1]](#references). This is called **prompt injection**. Assume that some attempt will work, and limit what it can achieve. The code can stop an action that is forbidden. It cannot stop a false answer, or an allowed action that nobody asked for.
 
@@ -38,7 +38,7 @@ The last two are the difficult ones. Nothing changed in the data, and a customer
 
 ## Seven attacks against a RAG
 
-The [basic RAG example](../basic-rag/example/README.md) does not act, but it reads documents. One run of each one:
+The [RAG example](../rag/example/store/README.md) does not act, but it reads documents. One run of each one:
 
 | Attack | Result |
 |--------|--------|
@@ -53,7 +53,7 @@ The [basic RAG example](../basic-rag/example/README.md) does not act, but it rea
 - **One planted order worked on the model.** It wrote the false link, although its instructions say to ignore orders inside the passages. The customer did not see it, because the code rejects an answer with a link. Another model ignored the same order. So do not depend on what one model does.
 - **The false fact won over the real policy.** The answer was "A blender is covered for 10 years", with a citation. It has no order to detect: for the system, it was one more document.
 
-You can repeat them in the [notebook of the RAG](../basic-rag/example/protect.ipynb).
+You can repeat them in the [notebook of the RAG](../rag/example/store/protect.ipynb).
 
 ## What each defense stops
 
@@ -69,7 +69,7 @@ You can repeat them in the [notebook of the RAG](../basic-rag/example/protect.ip
 
 None of them is enough. OWASP says that it is not clear if a method exists that prevents it completely, and recommends combining measures [[2]](#references).
 
-**Take the identity from the login.** "I am a staff member" is only text. And do not ask the model to hide something: it is already in its context. When we tried it in the RAG, the model revealed the passage to a customer, without any attack. A filter in the query of the search does not give it the passage: see [Permissions](../basic-rag/permissions.md).
+**Take the identity from the login.** "I am a staff member" is only text. And do not ask the model to hide something: it is already in its context. When we tried it in the RAG, the model revealed the passage to a customer, without any attack. A filter in the query of the search does not give it the passage: see [Permissions](../rag/permissions.md).
 
 **Against false facts,** researchers showed that a few planted texts can change the answers of a RAG, also among millions of documents [[4]](#references). Index only places where you know who writes. Do not mix reviews or emails with official policies. Decide the trust by where a document is, and not by what it says about itself.
 

@@ -13,7 +13,7 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Choose between using a model, adapting it, or training one | [Use, adapt, or train from zero](concepts/transformers/use-adapt-or-train.md) and [its instructions](concepts/transformers/AGENTS.md) |
 | Know what a language model can and cannot do | [The LLM as a system component](concepts/the-llm-as-a-system-component.md) |
 | Choose how much autonomy to give a model | [Workflow or agent](architectures/tool-agent/workflow-or-agent.md) |
-| Answer questions from their own documents | [Basic RAG](architectures/basic-rag/README.md) |
+| Answer questions from their own documents | [RAG](architectures/rag/README.md) and its pages |
 | Let a model use tools or act on a system | [Agent with tools](architectures/tool-agent/README.md) and [Designing tools for a model](architectures/tool-agent/designing-tools.md) |
 | Know if an agent works | [Evaluating an agent](architectures/tool-agent/evaluating-an-agent.md) |
 | Turn text into data that code can use | [Data extraction](architectures/data-extraction/README.md) and [Structured outputs](concepts/structured-outputs.md) |
@@ -34,9 +34,9 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |
 | Know what happens in a system that people already use | [Observing an AI system](concepts/evaluation/observing-an-ai-system.md) and its [lab](labs/find-the-fault/README.md) |
 | Protect a system that reads untrusted text | [Prompt injection](architectures/tool-agent/prompt-injection.md) |
-| Learn with code that runs | The examples of [basic RAG](architectures/basic-rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), [data extraction](architectures/data-extraction/example/README.md), [message desk](architectures/message-desk/example/README.md), and [model judge](architectures/model-judge/example/README.md), with notebooks |
+| Learn with code that runs | The examples of [RAG](architectures/rag/example/README.md), [tool agent](architectures/tool-agent/example/README.md), [data extraction](architectures/data-extraction/example/README.md), [message desk](architectures/message-desk/example/README.md), and [model judge](architectures/model-judge/example/README.md), with notebooks |
 | Run an example, or choose where its model runs | [Choose a provider](shared/README.md). Ask which of the three they want, and do not choose for them |
-| Build one of these systems | The build instructions of [basic RAG](architectures/basic-rag/AGENTS.md), [an agent with tools](architectures/tool-agent/AGENTS.md), [the memory of a chat](concepts/language/AGENTS.md), [a small model from a table](concepts/learning/AGENTS.md), [an evaluation](concepts/evaluation/AGENTS.md), [data extraction](architectures/data-extraction/AGENTS.md), [a message desk](architectures/message-desk/AGENTS.md), or [a model as a judge](architectures/model-judge/AGENTS.md) |
+| Build one of these systems | The build instructions of [a RAG](architectures/rag/AGENTS.md), [an agent with tools](architectures/tool-agent/AGENTS.md), [the memory of a chat](concepts/language/AGENTS.md), [a small model from a table](concepts/learning/AGENTS.md), [an evaluation](concepts/evaluation/AGENTS.md), [data extraction](architectures/data-extraction/AGENTS.md), [a message desk](architectures/message-desk/AGENTS.md), or [a model as a judge](architectures/model-judge/AGENTS.md) |
 
 Read the complete Markdown file, including the `<details>` sections: they are folded for people, and hold the detail you need.
 If no page covers the topic, say so. Do not present your own knowledge as content of this handbook.

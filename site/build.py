@@ -58,15 +58,17 @@ GUIDES = {"concepts/learning": {
         "Level 2: create": ["create-a-small-one.md", "use-adapt-or-train.md"],
         "To build": [],
     },
-}, "architectures/basic-rag": {
-    "name": "Basic RAG",
-    "simulator": "basic-rag",
+}, "architectures/rag": {
+    "name": "RAG",
+    "simulator": "rag",
+    "design": "panels",      # the new design. The other guides have the first one
+    "example": "architectures/rag/example/short-documents",
     "art": ["prototype", "chat", "company"],
     "levels": {
-        "Level 1: prototype": ["README.md", "preparing-documents.md", "embeddings-and-search.md", "answering-with-sources.md", "testing.md"],
-        "Level 2: chat": ["storing-and-updating.md", "conversation.md", "hybrid-search.md", "improving.md"],
-        "Level 3: company": ["permissions.md", "search-in-stages.md", "operating.md", "final-challenge.md"],
-        "To choose and build": ["types-of-chunks.md", "types-of-embeddings.md", "choosing-models.md"],
+        "Level 1: prototype": ["README.md", "extraction.md", "chunks.md", "embeddings.md", "search.md", "answers.md", "testing.md"],
+        "Level 2: chat": ["storage.md", "conversation.md", "real-use.md"],
+        "Level 3: company": ["permissions.md", "re-ranking.md", "operation.md"],
+        "To build": [],
     },
 }, "architectures/tool-agent": {
     "name": "Agents",
@@ -88,35 +90,12 @@ GUIDES = {"concepts/learning": {
     },
 }}
 # Pages that are being tested. They are built, and the home page and the links above do not name them. "topic" is the guide that they belong to.
-DRAFTS = {"decisions/how-to-search": {
-    "name": "How to search",
-    "topic": "architectures/basic-rag",
-    "simulator": "how-to-search",
-    "levels": {
-        "Level 1: decide": ["README.md"],
-        "To build": [],
-    },
-}, "decisions/assistant-search": {
-    "name": "Assistant search",
-    "topic": "architectures/basic-rag",
-    "simulator": "assistant-search",
-    "levels": {
-        "Level 1: decide": ["README.md"],
-        "To build": [],
-    },
-}, "architectures/rag": {      # the new design, "panels". It will take the place of basic-rag
-    "name": "RAG",
-    "topic": "architectures/basic-rag",
-    "simulator": "rag",
-    "design": "panels",
-    "example": "decisions/assistant-search/example",
-    "levels": {
-        "Level 1: decide": ["README.md", "extraction.md", "chunks.md", "embeddings.md", "search.md", "answers.md", "testing.md"],
-        "Level 2: chat": ["storage.md", "conversation.md", "real-use.md"],
-        "Level 3: company": ["permissions.md", "re-ranking.md", "operation.md"],
-        "To build": [],
-    },
-}}
+DRAFTS = {}
+# The addresses of the first guide of RAG. Each one opens the page that has its topic now
+MOVED = {f"architectures/basic-rag/{old}.html": f"architectures/rag/{new}.html" for old, new in {
+    "index": "index", "preparing-documents": "chunks", "types-of-chunks": "chunks", "embeddings-and-search": "embeddings", "types-of-embeddings": "embeddings", "choosing-models": "embeddings",
+    "answering-with-sources": "answers", "testing": "testing", "storing-and-updating": "storage", "conversation": "conversation", "hybrid-search": "search", "improving": "real-use",
+    "permissions": "permissions", "search-in-stages": "re-ranking", "operating": "operation", "final-challenge": "operation"}.items()}
 ALL = {**GUIDES, **DRAFTS}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in ALL.items() for name in sum(g["levels"].values(), [])}
 
@@ -423,9 +402,16 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
+    for old, new in MOVED.items():
+        (OUT / old).parent.mkdir(parents=True, exist_ok=True)
+        up = "../" * (len(pathlib.Path(old).parts) - 1) + new
+        (OUT / old).write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>This page moved</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={up}">
+<link rel="icon" href="data:,"></head><body><main><h1>This page moved</h1><p><a href="{up}">Open the new page</a></p></main></body></html>
+''')
     repository.finish(OUT)
     share.finish(OUT)
-    offline.finish(OUT, DRAFTS)      # after every other file, because it lists them
+    offline.finish(OUT, [*DRAFTS, "architectures/basic-rag"])      # after every other file, because it lists them
     for line in old:
         print("This Spanish is not used any more, because its English changed:", line)
     print("Built the course, with", len(spanish), "pages in Spanish, and", built, "pages of the guides in", OUT, "with links to files in", FILES)

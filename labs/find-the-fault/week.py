@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).parent
-RAG = HERE.parents[1] / "architectures/basic-rag/example"
+RAG = HERE.parents[1] / "architectures/rag/example/store"
 sys.path.insert(0, str(RAG))
 
 import models  # noqa: E402

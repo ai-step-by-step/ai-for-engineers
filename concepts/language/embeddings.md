@@ -51,7 +51,7 @@ To search, you use a model that was trained to give one vector to a complete tex
 | Opened items have a warranty of 2 years. | .78 |
 | The kettle is blue. | .46 |
 
-Only the third one says the same, and it is below two that say something else. For a search this is fine: the first four are about returns or opened items, and [the model that answers](../../architectures/basic-rag/answering-with-sources.md) reads them. To decide with that number is not fine.
+Only the third one says the same, and it is below two that say something else. For a search this is fine: the first four are about returns or opened items, and [the model that answers](../../architectures/rag/answers.md) reads them. To decide with that number is not fine.
 
 <!-- web: near -->
 
@@ -86,7 +86,7 @@ This is why you send a complete sentence to an embedding model, and not a loose 
 | **Embeddings** | To find candidates about a topic, to group, or to recommend | A negation or a number changes little | You have to decide, and not only to find |
 | **A model that reads both texts** | To decide if they say the same, or if one supports the other | Slower: it reads each pair. And it can be wrong, so you have to test it | There are too many pairs. First reduce them with embeddings |
 
-**A starting point:** embeddings to find, and something that reads to decide. That is also the design of RAG. Which type to choose, with measures, is in [Types of embeddings](../../architectures/basic-rag/types-of-embeddings.md), and how to search is in [Embeddings and search](../../architectures/basic-rag/embeddings-and-search.md).
+**A starting point:** embeddings to find, and something that reads to decide. That is also the design of RAG. Which type to choose, with measures, is in [Embeddings](../../architectures/rag/embeddings.md), and how to search is in [Search](../../architectures/rag/search.md).
 
 ## Ask your agent
 

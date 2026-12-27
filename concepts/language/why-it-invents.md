@@ -42,7 +42,7 @@ So compare the two models inside a row, and not one row with another.
 - **The larger model invented the same, until it had permission.** Its size did not stop it. What changed is that it follows the rule.
 - **The wrong text is as bad as none.** The small one said six times that the product "does not have a warranty", and the text did not say that. The larger one took the years of the other product and gave them to this one. A customer would believe both.
 - **A rule depends on the model.** "If you are not sure" worked 10 of 10 times in one, and in the other it did nothing. So test it with your model, and again when you change it.
-- **The right text worked in the four cases.** To bring it is the work of [RAG](../../architectures/basic-rag/README.md) and of the tools of an agent.
+- **The right text worked in the four cases.** To bring it is the work of [RAG](../../architectures/rag/README.md) and of the tools of an agent.
 
 ## The doubt is inside, and the sentence hides it
 
@@ -76,7 +76,7 @@ You can see the first cause in a very small case: [a transformer that invents th
 |---|---|---|
 | **The fact in the context**: search, a tool, or a document | The largest change of our test | The text can be the wrong one, or old |
 | **Permission not to answer**, and an exact sentence for it | From 10 false answers to 3 or to 0, with the wrong text | It also uses it with a question that it could answer. Count both errors |
-| **The source of each fact** | A person, or your code, can look | A source can be real and not say that. See [Check the draft](../../architectures/basic-rag/answering-with-sources.md#check-the-draft) |
+| **The source of each fact** | A person, or your code, can look | A source can be real and not say that. See [Answers](../../architectures/rag/answers.md) |
 | **A check in code** | A number of the answer must be in the text that it received | It does not detect a true number in a false sentence |
 
 And one that is not in the table, because it is not a remedy: "do not invent" in the prompt. The model has only a weak signal of when it does it.

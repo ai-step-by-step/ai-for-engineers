@@ -26,7 +26,7 @@ Folders follow the type of content. The topic area goes in the `area` field at t
 | `architectures/` | Reference architectures, one folder each |
 | `course/` | The lessons of the course, as web pages. [How they are made](course/README.md) |
 
-Add an `AGENTS.md` next to a page only when there is something to build or run, as in [basic RAG](architectures/basic-rag/AGENTS.md). It holds the steps and checks, and links to the page for the explanation.
+Add an `AGENTS.md` next to a page only when there is something to build or run, as in [RAG](architectures/rag/AGENTS.md). It holds the steps and checks, and links to the page for the explanation.
 
 Use lowercase file names with hyphens, without numbers. Keep images in an `assets/` folder next to the page that uses them.
 

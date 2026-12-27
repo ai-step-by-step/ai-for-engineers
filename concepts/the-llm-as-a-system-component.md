@@ -87,7 +87,7 @@ Answer these for each model call, or give them to your coding agent along with y
 
 </details>
 
-**Keep reading:** [How a language model writes](language/how-a-language-model-writes.md) · [Thinking like an AI architect](thinking-like-an-ai-architect.md) · [Basic RAG](../architectures/basic-rag/README.md) · [Structured outputs](structured-outputs.md) · [Workflow or agent](../architectures/tool-agent/workflow-or-agent.md)
+**Keep reading:** [How a language model writes](language/how-a-language-model-writes.md) · [Thinking like an AI architect](thinking-like-an-ai-architect.md) · [RAG](../architectures/rag/README.md) · [Structured outputs](structured-outputs.md) · [Workflow or agent](../architectures/tool-agent/workflow-or-agent.md)
 
 ## References
 

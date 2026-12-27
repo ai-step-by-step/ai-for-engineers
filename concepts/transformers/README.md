@@ -155,7 +155,7 @@ Explain what changed, only with those results.
 
 ## The path
 
-Two levels, with the same three ways to use them as in the guide of [basic RAG](../../architectures/basic-rag/README.md#the-path): read a page, try it in the notebook, or build with your agent.
+Two levels, with the same three ways to use them as in the guide of [RAG](../../architectures/rag/README.md): read a page, try it in the notebook, or build with your agent.
 
 ### Level 1: understand the one that you use
 

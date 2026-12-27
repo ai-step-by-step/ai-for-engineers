@@ -8,7 +8,7 @@ last_reviewed: 2026-12-22
 
 ![Animated diagram. Test questions are written first: with an answer, without an answer, and restricted. The search is tested alone and finds 17 of 17 passages. The answers are tested next and 12 of 17 pass, because some contain only a citation. After the fixes, 17 of 17 pass. Twelve new questions pass too, but reading them shows one misleading answer.](assets/evaluating.svg)
 
-*The numbers come from the [basic RAG example](../architectures/basic-rag/example/README.md), with its first model. [View without animation](assets/evaluating-static.svg).*
+*The numbers come from the [RAG example](../architectures/rag/example/store/README.md), with its first model. [View without animation](assets/evaluating-static.svg).*
 
 **In short:** write questions with the answers you expect, test the search and the answer separately, and read what fails. A score tells you that something changed; reading tells you what.
 
@@ -62,7 +62,7 @@ The real limit is in a staff document, so the system was right not to reveal it.
 
 **Each rule has a price.** Later we made that check stricter: a number that only the user wrote is not a proof. It stops "you have 90 days" when only the question says 90. It also rejects one right answer, so with it the second model has 15 of 17, and not 16.
 
-These are small sets, run with small models on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/basic-rag/example/level-1-prototype.ipynb).
+These are small sets, run with small models on one computer. They show how to work, not how good RAG is in general. You can repeat the main steps in the [notebook](../architectures/rag/example/store/level-1-prototype.ipynb).
 
 </details>
 
@@ -137,7 +137,7 @@ Answer these, or give them to your coding agent along with your project:
 
 </details>
 
-**Keep reading:** [Basic RAG](../architectures/basic-rag/README.md) · [Prompting, RAG, or fine-tuning](../decisions/prompting-rag-or-fine-tuning.md) · [Prompt injection](../architectures/tool-agent/prompt-injection.md)
+**Keep reading:** [RAG](../architectures/rag/README.md) · [Prompting, RAG, or fine-tuning](../decisions/prompting-rag-or-fine-tuning.md) · [Prompt injection](../architectures/tool-agent/prompt-injection.md)
 
 ## References
 

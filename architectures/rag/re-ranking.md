@@ -115,4 +115,4 @@ The same four seconds in a chat with customers could be too many. The numbers of
 1. Nogueira and Cho, [Passage Re-ranking with BERT](https://arxiv.org/abs/1901.04085).
 2. Sun et al., [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents](https://arxiv.org/abs/2304.09542).
 
-*Measured with our [example](example/stages.py) and `ms-marco-MiniLM-L-6-v2`. The store is another example, with its own [script](../basic-rag/example/stages.py). Both collections are small and invented. The recommendations without a source are ours.*
+*Measured with our [example](example/stages.py) and `ms-marco-MiniLM-L-6-v2`. The store is another example, with its own [script](example/store/stages.py). Both collections are small and invented. The recommendations without a source are ours.*

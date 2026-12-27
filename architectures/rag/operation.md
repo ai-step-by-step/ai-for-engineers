@@ -100,6 +100,25 @@ Ask any of them for three things: the exact texts and scores of an answer, a fil
 </details>
 
 <details>
+<summary><b>From a requirement to a decision</b></summary>
+
+Start with what is true today in your system, and not with a list of parts:
+
+| Requirement | Decision | See |
+|-------------|----------|-----|
+| People have different permissions | Groups from the login, in the query of each search. Test with a person who may read little | [Permissions](permissions.md) |
+| People ask in several languages | A multilingual model of embeddings, and test questions in each language | [Embeddings](embeddings.md) |
+| People search codes, names, or numbers | A rule for the codes, or a search by words next to the one by meaning | [Search](search.md) |
+| A change must be seen in minutes | An event for each change, a queue, and an alert for the delay | [Storage](storage.md) |
+| Documents may not leave your systems | Both models on your computers, or in a cloud account that your company approved | [Embeddings](embeddings.md) |
+| A wrong answer has serious consequences | Checks in code, and a person who approves | [Answers](answers.md) |
+| People outside the team can write documents | A separate source, a review before indexing, and attacks as tests | [Prompt injection](../tool-agent/prompt-injection.md) |
+| An answer must start in about a second | Show the text while it is written, a smaller model, and no second look at first. But a check needs the complete draft: decide which one matters more | [Answers](answers.md) |
+| One question needs several searches | First, divide the question in code. Then think of an agent that searches | [Workflow or agent](../tool-agent/workflow-or-agent.md) |
+
+</details>
+
+<details>
 <summary><b>A decision written in one page</b></summary>
 
 One page for each important choice, with the [template](../../templates/adr.md). This one is invented:
