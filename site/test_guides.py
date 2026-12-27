@@ -261,7 +261,7 @@ class Rag(unittest.TestCase):
             self.assertEqual([c.strip() for c in line.strip("|").split("|")[1:]], [f"Right, {n}" if ok else "Old" for ok, n in RAG.data("updating")["all"][change].values()], name)
         self.assertEqual(self.rows("conversation", "The last question alone", "Joined with the one before", "Joined with all of them", "Completed by a small model"), list(RAG.data("talking")["all"].values()))
         change = RAG.data("using")["change"]
-        self.assertEqual(self.rows("real-use", "Repaired", "Broken: it was right, and now it is not", "Wrong before, and now “not found”"), [[len(change[k])] for k in ("repaired", "broken", "wrong before, and now it says no")])
+        self.assertEqual(self.rows("real-use", "Repaired", "Broken: it was right, and now it is not", "Wrong before, and now “not found”, or stopped by code"), [[len(change[k])] for k in ("repaired", "broken", "wrong before, and now it says no")])
 
     def test_the_numbers_of_permissions_re_ranking_and_operation(self):
         everything = RAG.data("allowed")["all"].values()
@@ -280,6 +280,8 @@ class Rag(unittest.TestCase):
         self.assertEqual((complete(y.FITTED, y.ASKED), complete(y.FITTED, y.APART)), (7, 4))
         self.assertIn("with five joins, the seven questions of the page are complete, and four of the seven", self.PAGES["chunks"])
         self.assertEqual([y.measure(range(38))[2][0], complete(range(38), y.APART, True)], ["half", 7])  # the opening of the page
+        self.assertEqual([y.measure(cuts)[5][0] for cuts in (range(38), range(37))], ["nothing", "complete"])  # one join repairs the first question
+        self.assertEqual([(complete(cuts, y.ASKED), complete(cuts, y.APART)) for cuts in (y.CUTS["every 4 sentences"], y.STARTS)], [(7, 7), (7, 7)])
 
     def test_the_evidence_of_each_incident(self):
         d = RAG.data("incident")

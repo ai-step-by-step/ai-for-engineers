@@ -32,7 +32,7 @@ def job_stopped():
     """The job that updates the index stopped, and somebody changed a document."""
     source, index = updates.documents(), updates.index(updates.documents())
     updates.CHANGES["a text changes"](source)
-    return {"errors": (0, 0), "sections that are different": sum(source[name]["text"] != index[name]["text"] for name in source), "source": source["Refund a payment by hand"]["text"], "index": index["Refund a payment by hand"]["text"]}
+    return {"errors": (0, 0), "sections that are different": sum(any(source[name][x] != index[name][x] for x in ("text", "access")) for name in source), "source": source["Refund a payment by hand"]["text"], "index": index["Refund a payment by hand"]["text"]}
 
 
 if __name__ == "__main__":

@@ -24,12 +24,14 @@ Look for the rows where they do not agree.
 | Stopped by code | 0 | 1 |
 | A program that looks for words says “right” | 20 | 11 |
 
-- **Before the change, the program accepted five wrong answers.** One says “Yes”, and then explains why not. It has all the expected words.
+- **Before the change, the program accepted five wrong answers.** Three say “Yes”, and then explain why not. They have all the expected words.
 - **With the new instructions, it also rejected a right one**, because it used other words than the ones that we wrote.
 - **“12 right and not 15” says that the change is bad.** The wrong ones went from 11 to 2. With both numbers, it is a decision about what an error costs.
-- **A better search would not help here.** Of the 11 “not found”, in ten the model had the text in front.
+- **A better search would not help here.** Of the 11 “not found”, the model had the text in front in all of them.
 
-That last line is the reason to test two things and not one. A wrong answer has at least two possible causes: the text did not arrive, or it arrived and the model used it badly. And there is a third count that must be 0: how many times the model read something that this person may not. See [Permissions](permissions.md).
+- **Compare question by question.** Three fewer can be three lost, or eight lost and five repaired. And with 26 questions, one or two of difference can be luck.
+
+The line about the search is the reason to test two things and not one. A wrong answer has at least two possible causes: the text did not arrive, or it arrived and the model used it badly. And there is a third count that must be 0: how many times the model read something that this person may not. See [Permissions](permissions.md).
 
 ## Find the stage that failed
 
@@ -59,7 +61,7 @@ In [testing.ipynb](example/testing.ipynb) you can find the stage of each failure
 
 ## Write the questions first
 
-A test question has what a person asks, and what must be true in the answer:
+A test question has what a person asks, and what must be true in the answer. This is a format to follow:
 
 ```json
 {

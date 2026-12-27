@@ -7,19 +7,23 @@ learn: "To cut documents so that a rule and its condition arrive together, and t
 
 # Where do I cut a document?
 
-Your assistant found the rule of 90 days, and lost the exception: it was in another piece. Move the cuts of this handbook until all of it arrives.
+A search does not give whole documents to the model. It gives pieces, called **chunks**, and the model reads only the first few. So the place where you cut decides what arrives together.
+
+This handbook of a payments team is cut at each sentence, and the model reads three pieces. When the bank is back, the rule for that moment does not arrive. Repair it with one join. Then try the refund of four months ago, which is harder.
 
 <!-- web: cutter -->
 
 ## Which cut do I choose?
 
-**Start at the headings.** With four handbooks and 26 questions, all that the answer needs arrived for the 26, and the model read 1,454 characters.
+**Start at the headings.** With four handbooks and 26 questions, all that the answer needs arrived for the 26, and the model read 1,454 characters. In the practice, every four sentences gives the same answers with less to read. Take it if it wins with your documents too, but it does not know where a rule ends: one new sentence moves all the cuts after it.
 
-**If that is too much to read, use two sizes:** a sentence finds the place, and the model reads its section. It read about half, 759 characters, and lost one question: how to return to normal when the bank is back.
+**If that is too much to read, use two sizes:** a sentence finds the place, and the model reads its section. It read about half, 759 characters, and lost one of the 26: how to return to normal when the bank is back. In the practice that question arrives, because there only the first sentence of a section carries its heading. So small a change moves the places, and that is why you measure.
 
-**Be careful with half of an answer.** With each sentence alone, 9 of the 26 brought a rule without its condition. Nothing looks wrong, and a larger model cannot know what it did not read.
+**Be careful with half of an answer.** With each sentence alone, 9 of the 26 brought only a part of what the answer needs, such as a rule without its condition. Nothing looks wrong, and a larger model cannot know what it did not read.
 
-**What you just did has a danger.** You can move the cuts until your questions are right, and repair only those questions. In our test, with five joins, the seven questions of the page are complete, and four of the seven that we set apart. A simple rule, tested with questions that you did not use to choose it, is worth more.
+**No cut joins what is far.** If the exception is in another chapter, a larger piece does not bring it. Save with the rule the number of the clause that changes it, and give both to the model. And if each item is short, such as a ticket, do not cut.
+
+**To move cuts by hand has a danger.** You can do it until your questions are right, and repair only those questions. In our test, with five joins, the seven questions of the page are complete, and four of the seven that we set apart. A simple rule, tested with questions that you did not use to choose it, is worth more.
 
 ## How do I decide with my documents?
 
@@ -52,7 +56,7 @@ Four handbooks of our invented company, with 24 sections of 350 to 580 character
 - **Overlap did not decide anything here.** With 200 characters it won one question. With 400 and 800 it lost one.
 - **Section and sentence are almost equal, and the second one reads half.** It lost one question, about how to return to normal when the bank is back.
 - **With five pieces, the sentence with its section arrives at 26**, and it reads 1,177 characters: less than the cut by section with three. The cut and the number of pieces are one decision.
-- **The title inside the chunk did not change the result by section:** 26 of 26 with and without it. Each section is clear alone. It matters more for a heading such as “Exceptions” or “Step 3”.
+- **All the chunks carry the title of their document for the search.** We did not measure them without it. It can matter more for a heading that says little alone, such as “Exceptions” or “Step 3”.
 
 These sections are short, so each one fits in the model of embeddings. If yours are longer than its maximum input, some tools cut the rest and do not tell you.
 
@@ -62,7 +66,7 @@ These sections are short, so each one fits in the model of embeddings. If yours 
 
 The nine cuts, and the same search for all of them.
 
-- **Each chunk has two texts.** `find` is what the search compares, and `give` is what the model reads. In most cuts they are the same.
+- **Each chunk has two texts.** `find` is what the search compares, and `give` is what the model reads. `find` also has the title of the document and, by sentence, its heading.
 - **Complete means that each sentence that the answer needs is whole** in one of the texts that the model reads.
 - **Change it:** set `SEND` to 5. Which cuts improve, and how much more does the model read?
 
@@ -119,13 +123,6 @@ What you do not save here, you cannot filter, cite, or delete later:
 
 </details>
 
-<details>
-<summary><b>3,000 tickets of five lines: which cut?</b></summary>
-
-None. Each ticket is one chunk. A cut would separate the problem from its solution.
-
-</details>
-
 <details id="your-mission-direct-your-agent">
 <summary><b>Your mission: do it with your documents</b></summary>
 
@@ -138,6 +135,27 @@ Use a long document of your work, or the [four handbooks](example/documents) and
 | “Why is the answer incomplete?” | “Print the exact text that the model read for this question” |
 
 **You finish when** you can say how you cut, which questions still fail, how much the model reads, and what would make you change it.
+
+</details>
+
+## Three piles of an insurance company
+
+Its assistant will answer from three collections, and somebody proposes the same cut for all of them, every 1,000 characters:
+
+- **3,000 claims,** of about five lines each.
+- **The policies.** Clause 12 pays for the damage of water. Clause 31 says that clause 12 does not apply to a house that is empty for 30 days.
+- **The calls,** written by a program: one long text without headings.
+
+Where do you cut each one? And which question would you write first, to see a failure?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+- **The claims:** no cut. One claim is one chunk. A cut would separate what happened from what was paid.
+- **The policies:** by clause, with its number and its title. It is not enough. Someone asks “do you pay for water damage?”, clause 12 arrives, and clause 31 does not. So save in clause 12 that 31 changes it, and give both. A piece of any size would fail here.
+- **The calls:** by size, at the end of a turn, and write in each piece who speaks. We have no headings to help, so here the test matters most.
+
+**The first question:** “My house was empty for two months, and a pipe broke. Do you pay?” It needs two clauses. Count its halves apart, because half of that answer promises money.
 
 </details>
 

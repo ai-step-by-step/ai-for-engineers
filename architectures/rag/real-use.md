@@ -13,13 +13,13 @@ An assistant does not learn from its conversations. It gets better when a person
 
 ## One complaint, thirteen changes
 
-The team repaired one question, with stricter instructions. Question by question, this is what else happened:
+The team repaired one question, with stricter instructions and three solved examples. Question by question, this is what else happened:
 
 | What happened | Questions |
 |---------------|----------:|
 | Repaired | 1 |
 | Broken: it was right, and now it is not | 4 |
-| Wrong before, and now “not found” | 8 |
+| Wrong before, and now “not found”, or stopped by code | 8 |
 
 - **The four that broke are clear rules**, such as if you can restart a service at midnight. They tell you what to repair in the new instructions.
 - **The eight that stopped are not in the total.** One of them told an engineer to go back to the version before, when the handbook says the opposite.
@@ -31,7 +31,7 @@ The end of this script compares two versions, question by question.
 
 - **`compare` gives lists, and not totals.** You can open each question.
 - **It needs the same questions in both versions,** and the saved answers of the old one.
-- **Change it:** compare `exit` with `quote`. Which right answers does the quote cost?
+- **Change it:** compare `exit`, the instructions of this story, with `quote`, the ones that ask to copy a sentence first. Which right answers does the quote cost?
 
 <!-- end of code -->
 

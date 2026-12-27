@@ -7,6 +7,8 @@ learn: "To see the failures that give no error, and to write down who decides an
 
 # Who answers when it fails?
 
+To operate an assistant is to see that it fails before the people who use it, and to know who does what then. It is harder than with other services, because a wrong answer gives no error.
+
 Monday, 9:10. Your dashboard is green, and support says that the assistant answers about something else. Find what broke, and decide what to do.
 
 <!-- web: incident -->
@@ -21,7 +23,7 @@ A service that fails gives an error. An assistant that fails gives an answer. Th
 
 | Write | For example |
 |-------|-------------|
-| **The number that rings** | Two sections less than last night in the fixed questions, or one section that is different from its document |
+| **The number that rings** | Two sections less than last night in the fixed questions, or one section with another text or permission than its document |
 | **Who receives it** | One name for each alert, and who follows if that person does not answer |
 | **What people see meanwhile** | The sections without a written answer, if the search works. If it does not, a person |
 | **How you go back** | The index, the model of embeddings, and the instructions of one version, together |
@@ -39,8 +41,8 @@ Three failures in our example. None of them gave an error:
 | What happened | “Not found” | The same questions, each night | The index against the sources |
 |---------------|-------------|--------------------------------|-------------------------------|
 | A stricter prompt | From 0 to 11 of 26 | Right answers: from 15 to 12 | Equal |
-| The questions use a new model, and the index the old one | We did not measure it | Right section in the first three: **from 26 to 4** | The texts are equal |
-| The job stopped, and a rule changed | The same | The same: the test is old too | **1 section is different** |
+| The questions use a new model, and the index the old one | We did not measure it | Right section in the first three: **from 26 to 4** | The texts and the permissions are equal |
+| The job stopped, and a rule changed | We did not measure it, and we expect the same | We expect the same: the test is old too | **1 section is different** |
 
 - **No signal sees the three.** Use the four together: errors, “not found”, fixed questions, and the difference with the sources.
 - **Fixed questions are the cheapest one for the search:** they need no model that writes.
@@ -53,7 +55,7 @@ Three failures in our example. None of them gave an error:
 Three failures, and what each signal shows.
 
 - **`model_changed` is a real mistake:** two models with 384 numbers, so a database accepts both.
-- **`job_stopped` compares texts,** and not dates. A date can be new with an old text.
+- **`job_stopped` compares the text and the permission,** and not dates. A date can be new with an old text.
 - **Change it:** save the name of the model in the index and compare it. Which failure do you see now, before the first question?
 
 <!-- end of code -->
@@ -78,7 +80,7 @@ Three failures, and what each signal shows.
 <details>
 <summary><b>Where the time goes, and how much capacity you need</b></summary>
 
-In our store example, with small models on a laptop and one person, embedding the question took 10 to 20 ms, comparing it with 22 texts 1 ms, and writing the answer 1.4 seconds. The model that writes takes most of it. So a faster index would not be noticed, and shorter texts would. Measure each part of yours before you change one.
+In our store example, with small models on a laptop and one person, embedding the question took 10 to 20 ms with the model already in memory, comparing it with 22 texts 1 ms, and writing the answer 1.4 seconds. The model that writes takes most of it. So a faster index would not be noticed, and shorter texts would. Measure each part of yours before you change one.
 
 **How much do you need?** Count it before you choose a server. With invented numbers: 2,000 people, and one of each ten asks three questions in the busiest hour, are 600 questions, or 0.17 each second. Plan for bursts of five times more: about one each second. If an answer takes 1.4 seconds, that is two at once. Then multiply the text of each question by the questions of a day, and compare it with the limits of your provider.
 
@@ -140,7 +142,7 @@ The last line is the one that is usually missing. Without it, nobody knows when 
 <details>
 <summary><b>The provider of the model does not answer for ten minutes: what do people see?</b></summary>
 
-What you decided before. The search still works, so show the sections that it found, and say that there is no written answer.
+What you decided before. If the embeddings come from another place, the search still works: show the sections that it found, and say that there is no written answer. If the same provider makes them, the search by meaning stops too. Then a search by words, in your database, can bring the sections.
 
 </details>
 
@@ -149,7 +151,7 @@ What you decided before. The search still works, so show the sections that it fo
 
 | Instead of | A person who directs says |
 |------------|---------------------------|
-| “Add monitoring” | “Four numbers each day: errors, not found, right section in the fixed questions, and sections that are different from the source” |
+| “Add monitoring” | “Four numbers each day: errors, not found, right section in the fixed questions, and sections whose text, permission, or model is different from the source” |
 | “Make it robust” | “Turn off the model that answers in the test environment, and show me what the person sees” |
 | “Document the system” | “Write the decision in one page, with what we accept and the number that would make us review it. Ask me for the facts that you do not have” |
 

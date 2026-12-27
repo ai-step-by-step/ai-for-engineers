@@ -7,7 +7,7 @@ learn: "To decide how an assistant looks for a technical answer, to say why, and
 
 # How should my AI assistant search for technical answers?
 
-Before an assistant answers, a program chooses which documents it will read. There is more than one way to choose. One looks for the same words, another one for a close meaning, and for an error code a simple table can be enough.
+Before an assistant answers, a program chooses which documents it will read. There is more than one way to choose. One looks for the same words, which is an old method and still a good one to compare with [[1]](#references). Another one looks for a close meaning, and for an error code a simple table can be enough.
 
 An invented software company has 49 short documents: error codes, guides, incidents, and decisions. Ask them the questions of its team, and compare the lists. The right document has a tick.
 
@@ -27,7 +27,7 @@ How many questions had the right document:
 - **People do not use the words of the guide.** They say “users have to log in again”, and the guide is called “Session persistence configuration”. No important word is the same.
 - **To join two lists is not always better.** For that question, the search by meaning had the guide in place 1. Joined with the list by words, it went to place 9: the bad list took down the good one.
 
-Joining counts positions: each document gets `1 / (c + place)` points for its place in each list [[2]](#references). It does not know how similar a text was.
+Joining counts positions: each document gets `1 / (c + place)` points for its place in each list [[2]](#references). `c` is a fixed number, 60 in our example, so that the first place does not decide alone. It does not know how similar a text was.
 
 <details>
 <summary><b>The options in one table: when to use each one, and when it fails</b></summary>
@@ -46,7 +46,7 @@ Joining counts positions: each document gets `1 / (c + place)` points for its pl
 
 <!-- code: search-code.json -->
 
-The same question with the five searches: `users have to log in again`.
+The same question with the five searches: `Every time I deploy a new version, users have to log in again`.
 
 - **Hybrid counts positions.** `1 / (c + place)` gives points for the place in each list, and not for how similar a text is. So a bad list can take down a good one.
 - **The filter is code, and not a prompt.** It removes documents before the model can read them.
@@ -71,7 +71,7 @@ Authentication is lost when scaling instances.
 | The guides as they were | 1 of 8 | 3 | 1 |
 | With symptoms | 2 of 8 | **5** | 4 |
 
-The guide of the sessions went from place 9 to place 1 in hybrid. But with three new questions that we set apart, semantic stayed the same: 1 of 3. A better text helps, and it does not replace a test with your own questions.
+The guide of the sessions went from place 9 to place 1 in hybrid. But with three new questions that we set apart, semantic stayed the same, 1 of 3. Keyword went from 0 to 2, and hybrid from 0 to 1. A better text helps, and it does not replace a test with your own questions.
 
 ## A document says what happened. A tool says what happens now
 
@@ -88,11 +88,11 @@ This assistant uses hybrid search for everything. A few lines of code look at ea
 <details>
 <summary><b>How good can it get?</b></summary>
 
-We tried all the combinations of these rules: none has what it needs for the 34 questions. The best ones arrive at 28, or at 30 with symptoms. Two questions, about a VPN and a coffee machine, are in no document, and a search always returns something. **Which failures you accept is a decision about your product, and not about the search.**
+We tried all the combinations of these rules: none has what it needs for the 34 questions. The best ones arrive at 28, or at 30 with symptoms. The ones that still fail are problems in other words. The questions about a VPN and a coffee machine are in no document, and only a search with a limit can say so. **Which failures you accept is a decision about your product, and not about the search.**
 
 </details>
 
-With your own documents: collect 20 to 30 real questions with their right document, separate them by kind, and look at each kind apart. What must be equal is a filter. What can be similar is a search. And decide what the assistant says when nothing is found.
+With your own documents: collect 20 to 30 real questions with their right document, separate them by kind, and look at each kind apart. What must be equal is a filter. What can be similar is a search. A range, a count, or a total is a query to a database. And decide what the assistant says when nothing is found.
 
 ## Decide for a workshop
 
@@ -105,7 +105,7 @@ What do you keep of that plan, and what do you change?
 
 - **“It vibrates when it brakes”**: keep it. A person describes what they feel, and the manual uses other words. Test if adding the list by words helps or takes good results down.
 - **The bolt**: the part number must be equal. A search by meaning can return NAS6604-10, which is very similar and is another bolt. Look in a table, or by words with a filter.
-- **The serial number**: it is not a search. A bulletin applies to a range of serial numbers, so a query to a database answers it, and it can say “none”.
+- **The serial number**: it is not a search. A bulletin applies to a range of serial numbers, so a query to a database answers it, and it can say “none”. A filter over the first and last number of each bulletin is the same idea.
 
 In this work a similar answer can be dangerous. So the most important decision is what it says when it is not sure, and that it always shows the page of the manual.
 

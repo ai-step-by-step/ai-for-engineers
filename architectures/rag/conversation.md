@@ -13,7 +13,7 @@ Somebody has to put the topic back before the search: some lines of code, or a m
 
 <!-- web: talking -->
 
-## The simplest way won, and only here
+## Joining all the questions won here
 
 Ten conversations need the first question, and four start another topic. In the longer ones, there is a question about something else in the middle. We count when the right section is in the first three:
 
@@ -24,11 +24,11 @@ Ten conversations need the first question, and four start another topic. In the 
 | Joined with all of them | **10** | 4 | **10** | 4 |
 | Completed by a small model | 10 | 2 | 6 | 3 |
 
-**Joining all the questions was the best one here, and it needs no model.** The old topic also arrives, and with three pieces there is room for both. Joining only the one before fails when the topic is two questions back.
+**Joining all the questions was the best one here, and it needs no model.** It has a price: in the longer conversations that change topic, the right section was number three in the four cases, at the limit of what the model reads. One more topic in the middle can push it out. Joining only the one before fails when the topic is two questions back.
 
-**The small model wrote other questions.** From “And at midnight?” it made “How do I check my balance?”. Nothing failed, and the search looked for that.
+**The small model wrote other questions.** From “And at midnight?” it made “How do I check my balance?”. Nothing failed, and the search looked for that. The table counts it as good, because the section arrived by luck. When we read the ten questions that it completed, at most two still asked what the person wanted. So count that too, and not only the place.
 
-In another example, an invented store with a model of 4 billion parameters, it was the opposite: completing the question was right in 22 of 24 longer conversations, and joining all of them in 20. The model, the documents, and the questions were different, so we cannot say which one made the difference. Two examples, two winners: measure it with your conversations.
+In another example, an invented store with a model of 4 billion parameters, the order was the opposite, by little: completing the question brought the right text in the first three in 22 of 24 longer conversations, and joining all of them in 20. The model, the documents, and the questions were different, so we cannot say which one made the difference. So measure it with your conversations.
 
 <!-- code: talk-code.json -->
 
@@ -70,7 +70,7 @@ What it writes decides what is searched. So:
 
 | You choose | When | Change it when |
 |------------|------|----------------|
-| **Each question alone** | A search box, or a form | Your traces have questions such as “and that one?” |
+| **Each question alone** | A search box, or a form | The conversations that you saved have questions such as “and that one?” |
 | **Join the last ones, with code** | Most first versions of a chat | The old topics hide the new one |
 | **A model completes it** | Long conversations, and a model that passes your test | Most questions need several searches |
 | **An agent that decides what to search** | Questions with several steps | Most need one search. See [Workflow or agent](../tool-agent/workflow-or-agent.md) |
@@ -92,7 +92,9 @@ It receives “What is the weather there in May? Better Portugal. And with a bab
 
 Joining more is not a clean repair. With all the messages, Japan enters too, and the pages about both countries compete.
 
-Here a model that completes the question can earn its place: “Which documents do I need for Portugal with a baby?”. Show that sentence to the person before the answer. And if the agency has a page for each country, keep the country as a fact in code, and use it as a filter.
+Here a model that completes the question can earn its place: “Which documents do I need for Portugal with a baby?”. Show that sentence to the person before the answer. And if the agency has a page for each country, keep the country as a fact in code, and [filter](search.md) with it.
+
+But the person can also want the weather in Portugal with a baby. When two meanings are possible, a short question is better than a guess: “Documents, or the weather?”.
 
 If you said “first collect 20 of these conversations and compare”, you are right too. This one is invented, and it does not say how many look like it.
 

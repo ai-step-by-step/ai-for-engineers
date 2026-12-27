@@ -24,16 +24,16 @@ Here are three of these models, with 24 sections of handbooks in English. Choose
 If you test only in English, you say that the three are almost equal, and you take any of them. Then a person writes in Spanish, and with two of them the right section stays out of the first three in about half of the questions.
 
 - **There was no error.** A model that learned from English also gives numbers for a question in Spanish. They only mean less.
-- **More numbers did not help.** The largest vector was the worst one in Spanish, by two questions.
+- **More numbers did not help.** In Spanish, the largest vector won one question in the first place, and lost two in the first three.
 - **The multilingual one also fails.** 3 of the 26 questions in Spanish do not bring their section.
 
 ## “Similar” is what the model learned
 
 The model was trained with pairs of texts, in some languages and about some topics. That explains three surprises that arrive later:
 
-- **Close does not mean equal.** “Refunds are allowed” and “Refunds are not allowed” are very close for most of these models.
+- **Close does not mean equal.** “Refunds are allowed” and “Refunds are not allowed” can be very close. We measured a pair like that in [Embeddings: near does not mean equal](../../concepts/language/embeddings.md).
 - **Its number has no fixed meaning.** A similarity of 0.63 can be good with one model and bad with another. Compare it only with the others of the same search.
-- **Each model has its own space.** The index has the vectors of one model. If the questions use another one, nothing fails, also when the size is the same, and the search returns other texts. In our example, the right section went from 26 of 26 questions to 4. You can live that day in [Operation](operation.md).
+- **Each model has its own space.** The index has the vectors of one model. If the questions use another one with vectors of another size, you usually see an error. If the size is the same, there is no error, and the search returns other texts. In our example, the right section went from 26 of 26 questions to 4. You can live that day in [Operation](operation.md).
 
 So save the name of the model with each vector. To change it, build a second index, compare the two, and then switch.
 
@@ -118,7 +118,7 @@ The opening is in three weeks. Do you take this model?
 
 Not yet, and it can still be the right one. The 58 of 60 is good evidence for two languages. It says nothing about a visitor who writes in Japanese or in Arabic.
 
-Ask the museum which languages its visitors speak. Then add 10 questions in each of the most common ones, with the same right answers. It is one day of work. If the model passes, take it: it is already paid. If it does not, compare it with a multilingual model, or show the visitors which languages work.
+Ask the museum which languages its visitors speak. Then add 10 questions in each of the most common ones, with the same right answers. It is little work next to an opening that goes wrong. If the model passes, take it: it is already paid. If it does not, compare it with a multilingual model, or show the visitors which languages work.
 
 If the museum says that 95% of its visitors speak French or English, opening with this model and a clear message for the others is also a good decision.
 

@@ -2,8 +2,8 @@
 lab('incident', (box, d) => {
   const { arrives: A, right: R, no: X, of: N } = d, list = items => el('ol', {}, ...items.map(t => el('li', { textContent: t })));
   const CASES = ['model', 'prompt', 'job'], COLUMNS = ['A new model', 'Stricter instructions', 'The job stopped'], after = ['Another Monday: the same green, another cause', 'The third one'];
-  const MAIL = { model: 'It answers about something else.', prompt: 'It says that it did not find it. The handbook has it.', job: 'It told a customer 90 days. Finance says that the rule changed.' };
-  const SUSPECTS = [['prompt', 'The instructions', 'Somebody rewrote them, so that the assistant does not invent.'], ['job', 'The index', 'Finance edited the handbook, and the job of the night copies it.'], ['model', 'The model of embeddings', 'The questions use a new model, for more languages. Its vectors have 384 numbers, like the old ones.']];
+  const MAIL = { model: 'It answers about something else.', prompt: 'It says that it did not find it. The handbook has it.', job: 'It told a customer 90 days. Finance says that it is 60 now. Another person, who paid 75 days ago, is waiting for our answer.' };
+  const SUSPECTS = [['prompt', 'The instructions', 'Stricter ones, so that the assistant does not invent.'], ['job', 'The index', 'Finance edits the handbook, and the job of the night copies it.'], ['model', 'The model of embeddings', 'A new one for the questions, for more languages. Its vectors have 384 numbers, like the old ones.']];
 
   // What each check shows, and what it cannot say
   const CHECKS = [
@@ -11,7 +11,7 @@ lab('incident', (box, d) => {
     [`Does the right section arrive, in ${N} fixed questions?`, k => [table(['On Thursday', 'Today'], [[`${A.before} of ${N}`, `${k === 'model' ? A.model : A.before} of ${N}`]]), el('p', { textContent: k === 'model' ? 'The search lost almost all of them.' : 'The search is as good as before.' })]],
     ['Are the answers right, in the same questions?', k => k === 'model' ? [el('p', { textContent: 'We did not measure it for this incident. When the right section does not arrive, look at the search before the answers.' })]
       : [table(['', 'On Thursday', 'Today'], k === 'prompt' ? [['Right', R[0], R[1]], ['“I did not find it”', X[0], X[1]]] : [['Right', R[0], 'Not measured'], ['“I did not find it”', X[0], 'Not measured']]), el('p', { textContent: k === 'prompt' ? 'It also stopped some wrong answers. That was the reason for the change.' : 'We did not ask them again: the index and the instructions are the same as on Thursday, so we expect the same. The expected answers have the old rule too.' })]],
-    ['Is the index equal to the documents?', k => [table(['Sections', 'Different'], [[d.sections, k === 'job' ? d.job.different : 0]]), el('p', { textContent: k === 'job' ? `The handbook says: “${d.job.source}” The index says: “${d.job.index}”` : 'Each text is the same.' })]]];
+    ['Is the index equal to the documents?', k => [table(['Sections', 'Different'], [[d.sections, k === 'job' ? d.job.different : 0]]), el('p', { textContent: k === 'job' ? `The handbook says: “${d.job.source}” The index says: “${d.job.index}”` : 'Each text and each permission is the same.' })]]];
 
   const WRONG = {
     model: { prompt: 'New instructions change what the model does with the sections. They do not change which sections arrive, and the wrong ones arrived.', job: 'The texts of the index are equal to the documents. An old text would arrive, with an old rule. Here another text arrives.' },
@@ -27,14 +27,14 @@ lab('incident', (box, d) => {
     job: { back: ['bad', 'Nothing changes', 'You go back to the code of Thursday, with the same old index.'], links: ['bad', 'It shows the old rule, with a link', 'It looks more reliable than before, and it says 90 days.'], again: ['good', 'It repairs it', `The section says what the document says: “${d.job.source}” Then find out why the job stopped, or it will stop again.`], off: ['half', 'It stops the harm, and repairs nothing', 'It is a lot to turn off for one section. You can remove only that one until the job runs.'] } };
   const OVER = { model: `the ${N} questions bring as many right sections as before, or the number that you accepted, and the first complaint brings “${d.need.model}”`, prompt: 'the first complaint has its answer, and the wrong answers did not return', job: 'the index and the documents have 0 differences, and the refund says 60 days' };
 
-  const ALERTS = [['errors', 'Errors and time', [0, 0, 0]], ['no', 'How many answers are “I did not find it”', [null, 1, 0]], ['search', `The right section, in ${N} questions each night`, [1, 0, 0]], ['answers', `The right answers, in ${N} questions each night`, [null, 1, 0]], ['source', 'The index against the documents, each night', [0, 0, 1]]];
+  const ALERTS = [['errors', 'Errors and time', [0, 0, 0]], ['no', 'How many answers are “I did not find it”', [null, 1, 0]], ['search', `The right section, in ${N} questions each night`, [1, 0, 0]], ['answers', `The right answers, in ${N} questions each night`, [null, 1, 0]], ['source', 'The text and the permission of each section, against the documents', [0, 0, 1]]];
 
   let turn = 0;
   function play() {
     const k = CASES[turn], opened = new Set();
     const board = el('div', { className: 'board' }, ...[['Errors', '0'], ['Answers without an error', `${N} of ${N}`], ['Numbers in each vector', '384, as expected'], ['Sections in the index', `${d.sections} of ${d.sections}`]].map(([name, value]) => el('div', {}, el('span', { textContent: name }), el('b', { textContent: value }))));
     const mail = el('div', { className: 'mail' }, el('h3', { textContent: 'Monday, 9:10. A message from support' }), el('blockquote', { textContent: `“${MAIL[k]}”` }), el('p', { textContent: `They asked: ${d.asked[k]}` }), k === 'prompt' ? el('p', { textContent: `It said: ${d.said}` }) : null);
-    const changes = el('div', {}, el('h3', { textContent: 'What changed on Friday' }), el('dl', {}, ...SUSPECTS.flatMap(([, name, words]) => [el('dt', { textContent: name }), el('dd', { textContent: words })])));
+    const changes = el('div', {}, el('h3', { textContent: 'What was planned for Friday. Nobody wrote what went out' }), el('dl', {}, ...SUSPECTS.flatMap(([, name, words]) => [el('dt', { textContent: name }), el('dd', { textContent: words })])));
     const count = el('span', { role: 'status', textContent: 'None opened' });
     const checks = el('div', { className: 'checks' }, el('div', { className: 'cap' }, el('h3', { textContent: 'What do you look at?' }), count), ...CHECKS.map(([name, show], i) => el('details', { ontoggle: () => { opened.add(i); count.textContent = `${opened.size} of ${CHECKS.length} opened`; } }, el('summary', { textContent: name }), ...show(k))));
 

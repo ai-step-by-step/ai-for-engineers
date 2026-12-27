@@ -28,7 +28,7 @@ With the search by meaning, seven right documents lost the first place and one w
 
 The case for it looked good. The right document was in the first 25 for all the questions, and in the first three for only 18: there was something to order, and this model did not order it well. It also repaired a code that was number five. **If somebody shows you only that question, you will say yes.**
 
-It took about 20 ms for 10 candidates and 50 ms for 25, on a laptop. So the reason to say no is not the time.
+The time was not the reason to say no: in the next collection, this same model ordered 50 texts in about a tenth of a second.
 
 ## In another collection it won
 
@@ -37,12 +37,12 @@ A catalog of an invented store, with many similar products and 51 questions:
 | Who orders the first 50 | Right one first | Seconds |
 |-------------------------|----------------:|--------:|
 | Nobody | 34 of 51 | 0.3 |
-| The same small cross-encoder | 35 | 0.4 |
+| The same small model that scores pairs, a **cross-encoder** | 35 | 0.4 |
 | A language model of 4 billion parameters | **45** | 3.4 |
 
 The small one that failed before changed almost nothing. A larger one put 11 more in the first place, and it needs three seconds more.
 
-But people read answers, and not places. When the model that writes received one text, the re-ranker raised the right answers from 51 to 62 of 76. When it received five, from 60 to 63. **So before a second look, try to send five texts and not three.**
+But people read answers, and not places. We counted the answers that cite the right text, with these 51 questions and 25 more, and the language model that orders 10 candidates. When the model that writes received one text, they went from 51 to 62 of 76. When it received five, from 60 to 63. **So five texts without a second look gave almost the same as one text with it, and without the wait.** Try that first, if the model that writes can read five.
 
 <!-- code: stages-code.json -->
 

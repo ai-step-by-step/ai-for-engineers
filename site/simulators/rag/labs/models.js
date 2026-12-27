@@ -16,6 +16,6 @@ lab('models', (box, d) => {
     const both = seen.english.size && seen.spanish.size;
     sums.replaceChildren(...both ? [el('b', { textContent: `In the first three, of ${total} questions. ` }), MODELS.map(([id, name]) => `${name}: ${d.all[id].english[1]} in English, ${d.all[id].spanish[1]} in Spanish`).join('. ') + '.'] : ['Try some questions, and then the same ones in Spanish. The sections stay in English.']);
   }
-  box.replaceChildren(tabs(['The question in English', 'The same question in Spanish'], i => { language = i ? 'spanish' : 'english'; list.lang = i ? 'es' : 'en'; draw(); }), el('div', { className: 'g' }, el('div', {}, list), el('div', { className: 'm' }, says, ladders, sums)));
+  box.replaceChildren(tabs(['The question in English', 'The same question in Spanish'], i => { language = i ? 'spanish' : 'english'; list.lang = i ? 'es' : 'en'; draw(); }), el('div', { className: 'g' }, el('div', {}, list, el('p', { className: 'key', textContent: 'The number next to a question: how many of the three models put its section in the first three.' })), el('div', { className: 'm' }, says, ladders, sums)));
   draw();
 });

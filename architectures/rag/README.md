@@ -89,7 +89,7 @@ If permissions differ from the first day, start with that page, and not at the e
 ## What you will find in each page
 
 - **Something to look at and move**, with the texts and the numbers of an example that we ran.
-- **A case of another field at the end**, such as a museum or a clinic. You decide with what you saw, and then you can read what we would answer.
+- **A case of another field**, in most pages, such as a museum or a clinic. You decide with what you saw, and then you can read what we would answer.
 - **A notebook**, to change the example.
 - **A [guide for your agent](AGENTS.md)**, one for all the pages. You say what you want to build. It asks about your case, and it writes the code.
 

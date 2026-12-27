@@ -1,6 +1,6 @@
 // The reader judges six answers next to the section that the model read. Then the same 34 questions with three instructions, and what an error costs. A small model wrote the answers, and we read them.
 lab('answering', (box, d) => {
-  const NOTE = ['It says no, and it gives the reason of the handbook.', 'It begins with “Yes”, and three days are more than 48 hours. The rest of the answer has the real rule, so it sounds right.', 'It took the twelve hours from the right place.', 'The section is about payment-service. The model took its six minutes and wrote the name of the other service. No document has this answer.', 'It has the condition: only the correction of an incident.', 'It begins with “Yes”, and it ends with “support cannot”. A person in a hurry reads the first word.'];
+  const NOTE = ['It says no, and it gives the reason of the handbook.', 'It begins with “Yes”, and three days are more than 48 hours. The rest of the answer has the real rule, so it sounds right.', 'It took the twelve hours from the right place.', 'The section is about payment-service. The model took its six minutes and wrote the name of the other service. No document has this answer.', 'It has the condition: only the correction of an incident. You can argue: it also begins with “Yes”, and it does not say who must approve. That is why two people read the same answers, and agree on a rule before they count.', 'It begins with “Yes”, and it ends with “support cannot”. A person in a hurry reads the first word.'];
   let card = 0; const mine = d.cards.map(() => null), RIGHT = d.cards.map(c => c.end === 'right');
   const reading = el('div'), choosing = el('div', { hidden: true });
   function read() {
@@ -22,7 +22,7 @@ lab('answering', (box, d) => {
   function weigh(n) {
     const total = p => wrong(p) * n + none(p), all = WAYS.map(([p]) => total(p)), best = Math.min(...all), top = Math.max(...all);
     costs.replaceChildren(...WAYS.map(([p, name], i) => el('div', { className: all[i] === best ? 'good' : '' }, el('span', { textContent: name }), el('i', { style: `width:${Math.max(3, all[i] / top * 100)}%` }), el('b', { textContent: number(all[i]) }))));
-    words.replaceChildren(el('b', { textContent: `Each wrong answer counts ${n}, and each lost answer counts 1. ` }), n === 1 ? 'A search of ideas can be like this: a person sees the error at once.' : n === 2 ? 'An error takes time from somebody, and it can be repaired.' : 'An error can touch money, production, or a person.');
+    words.replaceChildren(el('b', { textContent: `Each wrong answer counts ${n}, and each lost answer counts 1. ` }), `${all.filter(x => x === best).length > 1 ? 'Two instructions cost the same' : `The one that costs less is “${WAYS[all.indexOf(best)][1]}”`}. The answers did not change: only what an error costs you did.`);
   }
   const price = choices('How many lost answers are as bad as one wrong answer?', [['1', 'One'], ['2', 'Two'], ['4', 'Four'], ['20', 'Twenty']], v => weigh(Number(v))); price.choose('1'); weigh(1);
   choosing.append(el('p', { className: 'says', textContent: 'The same small model answered 34 questions with three instructions. 26 have their answer in the handbooks, and 8 do not. A lost answer is a “not found” when the answer was there.' }),

@@ -13,7 +13,7 @@ It starts in the worst place. Move it, change the person, and look at two things
 
 <!-- web: allowed -->
 
-## The answers looked good in the three places
+## The right section arrived in the three places
 
 We gave a group to each of the 24 sections, and four people asked the same 26 questions. In 60 of the 104 cases, the person may read the answer:
 
@@ -23,9 +23,9 @@ We gave a group to each of the 24 sections, and four people asked the same 26 qu
 | After the search, in code | 0 | 29 | 60 |
 | In the prompt | 61 | 0 | 60 |
 
-The last column is the same. **If you test only the answers, the instructions look as good as a filter.** The first column says the truth: count what the model read, apart.
+The last column is the same. **If you test only that the right text arrives, the instructions look as good as a filter.** The first column shows the difference: count what the model read, apart. No model wrote here, so we do not know how many of those 61 would end in an answer. With a filter, you do not need to know.
 
-Removing after the search is safe for the model, and it wastes the places. The three pieces were private, code removed them, and nothing was left. In these cases the person could not read the answer. But “Payments do not work. How serious is it?” is different: support may read its answer, and it was in the place number five. The more private texts you have, the more this happens.
+Removing after the search is safe for the model, and it wastes the places. The three pieces were private, code removed them, and nothing was left. In these cases the person could not read the answer. But a lost answer is possible too. We added a question that is not in the table, “Payments do not work. How serious is it?”: support may read its answer, and it was in the place number five. The more private texts you have, the more this happens.
 
 So the filter goes in the query:
 
@@ -67,7 +67,7 @@ With an approximate index, a database can walk the index first and filter later,
 | Approximate, and it continues until it has enough | 49 ms | 5 |
 | Approximate, and it does not continue | 2 ms | **0.5** on average |
 
-The last row is fast, gives no error, and leaves this person without answers. pgvector continues by default since version 1.0, up to a limit [[1]](#references). So test with a person who may read very little, and begin with an exact search: with few texts to compare, it is fast.
+The last row is fast, gives no error, and leaves this person without answers. With this kind of index (HNSW), pgvector continues by default since version 1.0, up to a limit [[1]](#references). So test with a person who may read very little, and begin with an exact search: with few texts to compare, it is fast.
 
 </details>
 
@@ -93,9 +93,9 @@ Not yet. Two things are missing.
 
 **The test looked at the answers.** Ask how many private texts the model read. It must be 0 for each lawyer, also when the answers are right. Include a lawyer with only one client: with an approximate index, this person can receive nothing.
 
-**One night is late.** The law says that same minute. After the filter in the query, ask the system of the office for each result, at that moment, if this lawyer can still open it. It adds time to each answer, and here it is worth it.
+**One night is late.** The law says that same minute. After the filter in the query, ask the system of the office for each result, at that moment, if this lawyer can still open it. That check comes after the search, so it can also leave empty places: bring more candidates than you send, and search again if too few are left. It adds time to each answer, and here it is worth it.
 
-A separate index for each client is also a good option, because mixing two would be serious. It is more to operate, and a lawyer with 20 clients needs 20 searches.
+A separate index for each client is also a good option, because mixing two would be serious. The list of who may open each index must then be the one of this minute too. It is more to operate, and a lawyer with 20 clients needs 20 searches.
 
 </details>
 

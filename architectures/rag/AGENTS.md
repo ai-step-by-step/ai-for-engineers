@@ -44,7 +44,7 @@ Raise them in this order, **two or three in each message**, with one short reaso
 | **Questions about now** | If people ask for a state, a number of today, or what is happening | Say that the documents cannot know it; a tool that asks the real system; the tool and the search, each one with its name in the answer | “It is down” with a document of last month as the source | [Search](search.md) |
 | **What happens when nothing is good** | What an error costs | “Not found”; ask again; a person | A search always returns something, also for a question about the coffee machine | [Answers](answers.md) |
 | **How it stays up to date** | How often the content changes, and who writes it | By hand; a job when a document changes | An old document in an answer | [Storage](storage.md) |
-| **The conversation** | If the second question depends on the first | None; join with the one before; complete it with a model | “And that one?” finds nothing | [Conversation](conversation.md) |
+| **The conversation** | If the second question depends on the first | None; join the last ones, in code; complete it with a model | “And that one?” finds nothing | [Conversation](conversation.md) |
 | **Who sees that it fails** | Other people will use it | The four numbers of its page, with a person for each alert | Everything is green, and the answers are old | [Real use](real-use.md), [operation](operation.md) |
 | **What is good enough** | 20 or more real questions, with their right result | A number for each kind of question | “It works” means only that it runs | [Testing](testing.md) |
 
@@ -79,7 +79,7 @@ Build in pieces that they can see, in this order, and only the ones that this ca
 | **Answer** | Code recognizes “not found”, and rejects a source or a number that does not exist. Right, wrong, and “not found” are counted apart |
 | **Way for now** | “Is it down now?” does not reach the model with only old documents. It uses the tool, or says that it cannot know it |
 | **Trace** | A wrong answer can be explained: what was searched, the chunks, the draft, and the versions |
-| **Updates** | You changed a text, deleted a document, and removed a permission, and the index shows the three |
+| **Updates** | You changed a text, a permission, and the model of embeddings, and deleted a document, and the index shows the four |
 | **Conversation** | The second questions pass the same test, also when the topic changes |
 | **Before each change** | A comparison question by question, and the engineer sees what it breaks |
 

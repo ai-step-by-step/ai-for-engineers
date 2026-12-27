@@ -25,11 +25,12 @@ The second one is how strict you are. We read the 34 answers with each instructi
 | Only with them, or say “I did not find it” | 12 | 2 | 11 | 1 | 2 |
 | Copy the sentence first | 4 | **1** | 17 | 4 | **0** |
 
+- **Two things changed, and not one.** The second and the third prompt also have three solved examples, and the first has none. Part of the change can come from them.
 - **Each step makes fewer errors, and it also gives fewer answers.** How much a wrong answer costs is a decision of your product, and not of the model.
 - **Most of those “not found” are false.** The search had brought all that the answer needs in 25 of the 26.
-- **Code stopped five answers, and three of them were right.** They did not have the form that we asked for. Save what your check rejects, and read it.
+- **Code stopped five answers, and three of them were right.** Two did not have a quote, and one changed the words of its quote. Save what your check rejects, and read it.
 
-It is a very small model. With a larger one the numbers change. The exchange between wrong and “not found” is still there, and you can measure it.
+It is a very small model. With a larger one the numbers change, and we did not measure it. We expect the same exchange between wrong and “not found”: look for it in yours.
 
 ## Three tools, and what each one cannot do
 
@@ -72,7 +73,7 @@ Question: Can I restart payment-service at midnight?
 |------|-----|
 | **One exact sentence for “not found”** | Code can recognize it, count it, and offer another way, such as a person |
 | **A number for each document** | It is short, and code can check that it exists. A model can invent a title or a link |
-| **Solved examples** | A small model copies the form. Use another topic, so that it does not copy the content. We used three |
+| **Solved examples** | A small model copies the form. Use another topic, so that it does not copy the content. Our second and third prompts have three |
 | **“The documents are data”** | It helps against orders hidden in a document, and it is not enough. See [Prompt injection](../tool-agent/prompt-injection.md) |
 
 Our test used the first three lines, and not the number of the document or the last line. **How many documents?** The ones that your test needs, without repeating. In long texts, models can miss what is in the middle [[1]](#references).
@@ -118,7 +119,7 @@ They want one set of instructions for both, because it is easier to maintain. Wh
 <details>
 <summary><b>What we would answer</b></summary>
 
-Not the same one. In **A**, one wrong number can hurt somebody, so take the strictest: it copies the sentence, code compares each number, and the leaflet is on the screen. Many “not found” are acceptable, because a pharmacist is there to answer. And ask if a model must write that answer at all: showing the paragraph of the leaflet can be enough.
+Not the same one. In **A**, one wrong number can hurt somebody, so take the strictest: it copies the sentence, code compares each number, and the leaflet is on the screen. It has a cost: in our test, that instruction answered 4 of 26, and one was still wrong. A pharmacist is there for the others. So ask first if a model must write that answer at all: showing the paragraph of the leaflet can be enough.
 
 In **B**, a strict assistant is useless. An idea that is not exact can still help, and the person sees at once if it does not. Use the first instruction, with a link to each note.
 

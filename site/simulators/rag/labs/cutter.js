@@ -2,7 +2,7 @@
 lab('cutter', (box, data) => {
   const N = data.sentences.length, FIRST = data.sentences.map(([s], i) => !i || data.sentences[i - 1][0] !== s), ORDER = ['first', 'second', 'third', 'fourth', 'fifth'];
   const STARTS = { sentence: () => true, four: i => i % 4 === 0, headings: i => FIRST[i], none: () => false };
-  let cuts = new Set(), set = 0, asked = 2, send = 3, whole = false, before = null, moved = 0;
+  let cuts = new Set(), set = 0, asked = 5, send = 3, whole = false, before = null, moved = 0;
   const at = (a, b) => a * N - a * (a - 1) / 2 + b - a;   // the scores are in a list: 0-0, 0-1… 1-1, 1-2…
   const text = (a, b) => { let out = ''; for (let i = a; i <= b; i++) out += FIRST[i] ? `${out && '\n'}${data.headings[data.sentences[i][0]]}\n${data.sentences[i][1]}` : (out && ' ') + data.sentences[i][1]; return out; };
   const pieces = () => { const starts = [0, ...[...cuts].filter(Boolean).sort((a, b) => a - b)]; return starts.map((a, k) => [a, (starts[k + 1] ?? N) - 1]); };
@@ -24,7 +24,7 @@ lab('cutter', (box, data) => {
   const WORDS = { right: ['✓', 'All that the answer needs arrives'], half: ['½', 'Only a half arrives'], lost: ['✗', 'What it needs does not arrive'] };
 
   const tally = el('div', { className: 'tally' }), list = el('ol', { className: 'asked' }), sheet = el('div', { className: 'sheet', tabindex: 0, role: 'region', 'aria-label': 'The handbook, with your cuts' }), says = el('p', { className: 'says', role: 'status' }), result = el('b'), note = el('p');
-  const sets = tabs(['The seven questions', 'Seven more, set apart'], i => { set = i; asked = i ? 1 : 2; before = null; draw(true); });
+  const sets = tabs(['The seven questions', 'Seven more, set apart'], i => { set = i; asked = i ? 1 : 5; before = null; draw(true); });
   const start = choices('Start from', [['sentence', 'Each sentence'], ['four', 'Every 4 sentences'], ['headings', 'The headings'], ['none', 'No cut']], id => { put(id); draw(true); });
   const gives = choices('The model reads', [['piece', 'The pieces that the search finds'], ['whole', 'The complete section of each piece']], id => { whole = id === 'whole'; draw(); });
   function put(id) { cuts = new Set([...data.sentences.keys()].filter(i => i && STARTS[id](i))); moved = 0; }
@@ -57,16 +57,17 @@ lab('cutter', (box, data) => {
     if (go) { const m = sheet.querySelector('mark'); sheet.scrollTop = m ? m.getBoundingClientRect().top - sheet.getBoundingClientRect().top + sheet.scrollTop - 150 : 0; }
 
     const others = now.reads.filter(r => r.other).map(r => `“${r.other}”`), lost = q.needs.flatMap((n, i) => now.has[i] ? [] : [`“${n}”, in the piece number ${now.far[i]}`]);
-    const same = before && before.set === set, change_ = same ? rows.reduce((c, r, i) => { const was = before.ends[i] === 'right', is = r.end === 'right'; return [c[0] + (!was && is), c[1] + (was && !is)]; }, [0, 0]) : [0, 0];
-    says.replaceChildren(el('b', { className: now.end === 'right' ? 'good' : 'bad', textContent: `${WORDS[now.end][1]}. ` }), lost.length ? `Missing: ${lost.join('; and ')}. The model reads ${send}. ` : '', others.length ? `It also reads ${others.join(' and ')}, of another handbook. ` : '', change_[0] || change_[1] ? el('b', { textContent: `Your last change repaired ${change_[0]} and broke ${change_[1]}.` }) : '');
-    before = { set, ends: rows.map(r => r.end) };
+    const same = before && before.set === set, went = same && before.asked === asked && moved ? q.needs.findIndex((_, i) => before.has[i] && !now.has[i]) : -1, change_ = same ? rows.reduce((c, r, i) => { const was = before.ends[i] === 'right', is = r.end === 'right'; return [c[0] + (!was && is), c[1] + (was && !is)]; }, [0, 0]) : [0, 0];
+    says.replaceChildren(el('b', { className: now.end === 'right' ? 'good' : 'bad', textContent: `${WORDS[now.end][1]}. ` }), lost.length ? `Missing: ${lost.join('; and ')}. The model reads ${send}. ` : '', others.length ? `It also reads ${others.join(' and ')}, of another handbook. ` : '', went >= 0 ? 'Your last change took it out: a larger piece speaks about more things, so it can look less like the question. Another join can bring it back: look at the pieces that were found before it. ' : '', change_[0] || change_[1] ? el('b', { textContent: `Your last change repaired ${change_[0]} and broke ${change_[1]}.` }) : '');
+    before = { set, asked, has: now.has, ends: rows.map(r => r.end) };
     result.textContent = `${right} of ${rows.length} questions have all that they need, and the model reads ${number(size)} characters.`;
     note.textContent = set ? 'We wrote these seven before we compared them with any cut. Nobody moved a cut for them, so this is the honest number.'
       : whole ? 'A small piece finds the place, and the section brings the condition: two sizes, and not one. In the test below, each sentence also carried the heading of its section for the search, and the question about the bank that is back was lost. Small changes like that one move the places.'
       : right === rows.length && moved ? 'All seven, with your cuts. Now try the seven that we set apart: did you repair the handbook, or only these questions?'
-      : 'Join the rule with its exception. A larger piece speaks about more things, so its place can change.';
+      : right === rows.length ? 'All seven, and you moved nothing. Compare how much the model reads with each start, and try the seven that we set apart.'
+      : 'Join the sentences that speak about the same moment. A larger piece speaks about more things, so its place can change.';
   }
-  box.replaceChildren(el('div', { className: 'bar' }, start, gives), el('div', { className: 'g' }, el('div', { className: 'd' }, sets, list), el('div', { className: 'm' }, tally, says, sheet)));
+  box.replaceChildren(el('div', { className: 'bar' }, start, gives), tally, el('div', { className: 'g' }, el('div', { className: 'd' }, sets, list), el('div', { className: 'm' }, says, sheet)));
   box.after(el('div', { className: 'sum' }, result, note));
   put('sentence'); start.choose('sentence'); gives.choose('piece'); draw(true);
 });

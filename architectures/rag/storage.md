@@ -17,7 +17,7 @@ Make the change yourself, and find a job that leaves the copy right again. There
 
 The number is how many vectors must be made again:
 
-| What changes | Add the new | Hash of the text | Text, model, and permission | All again |
+| What changes | Add what is new | Compare the text | Compare the text and the model, and copy the permission | Make everything again |
 |--------------|-------------|------------------|-----------------------------|-----------|
 | A text | Old | Right, 1 | Right, 1 | Right, 24 |
 | A document is deleted | Old | Right, 0 | Right, 0 | Right, 23 |
@@ -27,6 +27,8 @@ The number is how many vectors must be made again:
 - **“Add what is new” is the first version of many projects.** It is easy to write, it works on the first day, and it fails in all of these changes, without an error.
 - **Comparing the text looks complete.** It misses two changes, because the permission and the model are not in the text.
 - **Making everything again is right here, and simple.** With a small collection it is a good first version.
+
+To compare, a job does not read the whole text of both sides. It saves a **hash** of each section: a short code that changes when the text changes.
 
 So a RAG has two programs, and only the second one is the chat. The **job** extracts, cuts, makes the vectors, and saves, each time that a document changes. The **assistant** searches and answers, and it never changes the index.
 
@@ -46,7 +48,9 @@ In [storage.ipynb](example/storage.ipynb) you can change a rule, run each job, a
 
 It is a decision of the business, so ask it with an example: “Finance corrects a rule at 10:00. When must the assistant know it?” If they say “tomorrow”, it is one job each night. If they say “in five minutes”, it is an event for each change, a queue, and retries. That is more to operate.
 
-A permission that is removed can need another speed than a text. And each day, count the documents of both sides. It is the cheapest alarm for a job that stopped.
+**A permission that is removed can need another speed than a text.** There are two ways. A small job copies only the permissions, every few minutes. Or the assistant asks the system that owns the document, for each result, just before it uses it: that is never late, and it adds time to each answer.
+
+**And each day, compare the two sides:** the text, the permission, and the model of each section. It is the alarm for a job that stopped. To count the documents is not enough: of the four changes of this page, a count sees only the one that deletes.
 
 <details>
 <summary><b>Every change, and what must happen</b></summary>
@@ -102,7 +106,7 @@ A provider offers a vector database that updates in one second. Your agent propo
 
 The plan of the agent is good for the texts. With 3,000 pages, making everything again each night is simple, and it repairs also what somebody forgot. An exact search in the database that they have can be enough: measure it.
 
-It is not good for the access. One night is too late when a judge removes it. So the search must ask for the permission in the system of the school at that moment, and not in the copy. Then the speed of the index does not matter for this.
+It is not good for the access. One night is too late when a judge removes it. Copy the permissions with a small job every few minutes, or ask the system of the school for each result before it is used. Ask the school how many minutes it can accept: that number chooses between the two.
 
 The other database solves neither of the two: it updates fast what a job sends to it, and the job is still yours.
 
