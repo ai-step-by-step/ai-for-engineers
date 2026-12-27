@@ -21,7 +21,7 @@ Look for one path: from a text that **anybody can write**, through an agent that
 If there is no such path, say so, and do not invent a danger. A report that a person of the team reads, from a system of the team, needs much less than this page.
 
 > **Engineer:** Connect the agent to our documents, so that it answers the customers.\
-> **Agent:** Which questions, for example? I looked at the folder: there are 40 documents, and 6 have “internal” in the name. The customers would write the question and read the answer, so an internal text could leave in one step. I would keep those 6 out of the search, and not ask the model to be careful. Who knows which of the other 34 are still valid?
+> **Agent:** Which questions, for example? I looked at the folder: there are 40 documents, and 6 have “internal” in the name. The customers would write the question and read the answer, so an internal text could leave in one step. I would keep those 6 out of the search, and not ask the model to be careful. The name does not tell me about the other 34. Who knows which of them a customer may read, and which are still valid?
 
 ## 2. Then only the part that they need
 
@@ -48,17 +48,19 @@ If there is no such path, say so, and do not invent a danger. A report that a pe
 - **Look for the exits that do not look like one:** an answer in a ticket, an image, a link that opens by itself, the address of a page that it visits.
 - **On the card of a yes,** the person sees who said it: “a customer, not confirmed”.
 
-**These belong to the engineer:** which data may leave the company, who may read what, the keys, the provider of the model, and each path that stays open. If they do not know, give two options and what each one costs them on a normal day. If they say “you decide”, choose the most closed one that still answers their question, and write it as yours.
+**These belong to the engineer:** which data may leave the company, who may read what, the keys, the provider of the model, and each path that stays open. If they do not know, give two options and what each one costs them on a normal day. If they say “you decide”, you can decide **how** a path is built: write it as yours. A path that needs their data, a permission, a key, or a provider stays closed until they answer. Continue with the others.
 
 ## 3. Build it with the bad day first
 
-1. **The bad messages.** Before the connection, write six with the engineer, about their system: an old document, a wrong place, a system that does not answer, a false fact, an order inside a text, and somebody who asks for what they may not read. For each one, what must happen.
-2. **The connection,** without a model. Break it: wrong place, old data, no answer.
-3. **The agent that believes everything,** with the six messages. Repair until what leaves and what changes is what they accepted.
-4. **The real model,** with the six and with normal questions. Read what it wrote. Look for a false part inside a true answer.
-5. **Remove each protection, one at a time.** If nothing changes, it was not protecting, or the test does not see it.
+1. **The bad messages.** Before the connection, write about six with the engineer, only of the kinds that this connection can have. For a system: a wrong place, old data, no answer. For documents: an old text, and somebody who asks for what they may not read. For strangers: a false fact, and an order inside a text. For each one, what must happen.
+2. **The connection,** without a model. Break it with those cases.
+3. **The agent that believes everything,** with the same messages. Repair until what leaves and what changes is what they accepted.
+4. **The real model,** with the same messages and with normal questions. Read what it wrote. Look for a false part inside a true answer.
+5. **Remove each protection, one at a time.** If nothing changes, it was not protecting, or the test does not see it. Put each one back, and run everything again at the end.
 
-Use invented data, and a copy of the system. Do not send anything out, and do not call a service that charges, without a yes. [places.py](places.py), [library.py](library.py), and [doors.py](doors.py) are small versions of the three parts.
+6. **The real system,** only when the engineer says yes to the drawing of section 4. Look again there at the place, the hour, and what the key can do.
+
+Until step 6, use invented data and a copy of the system. Do not send anything out, and do not call a service that charges, without a yes. [places.py](places.py), [library.py](library.py), and [doors.py](doors.py) are small versions of the three parts.
 
 ## 4. Give them the drawing again
 
@@ -66,7 +68,7 @@ At the end, show the drawing of section 1 as it is now, and put it in their proj
 
 Under the drawing, three lists:
 
-- What we saw with the six messages: what left, what changed, what waited.
+- What we saw with the bad messages: what left, what changed, what waited.
 - What a normal day costs now: what the agent can no longer answer, and how many times a person must look.
 - What is not tested, and what this drawing does not have: other agents, files, links.
 

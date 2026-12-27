@@ -9,6 +9,11 @@ IN_A_LINE = {step: [before] for before, step in itertools.pairwise(STEPS)}
 
 def times(waits):
     """When each step starts and ends, if each one starts as soon as what it waits for has finished."""
+    for step, before in waits.items():
+        if not isinstance(before, list):
+            raise ValueError(f"Write a list for “{step}”, such as [\"back\"]")
+        if unknown := [name for name in (step, *before) if name not in STEPS]:
+            raise ValueError(f"There is no step called “{unknown[0]}”. The steps are: {', '.join(STEPS)}")
     at = {}
     while len(at) < len(STEPS):
         ready = [step for step in STEPS if step not in at and all(before in at for before in waits.get(step, []))]
@@ -33,4 +38,5 @@ def show(waits):
         print(f"{name:34}{' ' * start}{'█' * (end - start)}")
     print(f"\n{max(end for _, end in at.values())} minutes")
     for step, need in does_not_wait(waits):
-        print(f"DANGER: “{STEPS[step][0]}” does not wait for “{STEPS[need][0]}”")
+        luck = at[step][0] >= at[need][1]
+        print(f"{'BY LUCK' if luck else 'DANGER '}: “{STEPS[step][0]}” does not wait for “{STEPS[need][0]}”")

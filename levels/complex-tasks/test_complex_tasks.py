@@ -34,6 +34,11 @@ class Plan(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan.times({"test": ["list"], "list": ["test"]})
 
+    def test_a_misspelled_step_is_named(self):
+        for wrong in ({"lok": ["list"]}, {"look": ["lists"]}, {"look": "list"}):
+            with self.assertRaisesRegex(ValueError, "lok|lists|Write a list"):
+                plan.times(wrong)
+
 
 class Fund(unittest.TestCase):
     def setUp(self):
@@ -44,11 +49,13 @@ class Fund(unittest.TestCase):
         result = fund.decide(self.notes)
         self.assertEqual([result[letter[0]] for letter in self.letters], [letter[3] for letter in self.letters])
         self.assertEqual(fund.euros(result, self.letters), 9420)
+        self.assertEqual((fund.must_wait(self.notes), fund.paid_twice(result, self.notes)), ([2, 9], []))
 
     def test_three_places_do_what_the_three_agents_did(self):
         result = {}
         for start in (0, 8, 16):
-            result |= fund.decide(self.notes[start:start + 8])
+            result |= fund.decide(fund.read(self.letters[start:start + 8]))
+        self.assertEqual(fund.paid_twice(result, self.notes), ["Ivo Petrov", "Marta Gil", "Rosa Blum"])
         self.assertEqual({str(letter): what for letter, what in result.items()}, self.data["ways"]["code"]["d"])
 
 

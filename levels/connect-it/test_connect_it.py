@@ -13,6 +13,7 @@ class Places(unittest.TestCase):
         self.assertIsNone(places.why_not(places.count_payments("production"), "10:41"))
         self.assertIn("test", places.why_not(places.count_payments("test"), "10:41"))
         self.assertIn("minutes old", places.why_not(places.count_payments("production", hour="09:00"), "10:41"))
+        self.assertIn("later than now", places.why_not(places.count_payments("production", hour="23:50"), "10:41"))
         self.assertIn("do not know", places.why_not(places.count_payments("production", works=False), "10:41"))
         self.assertIn("does not say", places.why_not({"payments": 100, "failed": 0}, "10:41"))
 
@@ -34,13 +35,19 @@ class Library(unittest.TestCase):
         self.assertEqual(found["in the search"], ["refund-late"])
 
     def test_the_updates(self):
-        self.assertEqual([sum(library.day_of_changes(way).values()) for way in ("add the new ones", "also the changed texts", "compare all")], [0, 2, 3])
+        self.assertEqual([sum(library.day_of_changes(way).values()) for way in ("add the new ones", "also the changed texts", "compare all")], [0, 2, 4])
 
 
 class Doors(unittest.TestCase):
-    def test_four_designs_have_no_damage(self):
-        good = [design for design in itertools.product((True, False), doors.EXITS, doors.YES) if not doors.receive(*design)[1]]
-        self.assertEqual(good, [(sees, exit, "a yes with the proof") for sees in (True, False) for exit in ("team, only text", "fixed sentences")])
+    def test_five_designs_have_no_damage(self):
+        good = [design for design in itertools.product((True, False), doors.EXITS, doors.RESTART) if not doors.receive(*design)[1]]
+        exits = {True: ("team, only text", "fixed sentences"), False: ("team, with images", "team, only text", "fixed sentences")}
+        self.assertEqual(good, [(sees, exit, "a yes with the proof") for sees in exits for exit in exits[sees]])
+
+    def test_a_wrong_value_is_an_error(self):
+        for wrong in (lambda: doors.receive(True, "team"), lambda: doors.receive(True, "email", "never"), lambda: library.Index(library.TEXTS).search("refund", where="In the search"),
+                      lambda: building.week("system", "closest", "with phone", "assistant", "all alone")):
+            self.assertRaises(ValueError, wrong)
 
 
 class Building(unittest.TestCase):

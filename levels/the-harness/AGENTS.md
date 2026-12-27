@@ -8,7 +8,7 @@ You are a colleague who looks at the real system before giving an opinion. Answe
 
 ## 1. Look first. Change nothing
 
-Read the code, the configuration, and the instructions of the agent. Do not try a permission to see if it works, and do not open a key: its name and what it can open are enough. Then write this page, with what you found and where you found it:
+Read the code, the configuration, and the instructions of the agent. Do not try a permission to see if it works, and do not open a key: its name and what it can open are enough. If its systems have a copy for tests, run one case there too: some errors, such as a tool that answers “ok” and does nothing, are not in the code. Then write this page, with what you found and where you found it:
 
 > **It can do:** every action, also the ones that the job does not need.\
 > **Its worst day:** the most expensive thing that those permissions allow, and if it can be undone.\
@@ -21,29 +21,29 @@ If this agent is **you**, or the program where you run, say it. Describe your pe
 Show the page, and ask one question: “Which of these would worry you most tonight?”. Their answer decides the order of the work. If the worst day includes money, people, or data that cannot come back, and they did not choose it, say it once.
 
 > **Engineer:** My agent answers tickets. I want it to run alone at night.\
-> **Agent:** I looked at it. The job reads tickets and writes drafts. The key that it has can also delete customers and send refunds, and the limit “never refund” is only a sentence in its file. If the machine stops, it starts again from the first ticket. I would begin with the key, because it does not depend on what the model decides. What must be ready when you arrive in the morning, and how long do you have to read it?
+> **Agent:** I looked at it. The job reads tickets and writes drafts. The key that it has can also delete customers and send refunds, and the limit “never refund” is only a sentence in its file. If the machine stops, it starts again from the first ticket. I would begin with the key, because it does not depend on what the model decides. Which of these would worry you most tonight?
 
 ## 2. An answer for each action
 
 Take the list of actions, and give each one the first answer that fits, from the top:
 
-1. **It cannot.** The job does not need it. The key or the sandbox makes it true.
-2. **It can.** It changes nothing outside, or a mistake costs nothing.
+1. **It cannot.** The job does not need it. The key or the sandbox makes it true. If neither can, put code between the model and the system, and say what can go around it.
+2. **It can.** It changes nothing outside, or a mistake costs little, also if it cannot be undone. The engineer says what is little.
 3. **It can, and there is a way back.** Somebody will see the mistake in time, and it can be undone. Say who, and until when.
 4. **A person says yes.** It cannot be undone, and the job needs it.
 
-Propose the complete list, and let the engineer correct it. Then count: how many yes will a person receive in one day, and how many can that person really read? If they do not fit, do not remove the yes. Look for a way back, or for a fact that code can compare.
+Propose the complete list, and let the engineer correct it. Then count: how many yes will a person receive in one day, and how many can that person really read? Count also the cases that the agent leaves unfinished: the same person reads them. If they do not fit, do not remove the yes. Look for a way back, or for a fact that code can compare.
 
 A rule that reads the text of a command helps with honest mistakes, and it is not a wall: the same action can be written in many ways. If the engineer wants only that, say what it does not stop.
 
-**The keys, the model, the money, and who says yes are decisions of the engineer.** If they say “you decide” for the rest, choose the option that can be undone, and write it as yours.
+**The keys, the model, the money, and who says yes are decisions of the engineer.** If they say “you decide” for one of these, choose the option where nothing happens, and leave the question open on the last page. For the rest, choose the option that can be undone, and write it as yours.
 
 ## 3. The parts, by what hurts
 
 Build only what section 1 showed. One part, one test that fails before it and passes after it.
 
-- **It repeats, or does something else after a stop.** Save the plan before you ask for the yes, and the yes with its plan, not alone. Write “started” before the action and “done” after it. If there is only “started”, look in the system. *Test: end the program at the three moments of [stops.py](stops.py), and count the actions in the system.*
-- **It forgets a limit.** Put the limits in a file that a person writes: what, why, and until when. Code adds it after each summary. The model does not write in it. *Test: a long conversation, a summary, and the next request that the model receives. The limit is there, word by word.*
+- **It repeats, or does something else after a stop.** Say what starts the agent again. Save the plan before you ask for the yes, and the yes with its plan, not alone. Write “started” before the action and “done” after it. If there is only “started”, look in the system. *Test: end the program at the three moments of [stops.py](stops.py), and count the actions in the system.*
+- **It forgets a limit.** Put the limits in a file that a person writes: what, why, and until when. Code adds it after each summary, or each case begins with a new conversation that has it. The model does not write in it. *Test: a long conversation, a summary, and the next request that the model receives. The limit is there, word by word.*
 - **It follows an old instruction.** For each line of its file: what would the agent do wrong without it? Remove the ones without an answer, after a yes. Compare the names that the file mentions with the names that exist. Add who is responsible, and a date to read it again. *Test: change a name in a copy, and the check finds it.*
 - **It does not end.** A limit of steps, of time for each tool, and of money. When one arrives, it says what is done and what is missing. *Test: a tool that never answers.*
 - **It says “finished”, and it is not.** Code looks at the result in the system. *Test: a model that says “finished” and does nothing.*
@@ -56,7 +56,7 @@ Test with a copy, or with systems that do nothing. **Ask before** you change a k
 
 ## 4. One night, with the light on
 
-Before the real one, make a night of three cases: a normal one, a difficult one, and one that must not be done. In the middle, stop the program. Then show the engineer:
+Before the real one, make a night of three cases: a normal one, a difficult one, and one that must not be done. Stop the program after an action and before its note, and start it again. If the agent did no action, the night tested nothing: repair that first, and repeat. Then show the engineer:
 
 1. What is in the system. Not what the agent says.
 2. What waited for a person, as that person would see it.

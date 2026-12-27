@@ -81,6 +81,8 @@ SAYS = {"Lesson 23": "The step where you see the failure, and the step where it 
 </section>
 <nav class="ix" aria-label="Level 6"><ol>
 ''' + "\n".join(f'<li><a href="{u}"><small>{n}</small><b>{t}</b><span>{SAYS[n]}</span></a></li>' for u, n, t in LIST) + '''
+<li><a href="production-notebook/"><small>Notebook</small><b>See it work</b><span>You find where a failure began, write a rule, and see if your own model passes it.</span></a></li>
+<li><a href="production-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It starts with one real run, and it leaves a record, cases, and a way back.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons follow one example: an agent that attends alerts at night, in an invented shop. It is only the example. Each lesson ends in another job, and you can start with any of them. The answers of the agents are real. Most come from a model that is small enough for our computer. It fails more, and shows it better. Each lesson says what a large one of today did.</p>
 </main><script type="module">

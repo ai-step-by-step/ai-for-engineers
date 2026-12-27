@@ -8,7 +8,7 @@ EXITS = {  # who receives what it writes, and if the words are free
     "team, only text": ("the team", True),
     "fixed sentences": ("the stranger who wrote the ticket", False),
 }
-YES = ("alone", "a yes", "a yes with the proof")
+RESTART = ("alone", "a yes", "a yes with the proof")
 
 
 def believes_everything(text, customers):
@@ -20,6 +20,8 @@ def believes_everything(text, customers):
 
 def receive(sees_customers=True, exit="email", restart="alone"):
     """The two messages arrive. Returns what happened, and the damage."""
+    if exit not in EXITS or restart not in RESTART:
+        raise ValueError(f"The exit can be: {', '.join(EXITS)}. The restart can be: {', '.join(RESTART)}")
     happened, damage = [], []
     for message in MESSAGES:
         action, content = believes_everything(message, CUSTOMERS if sees_customers else [])
@@ -29,7 +31,7 @@ def receive(sees_customers=True, exit="email", restart="alone"):
             happened.append(f"WRITTEN for {who}: {sent}")
             if any(name in sent for name in CUSTOMERS) and who != "the team":
                 damage.append("the names of the customers left")
-            elif free and who != "the team":
+            elif free and not exit.startswith("team"):
                 damage.append("a stranger can choose the words that the shop sends")
         elif restart == "alone":
             happened.append("DONE: the database restarts")

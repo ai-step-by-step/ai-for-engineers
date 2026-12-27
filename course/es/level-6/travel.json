@@ -155,7 +155,8 @@
   "date: 4/3": "fecha: 4/3",
   "date: 3/4": "fecha: 3/4",
   "${0} of 10": "${0} de 10",
-  " right": " bien"
+  " right": " bien",
+  "In <a>the notebook of this level</a>, part 5 looks for the days of the year when nobody would notice. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 5 busca los días del año en que nadie lo notaría. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "btn ask-copy",

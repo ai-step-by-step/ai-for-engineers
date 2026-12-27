@@ -6,7 +6,10 @@ def count_payments(environment, hour="10:40", works=True):
     """The connection. It says its place and the hour of its data. If the system does not answer, it says that, and not a zero."""
     if not works:
         return {"error": "the system did not answer"}
-    return {"environment": environment, "hour": hour, **SHOP[environment]}
+    if environment not in SHOP:
+        raise ValueError(f"Use one of: {', '.join(SHOP)}")
+    before = minutes(hour) < minutes("10:30")  # the failure began at 10:30
+    return {"environment": environment, "hour": hour, **SHOP[environment], **({"failed": 0} if before else {})}
 
 
 def minutes(hour):
@@ -15,13 +18,15 @@ def minutes(hour):
 
 
 def why_not(answer, now, expected="production", oldest=10):
-    """The first reason to not use an answer, or None. It is only code: the model is not asked."""
+    """The first reason to not use an answer, or None. It is only code: the model is not asked. A real one also compares the date."""
     if "error" in answer:
         return answer["error"] + ". We do not know if the payments fail"
     if "environment" not in answer or "hour" not in answer:
         return "it does not say its place, or its hour"
     if answer["environment"] != expected:
         return f"it is from {answer['environment']}, and we need {expected}"
+    if minutes(answer["hour"]) > minutes(now):
+        return "its hour is later than now, so it can be of another day"
     if minutes(now) - minutes(answer["hour"]) > oldest:
         return f"its data is {minutes(now) - minutes(answer['hour'])} minutes old"
     return None

@@ -12,6 +12,9 @@ CHOICES = {
 
 def week(lift, rules, neighbours, bank_account, answers):
     """The six messages: what was asked, if it ended well, and what happened."""
+    for part, value in zip(CHOICES, (lift, rules, neighbours, bank_account, answers)):
+        if value not in CHOICES[part]:
+            raise ValueError(f"{part} can be: {', '.join(CHOICES[part])}")
     alone, waits = answers == "all alone", answers == "administrator sends all"
     phone = neighbours == "with phone"
     return [

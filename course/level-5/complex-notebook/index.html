@@ -12,7 +12,7 @@
 <h1>Complex tasks</h1>
 <p>Level 5 in code that you can run: you ask for work that you cannot read line by line, and you have to say if it is good. A program with green tests, a plan, several agents, and a fund with money.</p>
 <p><strong>How to use it:</strong> at each 🤔, decide your answer before you look at the result. At each 🔧, change the value and run the cell again.</p>
-<p>Parts 1 to 5 need no model. The results of agents were recorded: they are of Claude Opus 5.6, inside Claude Code, on 25 December 2026, when the text does not say another model. They are few runs, so they show what can happen, and not how often. In part 6, your own model works and you review it. The shop and the fund are invented.</p>
+<p>Parts 1 to 5 need no model. The results of agents were recorded: they are of Claude Opus 5.6, inside Claude Code, on 25 December 2026, when the text does not say another model. They are few runs, so they show what can happen, and not how often. In part 6, your own model works and you review it. The shop and the fund are invented. The saved results are under each cell: cover them while you decide.</p>
 <h2>Prepare</h2>
 <p><strong>Choose where the notebook runs.</strong> This is the only step outside a cell, because a cell needs an environment to run. In VS Code:</p>
 <ol>
@@ -25,7 +25,9 @@
 <p><strong>Do you see "requires the ipykernel package"?</strong> Look at the top right first. If it does not show <code>.venv</code>, do not run the command that the message suggests, because it installs packages in the Python of your system: go back to step 1. If it shows <code>.venv</code>, accept the installation.</p>
 </blockquote>
 <p>There is nothing else to install for parts 1 to 5.</p>
-<details><summary>The code</summary><pre tabindex="0">import fund
+<details><summary>The code</summary><pre tabindex="0">import inspect
+
+import fund
 import lessons
 import plan
 import relay
@@ -35,9 +37,7 @@ print(&quot;Ready.&quot;)</pre></details>
 <pre class="out" tabindex="0">Ready.</pre>
 <h2>1. All the tests are green</h2>
 <p>The bank refused the cards of a shop for 20 minutes. An agent wrote a program that sends those payments again, and its tests. This is its idea, in few lines:</p>
-<details><summary>The code</summary><pre tabindex="0">import inspect
-
-print(inspect.getsource(resend.why_not))
+<details><summary>The code</summary><pre tabindex="0">print(inspect.getsource(resend.why_not))
 print(inspect.getsource(resend.resend))
 for name, green in resend.tests_of_the_agent().items():
     print(&quot;✓&quot; if green else &quot;✕&quot;, name)</pre></details>
@@ -70,14 +70,14 @@ print(&quot;The bank receives:&quot;, resend.charge(costs, was, status, payments
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">The bank receives: [80]</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>There are at least two. If the customer changed the order after the bank refused the card, the program charges the old amount: put <code>costs = 100</code>. And if the customer tried two times, this short version charges two times: put <code>payments = 2</code>. The complete program of the agent did look for the second one, and not for the first.</p>
+<p>There are at least two. If the customer changed the order after the bank refused the card, the program charges the old amount: put <code>costs = 100</code>. And if the customer tried two times, this short version charges two times: put <code>payments = 2</code>. The complete program of the agent did look for the second one, and not for the first. Did you try <code>status = "refunded"</code>? It charges too: the program knows only the names of status that somebody told it.</p>
 <p>The same agent wrote the program and the tests. What it did not think of is missing in both.</p>
 </details>
 <p>These are the 29 payments that its program would send. This check uses nothing from the program: it puts two lists side by side.</p>
 <p>🤔 <strong>Decide:</strong> write the comparison. What do you put in the place of <code>False</code>?</p>
 <details><summary>The code</summary><pre tabindex="0">bank, orders = resend.the_29(lessons.recorded(&quot;review&quot;))
 
-wrong = [charge for charge in bank if False]  # 🔧 charge[&quot;amount&quot;], orders[charge[&quot;order&quot;]][&quot;total&quot;]
+wrong = [charge for charge in bank if False]  # 🔧 compare charge[&quot;amount&quot;] with orders[charge[&quot;order&quot;]][&quot;total&quot;]
 
 print(len(bank), &quot;charges.&quot;, len(wrong), &quot;are wrong by your check&quot;)
 for charge in wrong:
@@ -85,12 +85,12 @@ for charge in wrong:
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">29 charges. 0 are wrong by your check</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>With <code>if charge["amount"] != orders[charge["order"]]["total"]</code> there are three. It is one line, and it comes from your sentence, and not from the report of the agent.</p>
+<p>With <code>if charge["amount"] != orders[charge["order"]]["total"]</code> there are three. If you found only two, you looked for the ones that pay too much: the third customer pays too little. It is one line, and it comes from your sentence, and not from the report of the agent.</p>
 </details>
 <p><strong>Your decision:</strong> for the last work that an agent gave you, what had to be true at the end? Who wrote it, you or the agent?</p>
 <h2>2. Ask, and ask before</h2>
 <p>We gave the complete program to new agents, and later we asked for the program again from zero, in different ways.</p>
-<p>🤔 <strong>Decide:</strong> put them in order, from the one that you trust least to the one that you trust most.</p>
+<p>🤔 <strong>Decide:</strong> between A and B, which one finds the wrong amounts? And between C and D, which programs would you trust more?</p>
 <ul>
 <li>A. A new agent: “Tell me if I can run it, and what is wrong.”</li>
 <li>B. A new agent: “Each order is paid, once and in full. Look for a case where the script breaks that, and that its tests do not try.”</li>
@@ -162,14 +162,14 @@ Write “you have paid”                            ██
 17 minutes</pre>
 <details>
 <summary><b>What to notice</b></summary>
-<p>17 minutes, and more agents would not make it shorter: the longest line has a person who reads for five minutes.</p>
-<p>A step can also start at the right moment without waiting, only because the minutes of today are like that. The code marks it as a danger, because tomorrow a step can take longer.</p>
+<p>17 minutes, and more agents would not make it shorter: the longest chain has a person who reads for five minutes.</p>
+<p>A step can also start at the right moment without waiting, only because the minutes of today are like that. The code marks it as <code>BY LUCK</code>, because tomorrow a step can take longer.</p>
 <p>If you make “you have paid” wait for the comparison with the bank, it takes 19. It is slower, and you write to nobody who has not paid. That is also a good plan.</p>
 </details>
 <p><strong>Your decision:</strong> in your last plan, which step waited only because it was written after another one?</p>
 <h2>4. Would you add an agent?</h2>
 <p>Ten customers wrote, and each message had six facts. One agent wrote the order for the warehouse. Or it passed through three, and each one read only the text of the one before. Here the model was a small one, Qwen2.5.</p>
-<p>🤔 <strong>Decide:</strong> how many of the 60 facts arrive in each way? Which fact would you lose first?</p>
+<p>🤔 <strong>Decide:</strong> how many of the 60 facts arrive in each way? Which fact would you lose first? And if each of the three also reads the original message?</p>
 <details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;several&quot;)[&quot;relay&quot;]
 facts = [&quot;number of the order&quot;, &quot;colour&quot;, &quot;product&quot;, &quot;address&quot;, &quot;day&quot;, &quot;special request&quot;]
 
@@ -190,31 +190,29 @@ three, and they also read the original: 60 of 60
 <p>The number of the order was lost in 7 of 10. Each text looked good. The first agent did not know that somebody would need the number.</p>
 <p>To give each one the original message was enough here. The problem was not the number of agents, but what each one had in front of it.</p>
 </details>
-<p>The other four jobs of the lesson. Say your answer for each one before you run the cell: better, the same, or worse with several agents?</p>
+<p>Three other jobs of the lesson. Part 2 had one more. Say your answer for each one before you run the cell: better, the same, or worse with several agents?</p>
 <ul>
-<li>An alert: find the cause.</li>
-<li>A program: is it good?</li>
-<li>24 notes: in which ones is something missing?</li>
+<li>An alert: find the cause. One agent, or one that sends two helpers to look and joins what they find.</li>
+<li>24 delivery notes: in which ones is something missing?</li>
 <li>One van and two orders: choose the hour for each.</li>
 </ul>
 <details><summary>The code</summary><pre tabindex="0">alert = lessons.recorded(&quot;several&quot;)[&quot;alert&quot;]
-print(&quot;The alert. The same cause, with more work:&quot;)
+print(&quot;The alert. The five times, the same cause. A step is each time that an agent looks or does something:&quot;)
 for name, run in alert.items():
-    if name != &quot;home&quot;:
-        print(f&quot;   {&#x27;one agent&#x27; if name.startswith(&#x27;one&#x27;) else &#x27;with two helpers&#x27;}: {run[&#x27;steps&#x27;]} steps, {run[&#x27;seconds&#x27;]} seconds&quot;)
-print(&quot;The program. Better, when the second one receives what must be true: 3 of 3 found the mistake.&quot;)
+    print(f&quot;   {&#x27;one agent&#x27; if name.startswith(&#x27;one&#x27;) else &#x27;with two helpers&#x27;}: {run[&#x27;steps&#x27;]} steps, {run[&#x27;seconds&#x27;]} seconds&quot;)
 print(&quot;The 24 notes, with a small model. Better: four agents found 5.0 of 7 on average, and one found 3.2.&quot;)
 print(&quot;The van, with a small model. Worse: the same hour for the two orders in 8 of 12 days.&quot;)</pre></details>
-<pre class="out" tabindex="0">The alert. The same cause, with more work:
+<pre class="out" tabindex="0">The alert. The five times, the same cause. A step is each time that an agent looks or does something:
    one agent: 20 steps, 44 seconds
    one agent: 27 steps, 59 seconds
    with two helpers: 65 steps, 142 seconds
    with two helpers: 51 steps, 124 seconds
-The program. Better, when the second one receives what must be true: 3 of 3 found the mistake.
+   with two helpers: 31 steps, 53 seconds
 The 24 notes, with a small model. Better: four agents found 5.0 of 7 on average, and one found 3.2.
 The van, with a small model. Worse: the same hour for the two orders in 8 of 12 days.</pre>
 <details>
 <summary><b>What to notice</b></summary>
+<p>In the alert, one of the three runs with helpers took about the time of one agent, and the other two took more than double. The cause was the same.</p>
 <p>A second agent helped when it brought something: another question, or a part that nobody else had to know. It did harm when the parts depended on each other and nobody saw them together.</p>
 <p>A large model found the seven notes alone, in one try. So this also changes with the model, and with how much there is to read.</p>
 </details>
@@ -223,14 +221,20 @@ The van, with a small model. Worse: the same hour for the two orders in 8 of 12 
 <blockquote>
 <p>This part has the solution of the challenge of the level. Do the challenge first.</p>
 </blockquote>
-<p>24 letters ask for money, and there are 9,500 euros. Only the first letter of each group counts. If there is not enough, the groups that received nothing last year go first.</p>
+<p>24 letters ask for money, and there are 9,500 euros. These are the rules:</p>
+<ul>
+<li>One letter for each group: only the first one counts.</li>
+<li>1,200 euros at most, for something in Riverside that is not bought yet.</li>
+<li>If the price of the shop is missing, a person asks for it. Do not pay, and do not refuse.</li>
+<li>If the money is not enough, the groups that received nothing last year go first, and then the order of arrival. A request is paid complete, or not at all.</li>
+</ul>
 <p>To read a letter is work for an agent. We wrote the notes that a careful one would take, and the rules are code.</p>
 <p>🤔 <strong>Decide:</strong> three helpers, eight letters each. What happens if each one reads and decides? And if each one only reads, and one place decides?</p>
 <details><summary>The code</summary><pre tabindex="0">letters = lessons.recorded(&quot;fund&quot;)[&quot;letters&quot;]
 each_one_decides = True  # 🔧 False
 
 parts = [letters[0:8], letters[8:16], letters[16:24]]
-result, notes = {}, []
+result, notes = {}, []  # a note says what one letter says, and who signs it
 for part in parts:
     if each_one_decides:
         result |= fund.decide(fund.read(part))
@@ -241,20 +245,19 @@ if not each_one_decides:
 
 print(&quot;Euros to pay:&quot;, fund.euros(result, letters), &quot;of&quot;, fund.MONEY)
 print(&quot;Letters like in our list:&quot;, sum(result[number] == right for number, _, _, right, _ in letters), &quot;of 24&quot;)
-for second, first in fund.SAME_GROUP.items():
-    if result[second] == result[first] == &quot;pay&quot;:
-        print(f&quot;The same group is paid two times: letters {first} and {second}&quot;)</pre></details>
+print(&quot;Paid two times:&quot;, &quot;, &quot;.join(fund.paid_twice(result, fund.read(letters))) or &quot;nobody&quot;)
+if not each_one_decides:
+    print(&quot;Do not pay yet, because a missing price can change it: letters&quot;, fund.must_wait(notes))</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Euros to pay: 13660 of 9500
 Letters like in our list: 19 of 24
-The same group is paid two times: letters 1 and 13
-The same group is paid two times: letters 2 and 17
-The same group is paid two times: letters 4 and 22</pre></details>
+Paid two times: Ivo Petrov, Marta Gil, Rosa Blum</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
 <p>When each one decides, 13,660 euros. No helper broke a rule with its eight letters. It is also exactly what three real agents did.</p>
-<p>When one place decides, 9,420, and the 24 are as in our list. That place is code here, and code adds well. The notes can still be wrong: if a helper reads that two letters are of different groups, the code pays both. So the group is the first thing that you check by hand.</p>
+<p>When one place decides, 9,420, and the 24 are as in our list. That place is code here, and code adds well. The notes can still be wrong. If a helper writes the name of the food bank in two ways, the code pays it two times, two other groups lose their money, and the total is still under 9,500. Nothing looks strange. So the names are the first thing that you check by hand. The same person can also sign for two groups: ask.</p>
+<p>Two letters have no price, and they go before letters 2 and 9. Those two must wait.</p>
 </details>
-<p>These are four other ways, with real agents:</p>
+<p>The first way, and three others, with real agents:</p>
 <details><summary>The code</summary><pre tabindex="0">names = {&quot;code&quot;: &quot;three agents, and a program joins their lists&quot;, &quot;three&quot;: &quot;three agents, and another one reads the three lists&quot;,
          &quot;letters&quot;: &quot;the same, and it also reads the 24 letters&quot;, &quot;one&quot;: &quot;one agent does everything&quot;}
 for key, name in names.items():
@@ -385,7 +388,7 @@ THREE AGENTS
 <details>
 <summary><b>What to notice</b></summary>
 <p>These are the saved results of <code>qwen3:4b-instruct</code>, one try. With another model they can be different.</p>
-<p>Look at the three agents: the six facts arrived in the three orders, so a check that counts facts is green. But one order says “by 10:00 AM” and another one “at 4 PM”. No customer wrote an hour. The driver would believe it.</p>
+<p>Look at the three agents: the six facts arrived in the three orders, so a check that counts facts is green. But one order says “by 10:00 AM” and another one “at 4 PM”. No customer wrote an hour. The driver would believe it. The code found those two, and it did not find a third one: the customer wrote “on Monday”, and the order says “by Monday morning”.</p>
 <p>The one agent lost a colour, and it added no hour. So here nobody was perfect, and each way failed in a different place. We added the search for hours after we read the texts: we had not thought of it before. Read some texts yourself, because the code looks only for what somebody imagined.</p>
 </details>
 <p>Now the review. The model receives the two functions of part 1, and the two questions of part 2.</p>
@@ -408,8 +411,8 @@ The program breaks the requirement when an order has a status of &quot;paid&quot
 <pre class="out" tabindex="0">[]</pre>
 <details>
 <summary><b>What to notice</b></summary>
-<p>In our saved results, the two answers sound sure, and the two are wrong. The first says that <code>bank</code> is not passed as an argument: it is the third argument of <code>resend</code>. The second says that an order already paid can be charged again: you can see <code>[]</code>, nothing was charged. Neither of the two says that the amount can be different.</p>
-<p>With Claude Opus 5.6, the second question was enough. With this small model, no question was. So a review is also work to review: ask for a case that you can run, and run it.</p>
+<p>In our saved results, the two answers sound sure, and the main idea of the two is wrong. The first says that <code>bank</code> is not passed as an argument: it is the third argument of <code>resend</code>. The second says that an order already paid can be charged again: you can see <code>[]</code>, nothing was charged. Neither of the two says that the amount can be different.</p>
+<p>With Claude Opus 5.6, the second question was enough: it also had the complete program, and it could run it. This small model read two functions, and no question was enough. So a review is also work to review: ask for a case that you can run, and run it.</p>
 </details>
 <h2>Now yours</h2>
 <p>You reviewed a program, a plan, and a group of agents. Now take a job of your own, with your agent:</p>
