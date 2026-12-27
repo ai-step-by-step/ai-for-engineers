@@ -55,6 +55,9 @@ class Course(unittest.TestCase):
         """A text without Spanish stops translate.py. A Spanish text that no page uses is an old one."""
         for page in translate.ready():
             self.assertIn(f"{page}/index.html" if page else "index.html", PAGES)
+        # These two show a file of the repository as it is, and the file is in English
+        english_only = {"level-2/first-agent-notebook", "level-2/first-agent-guide"}
+        self.assertEqual({p.removesuffix("index.html").rstrip("/") for p in PAGES} - set(translate.ready()), english_only)
         with tempfile.TemporaryDirectory() as folder:
             out = pathlib.Path(folder)
             for page in translate.ready():
@@ -67,7 +70,9 @@ class Course(unittest.TestCase):
                 self.assertIn('<html lang="es"', spanish, page)
                 self.assertIn('class="lang"', english, page)
                 self.assertEqual(re.findall(r'\bid="([^"]+)"', english), re.findall(r'\bid="([^"]+)"', spanish), page)
-                # The scripts inside a page are the same, except for their words
+                # The scripts inside a page are the same, except for their words and the lines that its "code" changes
+                for before, after in translate.words_of(page).page.get("code", {}).get("index.html", []):
+                    english = english.replace(before, after)
                 code = [[["".join(p[1] for p in translate.pieces(x) if p[0] == "code")] for x in re.findall(r"<script[^>]*>([\s\S]*?)</script>", text)] for text in (english, spanish)]
                 self.assertEqual(*code, page)
 
