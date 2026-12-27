@@ -23,6 +23,8 @@ from html import escape
 
 from markdown_it import MarkdownIt
 
+import offline
+
 SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
@@ -419,6 +421,7 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
+    offline.finish(OUT, DRAFTS)      # after every other file, because it lists them
     for line in old:
         print("This Spanish is not used any more, because its English changed:", line)
     print("Built the course, with", len(spanish), "pages in Spanish, and", built, "pages of the guides in", OUT, "with links to files in", FILES)

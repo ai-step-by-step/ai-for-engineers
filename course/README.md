@@ -33,6 +33,14 @@ The pages, drawings, and exercises are written once, in English. For each page, 
 - The words that a style writes, in `content`, are translated too. A picture with the same name next to the file of texts, such as `es/level-4/extraction/table.png`, takes the place of the English one.
 - The recorded answers are translated, and each page says so. The numbers are the ones of the original answers.
 
+## The installed app
+
+The site can be installed on a phone or a computer: in Safari on an iPhone, with Share and Add to Home Screen; in Chrome, from its menu. It needs an `https://` address, or the local one of `site/serve.py`. The app saves the course and the guides, to read them without a connection. A normal visit saves nothing. Notebooks and the files of the repository still need a connection.
+
+- **A new version needs no extra step.** `site/build.py` writes in `sw.js` a mark of the content of each file. When the new site is published, an open app downloads only the files that are different, and shows a message with a button to change to the new version. If the reader does nothing, it changes after they close the app.
+- `site/offline.py` writes the list and the tags of each page, `site/sw.js` saves the files, `site/app.js` shows the messages, and `site/icons/make.py` draws the picture.
+- To check it: `python3 course/check_app.py`, which needs Playwright and Chrome.
+
 ## What is real
 
 The companies, the people, and the systems are invented. The answers of the models and agents are recorded, and each page says which model wrote them and what was not tested. The programs that recorded them are not in this repository.
