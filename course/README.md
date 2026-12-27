@@ -2,7 +2,7 @@
 
 Six levels and 26 lessons about AI agents, from the model to production, with a challenge for each level. They are web pages with exercises, so GitHub shows only their code.
 
-**To see it,** run `python3 site/serve.py` in the folder of the repository, and open http://127.0.0.1:8000/. It needs Python 3.12 or later. The first time, run `python3 -m pip install -r site/requirements.txt` before.
+**To see it,** open https://ai-step-by-step.github.io/ai-for-engineers/. To see your own changes, run `python3 site/serve.py` in the folder of the repository, and open http://127.0.0.1:8000/. It needs Python 3.12 or later. The first time, run `python3 -m pip install -r site/requirements.txt` before.
 
 ## What is inside
 

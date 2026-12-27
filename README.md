@@ -65,7 +65,9 @@ Each lesson is a web page with something to try: you look at what a model or an 
 | 5. Complex tasks | Guide and review an agent · Plan the work · Several agents |
 | 6. Production | Trace a failure · Tests on every change · Which model, cost, and load · Versions and rollback |
 
-To open it, download this repository, and run these two commands in its folder, with Python 3.12 or later:
+**[Open the course](https://ai-step-by-step.github.io/ai-for-engineers/)** in your browser.
+
+To open it on your computer instead, download this repository, and run these two commands in its folder, with Python 3.12 or later:
 
 ```bash
 python3 -m pip install -r site/requirements.txt
