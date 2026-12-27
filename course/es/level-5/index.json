@@ -1,0 +1,23 @@
+{
+ "text": {
+  "Level 5: complex tasks": "Nivel 5: tareas complejas",
+  "<a>AI for Engineers</a><span>Level 5</span>": "<a>AI for Engineers</a><span>Nivel 5</span>",
+  "Level 5. You give an agent a long job, and not a question.": "Nivel 5. Le das a un agente un trabajo largo, y no una pregunta.",
+  "Complex<br>tasks": "Tareas<br>complejas",
+  "Three lessons and a challenge. At the end, you can say what must be true when the work ends, put its parts in order, know if you need more than one agent, and find what is wrong before it does harm.": "Tres lecciones y un reto. Al final, podrás decir qué debe ser verdad cuando termine el trabajo, poner sus partes en orden, saber si necesitas más de un agente, y encontrar lo que está mal antes de que haga daño.",
+  "<small>Lesson 20</small><b>Guide and review an agent</b><span>Its tests are green and its report sounds sure. What do you look at before you say yes?</span>": "<small>Lección 20</small><b>Guiar y revisar a un agente</b><span>Sus pruebas están en verde y su informe suena seguro. ¿Qué miras antes de decir que sí?</span>",
+  "<small>Lesson 21</small><b>Plan the work</b><span>What needs what, what can go at the same time, and where a person has to look.</span>": "<small>Lección 21</small><b>Planear el trabajo</b><span>Qué necesita qué, qué puede ir al mismo tiempo, y dónde tiene que mirar una persona.</span>",
+  "<small>Lesson 22</small><b>Several agents</b><span>When a second agent helps, when it only costs more, and when it does harm.</span>": "<small>Lección 22</small><b>Varios agentes</b><span>Cuándo ayuda un segundo agente, cuándo solo cuesta más, y cuándo hace daño.</span>",
+  "<small>Challenge</small><b>The money of the neighbours</b><span>The three ideas together: 24 letters, and one bag of money.</span>": "<small>Reto</small><b>El dinero de los vecinos</b><span>Las tres ideas juntas: 24 cartas, y una sola bolsa de dinero.</span>",
+  "The lessons start with a shop that has a problem with its payments. It is only the example. Each one ends in another job: a clinic, a school, a restaurant, or a neighbourhood. You do not have to program. The answers of the agents are real, and the shop is invented. Each lesson says which model it was, and how many times we tried.": "Las lecciones empiezan con una tienda que tiene un problema con sus pagos. Es solo el ejemplo. Cada una termina en otro trabajo: una clínica, una escuela, un restaurante o un barrio. No tienes que programar. Las respuestas de los agentes son reales, y la tienda es inventada. Cada lección dice qué modelo fue, y cuántas veces probamos.",
+  "Thousands of small spheres gather as one long bar. Then the bar divides into parts that go at the same time.": "Miles de esferas pequeñas se reúnen como una barra larga. Después la barra se divide en partes que van al mismo tiempo."
+ },
+ "code": {
+  "index.html": [
+   [
+    "class=\"hero\" style=\"--h:12.6vw;--hs:17.6vw\"",
+    "class=\"hero\" style=\"--h:11vw;--hs:16vw\""
+   ]
+  ]
+ }
+}
