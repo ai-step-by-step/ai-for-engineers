@@ -210,14 +210,15 @@ class Rag(unittest.TestCase):
     PAGES = pages("architectures/rag")
 
     def test_the_lists_give_the_same_places_as_the_searches(self):
-        for case in RAG.data("cases")["cases"]:
-            for way, place in case["questions"][0]["places"].items():
-                order = case["order"][way]
-                self.assertEqual(order.index(case["right"]) + 1 if case["right"] in order else 0, place, (case["head"], way))
+        for q in RAG.data("cases")["questions"]:
+            for way, place in q["places"].items():
+                ranking = {"semantic": RAG.search.semantic, "keyword": RAG.search.keyword, "hybrid": RAG.search.hybrid}.get(way)
+                if ranking:
+                    self.assertEqual(RAG.search.place(ranking(q["text"]), RAG.search.DOCUMENTS[q["right"]]["id"]), place, (q["text"], way))
 
-    def test_the_tables_are_the_ones_of_the_first_sample(self):
-        rows = lambda text: [x for x in text.splitlines() if x.startswith("|")]
-        self.assertEqual([x for x in rows(AssistantSearch.PAGE) if x not in rows(self.PAGES["search"])], [])
+    def test_each_answer_that_the_reader_judges_had_its_section(self):
+        for card in RAG.data("answering")["cards"]:
+            self.assertTrue(any(card["section"] in text for text in RAG.answers.documents(card["question"])), card["question"])
 
     def test_the_numbers_of_the_entry_page(self):
         documents = RAG.search.DOCUMENTS
@@ -243,6 +244,14 @@ class Rag(unittest.TestCase):
         for i, name in enumerate(RAG.extract.FACTS):
             line = next(x for x in self.PAGES["extraction"].splitlines() if x.startswith(f"| {name} |"))
             self.assertEqual([c.strip(" *") == "Yes" for c in line.strip("|").split("|")[1:]], [way[i] for way in facts.values()], name)
+
+    def test_the_table_of_the_other_file(self):
+        d, names = RAG.data("extract"), list(RAG.extract_next.FACTS)
+        for i, name in enumerate(names):
+            lines = [x.replace("*", "") for x in self.PAGES["extraction"].splitlines() if x.startswith(f"| {name} |")]
+            if lines:
+                self.assertEqual([c.strip() == "Yes" for c in lines[0].strip("|").split("|")[1:]], [way[i] for way in d["after"].values()], name)
+        self.assertGreaterEqual(sum(f"| {name} |" in self.PAGES["extraction"] for name in names), 3)
 
     def rows(self, page, *starts):
         """The numbers of the rows of a table that start with these words."""
@@ -274,8 +283,8 @@ class Rag(unittest.TestCase):
     def test_the_numbers_of_permissions_re_ranking_and_operation(self):
         everything = RAG.data("allowed")["all"].values()
         self.assertEqual(self.rows("permissions", "In the search", "After the search, in code", "In the prompt"), [[a["with a leak"], a["nothing to read"], a["allowed and found"]] for a in everything])
-        self.assertEqual(self.rows("re-ranking", "Semantic", "Hybrid", "Semantic, and a second look at 10", "Hybrid, and a second look at 25"), list(RAG.data("second")["all"].values()))
-        d, page = RAG.data("running"), self.PAGES["operation"].replace("*", "")
+        self.assertEqual(self.rows("re-ranking", "Semantic", "Hybrid", "Semantic, and a second look at 10", "Hybrid, and a second look at 25"), [[sum(0 < r[name][look] <= k for r in RAG.data("second")["rows"]) for k in (1, 3)] for name, look in (("semantic", 0), ("hybrid", 0), ("semantic", 2), ("hybrid", 3))])
+        d, page = RAG.running(), self.PAGES["operation"].replace("*", "")
         self.assertIn("From {} to {} of 26 | Right answers: from {} to {}".format(*d["prompt"]["no"], *d["prompt"]["right"]), page)
         self.assertIn("in the first three: from {} to {}".format(*d["model"]["found"]), page)
 

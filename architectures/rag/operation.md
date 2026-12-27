@@ -1,7 +1,7 @@
 ---
 area: knowledge-systems
 level: advanced
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To see the failures that give no error, and to write down who decides and when to review it."
 ---
 
@@ -135,8 +135,6 @@ What you decided before. The search still works, so show the sections that it fo
 | “Document the system” | “Write the decision in one page, with what we accept and the number that would make us review it. Ask me for the facts that you do not have” |
 
 **You finish when** each of the three failures of this page would ring an alert in your system, and the alert has a name.
-
-*Measured with our [example](example/operation.py). The times and the calculation of capacity are of another example or invented, and the text says which. The recommendations without a source are ours.*
 
 </details>
 

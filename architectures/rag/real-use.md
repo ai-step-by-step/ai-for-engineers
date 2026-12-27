@@ -1,28 +1,19 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To turn a complaint into a repair, and to change something without breaking the rest."
 ---
 
 # How does it get better with use?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+An assistant does not learn from its conversations. It gets better when a person sees a failure, finds the part that failed, and changes it. Follow one complaint from the first message to the decision to publish the repair.
 
 <!-- web: using -->
 
-## It does not get better alone
+## One complaint, thirteen changes
 
-A RAG does not learn from its conversations. It gets better when a person sees a failure, finds the part that failed, and changes it. The circle has four steps:
-
-1. **A failure arrives:** somebody presses “this is wrong”, or you find it when you read.
-2. **You find the stage**, with what you saved of that answer. The order is in [Testing](testing.md#find-the-stage-that-failed).
-3. **The question enters the tests** with its right section, before you repair anything.
-4. **You change one thing, and compare** question by question.
-
-## What we measured
-
-We changed one thing in our example: a stricter prompt. The total went from 15 right answers to 12, of 26. Question by question, it says more:
+The team repaired one question, with stricter instructions. Question by question, this is what else happened:
 
 | What happened | Questions |
 |---------------|----------:|
@@ -30,11 +21,9 @@ We changed one thing in our example: a stricter prompt. The total went from 15 r
 | Broken: it was right, and now it is not | 4 |
 | Wrong before, and now “not found” | 8 |
 
-- **The four that broke are clear rules,** such as if you can restart a service at midnight. They tell you what to repair in the new prompt.
+- **The four that broke are clear rules**, such as if you can restart a service at midnight. They tell you what to repair in the new instructions.
 - **The eight that stopped are not in the total.** One of them told an engineer to go back to the version before, when the handbook says the opposite.
-- **Nobody would report that one.** It sounds right.
-
-**Try it:** in [real-use.ipynb](example/real-use.ipynb), take a complaint, find its stage, and compare two versions.
+- **Nobody would report that one.** It sounds right. So silence is not success: read some answers that nobody reported, and begin with commands, money, and dates.
 
 <!-- code: compare-code.json -->
 
@@ -46,9 +35,16 @@ The end of this script compares two versions, question by question.
 
 <!-- end of code -->
 
-## What to save of each answer
+To take another complaint and find where it failed, open [real-use.ipynb](example/real-use.ipynb).
 
-You will need it days later, when the documents and the model are different:
+## The way of a complaint
+
+1. **It arrives.** One button, and a comment if they want. It is a report and not a verdict: sometimes the answer is right, and the person does not like the rule. Somebody opens the document.
+2. **You find the stage that failed**, with what you saved. The order is in [Testing](testing.md#find-the-stage-that-failed).
+3. **The question enters the tests**, with its right section, before you repair anything.
+4. **You change one thing**, and compare the two lists: repaired and broken.
+
+For the second step you need this, days later, when the documents and the model are already different:
 
 | Save | To know |
 |------|---------|
@@ -57,19 +53,17 @@ You will need it days later, when the documents and the model are different:
 | The draft, and what the person saw | If the model failed, or a check stopped a good answer |
 | The versions of the model, the prompt, and the index | What was different that day |
 
-**It has personal data.** People write names and problems in a chat. Decide who may read it, delete it on a date, and save the number of a chunk and not a copy.
+**It has personal data.** People write names and problems in a chat. Decide who may read it, delete it on a date, and save the number of a piece and not a copy.
 
-## The button “this is wrong”
-
-- **Ask for little:** one button, and a comment if they want.
-- **A report is not a verdict.** Sometimes the answer is right, and the person does not like the rule. Somebody opens the document.
-- **Silence is not success.** Read some answers that nobody reported. Begin with commands, money, and dates.
-
-## Is the difference more than chance?
+<details>
+<summary><b>Is the difference more than luck?</b></summary>
 
 Look only at the questions that changed. If the change did nothing, each one is like a coin: repaired or broken. With 2 repaired and 0 broken, a coin does it 1 time in 4, so 20 and 22 of 25 prove little. With 5 and 0, it is 1 time in 32. If you doubt, add questions of that kind before you decide.
 
-## How to learn from use
+</details>
+
+<details>
+<summary><b>How to find failures: people, a button, or a model</b></summary>
 
 | You choose | When | Change it when |
 |------------|------|----------------|
@@ -79,31 +73,21 @@ Look only at the questions that changed. If the change did nothing, each one is 
 
 Start with the first two, and compare before each change.
 
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. Your agent repairs a reported question by changing the prompt, and shows that now it is right. What is missing?
-2. A report says that the answer is wrong. You have the question and the answer. What can you not know?
-3. There are no complaints in a month. What do you do?
-
-<details>
-<summary><b>Answers</b></summary>
-
-1. The other questions. A change of the prompt touches all of them.
-2. If the right text arrived. Without it, you do not know if the search or the model failed.
-3. Read 20 answers. Few people report, and a wrong answer that sounds right gets no complaint.
-
 </details>
 
-## Your mission: direct your agent
+## Decide for a gym
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Improve the prompt” | “Take these three failures. Tell me the stage of each one, and do not change anything yet” |
-| “Is it better?” | “Show me the list of repaired and broken, and open the broken ones” |
-| “Save the logs” | “For each answer, save what was searched, the chunks, the draft, and the versions. Delete it after 30 days” |
+A chain of gyms has an assistant with 900 questions each week. In a month, 6 people pressed “this is wrong”. The director is happy: “99.8% of the answers are good”. There is money for one thing: a person who reads for two hours each week, or a model that gives a mark to each answer.
 
-**You finish when** a complaint of last week can be explained today, and each change shows what it breaks before it goes out.
+<details>
+<summary><b>What we would answer</b></summary>
+
+First, 6 reports of about 3,600 questions do not say that 99.8% are good. They say that few people press the button.
+
+Then, the person, for now. In two hours they can read 40 or 50 answers: some reported, some at random, and the ones about prices and cancellations. After a month you know which failures exist, and you have questions for the tests.
+
+The model that gives marks is a good second step. You will need those answers read by a person to know if you can believe its marks. If a wrong answer can hurt somebody, for example about an injury, a rule in code that sends those questions to a person is better than both.
+
+</details>
 
 *Measured with our [example](example/testing.py), with 26 questions and one small model. The complaints of the practice are a story, and the answers are real. The recommendations without a source are ours.*

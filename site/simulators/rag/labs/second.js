@@ -1,25 +1,25 @@
-// Three questions, and the place of the right document before and after a second look.
-lab('second', (box, data) => {
-  const NAMES = { semantic: 'semantic search', hybrid: 'hybrid search', again10: 'semantic search, and a second look at 10', again25: 'hybrid search, and a second look at 25' };
-  const GOOD = [['hybrid', 'again10', 'again25'], ['semantic'], ['again10', 'again25']];
-  const WHY = [
-    { semantic: 'For it, NOT-3304 looks like any other code: the right one is number five.', hybrid: 'The words of the search find the code, and the first place is right without a second model.', again10: 'The right one was among the ten, and the second model saw the same code in the question and in the document.', again25: 'It is right, and the hybrid search already had it first. The second look added nothing here.' },
-    { semantic: 'It was already first. There was nothing to repair.', hybrid: 'The words of the question are in many documents, and the right one falls to number nine.', again10: 'It was first, and the second model sent it to number seven. It put first other texts about versions and clients, and the answer speaks about sessions in memory.', again25: 'With 25 candidates, there are more texts with the same words. It falls to number 14.' },
-    { semantic: 'The right one is number four, and the assistant reads three. It is found, and too low.', hybrid: 'Number 11. The text does not say “welcome” or “did not come”.', again10: 'From four to three, so the assistant reads it. A small change, and it is the one that matters. Reading four pieces does the same, without a second model.', again25: 'From 11 to 3. With only ten candidates, it would not be in the list, and the second model cannot find what does not arrive.' }];
-  const WEAK = { low: 'Look at the place before the second look. Was it low?', reads: 'It reads both together, and it learned from web searches. In our 24 questions it put the right one first fewer times, and it brought no more of them to the first three.', first: 'Look at the place in the first search.', more: 'More candidates bring the right one, and also more texts that look like it.' };
-  decision(box, {
-    names: ['A code', 'It was already good', 'Found, and too low'], start: 'again10', asks: 'Someone asks your assistant', title: 'Do you add a second look?', question: i => data.cases[i].question,
-    ways: [['semantic', 'Semantic search'], ['hybrid', 'Hybrid search'], ['again10', 'Semantic, and a second model orders 10'], ['again25', 'Hybrid, and a second model orders 25']],
-    reasons: [['low', 'The right one is found, and not in the first places'], ['first', 'The first search already puts it first'], ['reads', 'It reads the question with each text, so it is always better'], ['more', 'The more candidates, the better']],
-    agent: 'Your agent says: “I added a re-ranker. Every good RAG has one.” Do you approve it?',
-    path: [{ Q: ['Question', '', 0, 0], S: ['Search', '49 documents', 1, 0], R: ['Second look', '', 2, 0], A: ['Assistant', '', 3, 0] }, [], { height: 100 }],
-    how: way => ({ semantic: 'One search, by meaning.', hybrid: 'Two searches, by meaning and by words, joined.', again10: 'Then a small model reads the question with each of the first 10, and orders them.', again25: 'Then a small model reads the question with each of the first 25, and orders them.' })[way],
-    view(i, way, open) { const place = data.cases[i].ways[way].place, again = way.startsWith('again'); return { on: new Set(again ? 'QSRA' : 'QSA'), off: new Set('R'), lines: again ? ['QS', 'SR', 'RA'] : ['QS', 'SA'], words: { R: way === 'again25' ? 'Reads 25 pairs' : 'Reads 10 pairs', A: open ? place <= 3 ? 'Reads the answer' : 'Does not read it' : 'Reads three' }, state: open ? { A: place <= 3 ? 'ok' : 'no' } : {} }; },
-    left: (i, way) => [el('h3', { textContent: 'The first three documents' }), el('ol', {}, ...data.cases[i].ways[way].first.map(t => el('li', {}, t === data.cases[i].right ? el('mark', { textContent: t }) : t)))],
-    answer: (i, way) => { const place = data.cases[i].ways[way].place; return [el('h3', { textContent: 'The document with the answer' }), mark(place <= 3, `“${data.cases[i].right}” is number ${place}`)]; },
-    judge(i, way, reason) { const good = GOOD[i].includes(way), place = data.cases[i].ways[way === 'semantic' || way === 'again10' ? 'semantic' : 'hybrid'].place, fact = reason === 'low' ? place > 1 : reason === 'first' && place === 1, decides = fact && (reason === 'low') === way.startsWith('again'), why = decides || (fact && 'against'); return { good, title: good ? 'Your choice works here' : 'I would not approve it here', text: WHY[i][way], why, because: decides ? good ? 'Count how many of your questions are like this one.' : 'Now look for the search that fits it.' : fact ? (reason === 'low' ? 'Something must bring it up.' : 'What does the second look add?') : WEAK[reason] }; },
-    wide: () => more(`The four ways, with the ${data.of} questions`, table(['Search', 'Right one first', 'In the first three'], Object.entries(data.all).map(([way, n]) => [NAMES[way][0].toUpperCase() + NAMES[way].slice(1), ...n]))),
-    sum: (i, way) => `With ${NAMES[way]}, the right document was first in ${data.all[way][0]} of ${data.of} questions, and in the first three in ${data.all[way][1]}.`,
-    note: 'The second model is a small one that learned from web searches in English. Another one, or your texts, can give another result.',
-  });
+// Each line is a question: the place of its right document in the first search, and after a second look. Python made the scores.
+lab('second', (box, d) => {
+  const NS = 'http://www.w3.org/2000/svg', make = (tag, props) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(props)) e.setAttribute(k, v); return e; };
+  let search = 'semantic', look = 0, asked = 0;
+  const y = place => 34 + Math.log(place) / Math.log(d.documents) * 410, svg = make('svg', { viewBox: '0 0 700 470', preserveAspectRatio: 'none', role: 'img' }), lines = d.rows.map((_, i) => { const p = make('path', {}); p.addEventListener('click', () => { asked = i; draw(); }); return p; });
+  const marks = el('div', { className: 'slope' }, svg), list = picks(i => { asked = i; draw(); }, 'The questions'), says = el('p', { className: 'says', role: 'status' }), tally = el('div', { className: 'tally' });
+  list.classList.add('long');
+  svg.append(make('path', { class: 'lim', d: `M60 ${(y(3) + y(4)) / 2}H640` }), ...[1, 2, 3, 5, 10, 25, 49].flatMap(n => [0, 1].map(s => { const t = make('text', { x: s ? 655 : 45, y: y(n) + 5, 'text-anchor': s ? 'start' : 'end' }); t.textContent = n; return t; })), ...lines);
+  const line = (a, b) => `M60 ${a}C260 ${a} 440 ${b} 640 ${b}`;   // lines with the same places stay a little apart
+  function draw() {
+    const place = (r, l) => r[search][l], kind = r => place(r, look) < place(r, 0) ? 'up' : place(r, look) > place(r, 0) ? 'down' : '';
+    d.rows.forEach((r, i) => { lines[i].setAttribute('d', line(y(place(r, 0) || 49) + (i % 9 - 4) * 2, y(place(r, look) || 49) + (i % 9 - 4) * 2)); lines[i].setAttribute('class', `${kind(r)} ${i === asked ? 'me' : ''}`); });
+    svg.append(lines[asked]);
+    const count = (l, k) => d.rows.filter(r => place(r, l) && place(r, l) <= k).length, up = d.rows.filter(r => kind(r) === 'up').length, down = d.rows.filter(r => kind(r) === 'down').length;
+    svg.setAttribute('aria-label', `${up} documents go up, and ${down} go down`);
+    tally.replaceChildren(...[[`${count(look, 1)}`, look ? `in place 1. Before: ${count(0, 1)}` : 'in place 1'], [`${count(look, 3)}`, look ? `in the first three. Before: ${count(0, 3)}` : 'in the first three'], [up, 'documents go up'], [down, 'documents go down']].map(([n, w]) => el('div', {}, el('b', { textContent: n }), w)));
+    list.draw(d.rows.map(r => [{ up: 'right', down: '' }[kind(r)] ?? 'new', { up: '↑', down: '↓' }[kind(r)] || '=', r.question]), asked);
+    const r = d.rows[asked];
+    says.replaceChildren('The right document is ', el('b', { textContent: `“${r.right}”` }), `. First search: ${place(r, 0) ? `number ${place(r, 0)}` : 'not in the list'}. `, look ? `After the second look: ${place(r, look) ? `number ${place(r, look)}` : 'not in the list'}.${place(r, look) !== 1 ? ` The first one is “${r.first[search][look]}”.` : ''}` : 'Now turn on the second look.');
+  }
+  const first = choices('First search', [['semantic', 'By meaning'], ['hybrid', 'By meaning and by words']], v => { search = v; draw(); }), again = choices('A second model orders again', d.looks.map((n, i) => [String(i), n ? `The first ${n}` : 'Nothing']), v => { look = Number(v); draw(); });
+  first.choose('semantic'); again.choose('0');
+  box.replaceChildren(el('div', { className: 'bar wrap' }, first, again), tally, el('div', { className: 'g' }, el('div', {}, list), el('div', { className: 'm' }, says, marks, el('p', { className: 'sums', textContent: 'Each line is a question. At the left, the place of its right document in the first search, and at the right, after the second look. The assistant reads what is above the broken line.' }))));
+  draw();
 });

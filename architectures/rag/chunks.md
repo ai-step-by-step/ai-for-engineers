@@ -1,7 +1,7 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To cut documents so that a rule and its condition arrive together, and to know what that costs."
 ---
 
@@ -142,7 +142,6 @@ Use a long document of your work, or the [four handbooks](example/documents) and
 </details>
 
 ## References
-
 
 1. Qu, Tu, and Bao, [Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070)
 2. Microsoft, [Chunk large documents for vector search](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents).

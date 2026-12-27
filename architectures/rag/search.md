@@ -1,17 +1,36 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To decide how an assistant looks for a technical answer, to say why, and to know when it does not need AI."
 ---
 
 # How should my AI assistant search for technical answers?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+Before an assistant answers, a program chooses which documents it will read. There is more than one way to choose. One looks for the same words, another one for a close meaning, and for an error code a simple table can be enough.
+
+An invented software company has 49 short documents: error codes, guides, incidents, and decisions. Ask them the questions of its team, and compare the lists. The right document has a tick.
 
 <!-- web: cases -->
 
-## What each search is good at
+## Each kind of question has another winner
+
+How many questions had the right document:
+
+| Questions | Exact | Keyword | Semantic | Hybrid | With filters |
+|-----------|------:|--------:|---------:|-------:|-------------:|
+| With an error code, **first place** | **8** of 8 | 6 | 7 | **8** | **8** |
+| A service, a version, and a problem, **first place** | 0 of 8 | 5 | 7 | 7 | **8** |
+| A problem in other words, **first three** | 0 of 8 | 1 | **3** | 1 | 1 |
+
+- **A code needs a table, and not a search.** The searches also find most of the codes. But for AUTH-4099, which does not exist, each one returned a document. A table can say “this code does not exist”.
+- **People do not use the words of the guide.** They say “users have to log in again”, and the guide is called “Session persistence configuration”. No important word is the same.
+- **To join two lists is not always better.** For that question, the search by meaning had the guide in place 1. Joined with the list by words, it went to place 9: the bad list took down the good one.
+
+Joining counts positions: each document gets `1 / (c + place)` points for its place in each list [[2]](#references). It does not know how similar a text was.
+
+<details>
+<summary><b>The options in one table: when to use each one, and when it fails</b></summary>
 
 | Option | How it finds | Use it when | It fails when |
 |--------|--------------|-------------|---------------|
@@ -23,23 +42,7 @@ Your agent writes the code. You decide what to build, why, and whether it is rig
 | **A tool** | It asks a system for its state of now | The answer changes each minute | The answer is written in a guide |
 | **The model alone** | What it learned in its training | General knowledge, such as what HTTP 503 means | The answer is only in your company |
 
-## What we measured
-
-An invented software company, with 49 short documents: error codes, guides, incidents, API documentation, and architecture decisions. How many questions had the right document:
-
-| Questions | Exact | Keyword | Semantic | Hybrid | With filters |
-|-----------|------:|--------:|---------:|-------:|-------------:|
-| With an error code, **first place** | **8** of 8 | 6 | 7 | **8** | **8** |
-| A service, a version, and a problem, **first place** | 0 of 8 | 5 | 7 | 7 | **8** |
-| A problem in other words, **first three** | 0 of 8 | 1 | **3** | 1 | 1 |
-
-**Try it:** in sections 2 to 7 of [level-1-decide.ipynb](../../decisions/assistant-search/example/level-1-decide.ipynb), open each search and see why it wins or loses.
-
-Three things that we did not expect to be so clear:
-
-- **Semantic search did find AUTH-4012.** We thought that it would confuse it with 4010, 4011, and 4013. The reason for a table is another one: it calls no model, and it can say “this code does not exist”. For AUTH-4099, each search returned a document.
-- **Hybrid lost a document that semantic had.** For “users have to log in again”, the right guide went from place 1 to place 9.
-- **The model alone invents with confidence.** We asked a small one, Qwen2.5 1.5B, about our eight codes. It was near the meaning of one, because “AUTH” helps to guess. For `gw-1009` it spoke about gravitational waves.
+</details>
 
 <!-- code: search-code.json -->
 
@@ -51,9 +54,11 @@ The same question with the five searches: `users have to log in again`.
 
 <!-- end of code -->
 
-## When the document is the problem
+The notebook [level-1-decide.ipynb](../../decisions/assistant-search/example/level-1-decide.ipynb) opens each search from the inside.
 
-With a problem in other words, no search was good. The guide explains the cause, and the person tells what they see. So we added one section to each of the ten guides:
+## Sometimes the document is the problem
+
+With a problem in other words, the best search had the guide in only 3 of 8. The guide explains the cause, and the person tells what they see. So we added one section to each of the ten guides:
 
 ```text
 Common symptoms: Users are logged out after deployments.
@@ -72,56 +77,39 @@ The guide of the sessions went from place 9 to place 1 in hybrid. But with three
 
 “Is payment-service down right now?” The most similar document was *Payments down on 12 November*. It is closed, and it is about another day. An assistant that only searches can say that the service is down, with a source, and be wrong.
 
-For the state of now, the assistant calls a tool, such as the API of your monitoring. **The guide says how to repair it, and the tool says if it is broken.** An incident can need both. How to give a tool to a model: [Agent with tools](../tool-agent/README.md).
+For the state of now, the assistant calls a tool, such as the API of your monitoring. The guide says how to repair it, and the tool says if it is broken. An incident can need both. How to give a tool to a model: [Agent with tools](../tool-agent/README.md).
 
-## Configure your assistant
+## Now write the rules
 
-Your agent wrote this assistant with hybrid search for everything. A few lines of code look at each question and choose one of your rules. Change a rule, and look at what it repairs and what it costs.
+This assistant uses hybrid search for everything. A few lines of code look at each question and send it to one of your rules. Change them, one at a time, and look at what each change repairs and what it costs. Then try the 13 questions that we set apart.
 
 <!-- web: assistant -->
 
-We tried all the combinations of these rules: none has what it needs for the 34 questions. The best ones arrive at 28, or at 30 with symptoms. Two questions, about a VPN and a coffee machine, are in no document, and a search always returns something. **Which failures you accept is a decision about your product, and not about the search.**
-
-## How to choose yours
-
-1. **Collect 20 to 30 real questions**, each with its right document, and separate them by kind.
-2. **Ask first if you need AI for that kind.** An identifier needs a table, and a state of now needs an API.
-3. **What must be equal is a filter. What can be similar is a search.**
-4. **Decide what happens when nothing is found**, and test it with questions that have no answer.
-5. **Write your reason before the test**, and look at each kind apart. A total hides the kind that fails.
-
-**A starting point, not a rule:** exact for codes, a tool for the state of now, filters when there is a version, and semantic for the rest. Move to hybrid when your own questions show that both lists help.
-
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. Your agent wants a vector database to find the owner of a service by its name. Do you approve it?
-2. The assistant gives the solution of version 2.3.0 to a person who has 2.4.1. Your agent proposes a larger embedding model. What do you say?
-3. After a change, the assistant never answers without evidence. What do you look at before you celebrate?
-
 <details>
-<summary><b>Answers</b></summary>
+<summary><b>How good can it get?</b></summary>
 
-1. No. The name is an identifier, so a table is enough. It is exact, and it can say that the service does not exist.
-2. Ask for a filter first. The version must be equal, and a search only says that two texts are similar.
-3. How many times it asks for more details when the document exists. An assistant that answers nothing makes no mistakes.
+We tried all the combinations of these rules: none has what it needs for the 34 questions. The best ones arrive at 28, or at 30 with symptoms. Two questions, about a VPN and a coffee machine, are in no document, and a search always returns something. **Which failures you accept is a decision about your product, and not about the search.**
 
 </details>
 
-## Your mission: direct your agent
+With your own documents: collect 20 to 30 real questions with their right document, separate them by kind, and look at each kind apart. What must be equal is a filter. What can be similar is a search. And decide what the assistant says when nothing is found.
 
-Your company wants this assistant. You direct, and your agent writes the code. Give it the [documents](../../decisions/assistant-search/example/company/documents.json), the [status](../../decisions/assistant-search/example/company/status.json), and the [questions](../../decisions/assistant-search/example/questions.json), or use your own.
+## Decide for a workshop
 
-You start: tell your agent to read [AGENTS.md](AGENTS.md), and say what you want to build. It asks about your case, raises the decisions that are open, and writes the code. You decide.
+A workshop repairs airplanes. Its people ask about 60,000 pages of manuals: “torque for bolt NAS6604-12”, “it vibrates when it brakes”, and “which bulletin applies to the airplane with serial 4471?”. Your agent proposes one search by meaning for everything, because it understands how people speak.
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Add hybrid search” | “Compare the searches with these questions. Show me each kind apart, and what each one loses” |
-| “Make the search better” | “The questions without a code fail. Before you change the search, check if the guides say what the person sees” |
-| “Is it ready?” | “What does it say for a code that does not exist, and for a service that is down now?” |
+What do you keep of that plan, and what do you change?
 
-**You finish when** you can say which rule you chose for each kind of question, why, what still fails, and what would make you change it. At the end, run the [questions that we set apart](../../decisions/assistant-search/example/questions-fresh.json): do not open them before.
+<details>
+<summary><b>What we would answer</b></summary>
+
+- **“It vibrates when it brakes”**: keep it. A person describes what they feel, and the manual uses other words. Test if adding the list by words helps or takes good results down.
+- **The bolt**: the part number must be equal. A search by meaning can return NAS6604-10, which is very similar and is another bolt. Look in a table, or by words with a filter.
+- **The serial number**: it is not a search. A bulletin applies to a range of serial numbers, so a query to a database answers it, and it can say “none”.
+
+In this work a similar answer can be dangerous. So the most important decision is what it says when it is not sure, and that it always shows the page of the manual.
+
+</details>
 
 ## References
 

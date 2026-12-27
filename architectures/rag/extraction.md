@@ -1,35 +1,24 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To see what a search really receives from a file, and to choose how to get the text out of it."
 ---
 
 # What text is really in our files?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+Before a program can search a file, another program must take the words out of it. This step is called **extraction**. When it goes wrong, there is often no error. The assistant says that it did not find the answer, or gives a wrong one, and the team looks for the problem in the search.
+
+This PDF of our invented company has two pages. Look for the same fact in what a person sees and in what a program gets.
 
 <!-- web: extract -->
 
-## A bad extraction gives no error
+## Why the text comes out different
 
-A person sees a table with columns. A PDF has letters with a position, and a scanned page has only an image. The program that reads the file gives you something in all the cases, also when it is empty. Later the search does not find the answer, and it looks like a problem of the search.
+A PDF does not have tables or paragraphs. It has letters, and the place of each one on the page. A scanned page does not even have letters: it is a photo. So a program must decide what goes together, and each way decides with another rule.
 
-| What is in the file | What gets lost | What to do |
-|---------------------|----------------|------------|
-| **Tables** | Which column each number belongs to | Write each row as text, with the name of each column |
-| **Two columns** | The order of the sentences | Compare the text with the page, with your eyes |
-| **Scanned pages, photos** | Everything | Recognize the letters (OCR), and check names and numbers |
-| **Headers and footers** | Nothing, but they repeat on each page | Remove them, or they enter in many chunks |
-| **Web pages, wikis** | The structure, among menus | Keep the headings, and remove what repeats |
-| **Diagrams** | What the picture says | Describe it in text, and keep a link to the picture |
-
-## What we measured
-
-One PDF of two pages, from our invented company: a table of limits, a text in two columns, and an annex that is only an image. Six facts, and four ways to extract them. A fact counts when its words come out together:
-
-| The fact | Text of the file | By position | OCR | A way for each thing |
-|----------|:----------------:|:-----------:|:---:|:--------------------:|
+| The fact | Letters of the file | By position | OCR | Our mix |
+|----------|:-------------------:|:-----------:|:---:|:-------:|
 | A row of the table on one line | Yes | Yes | Yes | Yes |
 | A value next to the name of its column | No | No | No | **Yes** |
 | A sentence of the first column | Yes | No | Yes | Yes |
@@ -37,68 +26,92 @@ One PDF of two pages, from our invented company: a table of limits, a text in tw
 | A sentence with the word “files” | No | No | Yes | Yes |
 | A sentence of the scanned page | No | No | Yes | Yes |
 
-- **The table came out as numbers without a name.** “Regulated 3,000 25 MB 400 days 1 hour” is complete, and a person needs the header to understand it. If a cut leaves the header in another chunk, nobody can.
-- **One letter hid a word.** The PDF joins f and i in “ﬁles”. It looks the same on the screen, and an exact search for “files” does not find it. One line of code repairs it.
-- **OCR won here, because the page is clean.** It reads letters that it sees, so it can be wrong in a number and give no warning. With a photo, a stamp, or handwriting, expect less.
-- **Our first try with OCR lost a line, and it was our fault.** We saved the image with fewer colors. The text said “60 cays”. We saw it because we looked.
+- **The table lost the names of its columns.** “Regulated 3,000 25 MB 400 days 1 hour” is complete, and you need the header to understand it. A search returns only a part of the document. If the header is not in that part, the numbers have no meaning.
+- **By position, two columns became one.** A line about the limit continues with one about files. A model can read there a rule that nobody wrote.
+- **One letter hid a word.** The PDF joins f and i in “ﬁles”. It looks the same on the screen, and an exact search for “files” does not find it.
+- **OCR (optical character recognition) reads letters from an image.** It was good with this clean page. In a bad scan it can write another number, and it gives no warning.
 
-**Try it:** in [extraction.ipynb](example/extraction.ipynb), look for the same facts in each text, and add yours.
+Our mix takes the letters of the file, looks for the drawn lines of a table and writes its rows with names, separates the joined letters, and uses OCR only for a page without text. It won here because we wrote it for this file.
+
+## The next file breaks the rule
+
+A file of a bank has a table without lines between its rows, and a page that somebody scanned. In the practice above you can choose a way for each one. We ran the same four programs:
+
+| The fact | Letters of the file | By position | OCR | Our mix |
+|----------|:-------------------:|:-----------:|:---:|:-------:|
+| The row of Brazil on one line | No | **Yes** | **Yes** | No |
+| The scanned page: the amount of Brazil | No | No | No | No |
+| The scanned page: the hour of Spain | No | No | No | No |
+
+Reading by position mixed the two columns of the first file. Here it is one of the two ways that keep the rows of the table. Our mix looks for drawn lines, finds none, and says nothing. And OCR read “435,000” where the page says 35,000.
+
+So there is no best way for all your files. **There is a way for each kind of page, and a check that tells you when it failed.**
+
+## A check with six facts
+
+Take the files that worry you, and not the clean ones. For each file, write some facts that a person can see: a number of a table with its name, a sentence that goes from one line to the next, a name in a scanned page. Then a program looks for them in the text, each time that somebody changes how you extract.
+
+Where to start, before you check:
+
+| If the page | Start with |
+|-------------|------------|
+| Has text in one column, or in several | The letters of the file |
+| Has a table with lines | Rows with the names of the columns |
+| Has a table without lines | By position, and add the names of the columns |
+| Gives no text | OCR, and a person for the numbers that matter |
+
+Count also the pages with no text. That number says if you need OCR, and for how many pages.
 
 <!-- code: extract-code.json -->
 
-The four ways, over the same PDF.
+The four ways, over the first file.
 
-- **The last one has a rule for each problem.** Tables become rows with names, joined letters are separated, and OCR runs only for a page without text.
-- **The check is six sentences.** It is a small test, and it fails when you change the program that reads the file.
-- **Change it:** write six facts of your worst file, and look at which ones survive.
+- **The last one has a rule for each problem**, and each rule is some lines.
+- **The check is six sentences.** It is small, and it fails when you change the program that reads the file.
+- **Change it:** write six facts of your worst file. Which ones survive?
 
 <!-- end of code -->
 
-## Decide what must not enter
-
-The best extraction does not help if the content is wrong. Before you build the index:
-
-- **Remove drafts, copies, and old versions.** Two versions of one rule are a contradiction, and the model cannot know which one is valid.
-- **Save the date and the source of each file.** You need them to cite it, to replace it, and to delete it.
-- **Save who may read it.** If a file does not say it, stop with an error. A document that nobody classified must not be public by accident.
-
-## How to choose yours
-
-1. **Take your ten worst files**, and not the ten cleanest ones.
-2. **Read what comes out**, next to the page.
-3. **Write some facts for each one**: a number of a table, a sentence that goes from one line to the next, a name of a scanned page.
-4. **Start with the text of the file**, and add a rule only for a failure that you saw.
-5. **Count the pages with no text.** The number says if you need OCR, and for how many pages.
-
-**A starting point, not a rule:** the text of the file for most pages, tables as rows with names, and OCR for the pages without text. A service that reads documents can replace the three. Compare it with the same facts, and ask where your files go.
-
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. The assistant says that it does not know the limit of the plan Regulated, and the PDF is in the index. What do you look at first?
-2. Your agent proposes OCR for the 4,000 files, “to be safe”. What do you say?
-3. A person asks for the total of a column of a table. Does a better extraction solve it?
+To run it and change it, open [extraction.ipynb](example/extraction.ipynb). The file of the bank is in [extract_next.py](example/extract_next.py). The lesson [A table inside a PDF](https://ai-step-by-step.github.io/ai-for-engineers/level-4/extraction/) shows one table from the inside, step by step.
 
 <details>
-<summary><b>Answers</b></summary>
+<summary><b>Other kinds of files, and what they lose</b></summary>
 
-1. The text that came out of that page. If the number has no name of a column, or the page is empty, the search cannot repair it.
-2. Ask how many pages have no text. For the others, the text of the file is exact, and OCR can change a letter.
-3. No. A total is a calculation. Put the table in a database, and let the model write a query.
+| What is in the file | What gets lost | Where to start |
+|---------------------|----------------|----------------|
+| **Photos, stamps, handwriting** | Letters and numbers, one here and one there | OCR, and a person who compares the numbers that matter |
+| **Headers and footers** | Nothing, but they repeat on each page | Remove them, or they enter in many pieces |
+| **Web pages, wikis** | The structure, among menus | Keep the headings, and remove what repeats |
+| **Diagrams** | What the picture says | Describe it in text, and keep a link to the picture |
+
+A service that reads documents can do all of this. Compare it with the same facts, and ask where your files go.
 
 </details>
 
-## Your mission: direct your agent
+<details>
+<summary><b>What must not enter, even with a good extraction</b></summary>
 
-Give your agent three files that you use, and one that you know is bad.
+- **Drafts, copies, and old versions.** Two versions of one rule contradict each other, and the model cannot know which one is valid.
+- **A file without a date or a source.** You need them to cite it, to replace it, and to delete it.
+- **A file that nobody classified.** If it does not say who may read it, stop with an error. It must not be public by accident.
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Index these PDF files” | “Extract these four, and show me the text of the worst page before you build anything” |
-| “Fix the tables” | “Write each row with the names of its columns, and show me three rows next to the page” |
-| “Is the extraction good?” | “Here are six facts. Which ones survive? Which pages have no text?” |
+</details>
 
-**You finish when** you can say which files lose something, what you do with each one, and which ones do not enter.
+## Decide for a clinic
 
-*Measured with our [example](example/extract.py): pypdf 6.0.0, pdfplumber 0.11.7, and tesseract 5.5.0. It is one short PDF that we made, so it shows what can fail, and not how often. The recommendations without a source are ours.*
+A clinic has 4,000 files: letters written on a computer, and some hundreds of old results that somebody scanned. The team has one week. One person proposes OCR for all of them, because some of them need it. Another one proposes the letters of the file for all of them, and to leave the scans for later. What do you do first?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+Count the pages without text. A program does it in minutes, and it says how large the problem is.
+
+Then the second plan is a good start, if the assistant says which files it does not have. The letters written on a computer have their exact text inside, and OCR could change a number that was right. If you leave out the scans in silence, a doctor can think that a result does not exist.
+
+For the scans, try ten first, with facts that you write by hand. In a medical result one wrong number can do harm, so show the image next to the answer, and let a person compare the numbers.
+
+OCR for everything can be right if most of the files are scans. The count tells you.
+
+</details>
+
+*Measured with our [example](example/extract.py): pypdf 6.0.0, pdfplumber 0.11.7, and tesseract 5.5.0. They are two short PDFs that we made, so they show what can fail, and not how often. The recommendations without a source are ours.*

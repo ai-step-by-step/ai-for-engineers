@@ -1,24 +1,17 @@
-// Questions that need the one before, and what the search receives. A small model completed the questions.
-lab('talking', (box, data) => {
-  const GOOD = [['with the one before', 'with all of them'], ['alone', 'with the one before', 'with all of them'], ['with all of them']], RIGHT = [['topic'], ['clear', 'three'], ['topic']];
-  const WHY = [
-    { alone: 'Three words, and none of them says what you want to do at midnight. The section is number 14.', 'with the one before': 'The question before has the topic, and code joined them. No model, and no extra call.', 'with all of them': 'There is only one question before, so it is the same as joining the last one.', completed: 'It wrote “How do I check my balance?”, which nobody asked. The section arrived second, by luck. This model is small, and a larger one makes fewer of these mistakes, not none.' },
-    { alone: 'The question is clear alone, so it finds its section first.', 'with the one before': 'The old topic takes the first place, and the right section arrives second. With three pieces, it is enough. With one, it would be lost.', 'with all of them': 'The old topic takes the first place, and the right section arrives second. With three pieces, it is enough. With one, it would be lost.', completed: 'The model repeated the old question and forgot the new one. The section is number 18.' },
-    { alone: 'The topic is two questions back, and the search does not see it.', 'with the one before': 'The question before is about flags. Joining only that one brings the wrong topic: number 10.', 'with all of them': 'The topic is there, and it wins against the flag. In long conversations, the old topics also arrive: join the last few, and measure how many.', completed: 'It mixed both and asked about a flag. The section is number 15.' }];
-  const WEAK = { topic: 'Read the question again. Does it need the one before?', model: 'It can, and it can also write another question. Look at what it wrote here.', clear: 'Read only the last question. Could you answer it?', three: 'It helps, but only if the right section is among the three.' };
-  decision(box, {
-    names: ['It needs the first one', 'Another topic', 'A longer talk'], start: 'completed', title: 'What does the search receive?', asks: 'Someone writes', question: i => [...data.cases[i].before, data.cases[i].asks].join(' … '),
-    ways: [['alone', 'The last question alone'], ['with the one before', 'Joined with the one before'], ['with all of them', 'Joined with all of them'], ['completed', 'A model completes it']],
-    reasons: [['topic', 'The last question does not have the topic'], ['model', 'A model understands a conversation better than code'], ['clear', 'The last question is clear alone'], ['three', 'The assistant reads three pieces, and not one']],
-    agent: 'Your agent says: “A model rewrites each question with the history. It is what everybody does.” Do you approve it?',
-    path: [{ H: ['History', 'What was asked', 0, 0], Q: ['Last question', '', 0, 1], C: ['Complete', 'A model', 1, .5], S: ['Search', '', 2, .5], R: ['Assistant', '', 3, .5] }, [], {}],
-    how: way => ({ alone: 'The search does not know that there is a conversation.', 'with the one before': 'Code puts the question before in front of it.', 'with all of them': 'Code puts all the questions of the conversation together.', completed: 'One more call: a model reads the history and writes one question.' })[way],
-    view(i, way, open) { const place = data.cases[i].ways[way].place, model = way === 'completed', on = new Set(way === 'alone' ? 'QSR' : model ? 'HQCSR' : 'HQSR'); return { on, off: new Set('C'), lines: model ? ['HC', 'QC', 'CS', 'SR'] : way === 'alone' ? ['QS', 'SR'] : ['HS', 'QS', 'SR'], words: { S: 'Three pieces', R: open ? place <= 3 ? 'It reads the rule' : 'It does not read it' : 'Reads them' }, state: open ? { R: place <= 3 ? 'ok' : 'no' } : {} }; },
-    left: (i, way) => { const w = data.cases[i].ways[way]; return [el('h3', { textContent: 'What was searched' }), piece(w.text), el('h3', { textContent: 'The first three sections' }), el('ol', {}, ...w.first.map(t => el('li', {}, t === data.cases[i].right ? el('mark', { textContent: t }) : t)))]; },
-    answer: (i, way) => { const place = data.cases[i].ways[way].place; return [el('h3', { textContent: 'The section with the answer' }), mark(place <= 3, `“${data.cases[i].right}” is number ${place} of 24`)]; },
-    judge(i, way, reason) { const good = GOOD[i].includes(way), why = RIGHT[i].includes(reason); return { good, title: good ? 'Your choice works here' : data.cases[i].ways[way].place <= 3 ? 'It arrived, but look at what it asked' : 'I would not approve it here', text: WHY[i][way], why, because: why ? good ? 'Save what was searched, so that you can see when it stops working.' : 'Now look for the way that solves it.' : WEAK[reason] }; },
-    wide: () => more('The four ways, with 14 conversations', table(['Right section in the first three', 'Needs the first question', 'Another topic', 'Longer: needs the first', 'Longer: another topic'], Object.entries(data.all).map(([way, n]) => [{ alone: 'The last question alone', 'with the one before': 'Joined with the one before', 'with all of them': 'Joined with all of them', completed: 'A model completes it' }[way], ...n.map((x, k) => `${x} of ${k % 2 ? 4 : 10}`)]))),
-    sum: (i, way) => { const n = data.all[way]; return `In our 28 conversations, short and longer, the right section arrived in ${n[0] + n[1] + n[2] + n[3]}.`; },
-    note: 'We wrote 14 conversations, and then the same ones with a question about another topic in the middle. A small model of 1.5 billion parameters completed the questions.',
-  });
+// A conversation at one side. At the other, what the search box receives with each way, and what it finds.
+lab('talking', (box, d) => {
+  const WAYS = { alone: 'The last question alone', 'with the one before': 'Joined with the one before', 'with all of them': 'Joined with all of them', completed: 'Completed by a small model' };
+  let at = 0, long = false;
+  const talk = el('div', { className: 'talk' }), boxes = el('div', { className: 'boxes', role: 'status' }), sums = el('div', { className: 'facts' });
+  function draw() {
+    const t = d.talks[at], ways = t[long ? 'long' : 'short'];
+    talk.replaceChildren(el('p', { textContent: t.before }), el('small', { textContent: 'The assistant answered.' }), ...long ? [el('p', { textContent: d.between }), el('small', { textContent: 'The assistant answered.' })] : [], el('p', { textContent: t.asks }));
+    boxes.replaceChildren(...Object.entries(WAYS).map(([w, name]) => { const [text, place, first] = ways[w]; return el('div', {}, el('h3', { textContent: name }), el('p', { className: 'box', textContent: text }), el('p', { className: place <= 3 ? 'good' : 'bad', textContent: place <= 3 ? `✓ “${t.right}” is number ${place}` : `✗ “${t.right}” is number ${place}. The first one is “${first}”` })); }));
+    const c = long ? 2 : 0;
+    sums.replaceChildren(el('h3', { textContent: `The 14 conversations${long ? ', with a question in the middle' : ''}: the right section in the first three` }), table(['The search receives', 'It needs the first question: of 10', 'It starts another topic: of 4'], Object.entries(WAYS).map(([w, name]) => [name, d.all[w][c], d.all[w][c + 1]])));
+  }
+  const pick = el('label', { className: 'rule pickone' }, el('span', { textContent: 'The last question' }), el('select', { onchange: e => { at = Number(e.target.value); draw(); } }, ...d.talks.map((t, i) => el('option', { value: i, textContent: t.asks }))));
+  const middle = choices('', [['long', 'Another question in the middle']], (_, on) => { long = on; draw(); }, 'checkbox');
+  box.replaceChildren(el('div', { className: 'bar wrap' }, pick, middle), el('div', { className: 'g' }, talk, boxes), sums);
+  draw();
 });

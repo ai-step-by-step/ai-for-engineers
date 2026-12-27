@@ -27,6 +27,24 @@ function choices(title, options, change, type = 'radio') {
   return box;
 }
 
+// A list of things to open: each one with a mark and its words. draw([[state, mark, words]], chosen) writes it again.
+function picks(open, name) {
+  const box = el('ol', { className: 'asked', 'aria-label': name });
+  box.draw = (rows, chosen) => {
+    const inside = box.contains(document.activeElement);
+    box.replaceChildren(...rows.map(([state, sign, words], i) => el('li', {}, el('button', { type: 'button', className: state, 'aria-pressed': i === chosen, onclick: () => open(i) }, el('i', { textContent: sign }), words))));
+    if (inside) box.children[chosen]?.firstChild.focus({ preventScroll: true });
+  };
+  return box;
+}
+
+// The last step of a practice: another case, a choice, and what happens with it. The reader can change the choice. ends: {id: [kind, title, text]}, and kind is good, bad, or half.
+function settle(title, words, options, ends, after = () => {}) {
+  const out = el('div', { className: 'v', role: 'status', hidden: true });
+  const tell = id => { const [kind, name, text] = ends[id]; out.hidden = false; out.replaceChildren(el('h3', { className: kind === 'half' ? '' : kind, textContent: name }), el('p', { textContent: text })); after(id); };
+  return el('div', { className: 'wait last' }, el('p', { textContent: words }), choices(title, options, tell), out);
+}
+
 // The path of a question: nodes {id: [name, words, column, row]} and lines "AB". draw({on, off, words, state, lines}) lights a part of it.
 function path(nodes, lines, { columns = 4, height = 276, node = 70, press: click } = {}) {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), box = el('div', { className: 'dg' }), shown = {};
@@ -66,36 +84,4 @@ function path(nodes, lines, { columns = 4, height = 276, node = 70, press: click
   let width = 0;
   new ResizeObserver(() => { if (last && box.clientWidth !== width) { width = box.clientWidth; draw({ ...last, still: true }); } }).observe(box);
   return { box, draw: state => { width = box.clientWidth; draw(state); }, again: () => draw(last) };
-}
-
-// A decision: a question, a choice, and a reason. Only then the evidence, and the reader can compare the other choices.
-// d: names, asks, question(i), ways, title, reasons, agent, start, path, view(i, way, open), how(way), left(i, way), answer(i, way), judge(i, way, reason) with why: true, false, 'also' (true, and another reason decides), or 'against', wide(i, way), sum(i, way), note
-function decision(box, d) {
-  let i = d.first || 0, way = d.start, reason = null, open = false;
-  const drawing = path(...d.path), caption = el('span', { role: 'status' }), evidence = el('div', { className: 'ev' }), wide = el('div', { className: 'wide', hidden: true });
-  const question = el('b'), agent = el('p', { textContent: d.agent }), left = el('div', { className: 'rs' }), right = el('div', { className: 'an' }), big = el('b');
-  const ways = choices(d.title, d.ways, v => { way = v; draw(); }), reasons = choices('Why?', d.reasons, v => { reason = v; open ? tell() : ready(); });
-  const go = el('button', { type: 'button', className: 'go', onclick: () => { open = true; side.append(reasons); evidence.replaceChildren(left, right); draw(); left.tabIndex = -1; left.focus({ preventScroll: true }); } });
-  const side = el('div', { className: 'd' }, el('p', { className: 'asks' }, d.asks, question), ways, agent);
-  const ready = () => { go.disabled = !reason; go.textContent = reason ? 'See the evidence' : 'Choose a reason first'; };
-  const name = () => d.ways.find(w => w[0] === way)[1];
-  function tell() {
-    const j = d.judge(i, way, reason);
-    right.replaceChildren(...d.answer(i, way), el('div', { className: 'v' }, el('h3', { textContent: j.title, className: j.good ? 'good' : 'bad' }), el('p', { textContent: j.text }), el('p', {}, el('b', { textContent: j.why === 'against' ? 'It is true, and it speaks against your choice. ' : j.why === 'also' ? 'It is true, and it is not what decides here. ' : j.why ? 'Your reason is the one that decides. ' : 'Your reason is weak. ' }), j.because)));
-  }
-  function draw() {
-    question.textContent = d.question(i); caption.textContent = d.how(way); agent.hidden = open; wide.hidden = !open || !d.wide;
-    drawing.draw(d.view(i, way, open));
-    if (open) { left.replaceChildren(...d.left(i, way)); tell(); if (d.wide) wide.replaceChildren(d.wide(i, way)); }
-    else ready();
-    reasons.querySelector('legend').textContent = `Why ${name()[0].toLowerCase()}${name().slice(1)}?`;
-    big.textContent = open ? d.sum(i, way) : 'A choice and a reason, and then the evidence.';
-  }
-  function begin(n) {
-    i = n; way = d.start; reason = null; open = false; ways.choose(way); reasons.choose(null);
-    evidence.replaceChildren(el('div', { className: 'wait' }, reasons, go)); draw();
-  }
-  box.replaceChildren(tabs(d.names, begin, i), el('div', { className: 'g' }, side, el('div', { className: 'm' }, el('div', { className: 'fl' }, drawing.box, el('div', { className: 'cap' }, caption, el('button', { type: 'button', textContent: 'Replay', onclick: drawing.again }))), evidence)), wide);
-  box.after(el('div', { className: 'sum' }, big, el('p', { textContent: d.note })));
-  begin(i);
 }

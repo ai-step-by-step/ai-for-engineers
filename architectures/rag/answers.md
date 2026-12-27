@@ -1,29 +1,23 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
-learn: "To decide how strict the prompt is, and what code checks before a person reads an answer."
+last_reviewed: 2026-12-27
+learn: "To decide how strict the instructions are, and what code checks before a person reads an answer."
 ---
 
 # How do I know where an answer comes from?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+The search found the right pages. Now a model reads them and writes, and it can still be wrong: it can take a number from the wrong place, or say “yes” to a question that the page answers with “no”.
+
+You will read six answers of a small model, each one next to the page that it had in front. Decide if you would send them. Then look at what happens when the instructions are stricter.
 
 <!-- web: answering -->
 
-## A prompt asks, and code decides
+## A wrong answer sounds like a right one
 
-The search brings the text. Then a model writes, and it can use the text badly, or use what it learned before. You have three tools, and they do different work:
+You needed the page to see it. The people who use your assistant do not have it in front, so the first decision costs almost nothing: **show the section next to the answer.**
 
-| Tool | What it does | What it cannot do |
-|------|--------------|-------------------|
-| **The instructions** | Ask for a short answer, only with the documents | Make the model obey |
-| **An exit**: one exact sentence for “not found” | Lets the model say no, and lets code count it | Say if the “no” is true |
-| **A check in code** | Compares a quote, a number, or a source with the documents | See if the sentence is true. A real quote can support a false answer |
-
-## What we measured
-
-One small model, and what our search brought for 26 questions that have an answer in the handbooks and 8 that do not. We read each answer. “Right” means that a person who follows it does what the handbook says:
+The second one is how strict you are. We read the 34 answers with each instruction. “Right” means that a person who follows it does what the handbook says:
 
 | Prompt | Right | Wrong | “Not found” | Stopped by code | Without an answer: it invented |
 |--------|------:|------:|------------:|----------------:|-------------------------------:|
@@ -31,12 +25,19 @@ One small model, and what our search brought for 26 questions that have an answe
 | Only with them, or say “I did not find it” | 12 | 2 | 11 | 1 | 2 |
 | Copy the sentence first | 4 | **1** | 17 | 4 | **0** |
 
-- **There is no best row.** Each step makes fewer errors and gives fewer answers. How much a wrong answer costs is a decision of your product, not of the model.
-- **The strict ones say no with the text in front.** The search had brought all that the answer needs in 25 of the 26. So most of those “not found” are false.
-- **Code stopped five answers, and three of them were right.** They were good answers without the form that we asked for. Save what your check rejects, and read it.
-- **It is a very small model.** With a larger one the numbers change, and the exchange between wrong and “not found” is still there to measure.
+- **Each step makes fewer errors, and it also gives fewer answers.** How much a wrong answer costs is a decision of your product, and not of the model.
+- **Most of those “not found” are false.** The search had brought all that the answer needs in 25 of the 26.
+- **Code stopped five answers, and three of them were right.** They did not have the form that we asked for. Save what your check rejects, and read it.
 
-**Try it:** in [answers.ipynb](example/answers.ipynb), read the answers of each prompt and disagree with us.
+It is a very small model. With a larger one the numbers change. The exchange between wrong and “not found” is still there, and you can measure it.
+
+## Three tools, and what each one cannot do
+
+| Tool | What it does | What it cannot do |
+|------|--------------|-------------------|
+| **The instructions** | Ask for a short answer, only with the documents | Make the model obey |
+| **An exit**: one exact sentence for “not found” | Lets the model say no, and lets code count it | Say if the “no” is true |
+| **A check in code** | Compares a quote, a number, or a source with the documents | See if the sentence is true. A real quote can support a false answer |
 
 <!-- code: answers-code.json -->
 
@@ -48,7 +49,10 @@ Three prompts, one check in code, and the count.
 
 <!-- end of code -->
 
-## Build the prompt
+To read the 34 answers of each instruction, and disagree with us, open [answers.ipynb](example/answers.ipynb).
+
+<details>
+<summary><b>A prompt to start with, part by part</b></summary>
 
 ```text
 Answer the question of an engineer in one or two sentences,
@@ -73,7 +77,10 @@ Question: Can I restart payment-service at midnight?
 
 Our test used the first three lines, and not the number of the document or the last line. **How many documents?** The ones that your test needs, without repeating. In long texts, models can miss what is in the middle [[1]](#references).
 
-## Check before the person reads
+</details>
+
+<details>
+<summary><b>What to check in code, and what it lets through</b></summary>
 
 | Check in code | It stops | It lets through |
 |---------------|----------|-----------------|
@@ -82,50 +89,42 @@ Our test used the first three lines, and not the number of the document or the l
 | **Each number is in the document or in the question** | “100%” when nobody wrote it | A right number in a false sentence |
 | **There are no links** that the documents do not have | Data that leaves in a link | A false sentence without links |
 
-A second model can judge if the answer follows from the text. It sees more, it adds time, and it also makes mistakes: see [A model as a judge](../model-judge/README.md). And the best check is cheap: **show the section next to the answer**, so that the person can look.
-
-## How strict
-
-| You choose | When | Change it when |
-|------------|------|----------------|
-| **Show the answer with its sections** | Internal use, by people who can judge it | People copy it without opening the section |
-| **Check in code, and say “not found”** | Money, dates, production, customers | There are too many false “not found” |
-| **A person approves** | Legal or medical decisions | The person approves without reading |
-
-There are two kinds of “not found”, and you must count them apart. **A right one:** the documents do not have it, or this person may not read it. **A false one:** the text was there. A system that always says no makes no errors, and nobody needs it.
-
-## Which model answers
-
-Its work is narrow: read a few texts and write two sentences. So test a few models with your questions, and look at four things: it says no when it must, it copies numbers well, it joins a rule with a case, and its slow answers are fast enough. Where it may run is a question of your data, as with the [embeddings](embeddings.md#where-it-runs). Save its exact version with each answer: a name such as “latest” changes your system on a day that you did not choose.
-
-If people write in another language, say it in the prompt and measure it. In our store example, a small model answered in English to 8 of 25 questions in Spanish, and to 3 with the line “Write in the language of the question”.
-
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. Your agent shows a prompt with 0 wrong answers in 30 questions. What do you ask?
-2. The answer has a real quote and it is false. Which check failed?
-3. The assistant suggests commands for production. Which row of our table do you prefer?
-
-<details>
-<summary><b>Answers</b></summary>
-
-1. How many “not found” there are, and in how many of them the text was there.
-2. None: the quote exists. Only reading, or a judge that you compared with people, can see it. So show the section next to the answer.
-3. One with an exit, and with the section on the screen. A “not found” sends the person to the handbook, and a wrong command can do damage. In a tool to search ideas, you could prefer the first row.
+A second model can judge if the answer follows from the text. It sees more, it adds time, and it also makes mistakes: see [A model as a judge](../model-judge/README.md).
 
 </details>
 
-## Your mission: direct your agent
+<details>
+<summary><b>Which model answers, and in which language</b></summary>
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Do not hallucinate” | “Give the model one exact sentence to say no, and count how many times it says it when the text is there” |
-| “Add citations” | “Check in code that each source and each number exist. Save what you reject, with the reason” |
-| “It works well” | “Show me ten answers next to their sections, five of them that passed all the checks” |
+Its work is narrow: read a few texts and write two sentences. So test a few models with your questions, and look at four things: it says no when it must, it copies numbers well, it joins a rule with a case, and its slow answers are fast enough. Save its exact version with each answer: a name such as “latest” changes your system on a day that you did not choose.
 
-**You finish when** you can say how many answers are right, wrong, and “not found”, which of those are false, and why that exchange is good for your users.
+If people write in another language, say it in the instructions and measure it. In another example, an invented store, a small model answered in English to 8 of 25 questions in Spanish. With the line “Write in the language of the question”, it was 3.
+
+</details>
+
+## Two kinds of “not found”
+
+Count them apart. A **right** one: the documents do not have it, or this person may not read it. A **false** one: the text was there. A system that always says no makes no errors, and nobody needs it.
+
+## Decide for two products
+
+The same team builds two assistants with the same model:
+
+- **A**, for a pharmacy: it answers how many tablets a customer can take, from the leaflets.
+- **B**, for a design studio: it finds ideas in the notes of old projects.
+
+They want one set of instructions for both, because it is easier to maintain. Which one would you use, and where would you not accept it?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+Not the same one. In **A**, one wrong number can hurt somebody, so take the strictest: it copies the sentence, code compares each number, and the leaflet is on the screen. Many “not found” are acceptable, because a pharmacist is there to answer. And ask if a model must write that answer at all: showing the paragraph of the leaflet can be enough.
+
+In **B**, a strict assistant is useless. An idea that is not exact can still help, and the person sees at once if it does not. Use the first instruction, with a link to each note.
+
+What they can share is the code: the search, the check, and the record of each answer. The strictness is one setting for each product.
+
+</details>
 
 ## References
 

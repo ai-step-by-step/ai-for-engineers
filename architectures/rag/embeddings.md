@@ -1,28 +1,19 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To choose the model that makes the vectors with your own questions, in the languages of your users."
 ---
 
 # Which model decides what is similar?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+A search by meaning needs a model that turns each text into a list of numbers, called an **embedding** or a vector. Texts with a close meaning get close numbers. So this model decides which pieces of your documents the assistant will read, before any answer is written.
+
+Here are three of these models, with 24 sections of handbooks in English. Choose a question and look at how high each model puts the section with the answer. The assistant reads the first three.
 
 <!-- web: models -->
 
-## What an embedding model gives you
-
-It reads a text and gives a list of numbers, a vector. Two texts with a close meaning get close vectors, so the search compares numbers and not words. Four things follow from that:
-
-- **“Similar” is what it learned.** It was trained with pairs of texts, in some languages and about some topics. “Refunds are allowed” and “Refunds are not allowed” are very close for most of them.
-- **It does not fail with an error.** A model for English gives numbers for a question in Spanish too.
-- **Each model is its own space.** You cannot compare the vectors of two models. If you change it, every document must be embedded again.
-- **It has instructions.** Some models want `query:` before a question and `passage:` before a document. Read its page, and check that your library adds them.
-
-## What we measured
-
-The same 24 sections in English of our invented company, and the same 26 questions in English and in Spanish. We count the questions whose right section is first, and in the first three:
+## The question that changed the winner
 
 | Model | Numbers | English: first | English: in 3 | Spanish: first | Spanish: in 3 |
 |-------|--------:|---------------:|--------------:|---------------:|--------------:|
@@ -30,11 +21,30 @@ The same 24 sections in English of our invented company, and the same 26 questio
 | MPNet base, English | 768 | 24 | 26 | 8 | 13 |
 | E5 small, multilingual | 384 | 23 | 25 | **17** | **23** |
 
-- **In English you would say that they are equal.** One question about your users changes the decision.
-- **More numbers did not repair the language.** The largest vector was the worst one in Spanish, by two questions.
-- **The multilingual one is not free of failures:** 3 of the 26 questions in Spanish do not bring their section. Test each language apart.
+If you test only in English, you say that the three are almost equal, and you take any of them. Then a person writes in Spanish, and with two of them the right section stays out of the first three in about half of the questions.
 
-**Try it:** in [embeddings.ipynb](example/embeddings.ipynb), write a question in your language and look at the three closest sections of each model.
+- **There was no error.** A model that learned from English also gives numbers for a question in Spanish. They only mean less.
+- **More numbers did not help.** The largest vector was the worst one in Spanish, by two questions.
+- **The multilingual one also fails.** 3 of the 26 questions in Spanish do not bring their section.
+
+## “Similar” is what the model learned
+
+The model was trained with pairs of texts, in some languages and about some topics. That explains three surprises that arrive later:
+
+- **Close does not mean equal.** “Refunds are allowed” and “Refunds are not allowed” are very close for most of these models.
+- **Its number has no fixed meaning.** A similarity of 0.63 can be good with one model and bad with another. Compare it only with the others of the same search.
+- **Each model has its own space.** The index has the vectors of one model. If the questions use another one, nothing fails, also when the size is the same, and the search returns other texts. In our example, the right section went from 26 of 26 questions to 4. You can live that day in [Operation](operation.md).
+
+So save the name of the model with each vector. To change it, build a second index, compare the two, and then switch.
+
+## Your questions choose
+
+1. Write 20 questions of your users, **in each language that they use**, with the right document of each one.
+2. Look at the page of each model and remove the ones that cannot do your case: languages, longest text, license, and where it runs. Some also want a word before each text, such as `query:`.
+3. With two or three that stay, count each language apart: first, and in the first three.
+4. If two are almost equal, take the one that is easier to operate.
+
+A public ranking, such as [MTEB](https://huggingface.co/spaces/mteb/leaderboard), helps you to find three candidates. It does not know your documents.
 
 <!-- code: embeddings-code.json -->
 
@@ -46,28 +56,10 @@ Three models, two languages, and one count.
 
 <!-- end of code -->
 
-## Which kind of vector
+To add your own questions, open [embeddings.ipynb](example/embeddings.ipynb).
 
-Most systems need the first row. Look at the others when a test shows the need:
-
-| Kind | Use it when | It fails when |
-|------|-------------|---------------|
-| **Dense**: one vector for each text | People ask in their own words, or in another language. Start here | An exact code or name decides |
-| **Sparse**: a weight for each word [[1]](#references) | Codes and technical names, next to a dense one | Questions and documents use other words. You can also use a [keyword search](search.md) |
-| **Multi-vector**: one for each token [[2]](#references) | Dense finds the topic and not the detail | Memory: it needs many vectors for each text |
-| **Of images** [[3]](#references) | The answer is in a diagram or in the layout of a page | It gives you the page, and the model that answers must read images |
-| **For code, law, or finance** | The collection is only that, and it wins against a general one in your test | Mixed collections |
-
-In another example, an invented store with 19 texts, one model gave us the first three kinds. With questions in English, dense and multi-vector put the right text first in 25 of 25, and multi-vector used 35 times more space. Sparse did it in 15, because customers do not use the words of the policies.
-
-## How much space
-
-A number takes 4 bytes. With 384 numbers, a million texts take about 1.5 GB, and with 768 about 3 GB, before the index. Two ways to reduce it, if memory is a problem and not before:
-
-- **Fewer numbers.** Some models are trained so that you can keep only the first ones. Do it only with those.
-- **Smaller numbers.** The extreme is one bit: positive or not. In our example, the right section was in the first three for 24 of 26 questions with BGE, 26 with MPNet, and only 11 with the multilingual one. So the same idea can be good for one model and bad for another.
-
-## Where it runs
+<details>
+<summary><b>Where it runs, and some models to look at</b></summary>
 
 | Your case | Look at |
 |-----------|---------|
@@ -88,44 +80,49 @@ First discard with facts of its page: languages, longest input, license, and siz
 | [Amazon Titan](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html) Text V2 | API | English, and others in preview | 256 to 1,024 |
 | [Voyage](https://docs.voyageai.com/docs/embeddings) `voyage-4` | API | Many | 256 to 2,048 |
 
-A public ranking, such as [MTEB](https://huggingface.co/spaces/mteb/leaderboard), helps you to choose three candidates. Your questions choose one.
-
-## How to choose yours
-
-1. **Write 20 questions of your users, in each language that they use**, with the right document of each.
-2. **Take two or three models** that pass the facts of your case.
-3. **Count each language apart**, first and in the first three.
-4. **If two are almost equal, take the one that is easier to operate**: smaller, or the one that you already have.
-5. **Save the name of the model with each vector.** One day you will change it.
-
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. The assistant works for the team of Mexico when they write in English, and not in Spanish. Your agent proposes to translate the documents. What do you test first?
-2. Your agent changes the model and keeps the index, “because both give 384 numbers”. What happens?
-3. A similarity of 0.63 is the best one for a question. Is it a good match?
+</details>
 
 <details>
-<summary><b>Answers</b></summary>
+<summary><b>How much memory the vectors take</b></summary>
 
-1. A multilingual model with the same documents. Translating the question is another way, with one more call and its errors.
-2. Nothing fails, and the search returns other texts. In our example, the right section in the first three went from 26 questions to 4.
-3. You cannot know. The number depends on the model. Compare it only with the others of the same search, and use a limit only if you set it with your own questions, some without an answer.
+A number takes 4 bytes. With 384 numbers, a million texts take about 1.5 GB, and with 768 about 3 GB, before the index. Two ways to reduce it, if memory is a problem and not before:
+
+- **Fewer numbers.** Some models are trained so that you can keep only the first ones. Do it only with those.
+- **Smaller numbers.** The extreme is one bit: positive or not. In our example, the right section was in the first three for 24 of 26 questions with BGE, 26 with MPNet, and only 11 with the multilingual one. So the same idea can be good for one model and bad for another.
 
 </details>
 
-## Your mission: direct your agent
+<details>
+<summary><b>Other kinds of vector: sparse, multi-vector, and of images</b></summary>
 
-Use documents of your work, or the [four handbooks](example/documents) with their questions in [English](example/questions-long.json) and [Spanish](example/questions-long-es.json).
+| Kind | Use it when | It fails when |
+|------|-------------|---------------|
+| **Dense**: one vector for each text | People ask in their own words, or in another language. Start here | An exact code or name decides |
+| **Sparse**: a weight for each word [[1]](#references) | Codes and technical names, next to a dense one | Questions and documents use other words. You can also use a [keyword search](search.md) |
+| **Multi-vector**: one for each token [[2]](#references) | Dense finds the topic and not the detail | Memory: it needs many vectors for each text |
+| **Of images** [[3]](#references) | The answer is in a diagram or in the layout of a page | It gives you the page, and the model that answers must read images |
+| **For code, law, or finance** | The collection is only that, and it wins against a general one in your test | Mixed collections |
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Use the best model” | “Our users write in Spanish and English. Compare two multilingual models and a small English one, and count each language apart” |
-| “Make it more precise” | “Show me the questions whose right document is not in the first three, and what came first” |
-| “Change the model” | “Build a second index, compare both with the same questions, and then switch” |
+In another example, an invented store with 19 texts, one model gave us the first three kinds. With questions in English, dense and multi-vector put the right text first in 25 of 25, and multi-vector used 35 times more space. Sparse did it in 15, because customers do not use the words of the policies.
 
-**You finish when** you can say which model you use, in which languages you tested it, which questions fail, and what would make you change it.
+</details>
+
+## Decide for a museum
+
+A museum has 900 descriptions of its works, all in French. Visitors will ask from their phones, in the language that they speak. The museum has already paid for a service, and its embedding model is strong in French and English. Your agent has tested it with 30 questions in French and 30 in English, and it is right in 58 of 60.
+
+The opening is in three weeks. Do you take this model?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+Not yet, and it can still be the right one. The 58 of 60 is good evidence for two languages. It says nothing about a visitor who writes in Japanese or in Arabic.
+
+Ask the museum which languages its visitors speak. Then add 10 questions in each of the most common ones, with the same right answers. It is one day of work. If the model passes, take it: it is already paid. If it does not, compare it with a multilingual model, or show the visitors which languages work.
+
+If the museum says that 95% of its visitors speak French or English, opening with this model and a clear message for the others is also a good decision.
+
+</details>
 
 ## References
 

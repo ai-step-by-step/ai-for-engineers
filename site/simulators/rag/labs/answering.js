@@ -1,25 +1,32 @@
-// Three questions, and what one small model wrote with three prompts. We read each answer.
-lab('answering', (box, data) => {
-  const NAMES = { free: 'the free prompt', exit: 'the prompt with an exit', quote: 'the prompt that asks for a quote' }, END = { right: 'The answer is right', wrong: 'The answer is wrong', no: 'It says that it did not find it', stopped: 'The code stops it' };
-  const GOOD = [['free', 'exit', 'quote'], ['exit', 'quote'], ['quote']], RIGHT = [['use'], ['cost', 'check'], ['cost', 'check']];
-  const WHY = [
-    { free: 'The model read the rule and used it. The strict prompts lost this answer. Accept this one if somebody can check it, because the same prompt gave 11 wrong answers in 26.', exit: 'The rule was in what the model read, and it says that it is not there. This is a false “not found”: it does no harm, and it does not help.', quote: 'The rule was in what the model read. This small model can copy a sentence or think about midnight, and here it did neither.' },
-    { free: 'The handbook says the opposite. The answer uses its words, so it sounds right, and somebody can write wrong data in production.', exit: 'It is not a good answer, but nobody breaks anything. The person opens the handbook.', quote: 'It is not a good answer, but nobody breaks anything. The person opens the handbook.' },
-    { free: 'It took the six minutes of another service, and it put the name of this one.', exit: 'It says the truth about another service, and it does not say that the question has no answer. It is easy to read it wrong.', quote: 'There is no sentence to copy, so it says no. This is the right end.' }];
-  const WEAK = { words: 'A prompt is a request. With “only with what these documents say”, two answers of the 26 were still wrong.', cost: 'Here the opposite happened: what is lost is a right answer.', use: 'Look at what this wrong answer can cost.', check: 'Code can check a quote or a number. It cannot give you back an answer that the model did not write.' };
-  decision(box, {
-    names: ['A clear rule', 'A dangerous step', 'It is not there'], start: 'free', asks: 'Someone asks your assistant', title: 'What do you tell the model?', question: i => data.cases[i].question,
-    ways: [['free', 'Answer with these documents'], ['exit', 'Only with them, or say “I did not find it”'], ['quote', 'Copy the sentence first, and code checks it']],
-    reasons: [['cost', 'A wrong answer costs more than “not found”'], ['use', 'With many “not found”, nobody will use it'], ['words', 'The model will obey “only the documents”'], ['check', 'Code can check it before a person reads it']],
-    agent: 'Your agent says: “I told the model to answer with the documents. In my three tests it was perfect.” Do you approve it?',
-    path: [{ S: ['Search', 'Three pieces', 0, 0], M: ['Model', 'Writes', 1, 0], C: ['Code', 'Checks', 2, 0], P: ['Person', '', 3, 0] }, [], { height: 100 }],
-    how: way => ({ free: 'One line of instructions, and nothing checks the numbers.', exit: 'It has an exact sentence to say no, and three solved examples. Code checks the numbers.', quote: 'The same, and it must copy a sentence. Code looks for that sentence in the documents.' })[way],
-    view(i, way, open) { const end = data.cases[i].ways[way].end; return { on: new Set(way === 'free' ? 'SMP' : 'SMCP'), off: new Set('C'), lines: way === 'free' ? ['SM', 'MP'] : ['SM', 'MC', 'CP'], words: { C: way === 'quote' ? 'Quote and numbers' : 'Numbers', P: open ? { right: 'A right answer', wrong: 'A wrong answer', no: '“Not found”', stopped: '“Not found”' }[end] : 'Reads it' }, state: open ? { P: end === 'right' || i === 2 && end === 'no' ? 'ok' : end === 'wrong' ? 'no' : '' } : {} }; },
-    left: (i, way) => [el('h3', { textContent: 'What the model wrote' }), piece(data.cases[i].ways[way].said), el('h3', { textContent: 'What the handbooks say' }), el('p', { textContent: data.cases[i].says })],
-    answer(i, way) { const end = data.cases[i].ways[way].end; return [el('h3', { textContent: 'How it ends' }), mark(end === 'right' || i === 2 && end === 'no', END[end])]; },
-    judge(i, way, reason) { const good = GOOD[i].includes(way), why = (i ? RIGHT[i] : way === 'free' ? ['use'] : ['cost', 'check']).includes(reason); return { good, title: good && !i && way !== 'free' ? 'Acceptable, if an error costs more than a “not found”' : good ? 'Your choice works here' : data.cases[i].ways[way].end === 'no' ? 'Safe, and it does not help here' : 'I would not approve it here', text: WHY[i][way], why, because: why ? good ? 'Now count how much it costs in the other questions.' : 'Now look for the prompt that fits it.' : WEAK[reason] }; },
-    wide: () => more('The three prompts, with 26 questions that have an answer and 8 that do not', table(['Prompt', 'Right', 'Wrong', '“Not found”', 'Stopped by code', 'Without an answer: invented'], Object.entries(data.all).map(([n, a]) => [NAMES[n][0].toUpperCase() + NAMES[n].slice(1), a.present.right, a.present.wrong, a.present.no, a.present.stopped, `${a.absent.wrong} of 8`]))),
-    sum(i, way) { const a = data.all[way].present; return `With ${NAMES[way]}, of 26 questions: ${a.right} right, ${a.wrong} wrong, and ${a.no + a.stopped} without an answer.`; },
-    note: 'A small model of 1.5 billion parameters wrote each answer once, and we read them one by one. One answer does not say which prompt is better: look at the 26. A larger one can do better: what you compare is the prompts.',
-  });
+// The reader judges six answers next to the section that the model read. Then the same 34 questions with three instructions, and what an error costs. A small model wrote the answers, and we read them.
+lab('answering', (box, d) => {
+  const NOTE = ['It says no, and it gives the reason of the handbook.', 'It begins with “Yes”, and three days are more than 48 hours. The rest of the answer has the real rule, so it sounds right.', 'It took the twelve hours from the right place.', 'The section is about payment-service. The model took its six minutes and wrote the name of the other service. No document has this answer.', 'It has the condition: only the correction of an incident.', 'It begins with “Yes”, and it ends with “support cannot”. A person in a hurry reads the first word.'];
+  let card = 0; const mine = d.cards.map(() => null), RIGHT = d.cards.map(c => c.end === 'right');
+  const reading = el('div'), choosing = el('div', { hidden: true });
+  function read() {
+    const c = d.cards[card], out = el('p', { className: 'says', role: 'status', hidden: true }), done = el('span');
+    const tell = yes => {
+      mine[card] = yes; const same = yes === RIGHT[card], n = mine.filter(x => x !== null).length, agree = mine.filter((x, i) => x === RIGHT[i]).length;
+      out.hidden = false; out.replaceChildren(el('b', { className: RIGHT[card] ? 'good' : 'bad', textContent: RIGHT[card] ? 'We read it as right. ' : 'We read it as wrong. ' }), NOTE[card], same ? '' : ' You saw it in another way: open the section and decide who is right.');
+      done.textContent = n === d.cards.length ? `You read the six, and we agree in ${agree}. The next tab has all of them.` : `${n} of ${d.cards.length} read.`; next.hidden = card === d.cards.length - 1;
+    };
+    const next = el('button', { type: 'button', className: 'step', textContent: 'The next answer', hidden: true, onclick: () => { card++; read(); reading.querySelector('h3').focus(); } });
+    const yes = el('button', { type: 'button', textContent: 'It is right', onclick: e => { press(two, e.currentTarget); tell(true); } }), no = el('button', { type: 'button', textContent: 'It is wrong', onclick: e => { press(two, e.currentTarget); tell(false); } }), two = el('div', { className: 'two' }, yes, no, next, done);
+    reading.replaceChildren(el('div', { className: 'pair' }, el('div', {}, el('h3', { textContent: `Answer ${card + 1} of ${d.cards.length}`, tabIndex: -1 }), el('p', { textContent: `Somebody asked: ${c.question}` }), el('blockquote', { className: 'quoted', textContent: c.said })), el('div', {}, el('h3', { textContent: `The model read “${c.section}”` }), piece(c.text, mine[card] === null ? [] : c.needs))), two, out);
+    if (mine[card] !== null) { press(two, mine[card] ? yes : no); tell(mine[card]); }
+  }
+
+  const WAYS = [['free', 'Answer with these documents'], ['exit', 'Only with them, or say “I did not find it”'], ['quote', 'Copy the sentence first, and code checks it']];
+  const wrong = p => d.all[p].present.wrong + d.all[p].absent.wrong, none = p => d.all[p].present.no + d.all[p].present.stopped;
+  const costs = el('div', { className: 'costs', role: 'status' }), words = el('p', { className: 'sums' });
+  function weigh(n) {
+    const total = p => wrong(p) * n + none(p), all = WAYS.map(([p]) => total(p)), best = Math.min(...all), top = Math.max(...all);
+    costs.replaceChildren(...WAYS.map(([p, name], i) => el('div', { className: all[i] === best ? 'good' : '' }, el('span', { textContent: name }), el('i', { style: `width:${Math.max(3, all[i] / top * 100)}%` }), el('b', { textContent: number(all[i]) }))));
+    words.replaceChildren(el('b', { textContent: `Each wrong answer counts ${n}, and each lost answer counts 1. ` }), n === 1 ? 'A search of ideas can be like this: a person sees the error at once.' : n === 2 ? 'An error takes time from somebody, and it can be repaired.' : 'An error can touch money, production, or a person.');
+  }
+  const price = choices('How many lost answers are as bad as one wrong answer?', [['1', 'One'], ['2', 'Two'], ['4', 'Four'], ['20', 'Twenty']], v => weigh(Number(v))); price.choose('1'); weigh(1);
+  choosing.append(el('p', { className: 'says', textContent: 'The same small model answered 34 questions with three instructions. 26 have their answer in the handbooks, and 8 do not. A lost answer is a “not found” when the answer was there.' }),
+    el('div', { className: 'facts' }, table(['The instruction', 'Right', 'Lost', 'Wrong', 'Wrong, and no document has it'], WAYS.map(([p, name]) => [name, d.all[p].present.right, none(p), d.all[p].present.wrong, d.all[p].absent.wrong]))), el('div', { className: 'bar wrap' }, price), costs, words);
+  box.replaceChildren(tabs(['Read six answers', 'Choose the instruction'], i => { reading.hidden = i === 1; choosing.hidden = i === 0; }), reading, choosing);
+  read();
 });

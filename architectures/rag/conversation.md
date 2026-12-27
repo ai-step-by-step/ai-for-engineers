@@ -1,23 +1,21 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To decide what the search receives when a question depends on the ones before."
 ---
 
 # What does “and that one?” mean?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+A person asks how to restart a service, and then writes “And at midnight?”. You know what they want. The search receives three words, and none of them is the service.
+
+Somebody has to put the topic back before the search: some lines of code, or a model. Open a conversation and read what each way puts in the search box.
 
 <!-- web: talking -->
 
-## The search does not know that there is a conversation
+## The simplest way won, and only here
 
-A person asks how to restart a service, and then “And at midnight?”. For a person it is clear. The search receives three words, and none of them is the topic. Somebody has to put it back, and it can be code or a model.
-
-## What we measured
-
-Fourteen conversations about our handbooks: ten where the second question needs the first one, and four where the person starts another topic. Then the same ones, with a question about another topic in the middle. We count when the right section is in the first three:
+Ten conversations need the first question, and four start another topic. In the longer ones, there is a question about something else in the middle. We count when the right section is in the first three:
 
 | The search receives | Needs the first: of 10 | Another topic: of 4 | Longer, needs the first: of 10 | Longer, another topic: of 4 |
 |---------------------|-----------------------:|--------------------:|-------------------------------:|----------------------------:|
@@ -26,13 +24,11 @@ Fourteen conversations about our handbooks: ten where the second question needs 
 | Joined with all of them | **10** | 4 | **10** | 4 |
 | Completed by a small model | 10 | 2 | 6 | 3 |
 
-- **Joining the questions won, and it needs no model.** The old topic also arrives, and with three pieces there is room for both.
-- **Joining only the last one fails when the talk moves.** If the topic is two questions back, it brings the wrong one.
-- **The small model wrote other questions.** From “And at midnight?” it made “How do I check my balance?”. Nothing failed, and it searched for that.
+**Joining all the questions was the best one here, and it needs no model.** The old topic also arrives, and with three pieces there is room for both. Joining only the one before fails when the topic is two questions back.
 
-In our other example, an invented store with a model of 4 billion parameters, completing was better: 22 of 24 in the longer conversations, and 20 when code joined all the questions. The answers were also shorter, because they did not repeat the old one. The model, the documents, and the questions were different, so we cannot say which one made the difference. **Measure it with your conversations.**
+**The small model wrote other questions.** From “And at midnight?” it made “How do I check my balance?”. Nothing failed, and the search looked for that.
 
-**Try it:** in [conversation.ipynb](example/conversation.ipynb), write a conversation and look at what each way searches.
+In another example, an invented store with a model of 4 billion parameters, it was the opposite: completing the question was right in 22 of 24 longer conversations, and joining all of them in 20. The model, the documents, and the questions were different, so we cannot say which one made the difference. Two examples, two winners: measure it with your conversations.
 
 <!-- code: talk-code.json -->
 
@@ -44,16 +40,19 @@ Four ways, and the place of the right section with each one.
 
 <!-- end of code -->
 
-## If a model completes the question
+To write a conversation of your own, open [conversation.ipynb](example/conversation.ipynb).
 
-What it writes decides what is searched, so treat it as a draft:
+## If a model writes the question, treat it as a draft
 
-- **Ask for little.** “Keep what the last question asks. Add only what is missing. If it is clear alone, copy it. Do not answer it.”
-- **Do not call it if you do not need it:** the first question of a conversation, and an exact code, which a model can change.
-- **Check it in code.** One line, a maximum size, and no number that the conversation does not have. If it fails, use the joined questions.
-- **Show it:** “I understood: …”. The person sees the mistake before you do.
+What it writes decides what is searched. So:
 
-## What to keep of the conversation
+1. **Ask for little.** “Keep what the last question asks. Add only what is missing. If it is clear alone, copy it. Do not answer it.”
+2. **Do not call it without need:** in the first question of a conversation, or with an exact code, which a model can change.
+3. **Check it in code.** One line, a maximum size, and no number that the conversation does not have. If it fails, use the joined questions.
+4. **Show it:** “I understood: …”. The person sees the mistake before you do.
+
+<details>
+<summary><b>What to keep of the conversation, and for how long</b></summary>
 
 | Decision | A starting point |
 |----------|------------------|
@@ -64,7 +63,10 @@ What it writes decides what is searched, so treat it as a draft:
 
 “Thanks” and “say it shorter” are not questions for the documents. Decide what your interface does with them.
 
-## Which way
+</details>
+
+<details>
+<summary><b>The four ways: when to start with each one, and when to change</b></summary>
 
 | You choose | When | Change it when |
 |------------|------|----------------|
@@ -73,31 +75,27 @@ What it writes decides what is searched, so treat it as a draft:
 | **A model completes it** | Long conversations, and a model that passes your test | Most questions need several searches |
 | **An agent that decides what to search** | Questions with several steps | Most need one search. See [Workflow or agent](../tool-agent/workflow-or-agent.md) |
 
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. The first answers are good, and the second ones are “not found”. What do you look at?
-2. Your agent sends all the history to the model that answers, and the search receives only the last question. What fails?
-3. A person changes the topic, and the answer speaks about the old one. Which way do you have?
-
-<details>
-<summary><b>Answers</b></summary>
-
-1. What was searched in the second ones. It is saved, or you cannot know it.
-2. The search. The model understands the question, and the text that it needs does not arrive.
-3. Probably one that joins, with too few pieces for two topics. Give more pieces, join fewer questions, or complete the question with a model that passes your test.
-
 </details>
 
-## Your mission: direct your agent
+## Decide for a travel agency
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Add memory” | “The search must receive the topic. Start with joining the last three questions, in code” |
-| “Rewrite the questions with a model” | “Compare it with joining them, in ten conversations. Show me each question that it wrote” |
-| “It lost the topic” | “Print what was searched, and the first three sections” |
+People chat for a long time with the assistant of a travel agency. These are the last messages of one of them:
 
-**You finish when** you can say what the search receives in the second question, how you proved it, and what happens when somebody changes the topic.
+> Which documents do I need for Japan? · And with a baby? · What is the weather there in May? · Better Portugal. · And with a baby?
+
+The assistant joins the last three questions. What will the search receive for the last message, and what would you do?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+It receives “What is the weather there in May? Better Portugal. And with a baby?”. Portugal is there, and “documents” is not: that word is four messages back. The search can bring the page about strollers in Portugal.
+
+Joining more is not a clean repair. With all the messages, Japan enters too, and the pages about both countries compete.
+
+Here a model that completes the question can earn its place: “Which documents do I need for Portugal with a baby?”. Show that sentence to the person before the answer. And if the agency has a page for each country, keep the country as a fact in code, and use it as a filter.
+
+If you said “first collect 20 of these conversations and compare”, you are right too. This one is invented, and it does not say how many look like it.
+
+</details>
 
 *Measured with our [example](example/talk.py), with the search by meaning of the handbooks and `Qwen2.5-1.5B-Instruct`. We wrote the conversations, and they are few. In the longer ones the question in the middle is always the same. No model wrote an answer here. The recommendations without a source are ours.*

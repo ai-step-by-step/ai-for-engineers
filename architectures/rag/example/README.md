@@ -1,10 +1,10 @@
 # Example: a RAG for an invented software company
 
-Four handbooks and one PDF, 26 questions in English and Spanish, and a script for each decision. The searches over short documents are in [another example](../../../decisions/assistant-search/example/README.md).
+Four handbooks and two PDFs, 26 questions in English and Spanish, and a script for each decision. The searches over short documents are in [another example](../../../decisions/assistant-search/example/README.md).
 
 | Decision | Script | Step by step |
 |----------|--------|--------------|
-| [Extraction](../extraction.md) | [extract.py](extract.py) reads the [PDF](documents/service-limits.pdf) in four ways | [extraction.ipynb](extraction.ipynb) |
+| [Extraction](../extraction.md) | [extract.py](extract.py) reads the [PDF](documents/service-limits.pdf) in four ways, and [extract_next.py](extract_next.py) reads [another one](documents/bank-transfers.pdf) | [extraction.ipynb](extraction.ipynb) |
 | [Chunks](../chunks.md) | [chunks.py](chunks.py) cuts the handbooks in nine ways, and measures them with [26 questions](questions-long.json) | [chunks.ipynb](chunks.ipynb) |
 | [Embeddings](../embeddings.md) | [embeddings.py](embeddings.py) compares three models, with the questions in [Spanish](questions-long-es.json) too | [embeddings.ipynb](embeddings.ipynb) |
 | [Answers](../answers.md) | [answers.py](answers.py) has three prompts and a check in code. What we found when we read the answers is in [answers-read.json](answers-read.json) | [answers.ipynb](answers.ipynb) |

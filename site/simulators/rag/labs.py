@@ -13,14 +13,24 @@ _spec.loader.exec_module(search_labs)
 search = search_labs.search
 
 
+SEARCHES = ("keyword", "semantic", "hybrid", "filtered")
+
+
+def words(text):
+    return re.findall(r"[a-z0-9]+(?:[-.][a-z0-9]+)*", text.lower())
+
+
 def cases():
-    """The three questions, with the complete order of each search: the number of each document in the list."""
+    """Each question with a right document, and one code that does not exist: the first five of each search, and the words that they share."""
     number = {d["id"]: i for i, d in enumerate(search.DOCUMENTS)}
-    found = search_labs.cases()
-    for case, kind in zip(found["cases"], ("code", "problem", "service"), strict=True):
-        case["right"] = number[next(q["right"] for q in search.SETS["test"] if q["kind"] == kind)]
-        case["order"] = {name: [number[id] for id in way(case["head"])] for name, way in search.WAYS.items()}
-    return {**found, "documents": [[d["title"], d["text"]] for d in search.DOCUMENTS]}
+    share = lambda q, id: [w for w in dict.fromkeys(words(q)) if w in words(search.text(search.BY_ID[id]))]
+    out = []
+    for r in search.measure(search.SETS["test"]) + [{"question": search_labs.UNKNOWN, "kind": "nothing", "right": None, "places": {}}]:
+        q = r["question"]
+        first = {name: [number[id] for id in search.WAYS[name](q)[:5]] for name in SEARCHES}
+        seen = {i for found in first.values() for i in found} | ({number[r["right"]]} if r["right"] else set())
+        out.append({"text": q, "kind": r["kind"], "right": number.get(r["right"]), "places": r["places"], "first": first, "exact": [number[id] for id in search.exact(q)], "share": {i: share(q, search.DOCUMENTS[i]["id"]) for i in sorted(seen)}})
+    return {"questions": out, "documents": [[d["title"], d["text"]] for d in search.DOCUMENTS]}
 
 
 def need():
@@ -55,20 +65,9 @@ def examples(*names):
     return found
 
 
-chunks, extract, embeddings, answers, testing, updates, talk, permissions, stages, operation, your_cuts = examples("chunks", "extract", "embeddings", "answers", "testing", "updates", "talk", "permissions", "stages", "operation", "your_cuts")
+chunks, extract, embeddings, answers, testing, updates, talk, permissions, stages, operation, your_cuts, extract_next = examples("chunks", "extract", "embeddings", "answers", "testing", "updates", "talk", "permissions", "stages", "operation", "your_cuts", "extract_next")
 CUTS = {"200": "every 200", "400": "every 400", "800": "every 800", "section": "by section", "sentence": "by sentence", "parent": "by sentence, and give the section"}
 ASKED = ("A customer wants their money back for something they paid four months ago", "Personal data was exposed. When do we write in the status page?", "The bank is back. How do I return to normal?")
-
-
-def cuts():
-    """Three questions, and what the model reads with each cut. And how many of all the questions are complete."""
-    made = {id: chunks.CUTS[name]() for id, name in CUTS.items()}
-    rows = {id: chunks.measure(c) for id, c in made.items()}
-    questions = [q["question"] for q in chunks.QUESTIONS]
-    count = lambda id, end: sum(r["end"] == end for r in rows[id])
-    return {"cases": [{"question": q, "needs": chunks.QUESTIONS[questions.index(q)]["needs"],
-                       "reads": {id: {"texts": chunks.read(q, c), "end": rows[id][questions.index(q)]["end"], "characters": rows[id][questions.index(q)]["characters"]} for id, c in made.items()}} for q in ASKED],
-            "all": {id: {"chunks": len(c), "complete": count(id, "complete"), "half": count(id, "half"), "characters": round(sum(r["characters"] for r in rows[id]) / len(questions))} for id, c in made.items()}, "of": len(questions)}
 
 
 def cutter():
@@ -80,118 +79,120 @@ def cutter():
 
 
 def extraction():
-    """The text of the PDF with each way, and which facts survive."""
-    saved = extract.json.loads(extract.SAVED.read_text())
-    return {"pages": saved, "facts": {way: [extract.survives(fact, pages) for fact in extract.FACTS] for way, pages in saved.items()}, "names": list(extract.FACTS), "words": list(extract.FACTS.values())}
+    """The text of two PDFs with each way, and which facts survive."""
+    saved, after = json.loads(extract.SAVED.read_text()), json.loads(extract_next.SAVED.read_text())
+    return {"pages": saved, "facts": {way: [extract.survives(fact, pages) for fact in extract.FACTS] for way, pages in saved.items()}, "names": list(extract.FACTS), "words": list(extract.FACTS.values()),
+            "next": after, "after": {way: [extract_next.survives(fact, pages) for fact in extract_next.FACTS] for way, pages in after.items()}}
 
 
 QUESTIONS = [q["question"] for q in chunks.QUESTIONS]
 
 
 def models():
-    """One question in two languages, and what each model of embeddings finds first."""
+    """Each question in two languages: the place of its section with each model, and the first three sections."""
     saved = json.loads(embeddings.SAVED.read_text())
-    rows, n = embeddings.measure(saved), QUESTIONS.index("How often does an administrator have to log in?")
-    headings = [s["give"].split("\n")[0] for s in embeddings.SECTIONS]
+    rows = embeddings.measure(saved)
 
-    def first(name, language):
-        question = saved[name][language][n]
-        order = sorted(range(len(headings)), key=lambda i: sum(x * y for x, y in zip(question, saved[name]["sections"][i])), reverse=True)
-        return [headings[i] for i in order[:3]]
+    def first(name, language, n):
+        question, sections = saved[name][language][n], saved[name]["sections"]
+        return sorted(range(len(sections)), key=lambda i: sum(x * y for x, y in zip(question, sections[i])), reverse=True)[:3]
 
     count = lambda places, k: sum(p <= k for p in places)
-    return {"questions": [embeddings.ENGLISH[n], embeddings.SPANISH[n]], "right": headings[embeddings.RIGHT[n]],
-            "found": {name: {language: {"first": first(name, language), "place": r[language][n]} for language in ("english", "spanish")} for name, r in rows.items()},
+    return {"questions": {"english": embeddings.ENGLISH, "spanish": embeddings.SPANISH}, "right": embeddings.RIGHT, "sections": [s["give"].split("\n")[0] for s in embeddings.SECTIONS],
+            "found": {name: {language: [[r[language][n], first(name, language, n)] for n in range(len(QUESTIONS))] for language in ("english", "spanish")} for name, r in rows.items()},
             "all": {name: {"numbers": r["numbers"], **{key: [count(r[key], 1), count(r[key], 3)] for key in ("english", "spanish", "bits")}} for name, r in rows.items()}}
 
 
-ANSWERED = ("Can I restart payment-service at midnight?", "The last release deleted data and now it fails. Do I go back?", "How long does it take to restart order-service?")
-SAYS = ("Do not restart it between 23:50 and 00:20, because the daily settlement is running.", "No: “If the release had a migration that deleted or changed data, do not use it.”", "Nothing: the handbooks have the time of payment-service only.")
+JUDGED = ("Can I restart payment-service at midnight?", "I promoted the wrong bank key three days ago. Can I undo it?", "How often does an administrator have to log in?", "How long does it take to restart order-service?", "Can I deploy a bug fix on Friday?", "A user tried the wrong password all day. Can support unlock the account?")
+
+
+def section_of(question):
+    """The section that has what the answer needs."""
+    needs = chunks.QUESTIONS[QUESTIONS.index(question)]["needs"]
+    return next(s for s in chunks.sections() if any(n in s["text"] for n in needs))
 
 
 def answering():
-    """Three questions, what the model wrote with each prompt, and how it ended."""
-    ends = {p: answers.ends(p) for p in answers.PROMPTS}
-    counts = {}
-    for p in answers.PROMPTS:
-        present, absent = answers.measure(p)
-        counts[p] = {"present": present, "absent": absent}
-    return {"cases": [{"question": q, "says": says, "ways": {p: {"said": answers.SAID[p][q], "end": ends[p][q]} for p in answers.PROMPTS}} for q, says in zip(ANSWERED, SAYS)], "all": counts}
+    """Six answers of the free prompt, next to the section that the model read, and how the 34 end with each prompt."""
+    counts = {p: dict(zip(("present", "absent"), answers.measure(p))) for p in answers.PROMPTS}
+    cards = []
+    for q in JUDGED:
+        s = section_of(q) if q in QUESTIONS else next(s for s in chunks.sections() if s["heading"] == "Restart the service")
+        cards.append({"question": q, "section": s["heading"], "text": s["text"], "needs": chunks.QUESTIONS[QUESTIONS.index(q)]["needs"] if q in QUESTIONS else ["for payment-service"], "said": answers.SAID["free"][q], "end": answers.ends("free")[q]})
+    return {"cards": cards, "all": counts}
 
 
 def tests():
-    """The same answers, seen by each kind of test."""
+    """The same answers, seen by three tests: the search, a program that looks for words, and a person."""
     count = lambda values: {kind: list(values).count(kind) for kind in ("right", "wrong", "no", "stopped", "search")}
-    words = {p: testing.with_words(p) for p in answers.PROMPTS}
-    wrong = "A user tried the wrong password all day. Can support unlock the account?"
-    return {"found": sum(testing.found(q) for q in QUESTIONS), "of": len(QUESTIONS), "ends": {p: count(list(answers.ends(p).values())[:len(QUESTIONS)]) for p in answers.PROMPTS},
-            "stages": {p: count(testing.stages(p).values()) for p in answers.PROMPTS}, "words": {p: sum(w.values()) for p, w in words.items()}, "example": {"question": wrong, "said": answers.SAID["free"][wrong], "words": words["free"][wrong], "source": next(s["text"] for s in chunks.sections() if s["heading"] == "Accounts that are locked")}}
+    words, ends = ({p: way(p) for p in ("free", "exit")} for way in (testing.with_words, answers.ends))
+    rows = [{"text": q, "found": testing.found(q), "needs": x["needs"], "section": section_of(q)["text"], "ways": {p: {"said": answers.SAID[p][q], "words": words[p][q], "end": ends[p][q]} for p in words}} for q, x in zip(QUESTIONS, chunks.QUESTIONS)]
+    return {"rows": rows, "found": sum(r["found"] for r in rows), "of": len(rows), "ends": {p: count([ends[p][q] for q in QUESTIONS]) for p in ends}, "stages": {p: count(testing.stages(p).values()) for p in ends}, "words": {p: sum(w.values()) for p, w in words.items()}}
 
 
-CHANGED = {"a text changes": "Refund a payment by hand", "a permission is removed": "Restart the service", "the model changes": "Restart the service"}
+CHANGED = ("Refund a payment by hand", "Accounts that are locked", "Restart the service")
 
 
 def updating():
-    """Three changes, and what the index says after each way of updating it."""
-    out = []
-    for change, name in CHANGED.items():
+    """Four changes, and what the index has after each way of updating it, in the three sections that change."""
+    short = lambda s: s and {"text": s["text"].split(". ")[3] if "60 days" in s["text"] or "90 days" in s["text"] else s["text"].split(". ")[0], "access": s["access"]}
+    out = {}
+    for change in updates.CHANGES:
         source = updates.documents()
         updates.CHANGES[change](source)
+        model = "another-model" if change == "the model changes" else updates.MODEL
         ways = {}
         for way in updates.WAYS:
             r = updates.run(change, way)
-            ways[way] = {"right": r["right"], "embedded": r["embedded"], "model": r["after"][name]["model"], "access": r["after"][name]["access"], "text": r["after"][name]["text"].split(". ")[3]}
-        out.append({"section": name, "ways": ways})
-    return {"cases": out, "all": {change: {way: [r["right"], r["embedded"]] for way in updates.WAYS for r in [updates.run(change, way)]} for change in updates.CHANGES}, "sections": len(updates.documents())}
+            ways[way] = {"right": r["right"], "embedded": r["embedded"], "index": {n: r["after"].get(n) and {**short(r["after"][n]), "model": r["after"][n]["model"] == model, "equal": r["after"][n] == {**source[n], "model": model} if n in source else False} for n in CHANGED}}
+        out[change] = {"source": {n: short(source.get(n)) for n in CHANGED}, "ways": ways}
+    return {"cases": out, "all": {change: {way: [w["right"], w["embedded"]] for way, w in c["ways"].items()} for change, c in out.items()}, "sections": len(updates.documents())}
 
 
 def talking():
-    """Second questions, what the search receives with each way, and what it finds."""
+    """Each second question, what the search receives with each way, and the place of the right section."""
     saved = json.loads(talk.SAVED.read_text())
     rows = {longer: talk.measure(saved, longer) for longer in (False, True)}
-    row = lambda longer, asks: next(r for r in rows[longer] if r["asks"] == asks)
-    chosen = [(False, "And at midnight?"), (False, "Now something else: how do I unlock an account?"), (True, "And at midnight?")]
     count = lambda some, way, k: sum(r["places"][way] <= k for r in some)
     ways = ["alone", "with the one before", "with all of them", "completed"]
-    return {"cases": [{"before": [r["before"], *([talk.BETWEEN] if longer else [])], "asks": asks, "right": r["right"], "ways": {w: {"text": r["texts"][w], "place": r["places"][w], "first": talk.place(r["texts"][w])[:chunks.SEND]} for w in ways}} for longer, asks in chosen for r in [row(longer, asks)]],
+    show = lambda r: {w: [r["texts"][w], r["places"][w], talk.place(r["texts"][w])[0]] for w in ways}
+    return {"between": talk.BETWEEN, "talks": [{"before": a["before"], "asks": a["asks"], "right": a["right"], "short": show(a), "long": show(b)} for a, b in zip(rows[False], rows[True])],
             "all": {w: [count(rows[False][:10], w, 3), count(rows[False][10:], w, 3), count(rows[True][:10], w, 3), count(rows[True][10:], w, 3)] for w in ways}}
 
 
 def using():
-    """A wrong answer with its trace, a change compared question by question, and a wrong answer that nobody would report."""
+    """A complaint with what was saved, a change compared question by question, and a wrong answer that nobody would report."""
     wrong, silent = "An administrator lost their phone and cannot use the second factor", "The last release deleted data and now it fails. Do I go back?"
-    piece = lambda q: next(t for t in answers.documents(q) if all(n in t for n in chunks.QUESTIONS[QUESTIONS.index(q)]["needs"]))
     ends = {p: list(answers.ends(p).values())[:len(QUESTIONS)] for p in ("free", "exit")}
-    return {"reported": {"question": wrong, "said": answers.SAID["free"][wrong], "read": [t.split("\n")[0] for t in answers.documents(wrong)], "piece": piece(wrong)},
-            "change": {**testing.compare("free", "exit"), "right": [ends[p].count("right") for p in ends]}, "silent": {"question": silent, "said": answers.SAID["free"][silent], "piece": piece(silent)}}
+    return {"reported": {"question": wrong, "said": answers.SAID["free"][wrong], "now": answers.SAID["exit"][wrong], "read": [t.split("\n")[0] for t in answers.documents(wrong)], "section": section_of(wrong)["text"], "needs": chunks.QUESTIONS[QUESTIONS.index(wrong)]["needs"]},
+            "change": {**testing.compare("free", "exit"), "right": [ends[p].count("right") for p in ends], "wrong": [ends[p].count("wrong") for p in ends]},
+            "silent": {"question": silent, "said": answers.SAID["free"][silent], "now": answers.SAID["exit"][silent], "section": section_of(silent)["text"], "needs": chunks.QUESTIONS[QUESTIONS.index(silent)]["needs"]}}
 
 
-ASKING = (("support", "Can I refund a payment that the customer is disputing?"), ("engineer", "How long does the first step of a payment-service release take?"), ("support", permissions.MORE[0]))
+ASKING = ("Can I refund a payment that the customer is disputing?", "How long does the first step of a payment-service release take?", permissions.MORE[0], "Our signing key was published by mistake", "I worked five hours last night for an incident. Do I come in the morning?")
 
 
 def allowed():
-    """Three people, and which sections the model receives with each way of applying the permission."""
-    show = lambda person, s: {"name": s["heading"], "may": permissions.may(person, s), "text": s["text"]}
-    return {"cases": [{"person": person, "question": q, "reads": {way: [show(person, s) for s in f(q, person)] for way, f in permissions.WAYS.items()}, "order": [show(person, s)["name"] for s in permissions.order(q, permissions.SECTIONS)[:6]]} for person, q in ASKING],
-            "all": {way: permissions.measure(way) for way in permissions.WAYS}, "may": {person: sum(permissions.may(person, s) for s in permissions.SECTIONS) for person in permissions.PEOPLE}}
+    """Five questions with the 24 sections in order, who may read each one, and the count of each place of the filter."""
+    number = {s["heading"]: i for i, s in enumerate(permissions.SECTIONS)}
+    needs = lambda q: number[section_of(q)["heading"]] if q in QUESTIONS else number["The levels"]
+    return {"sections": [{"name": s["heading"], "text": s["text"], "may": [permissions.may(p, s) for p in permissions.PEOPLE]} for s in permissions.SECTIONS], "people": list(permissions.PEOPLE),
+            "questions": [{"text": q, "right": needs(q), "order": [number[s["heading"]] for s in permissions.order(q, permissions.SECTIONS)], "reads": {way: [[number[s["heading"]] for s in f(q, p)] for p in permissions.PEOPLE] for way, f in permissions.WAYS.items()}} for q in ASKING],
+            "all": {way: permissions.measure(way) for way in permissions.WAYS}}
 
 
-SECOND = {"semantic": "semantic", "hybrid": "hybrid", "semantic, and 10 again": "again10", "hybrid, and 25 again": "again25"}
-LOOKED = ("NOT-3304 since this morning", "Every time I deploy a new version, users have to log in again", "People say that the welcome mail did not come")
+LOOKS = (0, 5, 10, 25)
 
 
 def second():
-    """Three questions, and the first documents before and after a second look."""
+    """The place of the right document for each question, with two searches and a second look at some of their results."""
     scores = json.loads(stages.SAVED.read_text())
-    rows = stages.measure(scores)
-    title = lambda id: search.BY_ID[id]["title"]
-
-    def first(question, way):
-        ranking = stages.FIRST[way.split(",")[0]](question)
-        return (stages.rerank(question, ranking, scores, int(re.search(r"\d+", way)[0])) if "," in way else ranking)[:3]
-
-    return {"cases": [{"question": q, "right": title(r["right"]), "ways": {id: {"place": r["places"][way], "first": [title(x) for x in first(q, way)]} for way, id in SECOND.items()}} for q in LOOKED for r in rows if r["question"] == q],
-            "all": {id: [sum(0 < r["places"][way] <= k for r in rows) for k in (1, 3)] for way, id in SECOND.items()}, "of": len(rows)}
+    rows = []
+    for q in stages.SHORT:
+        ranking = {name: way(q["question"]) for name, way in stages.FIRST.items()}
+        rows.append({"question": q["question"], "right": search.BY_ID[q["right"]]["title"], **{name: [search.place(stages.rerank(q["question"], r, scores, n), q["right"]) for n in LOOKS] for name, r in ranking.items()},
+                     "first": {name: [search.BY_ID[stages.rerank(q["question"], r, scores, n)[0]]["title"] for n in LOOKS] for name, r in ranking.items()}})
+    return {"rows": rows, "looks": LOOKS, "documents": len(search.DOCUMENTS)}
 
 
 def incident():
@@ -220,8 +221,8 @@ def running():
     return {"prompt": {"no": prompt["not found"], "right": prompt["fixed questions"]}, "model": {"found": model["right section in the first 3"]}, "job": {"different": job["sections that are different"], "source": refund(job["source"]), "index": refund(job["index"])}, "of": len(QUESTIONS)}
 
 
-LABS = {"cuts": cuts, "cutter": cutter, "extract": extraction, "cases": cases, "assistant": search_labs.assistant_lab, "need": need, "map": decisions, "models": models, "answering": answering, "tests": tests, "updating": updating,
-        "talking": talking, "using": using, "allowed": allowed, "second": second, "running": running, "incident": incident}
+LABS = {"cutter": cutter, "extract": extraction, "cases": cases, "assistant": search_labs.assistant_lab, "need": need, "map": decisions, "models": models, "answering": answering, "tests": tests, "updating": updating,
+        "talking": talking, "using": using, "allowed": allowed, "second": second, "incident": incident}
 
 
 def data(name):

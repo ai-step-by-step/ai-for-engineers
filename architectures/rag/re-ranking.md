@@ -1,29 +1,21 @@
 ---
 area: knowledge-systems
 level: advanced
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To decide, with a measurement, if a second model must order the results again."
 ---
 
 # Is a second look worth the wait?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+A search is fast because it compares numbers that were made before anybody asked. So it cannot read the question together with a text. A **re-ranker** can: it is a second model that reads the question with each candidate, gives a score, and orders them again.
+
+It sounds like a clear improvement. Turn it on and follow the lines.
 
 <!-- web: second -->
 
-## The first search finds, and the second look orders
+## Here it made things worse
 
-The vector of a document is made before anybody asks, so it cannot know what matters for this question. A re-ranker reads the question **together with** each text and gives a score. It is slower, so it reads only the first results. That gives it a limit: **it cannot find what the first search did not bring.**
-
-| Re-ranker | Use it when | It fails when |
-|-----------|-------------|---------------|
-| **A cross-encoder**: a small model that scores each pair [[1]](#references) | You need it fast, and it knows your language and your kind of text | It learned from other texts, such as web searches |
-| **A language model that orders a list** [[2]](#references) | You already have one, and two seconds more are acceptable | There are many candidates, or long ones: it can skip some |
-| **A service** | You do not want to operate it | Your texts may not go there |
-
-## What we measured
-
-The 24 questions about 49 short documents of our invented company, from the page about [search](search.md). The second model is a small cross-encoder:
+24 questions about 49 short documents, and a small model that scores each pair:
 
 | Search | Right one first | In the first three |
 |--------|----------------:|-------------------:|
@@ -32,12 +24,15 @@ The 24 questions about 49 short documents of our invented company, from the page
 | Semantic, and a second look at 10 | 11 | 18 |
 | Hybrid, and a second look at 25 | 11 | 17 |
 
-- **Here the second look put the right one first fewer times.** With semantic search, seven right documents lost the first place and one won it. In the first three the total did not change: three left and three arrived.
-- **The case for it looked good.** Semantic search had the right document in the first 25 for all the questions, and in the first three for 18. There was something to order, and this model did not order it well.
-- **It repaired a code that was number five.** If you see only that case, you will add it.
-- **It took about 20 ms for 10 candidates and 50 ms for 25,** on a laptop. So the reason to say no is not the time.
+With the search by meaning, seven right documents lost the first place and one won it. In the first three the total did not change: three left and three arrived.
 
-With another collection the result was the opposite. In a catalog of an invented store, with many similar products, the search was hybrid and there were 51 questions:
+The case for it looked good. The right document was in the first 25 for all the questions, and in the first three for only 18: there was something to order, and this model did not order it well. It also repaired a code that was number five. **If somebody shows you only that question, you will say yes.**
+
+It took about 20 ms for 10 candidates and 50 ms for 25, on a laptop. So the reason to say no is not the time.
+
+## In another collection it won
+
+A catalog of an invented store, with many similar products and 51 questions:
 
 | Who orders the first 50 | Right one first | Seconds |
 |-------------------------|----------------:|--------:|
@@ -45,9 +40,9 @@ With another collection the result was the opposite. In a catalog of an invented
 | The same small cross-encoder | 35 | 0.4 |
 | A language model of 4 billion parameters | **45** | 3.4 |
 
-And the answers? With one text for the model that writes, the re-ranker repaired many: from 51 to 62 of 76. With five texts, the difference was small: from 60 to 63. **So first try to send five texts, and not three.** A second look is worth it if your texts are long, or if the right one is often after the fifth place.
+The small one that failed before changed almost nothing. A larger one put 11 more in the first place, and it needs three seconds more.
 
-**Try it:** in [re-ranking.ipynb](example/re-ranking.ipynb), find a question that the second look repairs, and one that it breaks.
+But people read answers, and not places. When the model that writes received one text, the re-ranker raised the right answers from 51 to 62 of 76. When it received five, from 60 to 63. **So before a second look, try to send five texts and not three.**
 
 <!-- code: stages-code.json -->
 
@@ -59,9 +54,28 @@ Two searches, and a second look at 10 or at 25 of their results.
 
 <!-- end of code -->
 
-## The four stages
+In [re-ranking.ipynb](example/re-ranking.ipynb) you can find a question that the second look repairs, and one that it breaks.
 
-If you need all of them, this is the order, and each one has its own failure:
+## Two numbers before you build it
+
+Count how often the right document is in the first 3, and in the first 25.
+
+- **The two are close:** there is almost nothing to order. A re-ranker cannot find what the first search did not bring.
+- **The second one is much higher:** send more texts to the model first. If that is not enough, try a re-ranker with 10 candidates, and count what it repairs and what it breaks.
+
+<details>
+<summary><b>Kinds of re-ranker</b></summary>
+
+| Re-ranker | Use it when | It fails when |
+|-----------|-------------|---------------|
+| **A cross-encoder**: a small model that scores each pair [[1]](#references) | You need it fast, and it knows your language and your kind of text | It learned from other texts, such as web searches |
+| **A language model that orders a list** [[2]](#references) | You already have one, and two seconds more are acceptable | There are many candidates, or long ones: it can skip some |
+| **A service** | You do not want to operate it | Your texts may not go there |
+
+</details>
+
+<details>
+<summary><b>The four stages in order, and what each one can lose</b></summary>
 
 | Stage | It does | If it fails |
 |-------|---------|-------------|
@@ -72,45 +86,29 @@ If you need all of them, this is the order, and each one has its own failure:
 
 Save the place of the right document in each stage. With that, you know which one lost it. And if the second look does not answer in time, use the order that you had.
 
-## Do you need it?
-
-1. **Count how often the right one is in the first 3, and in the first 25.** If the two numbers are close, there is almost nothing to order.
-2. **If the second one is much higher, first send more texts** to the model that answers.
-3. **If that is not enough, try a re-ranker with 10 candidates**, and count what it repairs and what it breaks.
-4. **Compare the answers, and not only the places.**
-
-| You choose | When | Change it when |
-|------------|------|----------------|
-| **One search** | The right one is in the first three | It is found, and too low |
-| **More texts for the model** | It works well with five or ten | It uses the wrong one, or the prompt is too long |
-| **A second look** | The right one is a candidate, and low | It changes almost nothing: take it out |
-
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. The right document is in the first 25 for 60% of the questions, and in the first three for 58%. Do you add a re-ranker?
-2. Your agent shows three questions that improved with it. What do you ask?
-3. Must the filter of permissions be before or after the second look?
-
-<details>
-<summary><b>Answers</b></summary>
-
-1. No. It can win two points at most. In 40% of the questions the document does not arrive: look at the search, the cut, or the model of embeddings.
-2. Which ones got worse, and the total with all the questions.
-3. Before everything. A second model must not read private texts either.
-
 </details>
 
-## Your mission: direct your agent
+## Decide for a library of patents
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Add a re-ranker” | “First give me two numbers: the right one in the first 3, and in the first 25” |
-| “Improve the order” | “Show me which questions it repairs and which ones it breaks, with 10 candidates” |
-| “Use the best one” | “Compare the answers with five texts and without it. If they are equal, we take it out” |
+A company searches in two million patents. A person who works all day with them reads the first 20 results, and looks for the one that can stop a product. The numbers of its test:
 
-**You finish when** you can say what the second look repairs, what it breaks, how much time it adds, and what number would make you take it out.
+| Of 200 questions, the right patent is | Now | With a re-ranker of 100 candidates |
+|---------------------------------------|----:|-----------------------------------:|
+| In the first 20 | 131 | 168 |
+| In the first 100 | 174 | 174 |
+
+It adds four seconds to each search. Do you pay for them?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+Yes, probably. 37 more questions have the patent where the person looks, of the 43 that it could win. Four seconds are little for somebody who then reads for an hour, and a patent that nobody saw can cost a product. Ask for the list of the questions that got worse: the total hides them.
+
+And look at the other number. In 26 questions the patent is not in the first 100, so no second look will bring it. The next work is in the search.
+
+The same four seconds in a chat with customers could be too many. The numbers of this table are invented, to practice.
+
+</details>
 
 ## References
 

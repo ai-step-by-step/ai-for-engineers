@@ -1,28 +1,26 @@
-// A report, a change, and a wrong answer that nobody reported. The answers are of the example.
-lab('using', (box, data) => {
-  const { reported: r, change: c, silent: s } = data;
-  const GOOD = [['trace'], ['tests'], ['read']], RIGHT = [['read'], ['one'], ['silence']];
-  const SEEN = [
-    { answer: [piece(r.said)], trace: [piece(r.said), el('h3', { textContent: 'What the model read' }), piece(r.piece, ['If the user has the role admin, support cannot do it: the security team does, and the manager of the user must approve it in writing.'])], tests: [el('p', { textContent: 'The question is in the tests, and you do not know yet which part to repair.' })], read: [el('p', { textContent: 'It is one of the 20, perhaps, next Friday.' })] },
-    { answer: [table(['Prompt', 'Right'], [['Before', `${c.right[0]} of 26`], ['Now', `${c.right[1]} of 26`]])], trace: [el('p', { textContent: 'You see each answer of today, and not what the old prompt did with the same questions.' })], tests: [el('p', { textContent: `Repaired: ${c.repaired.length}. Broken: ${c.broken.length}. Wrong before, and now “not found”: ${c['wrong before, and now it says no'].length}.` }), el('ul', {}, ...c.broken.map(q => el('li', { textContent: `Broken: ${q}` })))], read: [el('p', { textContent: 'You read 20 of today, and perhaps none of them is one of the four that broke.' })] },
-    { answer: [piece(s.said), el('p', { textContent: 'It is saved, and nobody looks at it.' })], trace: [el('p', { textContent: 'Everything is saved, and nobody looks at it.' })], tests: [el('p', { textContent: 'The tests have the questions that you know. A question that nobody reported is not there.' })], read: [piece(s.said), el('h3', { textContent: 'What the model read' }), piece(s.piece, ['If the release had a migration that deleted or changed data, do not use it.'])] }];
-  const WHY = [
-    { answer: 'You know that it is wrong. Was it the search, the prompt, or the handbook? You cannot see it.', trace: 'The right section arrived, and it has the rule for an admin. So the search is good, and the model skipped the exception. Now you know what to repair.', tests: 'It is the second step. First find the stage that failed, or you will change something that worked.', read: 'Somebody already told you where to look. Do not wait for a sample.' },
-    { answer: '15 to 12 says that it is worse. It does not say that eight wrong answers became a “not found”.', trace: 'A trace explains one answer. To compare two versions, you need the same questions in both.', tests: 'You see which ones broke, and you can open each one. Four right answers were lost, and eight wrong ones stopped.', read: 'Reading a sample is for what you do not know. Here you know the questions, so ask all of them.' },
-    { answer: 'Silence is not success. The person believed the answer, or went to ask another person.', trace: 'You need it, and it is not enough: somebody has to open it.', tests: 'Add it after you find it. The tests do not find new questions.', read: 'Perhaps nobody complains, and the answer is the opposite of the handbook. Only a person who reads finds it.' }];
-  const WEAK = { read: 'Here the difficulty is another one.', one: 'What happened here is another thing.', silence: 'Here somebody did tell you, or you did the change.', data: 'More data that nobody opens does not repair anything, and it has the questions of people.' };
-  decision(box, {
-    names: ['A person complains', 'You change the prompt', 'Nobody complains'], start: 'answer', asks: 'This week', title: 'What do you do?', question: i => [`Someone pressed “this is wrong”: “${r.question}”`, 'The team wants to use a stricter prompt.', 'There are 400 questions and no complaints.'][i],
-    ways: [['answer', 'Save the question and the answer, and count'], ['trace', 'Open what the model read, and the versions'], ['tests', 'Ask the same questions before and after'], ['read', 'Read 20 answers that nobody reported']],
-    reasons: [['read', 'I must know which part failed'], ['one', 'A total can hide what broke'], ['silence', 'Most people leave without telling you'], ['data', 'The more we save, the better it gets']],
-    agent: 'Your agent says: “I save each question and its answer, and I made a chart.” Do you approve it?',
-    path: [{ P: ['Person', 'Asks', 0, 0], A: ['Assistant', 'Answers', 1, 0], T: ['What you save', '', 2, 0], Y: ['Your team', '', 3, 0] }, [], { height: 100 }],
-    how: way => ({ answer: 'Two texts, and a number each week.', trace: 'The pieces, their scores, the draft, and the versions of the prompt, the model, and the index.', tests: 'The same questions with the two versions, one by one.', read: 'A person reads a sample next to the handbook.' })[way],
-    view: (i, way, open) => ({ on: new Set('PATY'), lines: ['PA', 'AT', 'TY'], words: { T: { answer: 'The answer', trace: 'The trace', tests: 'Fixed questions', read: 'A sample' }[way], Y: open ? GOOD[i].includes(way) ? 'Knows what to do' : 'Cannot see it' : 'What does it see?' }, state: open ? { Y: GOOD[i].includes(way) ? 'ok' : 'no' } : {} }),
-    left: (i, way) => [el('h3', { textContent: 'What your team sees' }), ...SEEN[i][way].map(n => n.cloneNode(true))],
-    answer: (i, way) => [el('h3', { textContent: 'Can you decide with it?' }), mark(GOOD[i].includes(way), GOOD[i].includes(way) ? ['Yes: the model skipped a rule that it read', 'Yes: you know what you win and what you lose', 'Yes: you found a dangerous answer'][i] : 'Not yet')],
-    judge(i, way, reason) { const good = GOOD[i].includes(way), decides = RIGHT[i].includes(reason), why = decides || (['read', 'one', 'silence'].includes(reason) && 'also'); return { good, title: good ? 'This is the next step' : 'It is not enough here', text: WHY[i][way], why, because: decides ? good ? 'Then add the question to your tests.' : 'Now look for what shows it.' : WEAK[reason] }; },
-    sum: i => ['The answer was wrong, and the search was right.', `A total of ${c.right[0]} to ${c.right[1]} was in reality 1 repaired, 4 broken, and 8 wrong answers that stopped.`, 'The most dangerous answer of our example would have no complaint.'][i],
-    note: 'The answers are real answers of our small model. The complaint and the 400 questions are a story, to give them a place.',
-  });
+// The story of one complaint: what was saved, the repair, what the repair broke, and the error that nobody reported.
+lab('using', (box, d) => {
+  const steps = [], add = (title, ...inside) => { const h = el('h3', { textContent: title, tabIndex: -1 }), s = el('div', {}, h, ...inside); steps.push(s); box.append(s); if (steps.length > 1) h.focus({ preventScroll: true }); return s; };
+  const next = (text, f) => el('button', { type: 'button', className: 'step', textContent: text, onclick: e => { e.currentTarget.remove(); f(); } });
+  const list = (title, items, kind) => el('div', {}, el('h4', { className: kind, textContent: `${items.length} ${title}` }), el('ul', {}, ...items.map(textContent => el('li', { textContent }))));
+  const r = d.reported, c = d.change, s = d.silent;
+  box.replaceChildren();
+  add('Tuesday. Somebody presses “this is wrong”', el('p', { textContent: `They asked: ${r.question}` }), el('blockquote', { className: 'quoted', textContent: r.said }), el('p', { textContent: 'You have the question and the answer. With only these two, you cannot know if the search or the model failed.' }), next('Open what was saved', saved));
+  function saved() {
+    add('What the model had in front', el('p', { textContent: `The search brought “${r.read.join('”, “')}”. This is what the model read:` }), piece(r.section, r.needs), el('p', { textContent: 'So the search worked. The model lost the first half of the rule: support cannot do it, and the security team can. The team writes stricter instructions: answer only with the documents, or say that you did not find it.' }), next('Ask again, with the new instructions', repaired));
+  }
+  function repaired() {
+    add('It is repaired', el('blockquote', { className: 'quoted', textContent: r.now }), el('p', { textContent: 'We read it as right. The person who complained is happy, and the team wants to publish the change today. But the instructions are the same for all the questions.' }), next('Compare the other questions', compared));
+  }
+  function compared() {
+    add(`Right answers: from ${c.right[0]} to ${c.right[1]}, of 26`, el('p', { textContent: `Wrong answers: from ${c.wrong[0]} to ${c.wrong[1]}. These are the questions that changed:` }), el('div', { className: 'changed' }, list('repaired', c.repaired, 'good'), list('broken: it was right, and now it is not', c.broken, 'bad'), list('wrong before, and now “not found”', c['wrong before, and now it says no'], '')), next('Open one of the last group', silent));
+  }
+  function silent() {
+    add('An error that nobody reported', el('p', { textContent: `Somebody asked: ${s.question} Before the change, it said:` }), el('blockquote', { className: 'quoted', textContent: s.said }), el('p', { textContent: 'The handbook says the opposite:' }), piece(s.section, s.needs), el('p', { textContent: 'It sounds right, so nobody pressed the button. Now the assistant says that it did not find it.' }));
+    box.append(settle('What do you do with the change?', 'One repaired, four broken, and eight wrong answers that stopped. There is more than one good end here, and each one has a price.', [['yes', 'Publish it today'], ['no', 'Do not publish it, and look at the four first'], ['with', 'Publish it, and show the sections with each “not found”'], ['back', 'Leave everything as it was']], {
+      yes: ['half', 'You can defend it, if an error costs more than a lost answer', 'Eight people stop receiving a wrong answer, and four lose a right one. Tell the team which four, and put them in the work of tomorrow.'],
+      no: ['half', 'You can defend it, if today nobody follows a wrong answer', 'The four are clear rules, and probably one more solved example helps. Until then, the eight wrong answers are still there.'],
+      with: ['good', 'It takes the good part and pays less', 'The person who loses an answer can still open the section, and nobody receives the wrong ones. It needs a change in the page, so ask how long it takes.'],
+      back: ['bad', 'It protects the total, and not the people', 'You go back to the best total, with the answer that sends an engineer to the version that breaks the data.'] }));
+  }
 });

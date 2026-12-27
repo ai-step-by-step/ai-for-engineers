@@ -1,13 +1,15 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To say if a system needs RAG at all, and which decisions come after a yes."
 ---
 
 # How should my assistant answer from our own documents?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+A model learned from public texts, and it does not know how your company works. For that, somebody must give it the right information with each question. There are several ways, and a search in your documents, called **RAG**, is only one of them.
+
+Here are five questions that people ask the same assistant. The first one is solved. Where should the answer of the others come from?
 
 <!-- web: need -->
 
@@ -23,9 +25,9 @@ Retrieval-augmented generation (RAG) keeps the knowledge out of the model. A sea
 
 ## Start with less
 
-If everybody may read everything, and it fits in the prompt, send it all and measure. Anthropic suggested it below about 200,000 tokens [[2]](#references). Our invented software company has 49 short documents and fewer than 1,000 words: with so little, a real team would not build a search. We build one here because you can see what each decision does.
+If everybody may read everything, and it fits in the prompt, send it all and measure. Anthropic suggested it below about 200,000 tokens [[2]](#references).
 
-Another example, an invented store with 8 short documents, gave us a comparison. The same small model answered the same 17 questions:
+We compared it in an invented store with 8 short documents. The same small model answered the same 17 questions:
 
 | What the model received | Right answers |
 |-------------------------|--------------:|
@@ -35,9 +37,11 @@ Another example, an invented store with 8 short documents, gave us a comparison.
 
 One question of difference is not a reason to build a search. These are reasons: the documents do not fit, each answer is too slow or costs too much, or each person may read different things. The details are in [Prompting, RAG, or fine-tuning](../../decisions/prompting-rag-or-fine-tuning.md).
 
+The pages of this guide use an invented software company, which has 49 short documents and fewer than 1,000 words, and four handbooks. With so little, a real team would not build a search. We build one because in a small collection you can see what each decision does.
+
 ## The decisions of a RAG
 
-The same system grows in three levels. Each decision has its own page, and you can start with the one that you need today.
+The same system grows in three levels. Each decision has its own page. If this is new for you, follow the order. If you already have a RAG, look in the last column for what happens to you.
 
 <!-- map -->
 
@@ -82,15 +86,16 @@ Different permissions, several sources, and people who answer for it.
 
 If permissions differ from the first day, start with that page, and not at the end.
 
-## How to use a page
+## What you will find in each page
 
-- **Decide first.** Each page starts with a problem. You choose, you give a reason, and then you see the evidence.
-- **Prove it.** Each page links to its example, with the same cases, so you can change them.
-- **Direct your agent.** Its [guide](AGENTS.md) has the context of the whole topic. You say what you want to build. It asks about your case, and it writes the code.
+- **Something to look at and move**, with the texts and the numbers of an example that we ran.
+- **A case of another field at the end**, such as a museum or a clinic. You decide with what you saw, and then you can read what we would answer.
+- **A notebook**, to change the example.
+- **A [guide for your agent](AGENTS.md)**, one for all the pages. You say what you want to build. It asks about your case, and it writes the code.
 
 ## References
 
 1. Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). The original method also trains the model. The one of these pages uses an existing model.
 2. Anthropic, [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval). It is a guide figure of 2024, and not a limit.
 
-*The cases of the first practice are examples, and nobody measured them, except where the page says it. The recommendations without a source are ours.*
+*The five questions of the practice are examples. The document about payment-service that the search brings is from our search, and the rest was not measured. The recommendations without a source are ours.*

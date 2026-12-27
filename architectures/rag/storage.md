@@ -1,28 +1,21 @@
 ---
 area: knowledge-systems
 level: intermediate
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 learn: "To keep the index equal to its sources, and to choose where it lives."
 ---
 
 # Where do the documents live, and who updates them?
 
-Your agent writes the code. You decide what to build, why, and whether it is right.
+An assistant does not read your documents. It searches in a copy of them, cut in pieces and with a vector for each one: the **index**. On the first day both are equal. Then somebody corrects a rule.
+
+Make the change yourself, and find a job that leaves the copy right again. There are four changes and four jobs.
 
 <!-- web: updating -->
 
-## The assistant answers from a copy
+## Four jobs, and two of them are right in the four changes
 
-The index is a copy of your documents, cut and with vectors. When a document changes, the copy does not know it. So a RAG has two programs, and only the second one is the chat:
-
-| Program | When it runs | It must not |
-|---------|--------------|-------------|
-| **The job**: extract, cut, make the vectors, save | When a document changes | Answer questions |
-| **The assistant**: search, and answer | On each question | Change the index |
-
-## What we measured
-
-We made four changes in a copy of our 24 sections, and we compared the index with the source after each way of updating it. The number is how many vectors must be made again:
+The number is how many vectors must be made again:
 
 | What changes | Add the new | Hash of the text | Text, model, and permission | All again |
 |--------------|-------------|------------------|-----------------------------|-----------|
@@ -31,11 +24,11 @@ We made four changes in a copy of our 24 sections, and we compared the index wit
 | A permission is removed | Old | **Old** | Right, 0 | Right, 24 |
 | The model of embeddings | Old | **Old** | Right, 24 | Right, 24 |
 
-- **The first way fails in all of them, and it gives no error.** It is easy to write, and it works on the first day.
-- **A hash of the text looks complete, and it misses two.** The permission and the model are not in the text.
-- **Making everything again is always right.** With a small collection it is a good first version.
+- **“Add what is new” is the first version of many projects.** It is easy to write, it works on the first day, and it fails in all of these changes, without an error.
+- **Comparing the text looks complete.** It misses two changes, because the permission and the model are not in the text.
+- **Making everything again is right here, and simple.** With a small collection it is a good first version.
 
-**Try it:** in [storage.ipynb](example/storage.ipynb), change a rule, run each job, and read what the index says.
+So a RAG has two programs, and only the second one is the chat. The **job** extracts, cuts, makes the vectors, and saves, each time that a document changes. The **assistant** searches and answers, and it never changes the index.
 
 <!-- code: storage-code.json -->
 
@@ -47,7 +40,16 @@ Four changes, and four ways to update the index.
 
 <!-- end of code -->
 
-## Every change, and what must happen
+In [storage.ipynb](example/storage.ipynb) you can change a rule, run each job, and read what the index says.
+
+## How old can an answer be?
+
+It is a decision of the business, so ask it with an example: “Finance corrects a rule at 10:00. When must the assistant know it?” If they say “tomorrow”, it is one job each night. If they say “in five minutes”, it is an event for each change, a queue, and retries. That is more to operate.
+
+A permission that is removed can need another speed than a text. And each day, count the documents of both sides. It is the cheapest alarm for a job that stopped.
+
+<details>
+<summary><b>Every change, and what must happen</b></summary>
 
 | Event | What must happen | If not |
 |-------|------------------|--------|
@@ -56,9 +58,10 @@ Four changes, and four ways to update the index.
 | **A permission is removed** | Update it soon, apart from the text | Somebody reads what they should not |
 | **The model or the cut changes** | Build a second index, compare, and switch | Mixed vectors, and no way back |
 
-**Decide how old an answer may be.** “One night” is one job each day. “Five minutes” is an event for each change, a queue, and retries. And count the documents of both sides each day: it is the cheapest alarm.
+</details>
 
-## Where to keep it
+<details>
+<summary><b>Where to keep the index</b></summary>
 
 | Place | Use it when | Change it when |
 |-------|-------------|----------------|
@@ -69,7 +72,10 @@ Four changes, and four ways to update the index.
 
 Start with the one that you have, and look at the others when a measurement asks for it.
 
-## Exact or approximate
+</details>
+
+<details>
+<summary><b>Exact or approximate search, with times</b></summary>
 
 An **exact** search compares the question with every vector. It misses nothing, and its time grows with the collection. An **approximate** one, such as HNSW [[1]](#references), looks at a part: it is much faster in large collections, and it can miss a good text without telling you.
 
@@ -83,32 +89,24 @@ We measured it with random vectors of 768 numbers, on a laptop (Apple M1 Max). I
 
 PostgreSQL took about 220 ms for 60,000 texts, because it also reads each row. Next to an answer that takes more than a second, it can be enough. If you go to an approximate index, compare its results with the exact ones, and look at the case of [people who may read little](permissions.md).
 
-## Check that you understood
-
-Decide, and say why, before you open the answers.
-
-1. Somebody corrects a document at 10:00, and the job runs each night. What does the assistant say at 11:00?
-2. A person leaves a project, and the text of the documents does not change. Your job uses a hash of the text. What happens?
-3. Your agent wants a vector database for 3,000 documents, and you already have PostgreSQL. What do you ask?
-
-<details>
-<summary><b>Answers</b></summary>
-
-1. The old rule, with a real source. Decide if that is acceptable, and show the date of the document in the answer.
-2. Nothing, and that is the problem: this person continues to read them through the assistant.
-3. Which measurement asks for it. With that size, an exact search in the database that you have is a good first version, and there is one system less to keep equal.
-
 </details>
 
-## Your mission: direct your agent
+## Decide for a school
 
-| Instead of | A person who directs says |
-|------------|---------------------------|
-| “Load the documents” | “Write the job apart from the chat. If I run it two times, the second one must do nothing” |
-| “Update the index” | “In a copy, change a text, delete a document, and remove a permission. Show me the answer before and after” |
-| “Use a vector database” | “Measure an exact search in our PostgreSQL with our number of chunks, and then we decide” |
+A school has 3,000 pages of rules, menus, and calendars, in a PostgreSQL that its team already operates. The menus change each week. The pages about a student can be read only by their family, and a family can lose that access from one day to the next, by order of a judge.
 
-**You finish when** you can say how old an answer can be, what happens with each of the four changes, and who sees that the job stopped.
+A provider offers a vector database that updates in one second. Your agent proposes one job each night that makes everything again, in the PostgreSQL. What do you take?
+
+<details>
+<summary><b>What we would answer</b></summary>
+
+The plan of the agent is good for the texts. With 3,000 pages, making everything again each night is simple, and it repairs also what somebody forgot. An exact search in the database that they have can be enough: measure it.
+
+It is not good for the access. One night is too late when a judge removes it. So the search must ask for the permission in the system of the school at that moment, and not in the copy. Then the speed of the index does not matter for this.
+
+The other database solves neither of the two: it updates fast what a job sends to it, and the job is still yours.
+
+</details>
 
 ## References
 
