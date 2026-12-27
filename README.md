@@ -77,7 +77,7 @@ python3 -m pip install -r site/requirements.txt
 python3 site/serve.py
 ```
 
-Then open http://127.0.0.1:8000/ in your browser. Some levels also have a notebook and a guide for your agent: [The model](levels/the-model/README.md) · [Your first agent](levels/your-first-agent/README.md) · [The harness](levels/the-harness/README.md) · [Connect it](levels/connect-it/README.md).
+Then open http://127.0.0.1:8000/ in your browser. Some levels also have a notebook and a guide for your agent: [The model](levels/the-model/README.md) · [Your first agent](levels/your-first-agent/README.md) · [The harness](levels/the-harness/README.md) · [Connect it](levels/connect-it/README.md) · [Complex tasks](levels/complex-tasks/README.md).
 
 ## All pages
 

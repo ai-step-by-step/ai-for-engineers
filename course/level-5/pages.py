@@ -1,6 +1,6 @@
 """The frame that all the pages of the level share: head, header, first screen, closing. python3 pages.py writes the index.html of the lessons from <lesson>/body.html."""
 import json, pathlib
-H = pathlib.Path(__file__).parent; V = 22   # add 1 after a change
+H = pathlib.Path(__file__).parent; V = 23   # add 1 after a change
 HOME = "../../"   # the home page of the course
 LIST = [("review/", "Lesson 20", "Guide and review an agent"), ("plan/", "Lesson 21", "Plan the work"), ("several/", "Lesson 22", "Several agents"), ("fund/", "Challenge", "The money of the neighbours")]
 PAGES = {  # title of the tab, size of the title, words of the first screen, what the drawing shows, scenes
@@ -67,6 +67,8 @@ SAYS = {"Lesson 20": "Its tests are green and its report sounds sure. What do yo
 </section>
 <nav class="ix" aria-label="Level 5"><ol>
 ''' + "\n".join(f'<li><a href="{u}"><small>{n}</small><b>{t}</b><span>{SAYS[n]}</span></a></li>' for u, n, t in LIST) + '''
+<li><a href="complex-notebook/"><small>Notebook</small><b>See it work</b><span>You say what must be true at the end, and you look for it in a program, a plan, and the work of your own model.</span></a></li>
+<li><a href="complex-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It writes with you how the work must end, and it brings you proofs.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons start with a shop that has a problem with its payments. It is only the example. Each one ends in another job: a clinic, a school, a restaurant, or a neighbourhood. You do not have to program. The answers of the agents are real, and the shop is invented. Each lesson says which model it was, and how many times we tried.</p>
 </main><script type="module">

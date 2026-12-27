@@ -140,7 +140,8 @@
   "0 of 3": "0 de 3",
   "3 of 3": "3 de 3",
   "2 of 2": "2 de 2",
-  "charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # what the program will send\norders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # what each order costs now\n\nfor order, amount in charges.items():\n    if amount != orders[order]:\n        print(f\"Stop {order}: it charges {amount}, and it costs {orders[order]}\")": "charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # lo que enviará el programa\norders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # lo que cuesta ahora cada pedido\n\nfor order, amount in charges.items():\n    if amount != orders[order]:\n        print(f&quot;Detén {order}: cobra {amount}, y cuesta {orders[order]}&quot;)"
+  "charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # what the program will send\norders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # what each order costs now\n\nfor order, amount in charges.items():\n    if amount != orders[order]:\n        print(f\"Stop {order}: it charges {amount}, and it costs {orders[order]}\")": "charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # lo que enviará el programa\norders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # lo que cuesta ahora cada pedido\n\nfor order, amount in charges.items():\n    if amount != orders[order]:\n        print(f&quot;Detén {order}: cobra {amount}, y cuesta {orders[order]}&quot;)",
+  "In <a>the notebook of this level</a>, you look for the mistake in parts 1 and 2, and in part 6 you review a review. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, buscas el error en las partes 1 y 2, y en la parte 6 revisas una revisión. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "order = db.execute(\"SELECT status FROM orders WHERE id = ?\", ...)\n...\nif order[\"status\"] == \"cancelled\":\n    return \"its order is cancelled\"",

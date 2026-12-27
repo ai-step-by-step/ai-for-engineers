@@ -129,7 +129,8 @@
   "earlier": "antes",
   "later": "después",
   "Plan first": "Primero un plan",
-  "Start": "Empezar"
+  "Start": "Empezar",
+  "In <a>the notebook of this level</a>, part 3 has this board, and you write what each step waits for. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 3 tiene este tablero, y tú escribes qué espera cada paso. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "no yes",

@@ -132,7 +132,8 @@
   "59 of 60": "59 de 60",
   "51 of 60": "51 de 60",
   "8 of 12": "8 de 12",
-  "0 of 12": "0 de 12"
+  "0 of 12": "0 de 12",
+  "In <a>the notebook of this level</a>, part 4 has these results. In part 6, a message passes through three agents of your model. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 4 tiene estos resultados. En la parte 6, un mensaje pasa por tres agentes de tu modelo. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "mv sv-relay",

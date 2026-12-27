@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "course/es"))
 import translate
 LESSONS = {1: "why-it-invents prompts context formats failures challenge model-notebook model-guide", 2: "choose tools loop check paid first-agent-notebook first-agent-guide", 3: "harness permissions memory instructions recovery person own scholarship harness-notebook harness-guide",
-           4: "connect documents extraction outside building connect-notebook connect-guide", 5: "review plan several fund", 6: "trace changes model versions travel closing"}
+           4: "connect documents extraction outside building connect-notebook connect-guide", 5: "review plan several fund complex-notebook complex-guide", 6: "trace changes model versions travel closing"}
 PAGES = ["index.html"] + [f"level-{n}/{x}index.html" for n, names in LESSONS.items() for x in ["", *(f"{name}/" for name in names.split())]]
 
 

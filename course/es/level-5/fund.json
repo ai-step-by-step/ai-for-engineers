@@ -150,7 +150,8 @@
   "${0} of 4.": "${0} de 4.",
   "Choose four. You have ${0}.": "Elige cuatro. Tienes ${0}.",
   "✓ These four. The first two say what must be true at the end. The other two say what comes to you. You can use them for a fund, a shop, or a school.": "✓ Estas cuatro. Las dos primeras dicen lo que debe ser verdad al final. Las otras dos dicen lo que te llega a ti. Puedes usarlas para un fondo, una tienda o una escuela.",
-  "${0} of 24": "${0} de 24"
+  "${0} of 24": "${0} de 24",
+  "In <a>the notebook of this level</a>, part 5 compares three that decide with three that only read. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 5 compara a tres que deciden con tres que solo leen. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "Ivo Petrov",

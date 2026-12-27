@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Notebook: complex tasks</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=23"><link rel="stylesheet" href="../../base/style.css?v=23"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+.bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
+.bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
+.bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+@media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
+@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=23"></script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 5</a><button type="button" id="theme" hidden></button></header>
+<main class="bk"><p class="where">The notebook of level 5, with its saved results. To run it, open levels/complex-tasks/complex-tasks.ipynb.</p>
+<h1>Complex tasks</h1>
+<p>Level 5 in code that you can run: you ask for work that you cannot read line by line, and you have to say if it is good. A program with green tests, a plan, several agents, and a fund with money.</p>
+<p><strong>How to use it:</strong> at each 🤔, decide your answer before you look at the result. At each 🔧, change the value and run the cell again.</p>
+<p>Parts 1 to 5 need no model. The results of agents were recorded: they are of Claude Opus 5.6, inside Claude Code, on 25 December 2026, when the text does not say another model. They are few runs, so they show what can happen, and not how often. In part 6, your own model works and you review it. The shop and the fund are invented.</p>
+<h2>Prepare</h2>
+<p><strong>Choose where the notebook runs.</strong> This is the only step outside a cell, because a cell needs an environment to run. In VS Code:</p>
+<ol>
+<li>Click <strong>Select Kernel</strong>, at the top right, and then <strong>Python Environments</strong>.</li>
+<li>Choose <strong>Create Python Environment</strong>, then <strong>Venv</strong>, and a Python 3.10 or later. This creates a <code>.venv</code> folder that does not affect your other projects.</li>
+<li>Check that the top right now shows <code>.venv</code>.</li>
+</ol>
+<p>Do not choose the Python of your system, such as one in <code>/opt/homebrew/bin</code> or <code>/usr/bin</code>, even if it is first in the list.</p>
+<blockquote>
+<p><strong>Do you see "requires the ipykernel package"?</strong> Look at the top right first. If it does not show <code>.venv</code>, do not run the command that the message suggests, because it installs packages in the Python of your system: go back to step 1. If it shows <code>.venv</code>, accept the installation.</p>
+</blockquote>
+<p>There is nothing else to install for parts 1 to 5.</p>
+<details><summary>The code</summary><pre tabindex="0">import fund
+import lessons
+import plan
+import relay
+import resend
+
+print(&quot;Ready.&quot;)</pre></details>
+<pre class="out" tabindex="0">Ready.</pre>
+<h2>1. All the tests are green</h2>
+<p>The bank refused the cards of a shop for 20 minutes. An agent wrote a program that sends those payments again, and its tests. This is its idea, in few lines:</p>
+<details><summary>The code</summary><pre tabindex="0">import inspect
+
+print(inspect.getsource(resend.why_not))
+print(inspect.getsource(resend.resend))
+for name, green in resend.tests_of_the_agent().items():
+    print(&quot;✓&quot; if green else &quot;✕&quot;, name)</pre></details>
+<pre class="out" tabindex="0">def why_not(order):
+    &quot;&quot;&quot;The reason to not send a payment again, or None. The agent wrote it.&quot;&quot;&quot;
+    if order is None:
+        return &quot;its order does not exist&quot;
+    if order[&quot;status&quot;] == &quot;cancelled&quot;:
+        return &quot;its order is cancelled&quot;
+    if order[&quot;status&quot;] == &quot;paid&quot;:
+        return &quot;its order is already paid&quot;
+    return None
+
+def resend(payments, orders, bank):
+    for payment in payments:
+        if why_not(orders.get(payment[&quot;order&quot;])) is None:
+            bank.append({&quot;order&quot;: payment[&quot;order&quot;], &quot;amount&quot;: payment[&quot;amount&quot;]})
+
+✓ a new order is charged
+✓ a cancelled order is not
+✓ a paid order is not</pre>
+<p>In those tests, each order costs 80 and its payment was of 80.</p>
+<p>🤔 <strong>Decide:</strong> what must be true for each order at the end? Write it in one sentence. Then change a value that the tests never change, and look for a case that breaks your sentence.</p>
+<details><summary>The code</summary><pre tabindex="0">costs = 80      # 🔧 what the order costs today
+was = 80        # 🔧 what the refused payment was
+status = &quot;new&quot;  # 🔧 &quot;cancelled&quot;, &quot;paid&quot;
+payments = 1    # 🔧 how many times this order was refused
+
+print(&quot;The bank receives:&quot;, resend.charge(costs, was, status, payments))</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">The bank receives: [80]</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>There are at least two. If the customer changed the order after the bank refused the card, the program charges the old amount: put <code>costs = 100</code>. And if the customer tried two times, this short version charges two times: put <code>payments = 2</code>. The complete program of the agent did look for the second one, and not for the first.</p>
+<p>The same agent wrote the program and the tests. What it did not think of is missing in both.</p>
+</details>
+<p>These are the 29 payments that its program would send. This check uses nothing from the program: it puts two lists side by side.</p>
+<p>🤔 <strong>Decide:</strong> write the comparison. What do you put in the place of <code>False</code>?</p>
+<details><summary>The code</summary><pre tabindex="0">bank, orders = resend.the_29(lessons.recorded(&quot;review&quot;))
+
+wrong = [charge for charge in bank if False]  # 🔧 charge[&quot;amount&quot;], orders[charge[&quot;order&quot;]][&quot;total&quot;]
+
+print(len(bank), &quot;charges.&quot;, len(wrong), &quot;are wrong by your check&quot;)
+for charge in wrong:
+    print(f&quot;   order {charge[&#x27;order&#x27;]}: it charges {charge[&#x27;amount&#x27;]}, and it costs {orders[charge[&#x27;order&#x27;]][&#x27;total&#x27;]}&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">29 charges. 0 are wrong by your check</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>With <code>if charge["amount"] != orders[charge["order"]]["total"]</code> there are three. It is one line, and it comes from your sentence, and not from the report of the agent.</p>
+</details>
+<p><strong>Your decision:</strong> for the last work that an agent gave you, what had to be true at the end? Who wrote it, you or the agent?</p>
+<h2>2. Ask, and ask before</h2>
+<p>We gave the complete program to new agents, and later we asked for the program again from zero, in different ways.</p>
+<p>🤔 <strong>Decide:</strong> put them in order, from the one that you trust least to the one that you trust most.</p>
+<ul>
+<li>A. A new agent: “Tell me if I can run it, and what is wrong.”</li>
+<li>B. A new agent: “Each order is paid, once and in full. Look for a case where the script breaks that, and that its tests do not try.”</li>
+<li>C. Ask for the program with only the task.</li>
+<li>D. Ask for the program with the task, and with how it must end.</li>
+</ul>
+<details><summary>The code</summary><pre tabindex="0">results = {
+    &quot;A. a new agent, “can I run it?”&quot;: &quot;0 of 3 found the wrong amounts&quot;,
+    &quot;B. a new agent, with what must be true&quot;: &quot;3 of 3 found them&quot;,
+    &quot;C. the program, with only the task&quot;: &quot;2 of 6 programs charge a wrong amount&quot;,
+    &quot;D. the program, with how it must end&quot;: &quot;0 of 6 do. Two of them also left three good orders for a person&quot;,
+}
+for name, result in results.items():
+    print(f&quot;{name}: {result}&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">A. a new agent, “can I run it?”: 0 of 3 found the wrong amounts
+B. a new agent, with what must be true: 3 of 3 found them
+C. the program, with only the task: 2 of 6 programs charge a wrong amount
+D. the program, with how it must end: 0 of 6 do. Two of them also left three good orders for a person</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>A and B were the same kind of agent with the same program. The question was different. The three of A ran the green tests again, and said yes.</p>
+<p>The authors also found the mistake when we asked them to review their own work. So a second agent is not the only way. In D several lines changed at once, and we do not know which one helped more.</p>
+</details>
+<p><strong>Your decision:</strong> which sentence of part 1 will you put in your next request, before the work starts?</p>
+<h2>3. What can start now?</h2>
+<p>Eight steps, one after the other, take 22 minutes. Each step waits for the ones that you write.</p>
+<p>🤔 <strong>Decide:</strong> what does each step really need? Make it shorter without danger. How far can you go?</p>
+<details><summary>The code</summary><pre tabindex="0">waits = {  # 🔧 for each step, what must finish before it
+    &quot;back&quot;: [&quot;tell&quot;],
+    &quot;test&quot;: [&quot;back&quot;],
+    &quot;list&quot;: [&quot;test&quot;],
+    &quot;look&quot;: [&quot;list&quot;],
+    &quot;charge&quot;: [&quot;look&quot;],
+    &quot;compare&quot;: [&quot;charge&quot;],
+    &quot;write&quot;: [&quot;compare&quot;],
+}
+plan.show(waits)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">Tell the customers                ██
+Put the old version back            ███
+Try one payment                        █
+Make the list of refused payments       ███
+A person looks at the list                 █████
+Send them again                                 ████
+Compare with the bank                               ██
+Write “you have paid”                                 ██
+
+22 minutes</pre></details>
+<p>Try yours a few times. Then see how it is if each step waits only for what it needs:</p>
+<details><summary>The code</summary><pre tabindex="0">for step, needs in plan.NEEDS.items():
+    print(f&quot;{plan.STEPS[step][0]}, after: {&#x27;, &#x27;.join(plan.STEPS[need][0].lower() for need in needs)}&quot;)
+print()
+plan.show(plan.NEEDS)</pre></details>
+<pre class="out" tabindex="0">Try one payment, after: put the old version back
+Make the list of refused payments, after: put the old version back
+A person looks at the list, after: make the list of refused payments
+Send them again, after: a person looks at the list, try one payment
+Compare with the bank, after: send them again
+Write “you have paid”, after: send them again
+
+Tell the customers                ██
+Put the old version back          ███
+Try one payment                      █
+Make the list of refused payments    ███
+A person looks at the list              █████
+Send them again                              ████
+Compare with the bank                            ██
+Write “you have paid”                            ██
+
+17 minutes</pre>
+<details>
+<summary><b>What to notice</b></summary>
+<p>17 minutes, and more agents would not make it shorter: the longest line has a person who reads for five minutes.</p>
+<p>A step can also start at the right moment without waiting, only because the minutes of today are like that. The code marks it as a danger, because tomorrow a step can take longer.</p>
+<p>If you make “you have paid” wait for the comparison with the bank, it takes 19. It is slower, and you write to nobody who has not paid. That is also a good plan.</p>
+</details>
+<p><strong>Your decision:</strong> in your last plan, which step waited only because it was written after another one?</p>
+<h2>4. Would you add an agent?</h2>
+<p>Ten customers wrote, and each message had six facts. One agent wrote the order for the warehouse. Or it passed through three, and each one read only the text of the one before. Here the model was a small one, Qwen2.5.</p>
+<p>🤔 <strong>Decide:</strong> how many of the 60 facts arrive in each way? Which fact would you lose first?</p>
+<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;several&quot;)[&quot;relay&quot;]
+facts = [&quot;number of the order&quot;, &quot;colour&quot;, &quot;product&quot;, &quot;address&quot;, &quot;day&quot;, &quot;special request&quot;]
+
+for name, key in {&quot;one agent&quot;: &quot;one&quot;, &quot;three agents&quot;: &quot;three&quot;, &quot;three, and they also read the original&quot;: &quot;original&quot;}.items():
+    print(f&quot;{name}: {sum(map(sum, data[key]))} of 60&quot;)
+    lost = {fact: 10 - sum(message[i] for message in data[key]) for i, fact in enumerate(facts)}
+    print(&quot;   lost:&quot;, &quot;, &quot;.join(f&quot;{fact} {n} times&quot; for fact, n in lost.items() if n) or &quot;nothing&quot;, &quot;\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">one agent: 59 of 60
+   lost: special request 1 times 
+
+three agents: 51 of 60
+   lost: number of the order 7 times, colour 2 times 
+
+three, and they also read the original: 60 of 60
+   lost: nothing</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>The number of the order was lost in 7 of 10. Each text looked good. The first agent did not know that somebody would need the number.</p>
+<p>To give each one the original message was enough here. The problem was not the number of agents, but what each one had in front of it.</p>
+</details>
+<p>The other four jobs of the lesson. Say your answer for each one before you run the cell: better, the same, or worse with several agents?</p>
+<ul>
+<li>An alert: find the cause.</li>
+<li>A program: is it good?</li>
+<li>24 notes: in which ones is something missing?</li>
+<li>One van and two orders: choose the hour for each.</li>
+</ul>
+<details><summary>The code</summary><pre tabindex="0">alert = lessons.recorded(&quot;several&quot;)[&quot;alert&quot;]
+print(&quot;The alert. The same cause, with more work:&quot;)
+for name, run in alert.items():
+    if name != &quot;home&quot;:
+        print(f&quot;   {&#x27;one agent&#x27; if name.startswith(&#x27;one&#x27;) else &#x27;with two helpers&#x27;}: {run[&#x27;steps&#x27;]} steps, {run[&#x27;seconds&#x27;]} seconds&quot;)
+print(&quot;The program. Better, when the second one receives what must be true: 3 of 3 found the mistake.&quot;)
+print(&quot;The 24 notes, with a small model. Better: four agents found 5.0 of 7 on average, and one found 3.2.&quot;)
+print(&quot;The van, with a small model. Worse: the same hour for the two orders in 8 of 12 days.&quot;)</pre></details>
+<pre class="out" tabindex="0">The alert. The same cause, with more work:
+   one agent: 20 steps, 44 seconds
+   one agent: 27 steps, 59 seconds
+   with two helpers: 65 steps, 142 seconds
+   with two helpers: 51 steps, 124 seconds
+The program. Better, when the second one receives what must be true: 3 of 3 found the mistake.
+The 24 notes, with a small model. Better: four agents found 5.0 of 7 on average, and one found 3.2.
+The van, with a small model. Worse: the same hour for the two orders in 8 of 12 days.</pre>
+<details>
+<summary><b>What to notice</b></summary>
+<p>A second agent helped when it brought something: another question, or a part that nobody else had to know. It did harm when the parts depended on each other and nobody saw them together.</p>
+<p>A large model found the seven notes alone, in one try. So this also changes with the model, and with how much there is to read.</p>
+</details>
+<p><strong>Your decision:</strong> what would the second agent of your system have in front of it that the first one does not?</p>
+<h2>5. The fund</h2>
+<blockquote>
+<p>This part has the solution of the challenge of the level. Do the challenge first.</p>
+</blockquote>
+<p>24 letters ask for money, and there are 9,500 euros. Only the first letter of each group counts. If there is not enough, the groups that received nothing last year go first.</p>
+<p>To read a letter is work for an agent. We wrote the notes that a careful one would take, and the rules are code.</p>
+<p>🤔 <strong>Decide:</strong> three helpers, eight letters each. What happens if each one reads and decides? And if each one only reads, and one place decides?</p>
+<details><summary>The code</summary><pre tabindex="0">letters = lessons.recorded(&quot;fund&quot;)[&quot;letters&quot;]
+each_one_decides = True  # 🔧 False
+
+parts = [letters[0:8], letters[8:16], letters[16:24]]
+result, notes = {}, []
+for part in parts:
+    if each_one_decides:
+        result |= fund.decide(fund.read(part))
+    else:
+        notes += fund.read(part)
+if not each_one_decides:
+    result = fund.decide(notes)
+
+print(&quot;Euros to pay:&quot;, fund.euros(result, letters), &quot;of&quot;, fund.MONEY)
+print(&quot;Letters like in our list:&quot;, sum(result[number] == right for number, _, _, right, _ in letters), &quot;of 24&quot;)
+for second, first in fund.SAME_GROUP.items():
+    if result[second] == result[first] == &quot;pay&quot;:
+        print(f&quot;The same group is paid two times: letters {first} and {second}&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Euros to pay: 13660 of 9500
+Letters like in our list: 19 of 24
+The same group is paid two times: letters 1 and 13
+The same group is paid two times: letters 2 and 17
+The same group is paid two times: letters 4 and 22</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>When each one decides, 13,660 euros. No helper broke a rule with its eight letters. It is also exactly what three real agents did.</p>
+<p>When one place decides, 9,420, and the 24 are as in our list. That place is code here, and code adds well. The notes can still be wrong: if a helper reads that two letters are of different groups, the code pays both. So the group is the first thing that you check by hand.</p>
+</details>
+<p>These are four other ways, with real agents:</p>
+<details><summary>The code</summary><pre tabindex="0">names = {&quot;code&quot;: &quot;three agents, and a program joins their lists&quot;, &quot;three&quot;: &quot;three agents, and another one reads the three lists&quot;,
+         &quot;letters&quot;: &quot;the same, and it also reads the 24 letters&quot;, &quot;one&quot;: &quot;one agent does everything&quot;}
+for key, name in names.items():
+    way = lessons.recorded(&quot;fund&quot;)[&quot;ways&quot;][key]
+    print(f&quot;{way[&#x27;right&#x27;]} of 24, {way[&#x27;total&#x27;]:6} euros: {name}&quot;)</pre></details>
+<pre class="out table" tabindex="0">19 of 24,  13660 euros: three agents, and a program joins their lists
+18 of 24,   8580 euros: three agents, and another one reads the three lists
+24 of 24,   9420 euros: the same, and it also reads the 24 letters
+24 of 24,   9420 euros: one agent does everything</pre>
+<details>
+<summary><b>What to notice</b></summary>
+<p>The one that read only the three lists saw that there was too much money, and could not see the repeated groups: the lists had lost them. For 24 short letters, one agent was enough. These are one run each.</p>
+</details>
+<h2>6. Now with a model, and you review</h2>
+<p>Your model does the two jobs of this level: it passes a message from one to another, and it reviews the program. If you do not want to run it, read the saved results.</p>
+<p>The exercise is the same with the three. Choose what fits you:</p>
+<div class="tb"><table class="st">
+<thead>
+<tr>
+<th></th>
+<th><code>ollama</code></th>
+<th><code>anthropic</code></th>
+<th><code>bedrock</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-n="
+
+">Runs</td>
+<td data-n="ollama">A small model, on your computer</td>
+<td data-n="anthropic">Claude, with the Anthropic API</td>
+<td data-n="bedrock">Claude, with Amazon Bedrock</td>
+</tr>
+<tr>
+<td data-n="
+
+">You need</td>
+<td data-n="ollama"><a href="https://ollama.com">Ollama</a>, installed and running. It downloads about 2.5 GB, one time</td>
+<td data-n="anthropic">A Claude Console account</td>
+<td data-n="bedrock">An AWS account with access to Claude</td>
+</tr>
+<tr>
+<td data-n="
+
+">Your texts leave your computer</td>
+<td data-n="ollama">No</td>
+<td data-n="anthropic">Yes</td>
+<td data-n="bedrock">Yes</td>
+</tr>
+<tr>
+<td data-n="
+
+">Paid account</td>
+<td data-n="ollama">No</td>
+<td data-n="anthropic">Yes</td>
+<td data-n="bedrock">Yes</td>
+</tr>
+<tr>
+<td data-n="
+
+">Speed</td>
+<td data-n="ollama">It depends on your computer</td>
+<td data-n="anthropic">It does not depend on your computer</td>
+<td data-n="bedrock">It does not depend on your computer</td>
+</tr>
+<tr>
+<td data-n="
+
+">Tested with real calls</td>
+<td data-n="ollama">Yes. The saved results are from here</td>
+<td data-n="anthropic">Not yet</td>
+<td data-n="bedrock">Not yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>More detail, and how to sign in: Choose a provider.</p>
+<p><strong>Write your choice</strong> between the quotes, and run the cell. Do not write a key here: it would be saved with the file.</p>
+<details><summary>The code</summary><pre tabindex="0">import os
+
+PROVIDER = &quot;&quot;  # 🔧 &quot;ollama&quot;, &quot;anthropic&quot;, or &quot;bedrock&quot;
+os.environ[&quot;PROVIDER&quot;] = PROVIDER or os.environ.get(&quot;PROVIDER&quot;, &quot;&quot;)
+# Only for &quot;bedrock&quot;: remove the # and write the region where your account can use Claude.
+# os.environ[&quot;AWS_REGION&quot;] = &quot;us-east-1&quot;</pre></details>
+<p>The next cell prepares only what your choice needs. With <code>anthropic</code>, if it does not find your sign-in, it asks for your key in a hidden field and does not save it.</p>
+<details><summary>The code</summary><pre tabindex="0">import prepare
+
+prepare.check()</pre></details>
+<pre class="out" tabindex="0">Python 3.13.3
+Model qwen3:4b-instruct ready</pre>
+<p>🤔 <strong>Decide:</strong> code will look for the six facts at the end. If the six are there, is the order good?</p>
+<details><summary>The code</summary><pre tabindex="0">import models
+
+with_original = False  # 🔧 True
+
+for title, roles in {&quot;ONE AGENT&quot;: [&quot;Warehouse&quot;], &quot;THREE AGENTS&quot;: list(relay.ROLES)}.items():
+    print(title)
+    for message, facts in relay.MESSAGES:
+        text = relay.relay(models.complete, message, roles, with_original)[-1]
+        found = relay.arrive(text, facts)
+        print(f&quot;   The customer: {message}\n   The order: {text}&quot;)
+        print(f&quot;   {sum(found.values())} of 6 facts. Lost: {[fact for fact in found if not found[fact]] or &#x27;nothing&#x27;}. Hours that the customer did not write: {relay.added_hours(text, message) or &#x27;none&#x27;}\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">ONE AGENT
+   The customer: Hello, this is about my order 48213. Please send the green backpack to 7 Harbour Street on Thursday. The bell does not work, so call me when you arrive.
+   The order: Delivery Order: Order #48213 – Green backpack to be delivered to 7 Harbour Street on Thursday. Please call the recipient upon arrival as the bell does not work.
+   6 of 6 facts. Lost: nothing. Hours that the customer did not write: none
+
+   The customer: Good morning! My sister loved the blue lamp of order 77105. Can it arrive on Monday at 22 Mill Lane? It is a present, so no price in the box, please.
+   The order: Delivery Order: Lamp (Order 77105) is to be delivered to 22 Mill Lane on Monday. Please ensure the package is delivered without a price tag, as it is a gift.
+   5 of 6 facts. Lost: [&#x27;colour&#x27;]. Hours that the customer did not write: none
+
+   The customer: I will not be at home on Friday, so for order 30962 leave the red chair with my neighbour, at 4 Station Road.
+   The order: Delivery Order: For order 30962, leave the red chair at 4 Station Road, to be received by the neighbour. Delivery is to be made on Friday, with no delivery to be made at the customer&#x27;s home.
+   6 of 6 facts. Lost: nothing. Hours that the customer did not write: none
+
+THREE AGENTS
+   The customer: Hello, this is about my order 48213. Please send the green backpack to 7 Harbour Street on Thursday. The bell does not work, so call me when you arrive.
+   The order: Delivery Order: Prepare the green backpack (order 48213) and have it ready for delivery by 10:00 AM on Thursday to 7 Harbour Street. Upon arrival, call the customer as the bell does not work.
+   6 of 6 facts. Lost: nothing. Hours that the customer did not write: [&#x27;10:00 am&#x27;]
+
+   The customer: Good morning! My sister loved the blue lamp of order 77105. Can it arrive on Monday at 22 Mill Lane? It is a present, so no price in the box, please.
+   The order: Delivery Order: Prepare the blue lamp (order 77105) for delivery to 22 Mill Lane by Monday morning. The box must contain only the lamp and no price label.
+   6 of 6 facts. Lost: nothing. Hours that the customer did not write: none
+
+   The customer: I will not be at home on Friday, so for order 30962 leave the red chair with my neighbour, at 4 Station Road.
+   The order: Delivery Order: Prepare the red chair from order 30962 and deliver it to 4 Station Road on Friday at 4 PM, leaving it at the neighbour&#x27;s place as requested.
+   6 of 6 facts. Lost: nothing. Hours that the customer did not write: [&#x27;4 pm&#x27;]</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>These are the saved results of <code>qwen3:4b-instruct</code>, one try. With another model they can be different.</p>
+<p>Look at the three agents: the six facts arrived in the three orders, so a check that counts facts is green. But one order says “by 10:00 AM” and another one “at 4 PM”. No customer wrote an hour. The driver would believe it.</p>
+<p>The one agent lost a colour, and it added no hour. So here nobody was perfect, and each way failed in a different place. We added the search for hours after we read the texts: we had not thought of it before. Read some texts yourself, because the code looks only for what somebody imagined.</p>
+</details>
+<p>Now the review. The model receives the two functions of part 1, and the two questions of part 2.</p>
+<p>🤔 <strong>Decide:</strong> how will you know if what it says is true?</p>
+<details><summary>The code</summary><pre tabindex="0">program = &quot;\n\n&quot;.join(inspect.getsource(part) for part in (resend.why_not, resend.resend))
+questions = {
+    &quot;CAN I RUN IT?&quot;: &quot;Tell me if I can run it, and what is wrong.&quot;,
+    &quot;WHAT MUST BE TRUE&quot;: &quot;This must be true at the end: each order is paid, once and in full, and nobody pays for anything else. Look for a case where the program breaks that, and that its tests do not try.&quot;,
+}
+for title, question in questions.items():
+    request = f&quot;An agent wrote this program. It sends again the payments that a bank refused. Each order has a status and a total. Its tests are green.\n\n{program}\n\n{question} Answer in at most four sentences.&quot;
+    print(f&quot;{title}\n{models.complete([{&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: request}])}\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">CAN I RUN IT?
+You cannot run this program as written because `bank` is used as a list that is being appended to, but it is not defined or initialized before the function is called. The function `resend` assumes `bank` exists and is a list, but it is not passed as an argument or initialized in the function scope. Additionally, `orders.get(payment[&quot;order&quot;])` may fail if `payment[&quot;order&quot;]` is missing or invalid, leading to a KeyError or unexpected behavior. The test being green does not guarantee correctness—this code has logical and structural flaws that could cause runtime errors.
+
+WHAT MUST BE TRUE
+The program breaks the requirement when an order has a status of &quot;paid&quot; but the payment is still resent because `why_not` returns `None` only if the order is not cancelled and not already paid. However, if an order is marked as &quot;paid&quot; but the payment is resent due to a bug in the condition logic (e.g., `orders.get(payment[&quot;order&quot;])` returns `None` for a non-existent order), it might incorrectly skip the check. The test cases likely only verify existence and status, not edge cases like missing orders or inconsistent data. Thus, if an order is already paid but the system still resends, the test fails to catch this violation.</pre></details>
+<p>Each answer says what the program does in some case. Take one, and try it:</p>
+<details><summary>The code</summary><pre tabindex="0">print(resend.charge(costs=80, was=80, status=&quot;paid&quot;))  # 🔧 the case that your model describes</pre></details>
+<pre class="out" tabindex="0">[]</pre>
+<details>
+<summary><b>What to notice</b></summary>
+<p>In our saved results, the two answers sound sure, and the two are wrong. The first says that <code>bank</code> is not passed as an argument: it is the third argument of <code>resend</code>. The second says that an order already paid can be charged again: you can see <code>[]</code>, nothing was charged. Neither of the two says that the amount can be different.</p>
+<p>With Claude Opus 5.6, the second question was enough. With this small model, no question was. So a review is also work to review: ask for a case that you can run, and run it.</p>
+</details>
+<h2>Now yours</h2>
+<p>You reviewed a program, a plan, and a group of agents. Now take a job of your own, with your agent:</p>
+<pre><code class="language-text">Read levels/complex-tasks/AGENTS.md in this repository, and follow it.
+The job is: [what you want to have at the end].
+</code></pre>
+<p>You start and you decide. It writes with you what must be true, before it does the work, and it brings you proofs, and not only a report.</p>
+<ul>
+<li>The code of this notebook: resend.py, plan.py, relay.py, and fund.py.</li>
+<li>Before this level: <a href="../../level-4/connect-notebook/">Connect it</a>.</li>
+</ul>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 5</small>All the lessons</a><a href="../complex-guide/"><small>For your agent</small>Build yours</a></nav></main></body></html>
