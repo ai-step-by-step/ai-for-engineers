@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>APIs and MCP: connect an agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><link rel="stylesheet" href="../level.css?v=22"><link rel="stylesheet" href="style.css?v=22"><script src="../../base/theme.js?v=22"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, lesson 17</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:15vw;--hs:21vw">
@@ -118,6 +118,7 @@ STOP: these numbers are of test and not of the real shop.</pre></div></details>
 <section>
 <h2>What you can ask your agent for</h2>
 <div class="ask"><p>“Before you write code, make a list: which questions must our agent answer, and which system has each answer?</p><p>For each connection, use a key that can only do that. Keep test and production in separate connections, with separate keys.</p><p>Put in each answer the environment and the time of the data. If the environment is not the expected one, stop and say it.</p><p>Tell me if a function is enough, or if we need an MCP server, and who else would use it.”</p></div>
+<p class="text">In <a href="../connect-notebook/">the notebook of this level</a>, part 1 has these answers, and code that looks at the place and the hour before the model reads. To build yours, give your agent <a href="../connect-guide/">the guide of this level</a>.</p>
 </section>
 
 <section class="last">
@@ -127,8 +128,8 @@ STOP: these numbers are of test and not of the real shop.</pre></div></details>
 </section>
 <nav class="go" aria-label="Lessons"><a href="../../level-3/"><small>Level 3</small>The harness</a><a href="../documents/"><small>Lesson 18</small>RAG</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=21"></script><script src="data.js?v=21"></script><script src="../../base/move.js?v=21"></script><script src="flow.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
-import hero from '../../base/hero.js?v=21';
+</main><script src="../../base/parts.js?v=22"></script><script src="data.js?v=22"></script><script src="../../base/move.js?v=22"></script><script src="flow.js?v=22"></script><script src="page.js?v=22"></script><script type="module">
+import hero from '../../base/hero.js?v=22';
 const plug = [[0, .24, .3, .52], [.3, .34, .12, .08], [.3, .58, .12, .08]], socket = x => [[x, .24, .1, .1], [x, .42, .1, .16], [x, .66, .1, .1], [x + .1, .24, .24, .52]];
 hero([[...plug, ...socket(.62)], [...plug, ...socket(.32)]], { shape: 1.7 });
 </script></body></html>

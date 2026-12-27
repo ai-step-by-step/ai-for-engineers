@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Challenge: the building</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><link rel="stylesheet" href="../level.css?v=22"><link rel="stylesheet" href="style.css?v=22"><script src="../../base/theme.js?v=22"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, challenge</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:14vw;--hs:18vw">
@@ -33,6 +33,7 @@
 <section>
 <h2>What you can ask your agent for</h2>
 <div class="ask"><p>“Write one week of messages for our assistant: normal ones, an urgent one, one with a false fact, and one with an order inside.</p><p>For each message, say which system it needs, which text is valid, and what could go wrong if the assistant believes it.</p><p>Run the week with our real settings and with invented data. Show me what it answered, what it changed, and what waited for a person.</p><p>Then change one setting, and run the same week again.”</p></div>
+<p class="text">In <a href="../connect-notebook/">the notebook of this level</a>, part 5 tries the 162 weeks. To build yours, give your agent <a href="../connect-guide/">the guide of this level</a>.</p>
 </section>
 
 <section class="last">
@@ -42,8 +43,8 @@
 </section>
 <nav class="go" aria-label="Lessons"><a href="../outside/"><small>Lesson 19</small>Security</a><a href="../"><small>Level 4</small>All the lessons</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=21"></script><script src="data.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
-import hero from '../../base/hero.js?v=21';
+</main><script src="../../base/parts.js?v=22"></script><script src="data.js?v=22"></script><script src="page.js?v=22"></script><script type="module">
+import hero from '../../base/hero.js?v=22';
 const win = f => [0, 1, 2, 3, 4].flatMap(r => [0, 1, 2, 3, 4].filter(c => f(r, c)).map(c => [.06 + c * .19, r * .17, .12, .1])), base = [[0, .88, .42, .12], [.58, .88, .42, .12]];
 hero([[...win(() => 1), ...base], [...win((r, c) => (r * 3 + c * 5) % 7 < 3), ...base]], { shape: 1 });
 </script></body></html>

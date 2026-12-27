@@ -26,6 +26,7 @@ This repository, `ai-for-engineers`, is the AI systems handbook for engineers. I
 | Give one task to a model, know why it invents, or check its answers in code | [The model](levels/the-model/README.md) and [its instructions](levels/the-model/AGENTS.md) |
 | Build their first agent, know if a job needs one, or know why an agent stopped or if it did well | [Your first agent](levels/your-first-agent/README.md) and [its instructions](levels/your-first-agent/AGENTS.md) |
 | Make an agent safe to leave alone: permissions, limits, saved work, and when a person decides | [The harness](levels/the-harness/README.md) and [its instructions](levels/the-harness/AGENTS.md) |
+| Connect an agent to a system, to documents, or to messages from outside | [Connect it](levels/connect-it/README.md) and [its instructions](levels/connect-it/AGENTS.md) |
 | Plan their own first agent | [Create your own agent](architectures/tool-agent/create-your-own.md) |
 | Put an agent in the hands of real users | [An agent in production](architectures/tool-agent/in-production.md) |
 | Know if a RAG system works | [Evaluating a RAG system](concepts/evaluating-a-rag-system.md) |

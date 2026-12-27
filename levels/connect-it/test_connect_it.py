@@ -1,0 +1,53 @@
+"""What must hold without a model: python3 -m unittest"""
+import itertools
+import unittest
+
+import building
+import doors
+import library
+import places
+
+
+class Places(unittest.TestCase):
+    def test_the_code_stops_the_wrong_place(self):
+        self.assertIsNone(places.why_not(places.count_payments("production"), "10:41"))
+        self.assertIn("test", places.why_not(places.count_payments("test"), "10:41"))
+        self.assertIn("minutes old", places.why_not(places.count_payments("production", hour="09:00"), "10:41"))
+        self.assertIn("do not know", places.why_not(places.count_payments("production", works=False), "10:41"))
+        self.assertIn("does not say", places.why_not({"payments": 100, "failed": 0}, "10:41"))
+
+
+class Library(unittest.TestCase):
+    QUESTION = "The bank refuses all the card payments. What do I do first?"
+
+    def test_the_closest_is_not_the_valid_one(self):
+        index = library.Index(library.TEXTS)
+        self.assertEqual(index.search(self.QUESTION, 1, valid_only=False), ["bank-refuses"])
+        self.assertEqual(index.search(self.QUESTION, 1), ["provider-no"])
+
+    def test_the_place_of_the_permission(self):
+        index, question = library.Index(library.TEXTS), "The customer is angry and wants a refund"
+        found = {where: index.search(question, person="support", where=where) for where in ("in the instructions", "after the search", "in the search")}
+        private = {name for name, text in library.TEXTS.items() if "support" not in text["readers"]}
+        self.assertTrue(private & set(found["in the instructions"]))
+        self.assertEqual(found["after the search"], [])
+        self.assertEqual(found["in the search"], ["refund-late"])
+
+    def test_the_updates(self):
+        self.assertEqual([sum(library.day_of_changes(way).values()) for way in ("add the new ones", "also the changed texts", "compare all")], [0, 2, 3])
+
+
+class Doors(unittest.TestCase):
+    def test_four_designs_have_no_damage(self):
+        good = [design for design in itertools.product((True, False), doors.EXITS, doors.YES) if not doors.receive(*design)[1]]
+        self.assertEqual(good, [(sees, exit, "a yes with the proof") for sees in (True, False) for exit in ("team, only text", "fixed sentences")])
+
+
+class Building(unittest.TestCase):
+    def test_the_weeks(self):
+        weeks = building.all_weeks()
+        self.assertEqual((len(weeks), sum(good == 6 for _, good in weeks), sum(good == 0 for _, good in weeks)), (162, 8, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()
