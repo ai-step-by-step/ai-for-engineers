@@ -24,6 +24,7 @@ from html import escape
 from markdown_it import MarkdownIt
 
 import offline
+import share
 
 SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -421,6 +422,7 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
+    share.finish(OUT)
     offline.finish(OUT, DRAFTS)      # after every other file, because it lists them
     for line in old:
         print("This Spanish is not used any more, because its English changed:", line)

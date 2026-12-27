@@ -41,6 +41,10 @@ The site can be installed on a phone or a computer: in Safari on an iPhone, with
 - `site/offline.py` writes the list and the tags of each page, `site/sw.js` saves the files, `site/app.js` shows the messages, and `site/icons/make.py` draws the picture.
 - To check it: `python3 course/check_app.py`, which needs Playwright and Chrome.
 
+## The picture of a shared link
+
+When someone shares a link, WhatsApp, LinkedIn, and others show a picture in the language of the page. `site/share.py` writes its tags in every page when the site is built. After a change in the drawing or the sentence of the first page, run `python3 site/share/make.py`, which needs Playwright and Chrome.
+
 ## What is real
 
 The companies, the people, and the systems are invented. The answers of the models and agents are recorded, and each page says which model wrote them and what was not tested. The programs that recorded them are not in this repository.

@@ -24,7 +24,7 @@ def manifest(lang, place, about):
 
 def files(out, skip=()):
     """Every file that the app saves, with a mark of its content. The same files give the same list, so a build without changes is not a new version."""
-    names = sorted(str(f.relative_to(out)) for f in out.rglob("*") if f.is_file() and f.name not in ("sw.js", ".DS_Store"))
+    names = sorted(str(f.relative_to(out)) for f in out.rglob("*") if f.is_file() and f.name not in ("sw.js", ".DS_Store") and f.parent != out / "share")   # share/ has the pictures of the links, that the app never shows
     return {n: hashlib.sha256((out / n).read_bytes()).hexdigest()[:16] for n in names if not n.startswith(tuple(f"{s}/" for s in skip))}
 
 
