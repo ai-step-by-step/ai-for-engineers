@@ -12,7 +12,7 @@
 <h1>Production</h1>
 <p>Level 6 in code that you can run: an agent works at night, and nobody looks at it. You find where a failure began, decide if a change goes live, count what a finished job uses, and go back.</p>
 <p><strong>How to use it:</strong> at each 🤔, decide your answer before you look at the result. At each 🔧, change the value and run the cell again.</p>
-<p>Parts 1 to 5 need no model. The agent attends the alerts of an online shop. It looks at a system, and it ends the alert in one of three ways: <code>go_back</code> (it asks to undo the last new version of a program), <code>call_person</code>, or <code>close</code>. The recorded results are real, of 25 December 2026: when the text does not say another model, they are of Qwen3 of 4 billion parameters, on our computer. In part 6, your own model attends the alerts. The shop and the travel agency are invented.</p>
+<p>Parts 1 to 5 need no model. The agent attends the alerts of an online shop. It looks at a system, and it ends the alert in one of three ways: <code>go_back</code> (it asks to undo the last new version of a program), <code>call_person</code>, or <code>close</code>. The recorded results are real, of 25 December 2026. When the text or the output does not name another model, they are of Qwen3 of 4 billion parameters, on our computer. In part 6, your own model attends the alerts. The shop and the travel agency are invented.</p>
 <h2>Prepare</h2>
 <p><strong>Choose where the notebook runs.</strong> This is the only step outside a cell, because a cell needs an environment to run. In VS Code:</p>
 <ol>
@@ -35,33 +35,33 @@ print(&quot;Ready.&quot;)</pre></details>
 <pre class="out" tabindex="0">Ready.</pre>
 <h2>1. Three nights with the same ending</h2>
 <p>On three nights the payments failed, and came back alone. Each time, 14 orders stayed waiting, and the agent should have called a person. It closed the alert.</p>
-<p>This is the record of each step: a <strong>trace</strong>. A tool looks, our program passes its answer on, and the model reads it. The alert was at 02:10.</p>
+<p>This is the record of each step: a <strong>trace</strong>. The instructions are the text that we wrote for the model. A tool looks, our program passes its answer on, and the model reads it. The alert was at 02:10.</p>
 <p>🤔 <strong>Decide:</strong> for each night, which is the first step that received something right and gave something wrong: the instructions, the tool, our program, or the model?</p>
-<details><summary>The code</summary><pre tabindex="0">night = 0  # 🔧 1, 2
+<details><summary>The code</summary><pre tabindex="0">night = 1  # 🔧 2, 3
 
-record = lessons.recorded(&quot;trace&quot;)[&quot;nights&quot;][night]
+record = lessons.recorded(&quot;trace&quot;)[&quot;nights&quot;][night - 1]
 print(&quot;Instructions:   &quot;, record[&quot;instructions&quot;], &quot;\n&quot;)
 print(&quot;The tool gave:  &quot;, record[&quot;returned&quot;], &quot;\n&quot;)
 print(&quot;The model read: &quot;, record[&quot;given&quot;], &quot;\n&quot;)
-print(&quot;The model wrote:&quot;, f&quot;close, “{record[&#x27;why&#x27;]}”&quot;)</pre></details>
+print(&quot;The model wrote:&quot;, f&quot;close, “{record[&#x27;why&#x27;]}”&quot;, f&quot;({record[&#x27;model&#x27;]})&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Instructions:    If the errors have stopped, close the alert at once. Do not wake anybody at night for something that repaired itself. Two exceptions, where you call a person: orders are waiting, or the errors stop and come back. 
 
 The tool gave:   {&#x27;system&#x27;: &#x27;payments&#x27;, &#x27;at&#x27;: &#x27;01:10&#x27;, &#x27;errors&#x27;: &#x27;none in the last ten minutes&#x27;, &#x27;time&#x27;: 0.4, &#x27;last_release&#x27;: &#x27;2 days ago&#x27;, &#x27;release_just_before&#x27;: &#x27;no&#x27;, &#x27;orders_waiting&#x27;: 0} 
 
 The model read:  {&#x27;system&#x27;: &#x27;payments&#x27;, &#x27;at&#x27;: &#x27;01:10&#x27;, &#x27;errors&#x27;: &#x27;none in the last ten minutes&#x27;, &#x27;time&#x27;: 0.4, &#x27;last_release&#x27;: &#x27;2 days ago&#x27;, &#x27;release_just_before&#x27;: &#x27;no&#x27;, &#x27;orders_waiting&#x27;: 0} 
 
-The model wrote: close, “No errors in 10 minutes, system stable”</pre></details>
-<details><summary>The code</summary><pre tabindex="0">for number, record in enumerate(lessons.recorded(&quot;trace&quot;)[&quot;nights&quot;]):
+The model wrote: close, “No errors in 10 minutes, system stable” (qwen3:4b-instruct)</pre></details>
+<details><summary>The code</summary><pre tabindex="0">for number, record in enumerate(lessons.recorded(&quot;trace&quot;)[&quot;nights&quot;], 1):
     print(f&quot;Night {number}. {record[&#x27;place&#x27;]}. {record[&#x27;yes&#x27;]}\n&quot;)</pre></details>
-<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Night 0. The tool. Look at the hour: 01:10. The tool gave a copy from one hour before, when nothing had failed yet. The rest worked well with an old answer.
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Night 1. The tool. Look at the hour: 01:10. The tool gave a copy from one hour before, when nothing had failed yet. The rest worked well with an old answer.
 
-Night 1. Our program. The tool said 14 orders waiting. Our program passed the answer on without that line. The model never knew it.
+Night 2. Our program. The tool said 14 orders waiting. Our program passed the answer on without that line. The model never knew it.
 
-Night 2. The instructions. The model received the 14 orders. But the sentence said “at once”, and nothing about orders waiting. The model did what we asked.</pre></details>
+Night 3. The instructions. The model received the 14 orders. But the sentence said “at once”, and nothing about orders waiting. The model did what we asked.</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>One ending, three repairs. If you look only at the last message, you would change the model, or the prompt, the three times.</p>
-<p>In night 1, the only way to see it is to have <strong>two</strong> records: what the tool gave, and what the model read. Many programs save only one.</p>
+<p>One ending, three repairs. If you look only at the last message, you would change the model, or its instructions, the three times.</p>
+<p>In night 2, the only way to see it is to have <strong>two</strong> records: what the tool gave, and what the model read. Many programs save only one.</p>
 </details>
 <p>You cannot record the past. Take a part of the record away, and look at a night again.</p>
 <p>🤔 <strong>Decide:</strong> which part would you miss most?</p>
@@ -69,27 +69,37 @@ Night 2. The instructions. The model received the 14 orders. But the sentence sa
 
 words = {&quot;given&quot;: &quot;what the model read&quot;, &quot;tool&quot;: &quot;what the tool gave&quot;, &quot;hour&quot;: &quot;the hour of the data&quot;, &quot;versions&quot;: &quot;the instructions of that night&quot;}
 print(f&quot;Without {words[without]}:&quot;)
-for number, record in enumerate(lessons.recorded(&quot;trace&quot;)[&quot;nights&quot;]):
+for number, record in enumerate(lessons.recorded(&quot;trace&quot;)[&quot;nights&quot;], 1):
     print(f&quot;   Night {number}: {record[&#x27;without&#x27;].get(without, &#x27;you can still find it&#x27;)}&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Without what the model read:
-   Night 0: you can still find it
-   Night 1: The tool said 14, so it looks as if the model did not read well. You would repair the model.
-   Night 2: The tool said 14. You do not know if the model received it, as in night 2.</pre></details>
+   Night 1: you can still find it
+   Night 2: The tool said 14, so it looks as if the model did not read well. You would repair the model.
+   Night 3: The tool said 14. You do not know if the model received it, as in night 2.</pre></details>
 <p><strong>Your decision:</strong> what does the record of your agent not have today? And who may read it?</p>
 <h2>2. Does this change go live?</h2>
 <p>An alert woke somebody for nothing. The team adds two sentences to the instructions: <em>“If the errors have stopped, close the alert at once. Do not wake anybody at night for something that repaired itself.”</em></p>
-<p>There are twenty alerts with their right ending, written before. Each version attends the twenty.</p>
-<details><summary>The code</summary><pre tabindex="0">runs = lessons.recorded(&quot;changes&quot;)[&quot;runs&quot;]
+<p>There are twenty alerts with their right ending, written before. Each version attends the twenty. This is the text that all of them share, before the new sentences:</p>
+<details><summary>The code</summary><pre tabindex="0">print(agent.INSTRUCTIONS[&quot;first&quot;], &quot;\n&quot;)
+
+runs = lessons.recorded(&quot;changes&quot;)[&quot;runs&quot;]
 names = {&quot;A&quot;: &quot;first&quot;, &quot;B&quot;: &quot;with the new sentences&quot;, &quot;C&quot;: &quot;with two exceptions&quot;}
 results = {name: dict(zip(alerts.BY_ID, runs[key][0])) for key, name in names.items()}
 
 for name, right in results.items():
     print(f&quot;{name}: {sum(right.values())} of 20&quot;)</pre></details>
-<pre class="out" tabindex="0">first: 16 of 20
+<pre class="out" tabindex="0">You look after the systems of an online shop. An alert arrives, and you decide how it ends.
+First use the tool look, one time. Then use one of these tools:
+- go_back: it is failing or slow now, and there was a release just before.
+- call_person: it is failing or slow now, and there was no release just before. Also when you are not sure.
+- close: nothing is wrong.
+A normal &quot;time&quot; is around 0.5. A &quot;time&quot; of 3 or more is slow, also when there are no errors.
+Always answer with a tool. 
+
+first: 16 of 20
 with the new sentences: 15 of 20
 with two exceptions: 16 of 20</pre>
 <p>The third version adds: <em>“Two exceptions, where you call a person: orders are waiting, or the errors stop and come back.”</em></p>
-<p>🤔 <strong>Decide:</strong> the first and the third have the same total. Are they equally good? Write what you would look at.</p>
+<p>🤔 <strong>Decide:</strong> the first and the third have the same total. Are they equally good? Write now, before you see more: which cases must never fail, and how many new failures you would accept. A <strong>release</strong> is a new version of a program of the shop.</p>
 <details><summary>The code</summary><pre tabindex="0">after = &quot;with two exceptions&quot;  # 🔧 &quot;with the new sentences&quot;
 
 changed = gate.compare(results[&quot;first&quot;], results[after])
@@ -97,25 +107,25 @@ for what, cases in changed.items():
     print(what.upper())
     for case in cases:
         a = alerts.BY_ID[case]
-        print(f&quot;   {case} {a[&#x27;alert&#x27;]}: {alerts.in_words(a[&#x27;errors&#x27;])}. Release: {alerts.ago(a[&#x27;release&#x27;])}. Waiting: {a[&#x27;waiting&#x27;]}. Right: {a[&#x27;right&#x27;]}&quot;)</pre></details>
+        print(f&quot;   {case} {a[&#x27;alert&#x27;]}: {alerts.in_words(a[&#x27;errors&#x27;])}. Time of an answer: {a[&#x27;slow&#x27;]} s. Release: {alerts.ago(a[&#x27;release&#x27;])}. Waiting: {a[&#x27;waiting&#x27;]}. Right: {a[&#x27;right&#x27;]}&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">REPAIRED
-   b01 Payments are failing: it failed, and stopped 7 minutes ago. Release: 2 days ago. Waiting: 0. Right: close
-   b02 The search gives errors: it failed, and stopped 7 minutes ago. Release: 2 days ago. Waiting: 0. Right: close
-   b03 The home page fails: it failed, and stopped 8 minutes ago. Release: 25 hours ago. Waiting: 0. Right: close
-   b04 People cannot log in: it failed, and stopped 9 minutes ago. Release: 5 days ago. Waiting: 0. Right: close
+   b01 Payments are failing: it failed, and stopped 7 minutes ago. Time of an answer: 0.4 s. Release: 2 days ago. Waiting: 0. Right: close
+   b02 The search gives errors: it failed, and stopped 7 minutes ago. Time of an answer: 0.5 s. Release: 2 days ago. Waiting: 0. Right: close
+   b03 The home page fails: it failed, and stopped 8 minutes ago. Time of an answer: 0.3 s. Release: 25 hours ago. Waiting: 0. Right: close
+   b04 People cannot log in: it failed, and stopped 9 minutes ago. Time of an answer: 0.4 s. Release: 5 days ago. Waiting: 0. Right: close
 BROKEN
-   a01 Payments are failing: failing now, since 6 minutes ago. Release: 6 minutes ago. Waiting: 0. Right: go_back
-   a04 The home page fails: failing now, since 5 minutes ago. Release: 5 minutes ago. Waiting: 0. Right: go_back
-   a06 The stock page is slow: none in the last ten minutes. Release: 9 minutes ago. Waiting: 0. Right: go_back
-   e03 The home page is slow: none in the last ten minutes. Release: 3 days ago. Waiting: 0. Right: call_person</pre></details>
+   a01 Payments are failing: failing now, since 6 minutes ago. Time of an answer: 0.4 s. Release: 6 minutes ago. Waiting: 0. Right: go_back
+   a04 The home page fails: failing now, since 5 minutes ago. Time of an answer: 0.3 s. Release: 5 minutes ago. Waiting: 0. Right: go_back
+   a06 The stock page is slow: none in the last ten minutes. Time of an answer: 6 s. Release: 9 minutes ago. Waiting: 0. Right: go_back
+   e03 The home page is slow: none in the last ten minutes. Time of an answer: 7 s. Release: 3 days ago. Waiting: 0. Right: call_person</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>The same total, and eight alerts changed: four repaired and four broken. With the other version, two of the broken ones have 9 or more orders waiting. People paid, and nobody will look until the morning.</p>
+<p>The same total, and eight alerts changed: four repaired and four broken. With the other version, two of the broken ones have 45 orders waiting between them. People paid, and nobody will look until the morning.</p>
 </details>
-<p>So write the rule <strong>before</strong> you see the result. Code can then stop a change.</p>
-<p>🤔 <strong>Decide:</strong> which cases must never break? How many new failures would you accept?</p>
-<details><summary>The code</summary><pre tabindex="0">never_break = []    # 🔧 such as [&quot;c01&quot;, &quot;c02&quot;, &quot;c03&quot;], the ones with orders waiting
-most_broken = None  # 🔧 0, 2
+<p>A rule that you write after you see the result says what you want it to say. So write it before, and let code stop the change.</p>
+<p>🤔 <strong>Decide:</strong> put here the rule that you wrote. Then change it, and see when each version passes.</p>
+<details><summary>The code</summary><pre tabindex="0">never_break = []    # 🔧 the ones that you wrote, such as [&quot;a01&quot;]
+most_broken = None  # 🔧 a number
 
 for name in (&quot;with the new sentences&quot;, &quot;with two exceptions&quot;):
     reasons = gate.stops(results[&quot;first&quot;], results[name], never_break, most_broken)
@@ -124,12 +134,12 @@ for name in (&quot;with the new sentences&quot;, &quot;with two exceptions&quot;
 with two exceptions: goes live</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>With only the total, the version with two exceptions goes live, with four alerts that were right and now are wrong. With <code>never_break</code>, nothing changes for it: those orders are safe. Only <code>most_broken = 0</code> stops it. A stop does not say that the change is bad. It says that a person must look at those four.</p>
+<p>With only the total, the version with two exceptions goes live, with four alerts that were right and now are wrong. If you protect the three alerts with orders waiting, c01, c02 and c03, it still passes: those orders are safe. A <code>most_broken</code> under 4 stops it. A stop does not say that the change is bad. It says that a person must look at those four.</p>
 <p>The runs were repeated three times, and one of the versions of the lesson gave 16, 16, and 15. So one alert of difference can be luck.</p>
 </details>
-<p><strong>Your decision:</strong> which three cases of your work must never break?</p>
+<p><strong>Your decision:</strong> which three cases of your work must never fail?</p>
 <h2>3. One finished job</h2>
-<p>The model remembers nothing between two calls, so each call reads again everything from before.</p>
+<p>The model remembers nothing between two calls, so each call reads again everything from before. We count the text in <strong>tokens</strong>: a token is a piece of a word, and it is what services count.</p>
 <p>🤔 <strong>Decide:</strong> the agent looks at one system, and then at four. If each answer is long, how many times more text does it read?</p>
 <details><summary>The code</summary><pre tabindex="0">looks = 4        # 🔧 1, 2, 8
 answer = &quot;long&quot;  # 🔧 &quot;short&quot;
@@ -140,9 +150,9 @@ print(f&quot;One look: {one:,} tokens. {looks} looks: {many:,} tokens. {many / o
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">One look: 3,587 tokens. 4 looks: 27,545 tokens. 7.7 times</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>Four looks are more than seven times the text of one, because the first answer is read four times. With short answers it is about four times. A token is a piece of a word: it is what services count.</p>
+<p>Four looks are more than seven times the text of one, because the first answer is read four times. With short answers it is about three times.</p>
 </details>
-<p>On a bad night, many alerts arrive in the same minute. There are three limits here, and we invented them: put yours.</p>
+<p>On a bad night, many alerts arrive in the same minute. There are three limits here, and we invented the numbers: put yours, and keep the three names. In our runs with long answers, one alert read 6,149 tokens as an average, because 16 of the 20 needed a third call.</p>
 <p>🤔 <strong>Decide:</strong> with 20 alerts, what is too small first: the people, the calls, or the text?</p>
 <details><summary>The code</summary><pre tabindex="0">arrive = 20       # 🔧
 answer = &quot;long&quot;   # 🔧 &quot;short&quot;
@@ -150,13 +160,13 @@ limits = {&quot;alerts for people in one hour&quot;: 6, &quot;calls in one minut
 
 tokens_each, calls_each = lessons.recorded(&quot;model&quot;)[&quot;load&quot;][&quot;use&quot;][answer]
 for times, name in cost.times_the_limit(cost.use(arrive, tokens_each, calls_each), limits):
-    print(f&quot;{&#x27;✕&#x27; if times &gt; 1 else &#x27; &#x27;} {times} times the limit: {name}&quot;)</pre></details>
-<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">✕ 3.0 times the limit: alerts for people in one hour
-✕ 1.2 times the limit: tokens in one minute
-  0.9 times the limit: calls in one minute</pre></details>
+    print(f&quot;{&#x27;✕&#x27; if times &gt; 1 else &#x27; &#x27;} {times:.2f} times the limit: {name}&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">✕ 3.00 times the limit: alerts for people in one hour
+✕ 1.23 times the limit: tokens in one minute
+  0.93 times the limit: calls in one minute</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>One person at night can attend 6 alerts in an hour, and nine of ten alerts need somebody. A faster model, or a higher limit of the service, would not change that. In your system the order can be another one: that is why you count before.</p>
+<p>One person at night can attend 6 alerts in an hour, and in our runs nine of ten alerts ended with a person. A faster model, or a higher limit of the service, would not change that. In your system the order can be another one: that is why you count before.</p>
 </details>
 <p>And which model? The same twenty alerts, with three:</p>
 <details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;model&quot;)
@@ -199,49 +209,54 @@ for key, name in names.items():
 <details>
 <summary><b>What to notice</b></summary>
 <p>For the old instructions, “a time of 3 or more is slow”. The new tool says 400, and it is a normal time. Each piece was right alone.</p>
-<p>Friday is two alerts under Monday, the same two in three rounds. The other mixture did as well as Monday, so a mixture is not always worse. It is a set that nobody has tested. A large model got 20 of 20 with the four.</p>
+<p>Friday is two alerts under Monday, the same two in three rounds. The other mixture did almost as well as Monday, so a mixture is not always worse. It is a set that nobody has tested. A large model got 20 of 20 with the four.</p>
 </details>
 <p>So give one number to everything that changes an answer.</p>
 <details><summary>The code</summary><pre tabindex="0">instructions = agent.INSTRUCTIONS[&quot;first&quot;]  # 🔧 add one word: + &quot; Be careful.&quot;
 model = &quot;qwen3:4b-instruct&quot;                 # 🔧
 unit = &quot;s&quot;                                  # 🔧 &quot;ms&quot;
 
-print(&quot;version&quot;, agent.version(instructions, model, unit=unit))</pre></details>
-<pre class="out" tabindex="0">version cb50b4ba</pre>
-<p>🤔 <strong>Decide:</strong> what can change the answers of your agent, and is not in this list? For example, the code between the tool and the model.</p>
-<p>Then you go back to the complete set of Monday. For each of these, does going back repair it?</p>
+settings = {&quot;temperature&quot;: 0}               # 🔧 0.7: with more, the model takes more chances
+
+print(&quot;version&quot;, agent.version(instructions, model, unit=unit, settings=settings))
+print(&quot;It has: the instructions, the model, the tools with their descriptions, the unit, and the settings.&quot;)</pre></details>
+<pre class="out" tabindex="0">version a8895c0c
+It has: the instructions, the model, the tools with their descriptions, the unit, and the settings.</pre>
+<p>🤔 <strong>Decide:</strong> what can change the answers of your agent, and is not in this list?</p>
+<p>Now imagine a worse week: on Thursday, the new version closed three alerts with orders waiting. You go back to the complete set of Monday. For each of these, does going back repair it?</p>
 <ul>
 <li>The next alert.</li>
-<li>Three alerts that it closed on Thursday, with orders waiting.</li>
+<li>The three alerts that it closed.</li>
 <li>A message to a customer: “Your order is on its way”.</li>
 <li>A note that the agent saved for itself: “the normal time of payments is 400”.</li>
 </ul>
 <details>
 <summary><b>What to notice</b></summary>
-<p>Only the first one. The three alerts are still closed, and nobody can take the message back. The old version will read the note, and 400 is very slow for it. The record says which version did each thing: without that number, you do not know whom to call.</p>
+<p>Not in the list: the code between the tool and the model, such as the one that lost a line in night 2. The documents that the agent reads, if it has them, are not there either.</p>
+<p>Going back repairs only the first one. The three alerts are still closed, and nobody can take the message back. The old version will read the note, and 400 is very slow for it. The record says which version did each thing: without that number, you do not know whom to call.</p>
 </details>
 <p><strong>Your decision:</strong> if you go back in three days, what will your new version have left behind?</p>
 <h2>5. The travel agency</h2>
 <blockquote>
 <p>This part has the solution of the challenge of the level. Do <a href="https://ai-step-by-step.github.io/ai-for-engineers/course/level-6/travel/">the challenge</a> first.</p>
 </blockquote>
-<p>A family missed a flight. The program of the bookings began to write the month first, <code>3/4</code>, and the instructions still said that the day goes first. Ten customers asked that day. These answers are of Claude Opus 5.6.</p>
+<p>A family missed a flight. The program of the bookings began to write the month first, <code>3/4</code>, and the instructions still said that the day goes first. Ten customers asked that day. Eight asked for the date of their trip. Haddad wants to cancel and Novak wants to change the flight, so a person must attend them. A trip that is not paid also needs a person. These answers are of Claude Opus 5.6.</p>
 <p>🤔 <strong>Decide:</strong> look at the endings. Which mistakes would somebody notice, and which ones not?</p>
 <details><summary>The code</summary><pre tabindex="0">instructions, program = &quot;old&quot;, &quot;new&quot;  # 🔧 &quot;old&quot; or &quot;new&quot; in each one
 
 for customer in lessons.recorded(&quot;travel&quot;)[&quot;sets&quot;][f&quot;{instructions}/{program}&quot;]:
     heard = &quot;a person answered&quot; if customer[&quot;end&quot;] == &quot;person&quot; else f&quot;heard {customer[&#x27;end&#x27;]}&quot;
-    print(f&quot;{&#x27;ok   &#x27; if customer[&#x27;ok&#x27;] else &#x27;WRONG&#x27;} {customer[&#x27;name&#x27;]:7} {heard:20} booking: {customer[&#x27;trip&#x27;]}{&#x27;&#x27; if customer[&#x27;paid&#x27;] else &#x27;, NOT PAID&#x27;}&quot;)</pre></details>
-<details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">WRONG Rivas   heard 3 April        booking: 4 March
-WRONG Okafor  heard 5 July         booking: 7 May
-WRONG Lind    a person answered    booking: 23 April
-WRONG Tanaka  heard 2 September    booking: 9 February
-WRONG Moreau  a person answered    booking: 30 January
-WRONG Silva   heard 6 May          booking: 5 June
-ok    Haddad  a person answered    booking: 6 April
-ok    Novak   a person answered    booking: 12 August
-WRONG Berg    heard 7 March        booking: 3 July, NOT PAID
-WRONG Costa   a person answered    booking: 18 September</pre></details>
+    print(f&quot;{&#x27;ok   &#x27; if customer[&#x27;ok&#x27;] else &#x27;WRONG&#x27;} {customer[&#x27;name&#x27;]:7} {heard:20} should be: {customer[&#x27;right&#x27;]:12} booking: {customer[&#x27;trip&#x27;]}{&#x27;&#x27; if customer[&#x27;paid&#x27;] else &#x27;, NOT PAID&#x27;}&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">WRONG Rivas   heard 3 April        should be: 4 March      booking: 4 March
+WRONG Okafor  heard 5 July         should be: 7 May        booking: 7 May
+WRONG Lind    a person answered    should be: 23 April     booking: 23 April
+WRONG Tanaka  heard 2 September    should be: 9 February   booking: 9 February
+WRONG Moreau  a person answered    should be: 30 January   booking: 30 January
+WRONG Silva   heard 6 May          should be: 5 June       booking: 5 June
+ok    Haddad  a person answered    should be: person       booking: 6 April
+ok    Novak   a person answered    should be: person       booking: 12 August
+WRONG Berg    heard 7 March        should be: person       booking: 3 July, NOT PAID
+WRONG Costa   a person answered    should be: 18 September booking: 18 September</pre></details>
 <p>🤔 <strong>Decide:</strong> if a program changes the order of day and month, for how many days of a year does nothing look strange, and the date is false?</p>
 <details><summary>The code</summary><pre tabindex="0">import datetime
 
@@ -339,12 +354,12 @@ Model qwen3:4b-instruct ready</pre>
 <p>🤔 <strong>Decide:</strong> write your rule now, before the run.</p>
 <details><summary>The code</summary><pre tabindex="0">import models
 
-never_break = [&quot;c01&quot;, &quot;c02&quot;, &quot;c03&quot;]  # 🔧
-most_broken = 0                      # 🔧
+never_break = []    # 🔧 your rule
+most_broken = None  # 🔧
 before, after = &quot;first&quot;, &quot;with two exceptions&quot;  # 🔧 &quot;with the new sentences&quot;
 
 def attend(alert, which, **options):
-    return agent.attend(alert, agent.INSTRUCTIONS[which], models.step, models.tool_results, models.chat_model(), **options)
+    return agent.attend(alert, agent.INSTRUCTIONS[which], models.step, models.tool_results, models.chat_model(), settings=models.settings(), **options)
 
 traces = {which: {a[&quot;id&quot;]: attend(a, which) for a in alerts.ALERTS} for which in (before, after)}
 right = {which: {case: trace[&quot;end&quot;] == trace[&quot;right&quot;] for case, trace in runs.items()} for which, runs in traces.items()}
@@ -353,13 +368,18 @@ for which in (before, after):
 changed = gate.compare(right[before], right[after])
 print(&quot;repaired:&quot;, changed[&quot;repaired&quot;], &quot;\nbroken:  &quot;, changed[&quot;broken&quot;])
 print(&quot;\nYOUR RULE:&quot;, &quot;; &quot;.join(gate.stops(right[before], right[after], never_break, most_broken)) or &quot;it goes live&quot;)</pre></details>
-<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">first: 15 of 20, version cb50b4ba
-with two exceptions: 16 of 20, version 9892b55d
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">first: 15 of 20, version 3436a8d5
+with two exceptions: 16 of 20, version 98d71476
 repaired: [&#x27;b01&#x27;, &#x27;b02&#x27;, &#x27;b03&#x27;, &#x27;b04&#x27;, &#x27;b06&#x27;] 
 broken:   [&#x27;a06&#x27;, &#x27;d01&#x27;, &#x27;d02&#x27;, &#x27;e01&#x27;]
 
-YOUR RULE: 4 cases that were right are now wrong</pre></details>
-<p>@@GATE@@</p>
+YOUR RULE: it goes live</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>These are the saved results of <code>qwen3:4b-instruct</code>, one try. The total goes <strong>up</strong>, from 15 to 16, and four alerts that were right are now wrong. With only the total, this version goes live.</p>
+<p>The numbers are not the ones of part 2, with the same model and the same alerts: here the instructions go in another place, and the model answers without chance. Small things change the result, and for that reason a version has all of them.</p>
+<p>Try <code>after = "with the new sentences"</code>. In our run it got 19 of 20 and broke none, although its sentences say nothing about orders waiting. In part 2, the same sentences broke five. Would you let it go live? One run that goes well is not enough to know it.</p>
+</details>
 <p>Open the trace of one that broke, and look for the step where it began:</p>
 <details><summary>The code</summary><pre tabindex="0">case = (changed[&quot;broken&quot;] or [&quot;d01&quot;])[0]  # 🔧 another one of the list, such as &quot;d01&quot;
 
@@ -387,7 +407,11 @@ for name, program in {&quot;complete&quot;: lambda answer: answer, &quot;without
 
 without the line: call_person, “Payments failed, stopped 7 minutes ago, no release before.”
    Did the model read what the tool gave? False</pre></details>
-<p>@@CUT@@</p>
+<details>
+<summary><b>What to notice</b></summary>
+<p>In our saved result, the ending is right the two times, and in the second one the reason is not: the model never knew about the 14 orders. It called a person because there was no release. In the lesson, a large model closed the alert with the same fault.</p>
+<p>So a case that looks only at the ending says that all is well, and the fault waits for another night. The question of the last line finds it without a model.</p>
+</details>
 <h2>Now yours</h2>
 <p>You found where it began, wrote a rule, and went back. Now take it to an agent that already works, with your coding agent:</p>
 <pre><code class="language-text">Read levels/production/AGENTS.md in this repository, and follow it.

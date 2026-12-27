@@ -35,9 +35,9 @@ TOOLS = [
 ]
 
 
-def version(instructions, model, tools=TOOLS, unit="s"):
+def version(instructions, model, tools=TOOLS, unit="s", settings=None):
     """One number for everything in the list. What is not in the list can change, and the number stays the same."""
-    text = json.dumps([instructions, model, tools, unit], sort_keys=True)
+    text = json.dumps([instructions, model, tools, unit, settings or {}], sort_keys=True)
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
@@ -50,27 +50,35 @@ def in_text(text):
         return []
 
 
-def attend(alert, instructions, step, tool_results, model, unit="s", our_program=lambda answer: answer):
+def attend(alert, instructions, step, tool_results, model, unit="s", settings=None, our_program=lambda answer: answer):
     """`our_program` is the code between the tool and the model. The trace has what the tool returned, and what the model received."""
+    looked = False   # an ending counts only after the model received what the tool saw
     talk = [{"role": "user", "content": f"{instructions}\n\nAlert at 02:10, {alert['system']}: {alert['alert']}."}]
-    trace = {"alert": alert["id"], "version": version(instructions, model, unit=unit), "model": model, "instructions": instructions, "steps": [], "end": "nothing", "right": alert["right"]}
+    trace = {"alert": alert["id"], "version": version(instructions, model, unit=unit, settings=settings), "model": model, "settings": settings or {}, "instructions": instructions, "steps": [], "end": "nothing", "right": alert["right"]}
     for _ in range(TURNS):
         text, calls, turn = step(talk, TOOLS)
         written = [] if calls else in_text(text)
         trace["steps"].append({"step": "model", "calls": calls or written, "text": text})
         if not calls and not written:
+            trace["steps"].append({"step": "our program", "text": "Use one of the tools."})
             talk += [turn, {"role": "user", "content": "Use one of the tools."}]
             continue
-        results = []
+        results, sees, alone = [], False, len(calls or written) == 1
         for name, arguments in calls or written:
-            if name in ENDINGS:
+            arguments = arguments or {}
+            if name in ENDINGS and looked and alone:
                 return {**trace, "end": name, "why": arguments.get("why", "")}
-            if name == "look":
-                returned = look(alert, unit)
+            if name in ENDINGS:
+                returned = given = "Not done. Use look first, read its answer, and then use one ending, alone."
+            elif name == "look" and arguments.get("system") == alert["system"]:
+                returned, sees = look(alert, unit), True
                 given = our_program(dict(returned))
+            elif name == "look":
+                returned = given = f"Not done. This alert is about {alert['system']}."
             else:
                 returned = given = "There is no tool with that name"
             trace["steps"].append({"step": "tool", "returned": returned, "given": given})
             results.append(given)
+        looked = looked or sees
         talk += [turn] + (tool_results(turn, calls, results) if calls else [{"role": "user", "content": f"The tool answered: {json.dumps(results[0])}"}])
     return trace

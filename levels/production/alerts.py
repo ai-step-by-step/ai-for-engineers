@@ -43,7 +43,7 @@ def in_words(errors):
     if not starts:
         return "none in the last ten minutes"
     if len(starts) > 1:
-        return f"they started {len(starts)} times in the last ten minutes, and stopped each time"
+        return f"they started {len(starts)} times in the last ten minutes, and {'it is failing now' if errors[-1] else 'stopped each time'}"
     last = max(i for i, now in enumerate(errors) if now)
     if last == 9:
         return f"failing now, since {10 - starts[0]} minutes ago" if starts[0] else "failing now, since more than ten minutes ago"

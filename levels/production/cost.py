@@ -11,5 +11,7 @@ def use(alerts, tokens_each, calls_each, to_a_person=0.9):
 
 
 def times_the_limit(used, limits):
-    """More than 1: it does not fit. The first one is the one that falls first."""
-    return sorted(((round(used[name] / limits[name], 1), name) for name in limits), reverse=True)
+    """More than 1: it does not fit. The first one is the one that falls first. Round only when you print it: 1.04 does not fit."""
+    if set(limits) != set(used):
+        raise ValueError(f"The limits must have these names: {', '.join(used)}")
+    return sorted(((used[name] / limits[name], name) for name in limits), reverse=True)
