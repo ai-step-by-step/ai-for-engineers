@@ -127,7 +127,9 @@
   "minute": "minuto",
   "minutes": "minutos",
   "earlier": "antes",
-  "later": "después"
+  "later": "después",
+  "Plan first": "Primero un plan",
+  "Start": "Empezar"
  },
  "same": [
   "no yes",

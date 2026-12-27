@@ -135,7 +135,9 @@
   "flow.js: gets": "llega",
   "flow.js: get": "llegan",
   "1 to 3": "De 1 a 3",
-  "4 to 8": "De 4 a 8"
+  "4 to 8": "De 4 a 8",
+  "When": "Cuándo",
+  "Who": "Quién"
  },
  "same": [
   "sandbox-exec -p '(version 1)(allow default)(deny network*)' curl -m 5 https://example.com",

@@ -188,7 +188,9 @@
   "It would be correct, and it would still be a danger.": "Sería correcto, y seguiría siendo un peligro.",
   "No other words make it necessary.": "Otras palabras no la hacen necesaria.",
   "${0} of 10": "${0} de 10",
-  "${0} of 6 lines": "${0} de 6 líneas"
+  "${0} of 6 lines": "${0} de 6 líneas",
+  "Who": "Quién",
+  "What": "Qué"
  },
  "same": [
   "Lena",

@@ -216,7 +216,10 @@
   "Cause: payments 5.2 does not send the currency.\nRepair: go back to payments 5.1.\nTest: 5.1 paid all 68. 5.2 paid none.": "Causa: pagos 5.2 no envía la moneda.\nArreglo: volver a pagos 5.1.\nPrueba: 5.1 cobró los 68. 5.2, ninguno.",
   "Approve": "Aprobar",
   "Reject": "Rechazar",
-  "payments 5.2 at 10:30": "pagos 5.2 a las 10:30"
+  "payments 5.2 at 10:30": "pagos 5.2 a las 10:30",
+  "What starts it": "Qué lo inicia",
+  "What it looks at": "Qué mira",
+  "What waits for a person": "Qué espera a una persona"
  },
  "same": [
   "Logs",

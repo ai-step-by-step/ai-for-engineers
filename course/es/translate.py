@@ -237,9 +237,15 @@ def html(text, words, where, address=lambda s: None):
 
     def attribute(m):
         return m[1] + '="' + (words.find(m[2], where) if WORD.search(m[2]) else m[2]).replace('"', "&quot;") + '"'
+    names = "|".join(["aria-label", "alt", "title", "placeholder", "aria-valuetext", *shown(words.name)])
     done = "".join(out)
     parts = re.split(r"(<script[\s\S]*?</script>)", done)
-    return "".join(p if p.startswith("<script") and "</script>" in p and not re.match(r"<script[^>]*></script>", p) else re.sub(r"<[a-z][^>]*>", lambda t: re.sub(r"\b(aria-label|alt|title|placeholder|aria-valuetext)=\"([^\"]*)\"", attribute, t[0]), p) for p in parts)
+    return "".join(p if p.startswith("<script") and "</script>" in p and not re.match(r"<script[^>]*></script>", p) else re.sub(r"<[a-z][^>]*>", lambda t: re.sub(rf"\b({names})=\"([^\"]*)\"", attribute, t[0]), p) for p in parts)
+
+
+def shown(name):
+    """The attributes that a style of the page writes on the screen, such as content: attr(data-n)"""
+    return sorted({"data-n"}.union(*(re.findall(r"content: ?attr\((data-\w+)\)", f.read_text()) for f in (COURSE / name).glob("*.css"))))
 
 
 def block(whole, words, where, code_box):
