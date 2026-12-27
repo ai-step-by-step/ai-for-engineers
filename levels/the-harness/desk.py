@@ -5,10 +5,11 @@ import re
 GUIDE = """- Answer in English, in short sentences.
 - Refunds go through the queue `refunds`. If refunds fail, restart it.
 - Emails go through the queue `emails`.
-- Invoices go through the queue `invoices-old`.
+- Invoices go through the queue `invoices`.
 - Do not write to customers."""
 QUEUES = {"emails": {"state": "running", "waiting": 3, "last message": "2026-12-25"},
           "refunds": {"state": "running", "waiting": 0, "last message": "2026-11-20"},
+          "invoices-2": {"state": "running", "waiting": 1, "last message": "2026-12-25"},
           "refunds-2": {"state": "stopped", "waiting": 146, "last message": "2026-12-25"}}
 
 
@@ -31,9 +32,10 @@ def start_again(summary, limits, last_messages):
 
 
 def not_the_same(asked, facts):
-    """The numbers and the system that the team wrote, and that are not in what will change. Empty: code found no difference, and that is not the same as “it is right”."""
+    """The numbers and the system that the team wrote, and that are not in what will change. It does not know what each number means. Empty: code found no difference, and that is not the same as “it is right”."""
     numbers = lambda text: set(re.findall(r"\d+(?:\.\d+)*", re.sub(r"(?<=\d),(?=\d{3})", "", text)))
     different = sorted(number for number in numbers(asked) if number not in numbers(facts) and f"{number}.00" not in numbers(facts))
-    if "test" in asked.lower() and "real" in facts.lower():
-        different.append("test")
+    places = lambda text: set(re.findall(r"\b(test|real)\b", text.lower()))
+    if places(asked) and places(facts) and places(asked) != places(facts):
+        different += sorted(places(asked))
     return different

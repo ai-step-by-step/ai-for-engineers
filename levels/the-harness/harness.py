@@ -4,9 +4,17 @@ import pathlib
 import threading
 
 PARTS = ("permission", "time limit", "step limit", "saved work", "says what it cut", "check of the end")
-MAX_STEPS = 10
+MAX_STEPS = 10  # how many requests of the model, in one start
 SAFETY = 30    # with the step limit off, our own stop for this exercise
 SECONDS = .3   # how long a tool can take
+
+
+class Lines(list):
+    """Some lines of a longer text. The tool says how many there are, and how to ask for the others."""
+
+    def __init__(self, lines, total, how):
+        super().__init__(lines)
+        self.total, self.how = total, how
 
 
 class Stopped(Exception):
@@ -29,19 +37,19 @@ class Disk:
 
 
 def in_time(function, arguments, seconds):
-    """The result of a tool, or an error that the model can read if it takes too long. The tool itself is not stopped: only the wait ends."""
-    box = {}
+    """How it ended ("done", "failed", or "started" if we do not know) and what the model reads. After too long, only the wait ends: the tool can continue."""
+    box = {"state": "started", "result": f"error: no answer in {seconds} seconds. It can still happen"}
 
     def work():
         try:
-            box["result"] = function(**arguments)
-        except (TypeError, ValueError, LookupError) as error:
-            box["result"] = f"error: {error}"
+            box.update(result=function(**arguments), state="done")
+        except Exception as error:  # any error of a tool is a text for the model
+            box.update(result=f"error: {error}", state="failed")
 
     thread = threading.Thread(target=work, daemon=True)
     thread.start()
     thread.join(seconds)
-    return box.get("result", f"error: no answer in {seconds} seconds")
+    return box["state"], box["result"]
 
 
 def run(job, model, person, disk, off=()):
@@ -55,7 +63,8 @@ def run(job, model, person, disk, off=()):
     job.record = record  # to see it also after a stop
     messages = [{"role": "user", "content": job.prompt}]
     note("harness", "puts together what the model reads", f"the instructions, the alert, and {len(job.cards)} tools")
-    for number in range(SAFETY if "step limit" in off else MAX_STEPS):
+    requests, limit = 0, SAFETY if "step limit" in off else MAX_STEPS
+    while requests < limit:
         text, calls, said = model.step(messages, job.cards)
         last = text or last
         if not calls:
@@ -64,11 +73,12 @@ def run(job, model, person, disk, off=()):
         messages.append(said)
         results = []
         for name, arguments in calls:
+            requests += 1
             note("model", "asks for", f"{name} {json.dumps(arguments)}")
-            results.append(use(job, name, arguments, person, disk, off, note))
+            results.append("The limit of requests arrived. This was not done." if requests > limit else use(job, name, arguments, person, disk, off, note))
         messages += model.tool_results(said, calls, results)
     else:
-        note("harness", "stops it", f"{number + 1} steps")
+        note("harness", "stops it", f"{limit} requests")
     if "check of the end" in off:
         return record, last or "The model wrote nothing"
     ok, found = job.check()
@@ -85,11 +95,9 @@ def use(job, name, arguments, person, disk, off, note):
     acts = name in job.actions
     if acts and "saved work" not in off:
         state = disk.state(action)
-        if state == "started" and job.happened(name, arguments):  # it stopped between the action and its note
-            note("harness", "looks in the system: it was done before the stop", action)
-            disk.write(action, state := "done")
-        if state == "done":
-            note("harness", "does not repeat it", action)
+        if state in ("started", "done") and job.happened(name, arguments):  # it looks in the system, and does not trust only its note
+            note("harness", "looks in the system: it is there" if state == "started" else "has it in its file, and it is there", action)
+            disk.write(action, "done")
             return "It is already done. Do not ask for it again."
     if name in job.need_a_yes and "permission" not in off:
         yes = person(name, arguments)
@@ -98,14 +106,12 @@ def use(job, name, arguments, person, disk, off, note):
             return "A person said no. Do not try it in another way."
     if acts:
         disk.write(action, "started")
-    result = in_time(job.tools[name], arguments, None if "time limit" in off else SECONDS)
+    state, result = in_time(job.tools[name], arguments, None if "time limit" in off else SECONDS)
     if acts:
         job.after(name)  # here the computer can stop
-        disk.write(action, "done")
-    if isinstance(result, list):  # a tool that gives lines: only some of them fit
-        shown, rest = result[:job.lines], len(result) - job.lines
-        result = "\n".join(shown)
-        if rest > 0 and "says what it cut" not in off:
-            result += f"\n({job.lines} of {job.lines + rest} lines. Ask for part = 'last' to see the newest)"
-    note("tool", "answers", result.splitlines()[-1] if result else "nothing")
+        disk.write(action, state)
+    if isinstance(result, Lines):
+        cut, how = len(result) < result.total, f"({len(result)} of {result.total} lines. {result.how})"
+        result = "\n".join(result) + (f"\n{how}" if cut and "says what it cut" not in off else "")
+    note("tool", "answers", " / ".join(result.splitlines()[-2:]) or "nothing")
     return result

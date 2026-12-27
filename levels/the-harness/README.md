@@ -24,4 +24,4 @@ To run the notebook, open it in VS Code with the **Python** and **Jupyter** exte
 
 ## Limits
 
-This harness is small, so that you can read it. It has no sandbox, it does not isolate the tools, and when a tool takes too long only the wait ends: the tool can continue. The script always asks for the same things, so the results show what each part stops, and not how often a real model needs it. The last part was tested with Ollama and `qwen3:4b-instruct`, and not with real calls to the Anthropic API or Amazon Bedrock.
+This harness is small, so that you can read it. It has no sandbox, it does not isolate the tools, and when a tool takes too long only the wait ends: the tool can continue, and its action can happen later. It knows that a request is repeated only if it is identical: the same message in other words is sent again. The script always asks for the same things, so the results show what each part stops, and not how often a real model needs it. The last part was tested with Ollama and `qwen3:4b-instruct`, and not with real calls to the Anthropic API or Amazon Bedrock.

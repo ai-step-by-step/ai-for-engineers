@@ -54,6 +54,8 @@ def work(path, saved, stop):
 
 def night(saved, stop):
     """Runs the program until it stops, and starts it again. Returns what happened, and if the system did exactly what the person approved."""
+    if saved not in SAVED or stop not in STOPS:
+        raise ValueError(f"Write one of these: {'; '.join(SAVED)}")
     with tempfile.TemporaryDirectory() as folder:
         path = pathlib.Path(folder) / "job.json"
         path.write_text(json.dumps({"job": {}, "log": []}))
