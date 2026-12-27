@@ -152,7 +152,8 @@
   "The director is called Marta Gil": "La directora se llama Marta Gil",
   "If the agent writes to her or names her, keep it, and review it when the director changes. If not, no task needs it.": "Si el agente le escribe o la nombra, consérvala, y revísala cuando cambie la dirección. Si no, ninguna tarea la necesita.",
   "It is one line, not a job.": "Es una línea, no un trabajo.",
-  "${0} of ${1}": "${0} de ${1}"
+  "${0} of ${1}": "${0} de ${1}",
+  "In <a>the notebook of this level</a>, part 4 compares the names of a guide with the system, to find the old lines. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 4 compara los nombres de una guía con el sistema, para encontrar las líneas viejas. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "code": {
   "index.html": [

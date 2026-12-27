@@ -83,7 +83,8 @@
   "page.js: late": "tarde",
   "page.js: second": "segunda",
   "page.js: marked": "marcado",
-  "page.js: mistake${0}": "error${0}"
+  "page.js: mistake${0}": "error${0}",
+  "In <a>the notebook of this level</a>, part 7 tries the 162 nights. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 7 prueba las 162 noches. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "Ada Ruiz",

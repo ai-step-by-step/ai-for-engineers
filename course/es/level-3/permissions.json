@@ -137,7 +137,8 @@
   "1 to 3": "De 1 a 3",
   "4 to 8": "De 4 a 8",
   "When": "Cuándo",
-  "Who": "Quién"
+  "Who": "Quién",
+  "In <a>the notebook of this level</a>, you write your own rule in part 2, and see how many of the nine ways pass it. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, escribes tu propia regla en la parte 2, y ves cuántas de las nueve maneras la pasan. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "sandbox-exec -p '(version 1)(allow default)(deny network*)' curl -m 5 https://example.com",

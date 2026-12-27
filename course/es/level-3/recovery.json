@@ -167,7 +167,8 @@
   "data.js: login": "acceso",
   "data.js: solved": "resuelto",
   "The computer stops.": "La computadora se detiene.",
-  "It starts again.": "Vuelve a empezar."
+  "It starts again.": "Vuelve a empezar.",
+  "In <a>the notebook of this level</a>, part 5 runs the program that stops, and you choose what it saves. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 5 ejecuta el programa que se detiene, y tú eliges qué guarda. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "Claude Code Desktop",

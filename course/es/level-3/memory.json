@@ -190,7 +190,8 @@
   "${0} of 10": "${0} de 10",
   "${0} of 6 lines": "${0} de 6 líneas",
   "Who": "Quién",
-  "What": "Qué"
+  "What": "Qué",
+  "In <a>the notebook of this level</a>, part 3 has the ten summaries, counted. In part 8, a model of your choice writes another one. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 3 tiene el conteo de los diez resúmenes. En la parte 8, un modelo que tú eliges escribe otro. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "Lena",

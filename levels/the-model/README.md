@@ -16,9 +16,9 @@ To run the notebook, open it in VS Code with the **Python** and **Jupyter** exte
 | `gate.py` | What code can check in an answer before anybody uses it |
 | `bank.py` | A small bank that fails as you tell it, and three ways to try again |
 | `lessons.py` | Reads the recorded answers of the lessons, from [the course](../../course/README.md). There is no second copy |
-| `test_the_model.py` | The numbers that the notebook says, checked without a model: `python3 -m unittest` |
+| `test_the_model.py` | The main numbers of the notebook, checked without a model: `python3 -m unittest` |
 | `models.py`, `prepare.py`, `requirements.txt` | What the last part of the notebook needs. The code of each provider is in [shared/](../../shared/README.md) |
 
 ## Limits
 
-Most of the answers are from one small model, with one try for each case. They are examples and not rates, and another model fails in other places. The last part was tested with Ollama and `qwen3:4b-instruct`. With the Anthropic API and with Amazon Bedrock, it was not tested with real calls. This level has no tools and no loop: for that, see [Your first agent](../your-first-agent/README.md).
+Most of the answers are from one small model, with one try for each case, except in part 3. They are examples and not rates, and another model fails in other places. The last part was tested with Ollama and `qwen3:4b-instruct`. With the Anthropic API and with Amazon Bedrock, it was not tested with real calls. This level has no tools and no loop: for that, see [Your first agent](../your-first-agent/README.md).

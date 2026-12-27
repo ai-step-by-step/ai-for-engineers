@@ -146,7 +146,8 @@
   "was": "era correcta",
   "were": "eran correctas",
   "it": "ella",
-  "them": "ellas"
+  "them": "ellas",
+  "In <a>the notebook of this level</a>, part 6 has the twelve requests, without a clock, and code that compares them with the system. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 6 tiene las doce solicitudes, sin reloj, y código que las compara con el sistema. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "orders discount 10 --since 2026-12-01",

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Challenge: before nine</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><link rel="stylesheet" href="style.css?v=21"><script src="../../base/theme.js?v=21"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><link rel="stylesheet" href="../level.css?v=22"><link rel="stylesheet" href="style.css?v=22"><script src="../../base/theme.js?v=22"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, challenge</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:12vw;--hs:16vw">
@@ -37,6 +37,7 @@
 <p class="text">Take a job of your work that could run while you sleep. Answer these five, with one sentence each. If you cannot answer one, go back to its lesson.</p>
 <ol class="ch-own"><li><b>What can it do on its worst day?</b><a href="../permissions/">Permissions</a></li><li><b>Which line of its instructions could be old?</b><a href="../instructions/">Instructions</a></li><li><b>Which limit must not disappear in a summary?</b><a href="../memory/">Memory</a></li><li><b>If it stops at 2:00, what will run twice?</b><a href="../recovery/">Recovery</a></li><li><b>Which decisions are yours, and how many fit in your morning?</b><a href="../person/">Person and agent</a></li></ol>
 <div class="ask"><p>“This is the job, and these are my five answers. Before you start, tell me which of them is only a sentence in your instructions, and which one the code or a key makes true.</p><p>Then do the job with three cases, not with all. Stop in the middle on purpose, continue, and show me the record.”</p></div>
+<p class="text">In <a href="../harness-notebook/">the notebook of this level</a>, part 7 tries the 162 nights. To build yours, give your agent <a href="../harness-guide/">the guide of this level</a>.</p>
 </section>
 
 <section class="last">
@@ -46,8 +47,8 @@
 </section>
 <nav class="go" aria-label="Lessons"><a href="../own/"><small>Lesson 16</small>Ready-made, or your own?</a><a href="../"><small>Level 3</small>All the lessons</a></nav>
 </div>
-</main><script src="../../base/kit.js?v=21"></script><script src="night.js?v=21"></script><script src="page.js?v=21"></script><script type="module">
-import hero from '../../base/hero.js?v=21';
+</main><script src="../../base/kit.js?v=22"></script><script src="night.js?v=22"></script><script src="page.js?v=22"></script><script type="module">
+import hero from '../../base/hero.js?v=22';
 const all = [];
 for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) all.push([x * .17, y * .26, .12, .17]);
 hero([all, all.map(([x, y, w, h], i) => i % 6 === 5 && i < 24 ? [x + .06, y, w, h] : [x * .92, y, w, h])], { shape: 1.45 });

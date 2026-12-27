@@ -22,7 +22,7 @@ Reply with what you saw in their example, in two or three sentences, and the one
 
 ## 2. Five decisions
 
-Each one belongs to them. Raise the ones that their example leaves open, one or two at a time, and skip the ones that they already answered.
+Each one belongs to them. Raise the ones that their example leaves open, one or two at a time, and skip the ones that they already answered. If there are several, begin with the one whose mistake costs more. If the text is private, ask first where it may go.
 
 **What a good answer is.** Who uses it, what they do next, how long it can be, and what would be a mistake. “A good summary” is not a decision; “three sentences, with the cause, and it says if nobody approved it” is one.
 
@@ -32,30 +32,32 @@ Each one belongs to them. Raise the ones that their example leaves open, one or 
 
 **What code checks, and who receives what does not pass.** First the form. Then the meaning: write one sentence for each value of a list, and leave a value for “none of these”. Then one rule of their work that compares the answer with the input. A gate can be too strict too, so count the good answers that it stops.
 
-**What happens after a failure.** Busy, slow, cut, refused, or wrong are not the same. Trying again is good for the first two, and only if nothing can happen twice. An action that pays, sends, or deletes needs a number that the other side recognises. If it does not accept one, look before you act again, and tell a person when you cannot know.
+**What happens after a failure.** Busy, slow, cut, refused, or wrong are not the same. Trying again is good for the first two, and only if nothing can happen twice. An action that pays, sends, or deletes needs a number that the other side recognises. If it does not accept one, look before you act again, and tell a person when you cannot know. That number does not see two inputs that ask for the same thing: ask what was already done, and how much. Ask also until when a mistake can be undone, because that says if the program may act alone.
 
 If they do not know, give two options for their task and what each one loses. If they say “you decide”, take the simplest one that can work, and write that you chose it. **The model, the money, and who may see the data need their own answer**: local with Ollama, the Anthropic API, Amazon Bedrock, or what the project already uses. [shared/](../../shared/README.md) compares the first three. With the Anthropic API and Amazon Bedrock, that code was not tested with real calls.
 
 If their choice does not fit something that they told you, say it once, in one sentence. Then build what they chose.
 
+**Before you build, read them your list of what you assumed**, in one message, also the small things: how many, in which order, and what waits when nobody is there.
+
 ## 3. The order of the work
 
-1. **Ten inputs with their right answer**, that the engineer approved before you run anything. Some with no answer in the text, some with two, and the mistake of section 1. Keep apart some that you do not look at while you improve.
+1. **Ten inputs with their right answer**, that the engineer approved before you run anything. Some with no answer in the text, some with two, and the mistake of section 1. Ask them for three or more others that you see only at the end. If you had to write them, say it.
 2. **The dumb version.** A rule, or the most common answer every time. It is the number to beat.
 3. **The shortest instructions** that say what a good answer is, and nothing else. No “you are an expert”.
 4. **The gate**, tested alone, with answers that you write by hand: one correct, one with the wrong form, one with a correct form that is false.
 5. **The call**, with a limit of time and of length. A cut answer is a failure, also if it looks complete.
 6. **All the inputs, and you read them all.** Not a percentage: the answers.
 
-Then change **one** thing, and run all of them again. An example in the instructions can repair one case and break two. Three rounds are usually enough to know if the problem is in the words or in what the model reads.
+Then change **one** thing, and run them again, except the ones that you keep for the end. An example in the instructions can repair one case and break two. Three rounds are usually enough to know if the problem is in the words or in what the model reads.
 
 [gate.py](gate.py) and [bank.py](bank.py) are small versions of steps 4 and 5, for an invented company. Use them to explain, and follow the conventions of the project. For documents with many fields, use [data extraction](../../architectures/data-extraction/AGENTS.md). For an answer that must be judged by its meaning, see [a model as a judge](../../architectures/model-judge/AGENTS.md).
 
 ## 4. What to show them
 
-Show **four answers**, not a report: the best one, one that the gate stopped, one that passed and is wrong, and one that the gate stopped and was good. For each one, say which decision it comes from. If one of the four does not exist, say it.
+Show **four answers**, not a report: the best one, one that the gate stopped, one that passed and is wrong, and one that the gate stopped and was good. For each one, say which decision it comes from. If one of the four does not exist, write five harder inputs to look for it, and count them apart. A gate that you wrote after reading the inputs looks better than it is.
 
-After that, one line with the numbers: right, wrong and stopped, wrong and not stopped, good and stopped, and what the dumb version got with the same inputs. The third number is the one that arrives at a customer.
+After that, one line with the numbers: right, wrong and stopped, wrong and not stopped, good and stopped, and what the dumb version got with the same inputs. The third number is the one that arrives at a customer. When the right answer is “ask a person”, it is right if it arrived at that person, and you say if the model or the gate sent it.
 
 Ask what they want to change. If the answer is “nothing should ever pass wrong”, say what that costs: a person reads more of them, and which ones.
 
@@ -68,12 +70,12 @@ Next to the code, a file `DECISIONS.md`, with one line for each decision: what w
 Before you say that it is ready:
 
 - [ ] Every input has an approved answer, and you say which inputs are invented.
-- [ ] You ran them three times, and you say which ones changed.
+- [ ] You ran them three times, and you say which ones changed. With a fixed seed they will not change: use another seed each time.
 - [ ] You made it fail on purpose: no source, a wrong source, a cut answer, and a service that does not answer.
-- [ ] No action can happen twice.
-- [ ] A person with a name receives what does not pass.
+- [ ] No action can happen twice, also when two inputs ask for the same thing.
+- [ ] A person with a name receives what does not pass, and you know what happens when that person is not there.
 
-Say what is not done, and why. Then, in three lines: what the model writes, what the code stops, and what a person still has to read.
+Say what is not done, and why.
 
 ## Limits
 

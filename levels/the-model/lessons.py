@@ -4,6 +4,10 @@ import pathlib
 
 LEVEL = pathlib.Path(__file__).resolve().parents[2] / "course" / "level-1"
 ALERT_DAY = "25 December"  # the alert of lesson 1
+FACTS = {  # what the model received in lesson 2
+    "clinic": "Two patients have the same appointment, Monday at 9:00.\nCause: the calendar was open on two computers.\nProposed: move the second patient to 9:30.\nNot started. A person must approve it.",
+    "refund": "A customer paid twice for the same jacket.\nCause: the payment page was sent two times.\nProposed: return one of the two payments.\nNot started. A person must approve it.",
+}
 
 
 def recorded(lesson):
