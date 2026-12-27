@@ -148,7 +148,8 @@
   "${0} dollars": "${0} dólares",
   "? dollars": "? dólares",
   "nothing": "nada",
-  "page.js: tell a person": "avisar a una persona"
+  "page.js: tell a person": "avisar a una persona",
+  "In <a>the notebook of this level</a>, part 5 has the bank, and you choose how it fails. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 5 tiene el banco, y tú eliges cómo falla. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "try again",

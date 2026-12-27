@@ -165,7 +165,8 @@
   "Something is false": "Hay algo falso",
   "✓ Yes.": "✓ Sí.",
   "✕ Look again.": "✕ Mira otra vez.",
-  "${0} words": "${0} palabras"
+  "${0} words": "${0} palabras",
+  "In <a>the notebook of this level</a>, part 2 puts the messages next to each other, for the clinic and the shop too. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 2 pone los mensajes uno junto al otro, también los de la clínica y la tienda. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "result + example",

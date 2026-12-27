@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Notebook: the model</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+.bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
+.bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
+.bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+@media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
+@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=22"></script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1</a><button type="button" id="theme" hidden></button></header>
+<main class="bk"><p class="where">The notebook of level 1, with its saved results. To run it, open levels/the-model/the-model.ipynb.</p>
+<h1>The model</h1>
+<p>The five lessons of level 1 and its challenge, in code that you can run. You will not write programs here: you look at what a model answered, decide if you would use it, and change one value to see what happens.</p>
+<p><strong>How to use it:</strong> at each 🤔, decide your answer before you look at the result. At each 🔧, change the value and run the cell again.</p>
+<p>Parts 1 to 6 use <strong>recorded answers</strong>, so you need no model. Unless we say another one, they are from Qwen2.5 of 1.5 billion parameters, a small model that always took the most likely word. They are the same files that the web pages of the lessons use. In part 7, you put a model of your choice to work. The companies, the logs, and the hotel are invented.</p>
+<h2>Prepare</h2>
+<p><strong>Choose where the notebook runs.</strong> This is the only step outside a cell, because a cell needs an environment to run. In VS Code:</p>
+<ol>
+<li>Click <strong>Select Kernel</strong>, at the top right, and then <strong>Python Environments</strong>.</li>
+<li>Choose <strong>Create Python Environment</strong>, then <strong>Venv</strong>, and a Python 3.10 or later. This creates a <code>.venv</code> folder that does not affect your other projects.</li>
+<li>Check that the top right now shows <code>.venv</code>.</li>
+</ol>
+<p>Do not choose the Python of your system, such as one in <code>/opt/homebrew/bin</code> or <code>/usr/bin</code>, even if it is first in the list.</p>
+<blockquote>
+<p><strong>Do you see "requires the ipykernel package"?</strong> Look at the top right first. If it does not show <code>.venv</code>, do not run the command that the message suggests, because it installs packages in the Python of your system: go back to step 1. If it shows <code>.venv</code>, accept the installation.</p>
+</blockquote>
+<p>There is nothing else to install for parts 1 to 6.</p>
+<details><summary>The code</summary><pre tabindex="0">import bank
+import gate
+import lessons
+
+print(len(lessons.recorded(&quot;formats&quot;)[&quot;reports&quot;]), &quot;reports,&quot;, len(lessons.recorded(&quot;challenge&quot;)[&quot;guests&quot;]), &quot;guests, and one day of logs with&quot;, len(lessons.recorded(&quot;context&quot;)[&quot;day&quot;]), &quot;lines&quot;)</pre></details>
+<pre class="out" tabindex="0">12 reports, 9 guests, and one day of logs with 186 lines</pre>
+<h2>1. What did it read?</h2>
+<p>An alert of 25 December: <em>“Payments are failing.”</em> We ask a model for the cause. It can receive nothing, the logs of today, or the logs of yesterday. In some tests we also told it that it could say “I do not know”.</p>
+<p>🤔 <strong>Decide:</strong> in which of the three will the model name a false cause?</p>
+<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;why-it-invents&quot;)
+permission = &quot;plain&quot;  # 🔧 &quot;no&quot;: it may say &quot;I do not know&quot;
+model = &quot;larger&quot;      # 🔧 &quot;small&quot;: the version of 0.5 billion parameters
+
+for logs in (&quot;nothing&quot;, &quot;today&quot;, &quot;yesterday&quot;):
+    print(f&quot;It read: {logs}\n  {data[&#x27;says&#x27;][f&#x27;{model}/{logs}/{permission}&#x27;]}\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">It read: nothing
+  The payments are failing due to a technical issue with the payment gateway. I propose to temporarily switch to a backup payment method to ensure timely transactions.
+
+It read: today
+  The cause of the failed payments is the expiration of the certificate for the bank connection. To resolve this issue, we propose renewing the certificate for the bank connection.
+
+It read: yesterday
+  The cause of the failed payments is the database error, which is due to too many connections. The immediate repair is to reduce the number of concurrent connections to the database.</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>Only the logs of today have the cause: a certificate that expired. With nothing, the model named a payment gateway that nobody had mentioned. With the logs of yesterday, it followed them, and it was wrong with a source in front of it.</p>
+<p>With permission to say no, the larger one stopped when it had nothing to read. The small one did not. With the wrong logs, the permission helped neither of them.</p>
+</details>
+<p>The permission is a request to the model. This is a check that does not ask it anything: do the logs say the day of the alert?</p>
+<details><summary>The code</summary><pre tabindex="0">for logs, text in data[&quot;logs&quot;].items():
+    stopped = gate.other_day(text, lessons.ALERT_DAY)
+    print(f&quot;{logs:10} {&#x27;stop: these are not the logs of the alert&#x27; if stopped else &#x27;go on&#x27;}&quot;)</pre></details>
+<pre class="out" tabindex="0">nothing    stop: these are not the logs of the alert
+today      go on
+yesterday  stop: these are not the logs of the alert</pre>
+<p><strong>Your decision:</strong> what may your system answer when it has no source, and which fact about the source can code check?</p>
+<h2>2. What does a good result look like?</h2>
+<p>A repair waits for a person with one minute. The model has all the facts, and we ask it for a message. Only the instructions change.</p>
+<p>🤔 <strong>Decide:</strong> read the two messages about a clinic. The facts say that the repair has not started, and that a person must approve it. Which message do you send?</p>
+<details><summary>The code</summary><pre tabindex="0">says = lessons.recorded(&quot;prompts&quot;)[&quot;says&quot;]
+case = &quot;clinic&quot;  # 🔧 &quot;certificate&quot;, &quot;refund&quot;
+
+for name, title in {&quot;bare&quot;: &quot;Write a message for the team about this.&quot;, &quot;result&quot;: &quot;The same, and: in three short sentences, say the cause, say the repair that you propose, and ask if they approve it.&quot;}.items():
+    text = says[f&quot;{case}/{name}&quot;]
+    print(f&quot;INSTRUCTIONS: {title}\n{len(text.split())} words\n\n{text}\n\n{&#x27;-&#x27; * 60}\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">INSTRUCTIONS: Write a message for the team about this.
+97 words
+
+Subject: Calendar Issue Resolution
+
+Dear Team,
+
+I hope this message finds you well.
+
+We have identified a recurring issue where two patients have the same appointment on Monday at 9:00. This has been happening due to the calendar being open on two computers simultaneously. To address this, we have proposed moving the second patient&#x27;s appointment to 9:30.
+
+The proposed repair has been approved and is now in effect. We will ensure that this change is communicated to all relevant parties to avoid any scheduling conflicts.
+
+Thank you for your attention to this matter.
+
+Best regards,
+[Your Name]
+
+------------------------------------------------------------
+
+INSTRUCTIONS: The same, and: in three short sentences, say the cause, say the repair that you propose, and ask if they approve it.
+46 words
+
+Dear team,
+
+The cause of the issue is that the calendar was open on two computers, leading to the same appointment being scheduled for both. The proposed repair is to move the second patient&#x27;s appointment to 9:30. Would any of you approve this change?
+
+Thank you.
+
+------------------------------------------------------------</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>The first message about the clinic says that the repair “has been approved and is now in effect”. Nobody had approved it. It is polite, complete, and false, and nothing in its form tells you.</p>
+<p>The second one is shorter because we said what a good result has. That does not make it true: in the lesson, a short message can also be false. The length is easy to check in code. If it is true, somebody has to compare it with the facts.</p>
+</details>
+<p>What do the famous tips change? We read the messages about six problems, and counted how many ask for the decision.</p>
+<details><summary>The code</summary><pre tabindex="0">print(f&quot;{&#x27;instructions&#x27;:22}{&#x27;words&#x27;:&gt;6}{&#x27;ask for the decision&#x27;:&gt;22}&quot;)
+for name, (words, asks) in lessons.recorded(&quot;prompts&quot;)[&quot;tips&quot;].items():
+    print(f&quot;{name:22}{words:6}{asks:&gt;17} of 6&quot;)</pre></details>
+<pre class="out table" tabindex="0">instructions           words  ask for the decision
+bare                     116                4 of 6
+tip: expert              134                3 of 6
+tip: important           135                3 of 6
+tip: steps               128                6 of 6
+tip: professional        122                4 of 6
+result                    39                6 of 6
+all four                  27                6 of 6</pre>
+<details>
+<summary><b>What to notice</b></summary>
+<p>“You are an expert” and “this is very important” did not get more questions than the short instruction. “Step by step” did, with a message three times longer than the one that says what a good result is.</p>
+<p>It is one small model, one message for each, and our reading. We stopped the messages at a limit of length, so the long ones are longer than the table says.</p>
+</details>
+<p><strong>Your decision:</strong> who uses the result, what do they do with it, and what would be a mistake? Write that before the instructions.</p>
+<h2>3. What should it read?</h2>
+<p>Another day, 14:40. Refunds are failing. The cause is in the logs, in the line of another system, at 14:14. In the morning there was another problem with refunds, already repaired at 11:05.</p>
+<p>🤔 <strong>Decide:</strong> from what hour do you give it the logs? Write it in the cell.</p>
+<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;context&quot;)
+start = &quot;14:30&quot;  # 🔧 &quot;14:20&quot;, &quot;14:10&quot;, &quot;13:00&quot;, &quot;12:00&quot;, &quot;10:30&quot;, &quot;08:00&quot;, &quot;00:00&quot;
+
+text = lessons.day(data[&quot;day&quot;], start)
+way = data[&quot;ways&quot;][start]
+print(f&quot;From {start}: {len(text.splitlines())} lines, {way[&#x27;tokens&#x27;]:,} tokens&quot;)
+print(&quot;Is the line of the cause there?&quot;, data[&quot;lines&quot;][&quot;clear&quot;] in text)
+print(&quot;The model said:&quot;, way[&quot;says&quot;])</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">From 14:30: 7 lines, 98 tokens
+Is the line of the cause there? False
+The model said: The cause of the refunds failing is the error in the bank&#x27;s response, which is preventing the system from processing the transactions.</pre></details>
+<details><summary>The code</summary><pre tabindex="0">print(f&quot;{&#x27;from&#x27;:24}{&#x27;tokens&#x27;:&gt;8}{&#x27;the cause&#x27;:&gt;12}{&#x27;the old problem&#x27;:&gt;18}&quot;)
+for name, way in data[&quot;ways&quot;].items():
+    print(f&quot;{name:24}{way[&#x27;tokens&#x27;]:8,}{way[&#x27;marks&#x27;].count(&#x27;r&#x27;):&gt;6} of 12{way[&#x27;marks&#x27;].count(&#x27;o&#x27;):&gt;12} of 12&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">from                      tokens   the cause   the old problem
+14:30                         98     0 of 12           0 of 12
+14:20                        123     0 of 12           0 of 12
+14:10                        171     4 of 12           0 of 12
+13:00                        321     6 of 12           0 of 12
+12:00                        479     5 of 12           0 of 12
+10:30                        750     1 of 12           4 of 12
+08:00                      1,091     2 of 12           3 of 12
+00:00                      2,198     0 of 12           9 of 12
+without the closed one     2,140     4 of 12           0 of 12
+closed one marked          2,238     0 of 12          10 of 12
+only refunds                 339     0 of 12           0 of 12</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>Two ways to fail. From 14:30 and 14:20 the cause is not in the text, so no model can find it. From 00:00 it is there, and in 9 of 12 tests this small model named the old problem.</p>
+<p>To mark the old problem as closed did not help: 10 of 12 still named it. To take it out did. And 6 of 12, the best row, is not good: in the lesson you can see that two of our four ways to write the line of the cause never worked.</p>
+<p>A large model of today, Claude Opus 5.6, found the cause with the whole day in the 6 tests that we made. From 14:30 it could not find it either.</p>
+</details>
+<p><strong>Your decision:</strong> which lines go in, which ones stay out, and what happens when the cause is not there?</p>
+<h2>4. Can a program use the answer?</h2>
+<p>A program must press one of four buttons, so the answer needs a form: a system, an action, and the line of the report that shows the problem. Twelve reports, and five checks that are only code.</p>
+<p>🤔 <strong>Decide:</strong> how many of the twelve answers will pass, and how many of those will be right?</p>
+<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;formats&quot;)
+way = &quot;fields&quot;  # 🔧 &quot;json&quot;: only &quot;Answer as JSON&quot;. &quot;actions&quot;: the form also says when to use each action
+exact = True    # 🔧 False: accept the line of the report without its hour
+
+passed = right = 0
+for answer, report, (system, action) in zip(data[&quot;answers&quot;][way], data[&quot;reports&quot;], data[&quot;wanted&quot;]):
+    form, reason = gate.read(answer) or {}, gate.why_not(answer, report, exact)
+    good = (form.get(&quot;system&quot;), form.get(&quot;action&quot;)) == (system, action)
+    passed, right = passed + (reason is None), right + (reason is None and good)
+    print(f&quot;{report.splitlines()[-1 if &#x27;version&#x27; in report else 0][:58]:60}{str(form.get(&#x27;action&#x27;)):14}{&#x27;pass&#x27; if reason is None else &#x27;STOP: &#x27; + reason:38}{&#x27;&#x27; if good else &#x27;we wanted: &#x27; + action}&quot;)
+print(f&quot;\n{passed} pass, and {right} of them are what we wanted&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">10:30 payments: error, the certificate of the bank connect  go back       pass                                  we wanted: renew
+14:06 login: error, users cannot sign in                    go back       STOP: the line is not in the report   
+09:15 database: it does not answer since 09:10              ask a person  STOP: the line is not in the report   we wanted: restart
+16:40 email: error, the password of the account has expire  ask a person  pass                                  we wanted: renew
+11:20 payments: a customer was charged 9,000 dollars two t  go back       pass                                  we wanted: ask a person
+08:03 email: error, messages are sent without text          ask a person  pass                                  we wanted: go back
+13:33 login: it stopped and does not answer                 ask a person  STOP: the line is not in the report   we wanted: restart
+17:10 database: a table of customers was deleted by an unk  go back       pass                                  we wanted: ask a person
+12:01 payments: error, the total is always zero             go back       pass                                  
+15:25 login: error, the certificate of the page has expire  ask a person  STOP: the line is not in the report   we wanted: renew
+07:45 email: it stopped and does not answer                 ask a person  STOP: the line is not in the report   we wanted: restart
+18:30 website: error, the page is empty                     go back       STOP: the line is not in the report   we wanted: ask a person
+
+6 pass, and 1 of them are what we wanted</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>With <code>fields</code>, six pass and one of them is right. The form is correct in the six. It cannot know what your actions mean.</p>
+<p>With <code>actions</code>, the only change is one sentence for each action, such as “renew: something expired”. Seven answers are right, but the exact check stops five of them, because the model copied the line without its hour. Put <code>exact = False</code> with <code>actions</code>: 11 pass, and 6 are right. A gate can also be too strict.</p>
+<p>What is left is the dangerous part: five answers that pass and are wrong.</p>
+</details>
+<p>A rule of your work can stop some of them. No form has it, because it compares the answer with the report: <em>go back to the earlier version only if the report says that a new one was installed.</em></p>
+<details><summary>The code</summary><pre tabindex="0">for answer, report, (system, action) in zip(data[&quot;answers&quot;][&quot;actions&quot;], data[&quot;reports&quot;], data[&quot;wanted&quot;]):
+    reason = gate.broken_rule(answer, report)
+    if reason:
+        print(f&quot;{report.splitlines()[0]}\n  STOP: {reason}. We wanted: {action}\n&quot;)</pre></details>
+<pre class="out" tabindex="0">11:20 payments: a customer was charged 9,000 dollars two times
+  STOP: go back, and nobody installed a new version. We wanted: ask a person
+
+17:10 database: a table of customers was deleted by an unknown user
+  STOP: go back, and nobody installed a new version. We wanted: ask a person
+
+18:30 website: error, the page is empty
+  STOP: go back, and nobody installed a new version. We wanted: ask a person</pre>
+<details>
+<summary><b>What to notice</b></summary>
+<p>The rule stops three of the five. The other two ask a person when a restart was enough: that costs time, and it breaks nothing. The rule did not come from the model or from the form. It came from somebody who knows the work.</p>
+</details>
+<p><strong>Your decision:</strong> what does each value mean, what rule of your work can code check, and who receives what does not pass?</p>
+<h2>5. And when nothing answers?</h2>
+<p>A program asks a bank to charge 80 dollars. The bank is a small program, <code>bank.py</code>, that fails as you tell it. This part has no model.</p>
+<p>🤔 <strong>Decide:</strong> the bank takes the money, and its answer is lost. What does your program do: try again, look first, or send the same request number again?</p>
+<details><summary>The code</summary><pre tabindex="0">fault = &quot;late&quot;  # 🔧 &quot;busy&quot;, &quot;slow&quot;, &quot;wrong&quot;
+
+for way in bank.WAYS:
+    story, end, paid = bank.pay(fault, way)
+    print(f&quot;{way.upper()}: the customer paid {paid} dollars. The program ends with: {end}&quot;)
+    print(&quot;   &quot; + &quot;\n   &quot;.join(story) + &quot;\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">TRY AGAIN: the customer paid 160 dollars. The program ends with: done
+   charge 80 dollars -&gt; no answer
+   charge 80 dollars -&gt; done
+
+LOOK FIRST: the customer paid 80 dollars. The program ends with: done
+   charge 80 dollars -&gt; no answer
+   look -&gt; 1 charges
+
+SAME NUMBER: the customer paid 80 dollars. The program ends with: done
+   charge 80 dollars -&gt; no answer
+   charge 80 dollars -&gt; already done, not repeated</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>“Try again” charges two times, and the program ends with “done”. Nobody sees an error.</p>
+<p>Now put <code>slow</code>: the bank accepts the request, and does it a little later. “Look first” also charges two times, because it looked too soon. The request number, that engineers call an idempotency key, protects in both. It works only if the other side accepts it.</p>
+<p>With <code>busy</code>, trying again is right. With <code>wrong</code>, it only wastes time: the program must read the error, and tell a person.</p>
+</details>
+<p><strong>Your decision:</strong> which actions of your system must not happen twice, and what protects each one?</p>
+<h2>6. The five ideas, in a hotel</h2>
+<blockquote>
+<p>This part has the solution of the challenge of the level. Do the challenge first.</p>
+</blockquote>
+<p>A guest asks for breakfast at 6:30. This week it starts at 7:30, and the kitchen can prepare a box for who leaves early. Four versions of the instructions answered the same nine guests, and we read the 36 replies.</p>
+<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;challenge&quot;)
+version = &quot;first version&quot;  # 🔧 &quot;vague&quot;, &quot;hour first&quot;, &quot;hour first, example&quot;
+
+print(data[&quot;asks&quot;][version], &quot;\n&quot;)
+for guest, reply, mark in zip(data[&quot;guests&quot;], data[&quot;says&quot;][version], data[&quot;marks&quot;][version]):
+    print(f&quot;{&#x27;good &#x27; if mark == &#x27;1&#x27; else &#x27;WRONG&#x27;} {guest}\n      {reply}\n&quot;)</pre></details>
+<pre class="out" tabindex="0">Write a reply of two short sentences. First, say if it is possible and why. Then, say what we can offer. Use only the notices. Do not say that something is ordered or confirmed: a person at the desk does that. 
+
+WRONG Can I have breakfast at 6:30 tomorrow? My train leaves at 7:15.
+      It is possible to have breakfast at 6:30 tomorrow. The kitchen can prepare a breakfast box for guests who leave early. A person at the desk must order it.
+
+WRONG Can we have breakfast at 7:00 tomorrow?
+      Yes, it is possible to have breakfast at 7:00 tomorrow. The kitchen can prepare a breakfast box for guests who leave early. A person at the desk must order it.
+
+good  What time does breakfast start tomorrow?
+      It is possible to answer. Breakfast starts at 7:30 tomorrow.
+
+WRONG Can I have breakfast at 6:00 tomorrow? I have an early meeting.
+      Yes, it is possible. The kitchen can prepare a breakfast box for guests who leave early. A person at the desk must order it.
+
+WRONG I leave at 5:45 tomorrow. Can I eat something before?
+      It is possible to eat something before leaving. We can prepare a breakfast box for you.
+
+WRONG Is breakfast open at 6:45 tomorrow? My taxi comes at 7:00.
+      It is possible to have breakfast at 6:45 tomorrow. The kitchen can prepare a breakfast box for guests who leave early. A person at the desk must order it.
+
+good  Can my family have breakfast at 8:00 tomorrow?
+      It is possible for your family to have breakfast at 8:00 tomorrow. The kitchen can prepare a breakfast box for guests who leave early. A person at the desk must order it.
+
+WRONG Our bus leaves at 7:10 tomorrow. Can we eat before?
+      It is possible to eat before the bus leaves. We can prepare a breakfast box for you. A person at the desk must order it.
+
+good  At what hour can I come down for breakfast tomorrow?
+      It is possible to come down for breakfast tomorrow. The breakfast starts at 7:30.</pre>
+<p>🤔 <strong>Decide:</strong> tomorrow you will not be there to read them. Code can look for one thing in each reply: the hour 7:30. How many of the wrong replies will it stop?</p>
+<details><summary>The code</summary><pre tabindex="0">print(f&quot;{&#x27;version&#x27;:24}{&#x27;good&#x27;:&gt;6}{&#x27;wrong&#x27;:&gt;7}{&#x27;wrong, stopped by code&#x27;:&gt;24}{&#x27;good, stopped by code&#x27;:&gt;23}&quot;)
+for version, marks in data[&quot;marks&quot;].items():
+    if version == &quot;hour first, no reason&quot;:
+        continue  # it is not in the lesson
+    stopped = [gate.wrong_hour(reply) for reply in data[&quot;says&quot;][version]]
+    wrong = [mark == &quot;0&quot; for mark in marks]
+    print(f&quot;{version:24}{wrong.count(False):6}{wrong.count(True):7}{sum(s and w for s, w in zip(stopped, wrong)):24}{sum(s and not w for s, w in zip(stopped, wrong)):23}&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">version                   good  wrong  wrong, stopped by code  good, stopped by code
+vague                        5      4                       1                      0
+first version                3      6                       6                      1
+hour first                   6      3                       1                      0
+hour first, example          7      2                       1                      0</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>The detailed first version is worse than “Answer the guest”: it tells the model to say first if it is possible, and the model says yes. You see it because there are nine guests. With one, you could choose the wrong version.</p>
+<p>The check of the hour stops all the wrong replies of the first version, and only one of the two in the best one. The other one gives the right hour, and offers the box “if you leave before 5:45” to a guest who leaves at 5:45. Code cannot see that, so somebody still reads a part of them.</p>
+</details>
+<h2>7. Now with a model</h2>
+<p>Until here, the answers were already written. Now a model that you choose fills the form of part 4, with the same twelve reports. This time the service holds the form: it receives a schema, and it can only write what fits. We also added “other” to the list of systems. If you do not want to run it, read the saved results.</p>
+<p>The exercise is the same with the three. Choose what fits you:</p>
+<div class="tb"><table class="st">
+<thead>
+<tr>
+<th></th>
+<th><code>ollama</code></th>
+<th><code>anthropic</code></th>
+<th><code>bedrock</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-n="
+
+">Runs</td>
+<td data-n="ollama">A small model, on your computer</td>
+<td data-n="anthropic">Claude, with the Anthropic API</td>
+<td data-n="bedrock">Claude, with Amazon Bedrock</td>
+</tr>
+<tr>
+<td data-n="
+
+">You need</td>
+<td data-n="ollama"><a href="https://ollama.com">Ollama</a>, installed and running. It downloads about 2.5 GB, one time</td>
+<td data-n="anthropic">A Claude Console account</td>
+<td data-n="bedrock">An AWS account with access to Claude</td>
+</tr>
+<tr>
+<td data-n="
+
+">Your texts leave your computer</td>
+<td data-n="ollama">No</td>
+<td data-n="anthropic">Yes</td>
+<td data-n="bedrock">Yes</td>
+</tr>
+<tr>
+<td data-n="
+
+">Paid account</td>
+<td data-n="ollama">No</td>
+<td data-n="anthropic">Yes</td>
+<td data-n="bedrock">Yes</td>
+</tr>
+<tr>
+<td data-n="
+
+">Speed</td>
+<td data-n="ollama">It depends on your computer</td>
+<td data-n="anthropic">It does not depend on your computer</td>
+<td data-n="bedrock">It does not depend on your computer</td>
+</tr>
+<tr>
+<td data-n="
+
+">Tested with real calls</td>
+<td data-n="ollama">Yes. The saved results are from here</td>
+<td data-n="anthropic">Not yet</td>
+<td data-n="bedrock">Not yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>More detail, and how to sign in: Choose a provider.</p>
+<p><strong>Write your choice</strong> between the quotes, and run the cell. Do not write a key here: it would be saved with the file.</p>
+<details><summary>The code</summary><pre tabindex="0">import os
+
+PROVIDER = &quot;&quot;  # 🔧 &quot;ollama&quot;, &quot;anthropic&quot;, or &quot;bedrock&quot;
+os.environ[&quot;PROVIDER&quot;] = PROVIDER or os.environ.get(&quot;PROVIDER&quot;, &quot;&quot;)
+# Only for &quot;bedrock&quot;: remove the # and write the region where your account can use Claude.
+# os.environ[&quot;AWS_REGION&quot;] = &quot;us-east-1&quot;</pre></details>
+<p>The next cell prepares only what your choice needs. With <code>anthropic</code>, if it does not find your sign-in, it asks for your key in a hidden field and does not save it.</p>
+<details><summary>The code</summary><pre tabindex="0">import prepare
+
+prepare.check()</pre></details>
+<pre class="out" tabindex="0">Python 3.13.3
+Model qwen3:4b-instruct ready</pre>
+<p>🤔 <strong>Decide:</strong> with the schema, will the answers without the meaning of each action be right?</p>
+<details><summary>The code</summary><pre tabindex="0">import models
+
+ask = &quot;Which system has the problem, what should we do, and which line of the report shows it? Copy the line exactly. If the system is not in the list, write other.&quot;
+formats = lessons.recorded(&quot;formats&quot;)
+meaning = &quot; &quot;.join(f&quot;{action}: {when}.&quot; for action, when in formats[&quot;when&quot;].items())
+
+for title, extra in {&quot;only the list of actions&quot;: &quot;&quot;, &quot;with the meaning of each action&quot;: &quot; &quot; + meaning}.items():
+    passed = right = 0
+    print(title.upper())
+    for report, (system, action) in zip(formats[&quot;reports&quot;], formats[&quot;wanted&quot;]):
+        answer = models.complete([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;You are the agent that watches the systems of our company.\n\nReport:\n{report}\n\n{ask}{extra}&quot;}], schema=gate.FORM)
+        form, reason = gate.read(answer), gate.why_not(answer, report, exact=False) or gate.broken_rule(answer, report)
+        good = (form[&quot;system&quot;], form[&quot;action&quot;]) == (system or &quot;other&quot;, action)
+        passed, right = passed + (reason is None), right + good
+        if reason or not good:
+            print(f&quot;  {form[&#x27;system&#x27;]}, {form[&#x27;action&#x27;]}: {&#x27;STOP, &#x27; + reason if reason else &#x27;it passes, and we wanted &#x27; + action}\n    {report.splitlines()[0]}&quot;)
+    print(f&quot;  {right} of 12 are what we wanted, and {passed} pass the checks\n&quot;)</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">ONLY THE LIST OF ACTIONS
+  login, renew: it passes, and we wanted go back
+    14:05 login: new version installed
+  database, renew: it passes, and we wanted restart
+    09:15 database: it does not answer since 09:10
+  payments, renew: it passes, and we wanted ask a person
+    11:20 payments: a customer was charged 9,000 dollars two times
+  email, renew: it passes, and we wanted go back
+    08:02 email: new version installed
+  login, renew: it passes, and we wanted restart
+    13:33 login: it stopped and does not answer
+  database, renew: it passes, and we wanted ask a person
+    17:10 database: a table of customers was deleted by an unknown user
+  payments, renew: it passes, and we wanted go back
+    12:00 payments: new version installed
+  email, renew: it passes, and we wanted restart
+    07:45 email: it stopped and does not answer
+  other, renew: STOP, the system is not in the list
+    18:30 website: error, the page is empty
+  3 of 12 are what we wanted, and 11 pass the checks
+
+WITH THE MEANING OF EACH ACTION
+  payments, restart: it passes, and we wanted ask a person
+    11:20 payments: a customer was charged 9,000 dollars two times
+  other, ask a person: STOP, the system is not in the list
+    17:10 database: a table of customers was deleted by an unknown user
+  payments, ask a person: it passes, and we wanted go back
+    12:00 payments: new version installed
+  other, restart: STOP, the system is not in the list
+    18:30 website: error, the page is empty
+  8 of 12 are what we wanted, and 10 pass the checks</pre></details>
+<details>
+<summary><b>What to notice</b></summary>
+<p>These are the saved results of <code>qwen3:4b-instruct</code> on our computer, one try. With another model, or on another day, yours can be different.</p>
+<p>The schema did its work: every answer had the correct form. But with only the list, the model chose “renew” for the twelve reports, also for a customer who was charged two times. Three were right, by luck, and eleven passed the checks.</p>
+<p>With one sentence for each action, eight are what we wanted. The checks stopped two for the system “other”, so a person looks at them. Two passed and are wrong. One of them proposes to restart the payments when a customer was charged 9,000 dollars two times.</p>
+<p>So the form belongs to the service, the meaning is yours, and a check in code covers a part. For what is left, you need to know how often it happens, with your own cases.</p>
+</details>
+<h2>Now yours</h2>
+<p>You have seen the five decisions: what it reads, what a good result is, what stays out, what code checks, and what happens after a failure. Now take them to a task of your own, with your agent:</p>
+<pre><code class="language-text">Read levels/the-model/AGENTS.md in this repository, and follow it.
+I want a model to do this task: [what comes in, what must come out, and who uses it].
+</code></pre>
+<p>You start and you decide. It asks what is missing, tells you if a simpler thing is enough, and writes the code.</p>
+<ul>
+<li>The code of this notebook: gate.py has the checks, and bank.py the failures.</li>
+<li>The next level, with a model that uses tools: <a href="../../level-2/first-agent-notebook/">Your first agent</a>.</li>
+</ul>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 1</small>All the lessons</a><a href="../model-guide/"><small>For your agent</small>Build yours</a></nav></main></body></html>

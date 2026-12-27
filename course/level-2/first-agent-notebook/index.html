@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: your first agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><link rel="stylesheet" href="../level.css?v=21"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+@media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
 @media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=21"></script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2</a><button type="button" id="theme" hidden></button></header>
 <main class="bk"><p class="where">The notebook of level 2, with its saved results. To run it, open levels/your-first-agent/your-first-agent.ipynb.</p>
@@ -162,7 +163,7 @@ print(&quot;The model says:&quot;, result[&quot;message&quot;])
 print(&quot;Sent back:     &quot;, result[&quot;returned&quot;], &quot;times&quot;)
 print(&quot;Stopped:       &quot;, result[&quot;stopped&quot;])
 print(&quot;Missing:       &quot;, result[&quot;missing&quot;])</pre></details>
-<pre class="out" tabindex="0">The model says: I have read all the reports. All is normal.
+<pre class="out table" tabindex="0">The model says: I have read all the reports. All is normal.
 Sent back:      2 times
 Stopped:        no progress: a person must look
 Missing:        [&#x27;Huesca&#x27;]</pre>

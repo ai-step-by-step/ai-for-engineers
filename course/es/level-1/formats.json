@@ -208,7 +208,8 @@
   "restart": "reiniciar",
   "ask a person": "preguntar a una persona",
   "stopped": "detenida",
-  "${0} of 12 pass": "pasan ${0} de 12"
+  "${0} of 12 pass": "pasan ${0} de 12",
+  "In <a>the notebook of this level</a>, part 4 has this gate in code, with the twelve reports. In part 7, a model of your choice fills the form. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 4 tiene esta revisión en código, con los doce reportes. En la parte 7, un modelo que tú eliges llena el formulario. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "JSON",

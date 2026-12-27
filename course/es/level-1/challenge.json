@@ -122,7 +122,8 @@
   "Nobody knows that yet. The guest would find out at 6:30.": "Eso todavía no lo sabe nadie. El huésped se enteraría a las 6:30.",
   "Look at the list of orders, and then call the desk.": "Mirar la lista de pedidos, y después llamar.",
   "If the box is in the list, it is done. If it is not, or if the program cannot look, a person calls the kitchen. The night is long enough for that. If the kitchen accepts a number for each order, as the bank of lesson 5, the program could also send it again with the same number.": "Si la caja está en la lista, ya está. Si no está, o si el programa no puede mirar, una persona llama a la cocina. La noche da tiempo para eso. Si la cocina acepta un número para cada pedido, como el banco de la lección 5, el programa también podría enviarlo otra vez con el mismo número.",
-  "${0} of 9": "${0} de 9"
+  "${0} of 9": "${0} de 9",
+  "In <a>the notebook of this level</a>, part 6 has the 36 replies, and what a check in code stops. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 6 tiene las 36 respuestas, y lo que detiene una revisión en código. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "code": {
   "page.js": [

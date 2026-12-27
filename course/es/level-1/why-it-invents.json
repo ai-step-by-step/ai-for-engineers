@@ -118,7 +118,8 @@
   "data.js: backend": "el backend",
   "data.js: certificate": "el certificado",
   "data.js: bank": "el banco",
-  "data.js: database": "la base de datos"
+  "data.js: database": "la base de datos",
+  "In <a>the notebook of this level</a>, part 1 has these answers, and a check of the date that does not ask the model. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 1 tiene estas respuestas, y una revisión de la fecha que no le pregunta al modelo. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
  },
  "same": [
   "ball ${0} x ${1}"

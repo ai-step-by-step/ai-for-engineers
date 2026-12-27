@@ -13,7 +13,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "course/es"))
 import translate
-LESSONS = {1: "why-it-invents prompts context formats failures challenge", 2: "choose tools loop check paid first-agent-notebook first-agent-guide", 3: "harness permissions memory instructions recovery person own scholarship",
+LESSONS = {1: "why-it-invents prompts context formats failures challenge model-notebook model-guide", 2: "choose tools loop check paid first-agent-notebook first-agent-guide", 3: "harness permissions memory instructions recovery person own scholarship",
            4: "connect documents extraction outside building", 5: "review plan several fund", 6: "trace changes model versions travel closing"}
 PAGES = ["index.html"] + [f"level-{n}/{x}index.html" for n, names in LESSONS.items() for x in ["", *(f"{name}/" for name in names.split())]]
 
@@ -30,8 +30,8 @@ class Course(unittest.TestCase):
             for name in ("levels", "site", "concepts", "architectures"):
                 os.symlink(ROOT / name, pathlib.Path(folder) / name)
             programs = [*sorted(copy.glob("level-*/pages.py")), copy / "home/list.py"]
-            if importlib.util.find_spec("markdown"):   # the notebook and the guide, as pages
-                programs.append(copy / "level-2/books.py")
+            if importlib.util.find_spec("markdown"):   # the notebooks and the guides, as pages
+                programs.append(copy / "books.py")
             for program in programs:
                 subprocess.run([sys.executable, "-B", program], check=True, capture_output=True)
             for page in PAGES:
@@ -55,8 +55,8 @@ class Course(unittest.TestCase):
         """A text without Spanish stops translate.py. A Spanish text that no page uses is an old one."""
         for page in translate.ready():
             self.assertIn(f"{page}/index.html" if page else "index.html", PAGES)
-        # These two show a file of the repository as it is, and the file is in English
-        english_only = {"level-2/first-agent-notebook", "level-2/first-agent-guide"}
+        # These show a file of the repository as it is, and the file is in English
+        english_only = {p.removesuffix("/index.html") for p in PAGES if p.endswith(("-notebook/index.html", "-guide/index.html"))}
         self.assertEqual({p.removesuffix("index.html").rstrip("/") for p in PAGES} - set(translate.ready()), english_only)
         with tempfile.TemporaryDirectory() as folder:
             out = pathlib.Path(folder)

@@ -12,6 +12,7 @@ Six levels and 26 lessons about AI agents, from the model to production, with a 
 | `level-1/` to `level-6/` | One folder for each lesson and challenge |
 | `level-1/why-it-invents/`, `level-4/extraction/` | Lesson 1, and the practice of lesson 18. Each one has its own frame |
 | `level-6/closing/` | The end of the course |
+| `books.py` | Writes the pages of the notebooks and the guides for agents, from [levels/](../levels/) |
 | `base/` | What the pages share: colors, type, drawings, and moving diagrams. `base/vendor/` has three.js (MIT) and Gabarito (SIL Open Font License), with their licenses |
 | `es/` | The Spanish of each page. `es/translate.py` writes the Spanish pages when the site is built |
 
@@ -21,7 +22,7 @@ In a lesson, `body.html` is the text, `page.js` the exercises, `flow.js` the mov
 
 1. Change its `body.html`, or its scripts. Do not change `index.html` by hand, except in the first page and in the two lessons with their own frame.
 2. Run the program of its level, such as `python3 course/level-3/pages.py`. It writes the pages. Add 1 to `V` in that file, so that browsers do not keep the old scripts.
-3. After a change in [the notebook or the guide of level 2](../levels/your-first-agent/README.md), run `python3 course/level-2/books.py`.
+3. After a change in the notebook or the guide of a level, which are in [levels/](../levels/), run `python3 course/books.py`.
 4. Check it: `python3 -m unittest discover site`, and in a browser, `python3 course/check.py`, which needs Playwright and Chrome.
 
 ## The Spanish pages
