@@ -30,6 +30,7 @@ The pages, drawings, and exercises are written once, in English. For each page, 
 
 - After a change in an English text, `python3 course/es/translate.py level-1/prompts` lists the texts that have no Spanish. The site is not built until they have it.
 - `text` has each English text and its Spanish. `same` lists what does not change, such as names. `code` changes a line of a script, for example a check that looks for a word.
+- The words that a style writes, in `content`, are translated too. A picture with the same name next to the file of texts, such as `es/level-4/extraction/table.png`, takes the place of the English one.
 - The recorded answers are translated, and each page says so. The numbers are the ones of the original answers.
 
 ## What is real
