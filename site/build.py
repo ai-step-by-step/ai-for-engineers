@@ -24,6 +24,7 @@ from html import escape
 from markdown_it import MarkdownIt
 
 import offline
+import repository
 import share
 
 SITE = pathlib.Path(__file__).resolve().parent
@@ -422,6 +423,7 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
+    repository.finish(OUT)
     share.finish(OUT)
     offline.finish(OUT, DRAFTS)      # after every other file, because it lists them
     for line in old:

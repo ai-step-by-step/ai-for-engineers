@@ -11,6 +11,7 @@ import tempfile
 import unittest
 
 import offline
+import repository
 import share
 
 SITE = pathlib.Path(__file__).resolve().parent
@@ -43,6 +44,17 @@ class Offline(unittest.TestCase):
             manifest = json.loads((page.parent / re.search(r'<link rel="manifest" href="([^"]+)"', text)[1]).read_text())
             self.assertIn(f'<html lang="{manifest["lang"]}"', text, page)
             self.assertEqual(text.count("app.js"), 1, page)
+
+    def test_every_page_links_to_its_repository_and_to_the_organization(self):
+        for page in self.out.rglob("*.html"):
+            text = page.read_text()
+            lang = re.search(r'<html lang="(\w+)"', text)[1]
+            self.assertEqual(text.count(repository.footer(lang)), 1, page)
+            self.assertTrue((page.parent / re.search(r'<link rel="stylesheet" href="([^"]*repository\.css)"', text)[1]).exists(), page)
+            first = page in [self.out / place / "index.html" for place in repository.LANGUAGES.values()]
+            header = re.search(r'<header class="top">.*?</header>', text, flags=re.S)
+            for link in (repository.REPOSITORY, repository.ORGANIZATION):
+                self.assertEqual(bool(header) and f'href="{link}"' in header[0], first, page)
 
     def test_every_page_has_a_picture_to_share_in_its_language(self):
         for page in self.out.rglob("*.html"):
