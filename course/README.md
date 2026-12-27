@@ -13,6 +13,7 @@ Six levels and 26 lessons about AI agents, from the model to production, with a 
 | `level-1/why-it-invents/`, `level-4/extraction/` | Lesson 1, and the practice of lesson 18. Each one has its own frame |
 | `level-6/closing/` | The end of the course |
 | `base/` | What the pages share: colors, type, drawings, and moving diagrams. `base/vendor/` has three.js (MIT) and Gabarito (SIL Open Font License), with their licenses |
+| `es/` | The Spanish of each page. `es/translate.py` writes the Spanish pages when the site is built |
 
 In a lesson, `body.html` is the text, `page.js` the exercises, `flow.js` the moving diagram, `data.js` the recorded answers, and `style.css` its own style. `piece.py` is the small program that the page shows.
 
@@ -22,6 +23,14 @@ In a lesson, `body.html` is the text, `page.js` the exercises, `flow.js` the mov
 2. Run the program of its level, such as `python3 course/level-3/pages.py`. It writes the pages. Add 1 to `V` in that file, so that browsers do not keep the old scripts.
 3. After a change in [the notebook or the guide of level 2](../levels/your-first-agent/README.md), run `python3 course/level-2/books.py`.
 4. Check it: `python3 -m unittest discover site`, and in a browser, `python3 course/check.py`, which needs Playwright and Chrome.
+
+## The Spanish pages
+
+The pages, drawings, and exercises are written once, in English. For each page, a file in `es/`, such as `es/level-1/prompts.json`, has its texts in both languages. `site/build.py` joins them and writes the Spanish pages in `es/`. A page without its file stays only in English.
+
+- After a change in an English text, `python3 course/es/translate.py level-1/prompts` lists the texts that have no Spanish. The site is not built until they have it.
+- `text` has each English text and its Spanish. `same` lists what does not change, such as names. `code` changes a line of a script, for example a check that looks for a word.
+- The recorded answers are translated, and each page says so. The numbers are the ones of the original answers.
 
 ## What is real
 

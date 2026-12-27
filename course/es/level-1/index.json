@@ -1,0 +1,17 @@
+{
+ "text": {
+  "Level 1: the model": "Nivel 1: el modelo",
+  "<a>AI for Engineers</a><span>Level 1</span>": "<a>AI for Engineers</a><span>Nivel 1</span>",
+  "Level 1. What an agent has inside, before it is an agent.": "Nivel 1. Lo que un agente tiene dentro, antes de ser un agente.",
+  "The model": "El modelo",
+  "Five short lessons and a challenge. At the end, you can write instructions for a model, choose what it reads, check its answer, and know what to do when it fails.": "Cinco lecciones cortas y un reto. Al final, podrás escribir instrucciones para un modelo, elegir qué lee, revisar su respuesta y saber qué hacer cuando falla.",
+  "<small>Lesson 1</small><b>Why AI makes things up</b><span>A model writes a likely word, also when it does not have the fact.</span>": "<small>Lección 1</small><b>Por qué la IA inventa</b><span>Un modelo escribe una palabra probable, también cuando no tiene el dato.</span>",
+  "<small>Lesson 2</small><b>Prompts</b><span>The instructions. If you do not say what a good result is, the model chooses for you.</span>": "<small>Lección 2</small><b>Prompts</b><span>Las instrucciones. Si no dices qué es un buen resultado, el modelo elige por ti.</span>",
+  "<small>Lesson 3</small><b>Context</b><span>What the model reads, and how much fits. The right lines, and not all the lines.</span>": "<small>Lección 3</small><b>Contexto</b><span>Lo que lee el modelo, y cuánto cabe. Las líneas correctas, y no todas las líneas.</span>",
+  "<small>Lesson 4</small><b>Formatted answers</b><span>A form that code can check. And why a correct form is not enough.</span>": "<small>Lección 4</small><b>Respuestas con formato</b><span>Un formulario que el código puede revisar. Y por qué no basta con que esté bien llenado.</span>",
+  "<small>Lesson 5</small><b>When it fails</b><span>It is busy, it is cut, it refuses, or it says that it is done. What does your program do?</span>": "<small>Lección 5</small><b>Cuando falla</b><span>Está ocupado, se corta, se niega o dice que ya terminó. ¿Qué hace tu programa?</span>",
+  "<small>Challenge</small><b>One night in a hotel</b><span>The five ideas together, in another job, with nine guests.</span>": "<small>Reto</small><b>Una noche en un hotel</b><span>Las cinco ideas juntas, en otro trabajo, con nueve huéspedes.</span>",
+  "The lessons follow one example, an agent that receives an alert: “Payments are failing.” In lesson 3, on another day, it is the refunds. It is only the example. Each lesson ends in another job, such as a clinic, a shop, a school, or a hotel. You can start with any of them. The answers are real, most of them from a small model, that fails more and shows it better. Each lesson also says what a large one of today did.": "Las lecciones siguen un ejemplo, un agente que recibe una alerta: “Los pagos están fallando”. En la lección 3, otro día, son los reembolsos. Es solo el ejemplo. Cada lección termina en otro trabajo, como una clínica, una tienda, una escuela o un hotel. Puedes empezar por cualquiera. Las respuestas son reales, la mayoría de un modelo pequeño, que falla más y lo deja ver mejor. Los modelos trabajaron en inglés, y aquí sus respuestas están traducidas. Cada lección también dice qué hizo un modelo grande de hoy.",
+  "Thousands of small spheres gather as five steps, one higher than the other.": "Miles de esferas pequeñas se reúnen en cinco escalones, cada uno más alto que el anterior."
+ }
+}

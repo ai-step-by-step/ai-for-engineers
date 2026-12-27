@@ -11,6 +11,8 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "course/es"))
+import translate
 LESSONS = {1: "why-it-invents prompts context formats failures challenge", 2: "choose tools loop check paid first-agent-notebook first-agent-guide", 3: "harness permissions memory instructions recovery person own scholarship",
            4: "connect documents extraction outside building", 5: "review plan several fund", 6: "trace changes model versions travel closing"}
 PAGES = ["index.html"] + [f"level-{n}/{x}index.html" for n, names in LESSONS.items() for x in ["", *(f"{name}/" for name in names.split())]]
@@ -48,6 +50,23 @@ class Course(unittest.TestCase):
                 if inside.parts and inside.parts[0] in guides:   # a guide: site/build.py writes it from its Markdown
                     target = ROOT / inside.with_name("README.md" if inside.name == "index.html" else inside.stem + ".md")
                 self.assertTrue((target / "index.html").exists() if target.is_dir() else target.exists(), f"{page}: {link}")
+
+    def test_the_spanish_has_each_text_and_nothing_old(self):
+        """A text without Spanish stops translate.py. A Spanish text that no page uses is an old one."""
+        for page in translate.ready():
+            self.assertIn(f"{page}/index.html" if page else "index.html", PAGES)
+        with tempfile.TemporaryDirectory() as folder:
+            out = pathlib.Path(folder)
+            for page in translate.ready():
+                (out / page).mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / "course" / page / "index.html", out / page / "index.html")
+            pages, old = translate.build(out)
+            self.assertEqual(old, [])
+            for page in pages:
+                english, spanish = (out / page / "index.html").read_text(), (out / "es" / page / "index.html").read_text()
+                self.assertIn('<html lang="es"', spanish, page)
+                self.assertIn('class="lang"', english, page)
+                self.assertEqual(re.findall(r'\bid="([^"]+)"', english), re.findall(r'\bid="([^"]+)"', spanish), page)
 
     def test_no_page_has_an_address_of_one_computer(self):
         for file in (ROOT / "course").rglob("*"):

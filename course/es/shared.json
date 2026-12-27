@@ -1,0 +1,28 @@
+{
+ "text": {
+  "Not this one. Try another.": "Esta no es. Prueba otra.",
+  "Dark": "Oscuro",
+  "Light": "Claro",
+  "Change to the ${0} theme": "Cambiar al tema ${0}",
+  "Copied": "Copiado",
+  "Select the text and copy it": "Selecciona el texto y cópialo",
+  "<div class=\"mv-foot\"><p class=\"mv-say\"></p><div class=\"mv-bar\"><button type=\"button\">Back</button><button type=\"button\">Pause</button><button type=\"button\">Next</button></div></div>": "<div class=\"mv-foot\"><p class=\"mv-say\"></p><div class=\"mv-bar\"><button type=\"button\">Atrás</button><button type=\"button\">Pausa</button><button type=\"button\">Siguiente</button></div></div>",
+  "Play": "Reproducir",
+  "Pause": "Pausa",
+  "AI for Engineers": "AI for Engineers",
+  "Level 1": "Nivel 1", "Level 2": "Nivel 2", "Level 3": "Nivel 3", "Level 4": "Nivel 4", "Level 5": "Nivel 5", "Level 6": "Nivel 6",
+  "Lessons": "Lecciones",
+  "Challenge": "Reto",
+  "Three questions for any agent": "Tres preguntas para cualquier agente",
+  "What does the model decide?": "¿Qué decide el modelo?",
+  "What does the code control?": "¿Qué controla el código?",
+  "What does a person decide?": "¿Qué decide una persona?",
+  "Remember one thing": "Recuerda una cosa",
+  "What you can ask your agent for": "Lo que puedes pedirle a tu agente"
+ },
+ "same": ["ol, .rf-cells, .mv-grow"],
+ "code": {
+  "base/move.js": [["const ICON = { Pause:", "const ICON = { Pausa:"], [", Play: '<svg", ", Reproducir: '<svg"]],
+  "base/theme.js": [["`Change to the ${other()} theme`", "`Change to the ${other() === 'dark' ? 'oscuro' : 'claro'} theme`"]]
+ }
+}

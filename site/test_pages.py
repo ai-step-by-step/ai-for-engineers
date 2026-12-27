@@ -52,7 +52,7 @@ class Pages(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         subprocess.run([sys.executable, "-B", SITE / "build.py", cls.folder.name], check=True, capture_output=True)
         cls.home = (pathlib.Path(cls.folder.name) / "guides.html").read_text()  # the first page of the guides; the one of the course is index.html, see test_course.py
-        pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html") if not p.relative_to(cls.folder.name).parts[0].startswith("level-")}
+        pages = {str(p.relative_to(cls.folder.name)): p.read_text() for p in pathlib.Path(cls.folder.name).glob("*/*/*.html") if not p.relative_to(cls.folder.name).parts[0].startswith(("level-", "es"))}
         cls.panels = {name: html for name, html in pages.items() if "panels.css" in html}  # the new design, with its own format
         cls.pages = {name: html for name, html in pages.items() if name not in cls.panels}
 

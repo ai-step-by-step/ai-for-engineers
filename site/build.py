@@ -5,6 +5,7 @@ python3 site/build.py            ->   _site/
 python3 site/build.py ../draft   ->   another folder
 
 The first page and its lessons are in course/, which is copied as it is. The guides have their own first page, guides.html.
+Its version in Spanish, es/, comes from course/es/: see translate.py there.
 To see it all: python3 site/serve.py
 
 Notebooks, scripts, and the other files are not web pages: their links open the file in the repository.
@@ -404,7 +405,10 @@ if __name__ == "__main__":
     for script in ("style.css", "copy.js", "code.js", "progress.js", "lab.js", "panels.css", "panels.js", "theme.js"):
         shutil.copy(SITE / script, OUT)
     shutil.copytree(SITE / "fonts", OUT / "fonts")
-    shutil.copytree(ROOT / "course", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py", "*.md", "body.html", "sources.json", "__pycache__", ".DS_Store"))
+    shutil.copytree(ROOT / "course", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py", "*.md", "body.html", "sources.json", "__pycache__", ".DS_Store", "es"))
+    sys.path.insert(0, str(ROOT / "course/es"))
+    import translate
+    spanish, old = translate.build(OUT)
     home()
     built = 1
     for guide, g in ALL.items():
@@ -415,4 +419,6 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
-    print("Built the course and", built, "pages of the guides in", OUT, "with links to files in", FILES)
+    for line in old:
+        print("This Spanish is not used any more, because its English changed:", line)
+    print("Built the course, with", len(spanish), "pages in Spanish, and", built, "pages of the guides in", OUT, "with links to files in", FILES)

@@ -1,4 +1,4 @@
-"""Opens every page of the course in a browser, on a computer and on a phone, light and dark: python3 course/check.py. It needs Playwright, and Chrome.
+"""Opens every page of the course, in English and in Spanish, in a browser, on a computer and on a phone, light and dark: python3 course/check.py. It needs Playwright, and Chrome.
 It stops with an error if a page has one, asks for a file that does not exist, is wider than the window, or has a link that does not open."""
 import functools
 import pathlib
@@ -45,7 +45,8 @@ if __name__ == "__main__":
         server = serve.Server(("127.0.0.1", 0), functools.partial(serve.Handler, directory=folder))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         address = f"http://127.0.0.1:{server.server_port}/"
-        jobs = [(size, PAGES[i::2]) for size in SIZES for i in range(2)]
+        pages = PAGES + [f"es/{name}" for name in PAGES if (pathlib.Path(folder) / "es" / name).exists()]
+        jobs = [(size, pages[i:i + 12]) for size in SIZES for i in range(0, len(pages), 12)]   # a new browser for each twelve: with more, it can stop without closing
         with ThreadPoolExecutor(4) as pool:
             results = list(pool.map(lambda job: look(job, address), jobs))
         bad, links = [b for r in results for b in r[0]], set().union(*(r[1] for r in results))
@@ -53,5 +54,5 @@ if __name__ == "__main__":
             path = pathlib.Path(folder) / link[len(address):].split("?")[0]
             if not (path / "index.html" if path.is_dir() else path).exists():
                 bad.append(f"does not open: {link}")
-    print("\n".join(bad) or f"{len(PAGES)} pages, {len(SIZES)} sizes, {sum(x.startswith(address) for x in links)} links: no errors")
+    print("\n".join(bad) or f"{len(pages)} pages, {len(SIZES)} sizes, {sum(x.startswith(address) for x in links)} links: no errors")
     sys.exit(bool(bad))
