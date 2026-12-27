@@ -91,15 +91,13 @@ GUIDES = {"concepts/learning": {
 }}
 # Pages that are being tested. They are built, and the home page and the links above do not name them. "topic" is the guide that they belong to.
 DRAFTS = {}
-# The addresses of the first guide of RAG. Each one opens the page that has its topic now
+# The addresses of the first guide of RAG, and of the two about search. Each one opens the page that has its topic now
 MOVED = {f"architectures/basic-rag/{old}.html": f"architectures/rag/{new}.html" for old, new in {
     "index": "index", "preparing-documents": "chunks", "types-of-chunks": "chunks", "embeddings-and-search": "embeddings", "types-of-embeddings": "embeddings", "choosing-models": "embeddings",
     "answering-with-sources": "answers", "testing": "testing", "storing-and-updating": "storage", "conversation": "conversation", "hybrid-search": "search", "improving": "real-use",
-    "permissions": "permissions", "search-in-stages": "re-ranking", "operating": "operation", "final-challenge": "operation"}.items()}
+    "permissions": "permissions", "search-in-stages": "re-ranking", "operating": "operation", "final-challenge": "operation"}.items()} | {f"decisions/{name}/index.html": "architectures/rag/search.html" for name in ("assistant-search", "how-to-search")}
 ALL = {**GUIDES, **DRAFTS}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in ALL.items() for name in sum(g["levels"].values(), [])}
-
-SHORT = {"types-of-chunks.md": "Chunks", "types-of-embeddings.md": "Embeddings", "choosing-models.md": "Models"}
 
 ICONS = {
     "writers": '<path d="M14 6h26l10 10v38H14z"/><path d="M40 6v10h10M22 26h20M22 34h20M22 42h12"/>',
@@ -235,7 +233,7 @@ def menu(guide, name):
         steps = items = ""
         for n in names:
             words = re.search(r"^# (.*)", (ROOT / guide / n).read_text(), flags=re.M)[1]
-            number = lessons.index(n) + 1 if n in lessons else SHORT[n]
+            number = lessons.index(n) + 1
             current = ' aria-current="page"' if n == name else ""
             steps += f'<a href="{web(n)}" data-page="{web(n)}" title="{words}" aria-label="{words}"{current}>{number}</a>'
             items += f'<li><a href="{web(n)}" data-page="{web(n)}"{current}>{words}</a></li>'
@@ -402,16 +400,16 @@ if __name__ == "__main__":
             if (ROOT / guide / name).exists():
                 page(guide, g["simulator"], name)
                 built += 1
-    for old, new in MOVED.items():
-        (OUT / old).parent.mkdir(parents=True, exist_ok=True)
-        up = "../" * (len(pathlib.Path(old).parts) - 1) + new
-        (OUT / old).write_text(f'''<!DOCTYPE html>
+    for was, new in MOVED.items():
+        (OUT / was).parent.mkdir(parents=True, exist_ok=True)
+        up = "../" * (len(pathlib.Path(was).parts) - 1) + new
+        (OUT / was).write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>This page moved</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={up}">
 <link rel="icon" href="data:,"></head><body><main><h1>This page moved</h1><p><a href="{up}">Open the new page</a></p></main></body></html>
 ''')
     repository.finish(OUT)
     share.finish(OUT)
-    offline.finish(OUT, [*DRAFTS, "architectures/basic-rag"])      # after every other file, because it lists them
+    offline.finish(OUT, [*DRAFTS, "architectures/basic-rag", "decisions/assistant-search", "decisions/how-to-search"])      # after every other file, because it lists them
     for line in old:
         print("This Spanish is not used any more, because its English changed:", line)
     print("Built the course, with", len(spanish), "pages in Spanish, and", built, "pages of the guides in", OUT, "with links to files in", FILES)

@@ -90,7 +90,7 @@ class Pages(unittest.TestCase):
         self.assertEqual(sorted(listed), sorted(lessons))
 
     def test_an_old_address_opens_the_page_that_has_its_topic(self):
-        self.assertEqual(len(self.moved), 16)
+        self.assertEqual(len(self.moved), 18)
         for name, html in self.moved.items():
             place = pathlib.Path(self.folder.name) / name
             new = re.search(r'content="0;url=([^"]+)"', html)[1]

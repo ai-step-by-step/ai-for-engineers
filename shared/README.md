@@ -9,7 +9,7 @@ The examples can use a small model on your computer, or Claude in two ways. The 
 | **Paid account** | No | Yes | Yes |
 | **Your texts leave your computer** | No | Yes | Yes |
 | **Speed** | It depends on your computer | It does not depend on your computer | It does not depend on your computer |
-| **Search by meaning**, only in basic RAG | On your computer | On your computer, with Ollama: Anthropic [does not offer a model for this](https://platform.claude.com/docs/en/build-with-claude/embeddings) | Amazon Titan, in the same account |
+| **Search by meaning**, only in the store of the RAG guide | On your computer | On your computer, with Ollama: Anthropic [does not offer a model for this](https://platform.claude.com/docs/en/build-with-claude/embeddings) | Amazon Titan, in the same account |
 | **State** | Tested. The results in the readings are from here | **Not tested yet with real calls** | **Not tested yet with real calls** |
 
 "Not tested yet" means that the requests were checked with the real packages against a simulated server, but no real model has answered.
@@ -34,7 +34,7 @@ export PROVIDER=ollama
 ollama pull qwen3:4b-instruct
 ```
 
-Basic RAG also needs `ollama pull nomic-embed-text`.
+The store of the RAG guide also needs `ollama pull nomic-embed-text`.
 
 **Anthropic API**
 
@@ -56,7 +56,7 @@ export AWS_REGION=us-east-1
 pip install "anthropic[bedrock]"
 ```
 
-It uses the AWS credentials of your computer, the same as the AWS command line. In that region, your account needs access to Claude and, for basic RAG, to Amazon Titan Text Embeddings V2: see [the access and the regions](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock).
+It uses the AWS credentials of your computer, the same as the AWS command line. In that region, your account needs access to Claude and, for the store of the RAG guide, to Amazon Titan Text Embeddings V2: see [the access and the regions](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock).
 
 ## Choose another model
 

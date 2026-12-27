@@ -34,7 +34,7 @@ class Offline(unittest.TestCase):
         self.assertEqual(self.files, {n: everything[n] for n in self.files})
         left = {n for n in everything if n not in self.files}
         self.assertFalse([n for n in self.files if n.startswith("share/")])
-        self.assertTrue(all(re.match(r"architectures/basic-rag/", n) for n in left), left)
+        self.assertTrue(all(re.match(r"architectures/basic-rag/|decisions/(assistant|how-to)-search/", n) for n in left), left)
 
     def test_every_page_has_its_manifest_and_its_script(self):
         for page in self.out.rglob("*.html"):
