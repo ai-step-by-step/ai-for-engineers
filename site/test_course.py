@@ -76,6 +76,31 @@ class Course(unittest.TestCase):
                 code = [[["".join(p[1] for p in translate.pieces(x) if p[0] == "code")] for x in re.findall(r"<script[^>]*>([\s\S]*?)</script>", text)] for text in (english, spanish)]
                 self.assertEqual(*code, page)
 
+    def test_no_spanish_script_looks_for_an_english_word(self):
+        """A name of the code, such as NOTE['It starts again.'], has to change with the text that it looks for. If not, the page shows another text, without an error."""
+        def words(parts):
+            for part in parts:
+                if part[0] == "string":
+                    yield part[2]
+                elif part[0] == "template":
+                    yield from part[1]
+                    for value in part[2]:
+                        yield from words(value)
+        # Formats takes these four by their place, and not by their name
+        by_place = {"level-1/formats/data.js": {"restart", "go back", "renew", "ask a person"}}
+        with tempfile.TemporaryDirectory() as folder:
+            out = pathlib.Path(folder)
+            for page in translate.ready():
+                (out / page).mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / "course" / page / "index.html", out / page / "index.html")
+            translate.build(out)
+            for page in translate.ready():
+                texts = translate.words_of(page).page["text"]
+                for file in (out / "es" / (page or "home")).glob("*.js"):
+                    code = re.sub(r"^window\.ORIGINAL = .*\n", "", file.read_text())
+                    left = {w for w in words(translate.pieces(code)) if texts.get(w, w) != w}
+                    self.assertEqual(left - by_place.get(f"{page}/{file.name}", set()), set(), f"{page}/{file.name}")
+
     def test_no_page_has_an_address_of_one_computer(self):
         for file in (ROOT / "course").rglob("*"):
             if file.suffix in (".html", ".js", ".css", ".py", ".json", ".md") and "vendor" not in file.parts:

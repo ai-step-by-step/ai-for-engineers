@@ -180,6 +180,20 @@
     "class=\"hero\" style=\"--h:14vw;--hs:18vw\"",
     "class=\"hero\" style=\"--h:11vw;--hs:16.3vw\""
    ]
+  ],
+  "flow.js": [
+   [
+    "'The agent works.': '",
+    "'El agente trabaja.': '"
+   ],
+   [
+    "'The computer stops.': '",
+    "'La computadora se detiene.': '"
+   ],
+   [
+    "'It starts again.': '",
+    "'Vuelve a empezar.': '"
+   ]
   ]
  }
 }
