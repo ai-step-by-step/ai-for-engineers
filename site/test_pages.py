@@ -112,10 +112,12 @@ class Pages(unittest.TestCase):
         self.assertTrue(found)
 
     def test_the_check_sees_a_page_that_is_different(self):
-        html = next(iter(self.pages.values()))
-        for old, new in [("<canvas", "<div"), ('<p class="why">', '<p class="other">'), ('<div id="mv">', "<div>"), ("base/hero.js", "hero.js"), ("base/moves.js", "moves.js"), (" aria-current=page", ""), ("AGENTS.md</a>", "Agents</a>"),
-                         ("</main>", "<picture></picture></main>")]:
-            self.assertNotEqual(problems(html.replace(old, new, 1)), [], new)
+        changes = [("<canvas", "<div"), ('<p class="why">', '<p class="other">'), ('<div id="mv">', "<div>"), ("base/hero.js", "hero.js"), ("base/moves.js", "moves.js"), (" aria-current=page", ""), ("AGENTS.md</a>: the instructions", "Agents</a>: the instructions"),
+                   ("</main>", "<picture></picture></main>")]
+        for name, html in self.pages.items():   # all of them: the first one is not the same on each computer
+            for old, new in changes:
+                with self.subTest(page=name, change=new):
+                    self.assertNotEqual(problems(html.replace(old, new)), [])
 
 
 if __name__ == "__main__":
