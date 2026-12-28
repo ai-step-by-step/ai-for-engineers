@@ -1,7 +1,7 @@
 """The frame that all the pages of level 2 share: head, header, first screen, small program, closing. python3 pages.py writes each index.html from <lesson>/body.html.
 It runs each small program in an empty folder, with the Python that comes with a Mac, and puts what it printed on the page."""
 import html, pathlib, shutil, subprocess, sys, tempfile
-H = pathlib.Path(__file__).parent; V = "21"
+H = pathlib.Path(__file__).parent; V = "26"
 HOME, L1 = "../../", "../../level-1/"   # the home page of the course, and level 1
 LIST = [("choose/", "Lesson 6", "Agent, fixed steps, or no AI?"), ("tools/", "Lesson 7", "Tools"), ("loop/", "Lesson 8", "The agent loop"), ("check/", "Lesson 9", "Did it do well?"), ("paid/", "Challenge", "Paid twice?")]
 SAYS = {"Lesson 6": "An agent chooses its own next step. When is that worth it, and when is a rule enough?", "Lesson 7": "What a model can ask your code to do, and what comes back. You will be the model.", "Lesson 8": "Ask, run, read, and again, until something stops it. Was that the right moment?", "Lesson 9": "How to test an agent by what it did, and not by what it says.", "Challenge": "The four ideas together, with money: some invoices arrived two times."}
@@ -77,13 +77,14 @@ import hero from '../../base/hero.js?v={V}';
 <p class="what-is">Level 2. A model that can look, decide, and look again.</p>
 <div class="end"><h1>Your first<br>agent</h1><p class="why">Four lessons and a challenge. At the end, you can say if a job needs an agent, give it good tools, know why it stopped, and test what it did.</p></div>
 </section>
+<section class="way"><div class="mv" id="mv" data-level="2"><div class="mv-field"><canvas aria-hidden="true"></canvas></div></div></section>
 <nav class="ix" aria-label="Level 2"><ol>
 ''' + "\n".join(f'<li><a href="{u}"><small>{n}</small><b>{t}</b><span>{SAYS[n]}</span></a></li>' for u, n, t in LIST) + f'''
 <li><a href="first-agent-notebook/"><small>Notebook</small><b>See it work</b><span>The same cases, with the real answers. You decide if the work is right, and you can put your own model to work.</span></a></li>
 <li><a href="first-agent-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It asks for your case, says when a simpler thing is enough, and you decide.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons follow one example, an agent that looks for the cause of an alert in an online shop. It is only the example. Each lesson ends in another job, such as a travel agency, a clinic, or a school, and the challenge is about invoices. The answers are real. Most of them are from a large model of today, and a few from a small one that fails more. In each lesson there is a small program that you can run without a key. If words such as prompt or context are new for you, start with <a href="../level-1/">level 1</a>.</p>
-</main><script type="module">
+</main><script src="../base/move.js?v={V}"></script><script src="../base/way.js?v={V}"></script><script type="module">
 import hero from '../base/hero.js?v={V}';
 const core = [.36, .32, .28, .36];
 hero([[core], [core, [.18, .47, .18, .05], [.64, .47, .18, .05], [.475, .16, .05, .16], [.475, .68, .05, .16], [0, .4, .18, .2], [.82, .4, .18, .2], [.41, 0, .18, .16], [.41, .84, .18, .16]]], {{ shape: 1.3 }});

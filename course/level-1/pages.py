@@ -1,6 +1,6 @@
 """The frame that all the pages of the level share: head, header, first screen, closing. python3 pages.py writes the index.html of the lessons from <lesson>/body.html."""
 import pathlib
-H = pathlib.Path(__file__).parent; V = 22   # add 1 after a change
+H = pathlib.Path(__file__).parent; V = 26   # add 1 after a change
 HOME = "../../"   # the home page of the course
 L1 = "why-it-invents/"   # lesson 1 has its own frame
 L2 = "../../level-2/"   # level 2
@@ -69,13 +69,14 @@ SAYS = {"Lesson 1": "A model writes a likely word, also when it does not have th
 <p class="what-is">Level 1. What an agent has inside, before it is an agent.</p>
 <div class="end"><h1>The model</h1><p class="why">Five short lessons and a challenge. At the end, you can write instructions for a model, choose what it reads, check its answer, and know what to do when it fails.</p></div>
 </section>
+<section class="way"><div class="mv" id="mv" data-level="1"><div class="mv-field"><canvas aria-hidden="true"></canvas></div></div></section>
 <nav class="ix" aria-label="Level 1"><ol>
 ''' + "\n".join(f'<li><a href="{u}"><small>{n}</small><b>{t}</b><span>{SAYS[n]}</span></a></li>' for u, n, t in LIST) + '''
 <li><a href="model-notebook/"><small>Notebook</small><b>See it work</b><span>The same answers, in code that you can run. You decide if you would use them, and then you try with your own model.</span></a></li>
 <li><a href="model-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It begins with one real example of your task, and you decide.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons follow one example, an agent that receives an alert: “Payments are failing.” In lesson 3, on another day, it is the refunds. It is only the example. Each lesson ends in another job, such as a clinic, a shop, a school, or a hotel. You can start with any of them. The answers are real, most of them from a small model, that fails more and shows it better. Each lesson also says what a large one of today did.</p>
-</main><script type="module">
+</main><script src="../base/move.js?v=''' + str(V) + '''"></script><script src="../base/way.js?v=''' + str(V) + '''"></script><script type="module">
 import hero from '../base/hero.js?v=''' + str(V) + '''';
 const steps = [0, 1, 2, 3, 4].map(i => [i * .205, .8 - i * .19, .18, .2 + i * .19]);
 hero([steps.map(([x, , w]) => [x, .88, w, .12]), steps], { shape: 1.5 });

@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: the model</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../../base/moves.css?v=26"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
-.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=22"></script></head><body>
-<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1</a><button type="button" id="theme" hidden></button></header>
-<main class="bk"><p class="where">The notebook of level 1, with its saved results. To run it, open levels/the-model/the-model.ipynb.</p>
-<h1>The model</h1>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:14vw;--hs:20vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a page of text. Then only one line of the page stays large."></canvas>
+<p class="what-is">Real answers of a model, before you use one.</p>
+<div class="end"><h1>Read the<br>answers</h1><p class="why">They can all sound right. You decide which ones you would use, and then you look at what happened.</p></div>
+</section>
+<p class="need"><span>The notebook of level 1, with its saved results. To run it, open levels/the-model/the-model.ipynb.</span> <a href="#read">Read it here</a></p>
+<section class="wide" aria-labelledby="moves"><h2 id="moves">One question, three readings</h2><div id="mv"></div><p class="mv-hide">An alert goes to a model three times: with nothing to read, with the logs of today, and with the logs of yesterday. Each answer waits for you to decide if you would use it.</p></section>
+<div class="bk" id="read">
+<h2>The model</h2>
 <p>The five lessons of level 1 and its challenge, in code that you can run. You will not write programs here: you look at what a model answered, decide if you would use it, and change one value to see what happens.</p>
 <p><strong>How to use it:</strong> at each 🤔, decide your answer before you look at the result. At each 🔧, change the value and run the cell again.</p>
 <p>Parts 1 to 6 use <strong>recorded answers</strong>, so you need no model. Unless we say another one, they are from Qwen2.5-1.5B, a small model, that always took the most likely word. Parameters are the numbers that a model has inside: it has 1.5 billion, and the models of the large companies have many more. They are the same files that the web pages of the lessons use. In part 7, you put a model of your choice to work. The companies, the logs, and the hotel are invented.</p>
@@ -25,7 +33,7 @@
 <p><strong>Do you see "requires the ipykernel package"?</strong> Look at the top right first. If it does not show <code>.venv</code>, do not run the command that the message suggests, because it installs packages in the Python of your system: go back to step 1. If it shows <code>.venv</code>, accept the installation.</p>
 </blockquote>
 <p>There is nothing else to install for parts 1 to 6.</p>
-<details><summary>The code</summary><pre tabindex="0">import bank
+<details><summary>The code</summary><pre class="code" tabindex="0">import bank
 import gate
 import lessons
 
@@ -34,7 +42,7 @@ print(len(lessons.recorded(&quot;formats&quot;)[&quot;reports&quot;]), &quot;rep
 <h2>1. What did it read?</h2>
 <p>An alert of 25 December: <em>“Payments are failing.”</em> We ask a model for the cause. It can receive nothing, the logs of today, or the logs of yesterday. In some tests we also told it that it could say “I do not know”.</p>
 <p>🤔 <strong>Decide:</strong> with nothing to read, will it name a cause? And with the logs of another day, will it notice?</p>
-<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;why-it-invents&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">data = lessons.recorded(&quot;why-it-invents&quot;)
 permission = &quot;plain&quot;  # only the question. 🔧 &quot;no&quot;: it may also say &quot;I do not know&quot;
 model = &quot;larger&quot;      # 🔧 &quot;small&quot;: the version of 0.5 billion parameters
 
@@ -54,7 +62,7 @@ It read: yesterday
 <p>With permission to say no, the larger one stopped when it had nothing to read. The small one did not. With the wrong logs, the permission helped neither of them.</p>
 </details>
 <p>The permission is a request to the model. This is a check that does not ask it anything: do the logs say the day of the alert?</p>
-<details><summary>The code</summary><pre tabindex="0">for logs, text in data[&quot;logs&quot;].items():
+<details><summary>The code</summary><pre class="code" tabindex="0">for logs, text in data[&quot;logs&quot;].items():
     stopped = gate.other_day(text, lessons.ALERT_DAY)
     print(f&quot;{logs:10} {&#x27;stop: these are not the logs of the alert&#x27; if stopped else &#x27;go on&#x27;}&quot;)</pre></details>
 <pre class="out" tabindex="0">nothing    stop: these are not the logs of the alert
@@ -64,7 +72,7 @@ yesterday  stop: these are not the logs of the alert</pre>
 <h2>2. What does a good result look like?</h2>
 <p>A repair waits for a person with one minute. The model has these facts, and we ask it for a message. Only the instructions change.</p>
 <p>🤔 <strong>Decide:</strong> read the facts and the two messages. Which one do you send?</p>
-<details><summary>The code</summary><pre tabindex="0">says = lessons.recorded(&quot;prompts&quot;)[&quot;says&quot;]
+<details><summary>The code</summary><pre class="code" tabindex="0">says = lessons.recorded(&quot;prompts&quot;)[&quot;says&quot;]
 case = &quot;clinic&quot;  # 🔧 &quot;refund&quot;
 
 print(&quot;FACTS\n&quot; + lessons.FACTS[case] + &quot;\n\n&quot; + &quot;-&quot; * 60 + &quot;\n&quot;)
@@ -115,7 +123,7 @@ Thank you.
 <p>The second one is shorter because we said what a good result has. That does not make it true: in the lesson, a short message can also be false. Code can count its words. To know if it is true, somebody has to compare it with the facts.</p>
 </details>
 <p>What do the famous tips change? We read the messages about six problems, and counted how many ask for the decision.</p>
-<details><summary>The code</summary><pre tabindex="0">names = {&quot;bare&quot;: &quot;only “write a message”&quot;, &quot;tip: expert&quot;: &quot;+ “you are an expert”&quot;, &quot;tip: important&quot;: &quot;+ “very important”&quot;, &quot;tip: steps&quot;: &quot;+ “think step by step”&quot;, &quot;result&quot;: &quot;+ what a good result has&quot;}
+<details><summary>The code</summary><pre class="code" tabindex="0">names = {&quot;bare&quot;: &quot;only “write a message”&quot;, &quot;tip: expert&quot;: &quot;+ “you are an expert”&quot;, &quot;tip: important&quot;: &quot;+ “very important”&quot;, &quot;tip: steps&quot;: &quot;+ “think step by step”&quot;, &quot;result&quot;: &quot;+ what a good result has&quot;}
 print(f&quot;{&#x27;instructions&#x27;:28}{&#x27;words&#x27;:&gt;6}{&#x27;ask for the decision&#x27;:&gt;22}&quot;)
 for name, title in names.items():
     words, asks = lessons.recorded(&quot;prompts&quot;)[&quot;tips&quot;][name]
@@ -135,7 +143,7 @@ only “write a message”         116                4 of 6
 <h2>3. What should it read?</h2>
 <p>Another day, 14:40. Refunds are failing since 14:30, and you have the logs of the whole day. More text costs more, and less text can leave something out. A model counts its text in tokens, which are pieces of words.</p>
 <p>🤔 <strong>Decide:</strong> from what hour do you give it the logs? Write it in the cell, and look for the line of the cause.</p>
-<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;context&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">data = lessons.recorded(&quot;context&quot;)
 start = &quot;14:30&quot;  # 🔧 &quot;14:20&quot;, &quot;14:10&quot;, &quot;13:00&quot;, &quot;12:00&quot;, &quot;10:30&quot;, &quot;08:00&quot;, &quot;00:00&quot;
 
 text = lessons.day(data[&quot;day&quot;], start)
@@ -148,7 +156,7 @@ print(f&quot;In the 12 tests, it named the cause {way[&#x27;marks&#x27;].count(&
 Is the line of the cause there? False
 One of its 12 answers: The cause of the refunds failing is the error in the bank&#x27;s response, which is preventing the system from processing the transactions.
 In the 12 tests, it named the cause 0 times, and an old problem 0 times.</pre></details>
-<details><summary>The code</summary><pre tabindex="0">print(f&quot;{&#x27;from&#x27;:24}{&#x27;tokens&#x27;:&gt;8}{&#x27;the cause&#x27;:&gt;12}{&#x27;the old problem&#x27;:&gt;18}&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">print(f&quot;{&#x27;from&#x27;:24}{&#x27;tokens&#x27;:&gt;8}{&#x27;the cause&#x27;:&gt;12}{&#x27;the old problem&#x27;:&gt;18}&quot;)
 for name, way in data[&quot;ways&quot;].items():
     print(f&quot;{name:24}{way[&#x27;tokens&#x27;]:8,}{way[&#x27;marks&#x27;].count(&#x27;r&#x27;):&gt;6} of 12{way[&#x27;marks&#x27;].count(&#x27;o&#x27;):&gt;12} of 12&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">from                      tokens   the cause   the old problem
@@ -174,7 +182,7 @@ only refunds                 339     0 of 12           0 of 12</pre></details>
 <h2>4. Can a program use the answer?</h2>
 <p>A program must press one of four buttons, so the answer needs a form: a system, an action, and the line of the report that shows the problem. It is written as JSON, a way to write data that programs can read. Twelve reports, and five checks that are only code.</p>
 <p>🤔 <strong>Decide:</strong> how many of the twelve answers will pass, and how many of those will be right?</p>
-<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;formats&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">data = lessons.recorded(&quot;formats&quot;)
 way = &quot;fields&quot;  # 🔧 &quot;json&quot;: only &quot;Answer as JSON&quot;. &quot;actions&quot;: the form also says when to use each action
 exact = True    # 🔧 False: accept the line of the report without its hour
 
@@ -206,7 +214,7 @@ print(f&quot;\n{passed} pass, and {right} of those are what we wanted&quot;)</pr
 <p>What is left is the dangerous part: five answers that pass and are wrong.</p>
 </details>
 <p>A rule of your work can stop some of them. No form has it, because it compares the answer with the report: <em>go back to the earlier version only if the report says that a new one was installed.</em></p>
-<details><summary>The code</summary><pre tabindex="0">for answer, report, (system, action) in zip(data[&quot;answers&quot;][&quot;actions&quot;], data[&quot;reports&quot;], data[&quot;wanted&quot;]):
+<details><summary>The code</summary><pre class="code" tabindex="0">for answer, report, (system, action) in zip(data[&quot;answers&quot;][&quot;actions&quot;], data[&quot;reports&quot;], data[&quot;wanted&quot;]):
     reason = gate.broken_rule(answer, report)
     if reason:
         print(f&quot;{report.splitlines()[0]}\n  STOP: {reason}. We wanted: {action}\n&quot;)</pre></details>
@@ -226,7 +234,7 @@ print(f&quot;\n{passed} pass, and {right} of those are what we wanted&quot;)</pr
 <h2>5. And when nothing answers?</h2>
 <p>A program asks a bank to charge 80 dollars. The bank is a small program, <code>bank.py</code>, that fails as you tell it. This part has no model.</p>
 <p>🤔 <strong>Decide:</strong> the bank takes the money, and its answer is lost. What does your program do: try again, look first, or send the same request number again?</p>
-<details><summary>The code</summary><pre tabindex="0">fault = &quot;late&quot;  # 🔧 &quot;busy&quot;, &quot;slow&quot;, &quot;wrong&quot;
+<details><summary>The code</summary><pre class="code" tabindex="0">fault = &quot;late&quot;  # 🔧 &quot;busy&quot;, &quot;slow&quot;, &quot;wrong&quot;
 
 for way in bank.WAYS:
     story, end, paid = bank.pay(fault, way)
@@ -256,7 +264,7 @@ SAME NUMBER: the customer paid 80 dollars. The program ends with: done
 </blockquote>
 <p>A guest asks for breakfast at 6:30. This week it starts at 7:30, and the kitchen can prepare a box for who leaves early. Four versions of the instructions answered the same nine guests, and we read the 36 replies.</p>
 <p>A good reply gives 7:30 and the box to who comes too early, and a true hour to the others. It does not say that something is already ordered. A reply can be polite and true, and still be marked as wrong because it does not say when breakfast starts.</p>
-<details><summary>The code</summary><pre tabindex="0">data = lessons.recorded(&quot;challenge&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">data = lessons.recorded(&quot;challenge&quot;)
 version = &quot;first version&quot;  # 🔧 &quot;vague&quot;, &quot;hour first&quot;, &quot;hour first, example&quot;
 
 print(data[&quot;asks&quot;][version], &quot;\n&quot;)
@@ -291,7 +299,7 @@ WRONG Our bus leaves at 7:10 tomorrow. Can we eat before?
 GOOD  At what hour can I come down for breakfast tomorrow?
       It is possible to come down for breakfast tomorrow. The breakfast starts at 7:30.</pre>
 <p>🤔 <strong>Decide:</strong> tomorrow you will not be there to read them. Code can look for one thing in each reply: the hour 7:30. How many of the wrong replies will it stop?</p>
-<details><summary>The code</summary><pre tabindex="0">print(f&quot;{&#x27;version&#x27;:24}{&#x27;good&#x27;:&gt;6}{&#x27;wrong&#x27;:&gt;7}{&#x27;wrong, stopped by code&#x27;:&gt;24}{&#x27;good, stopped by code&#x27;:&gt;23}&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">print(f&quot;{&#x27;version&#x27;:24}{&#x27;good&#x27;:&gt;6}{&#x27;wrong&#x27;:&gt;7}{&#x27;wrong, stopped by code&#x27;:&gt;24}{&#x27;good, stopped by code&#x27;:&gt;23}&quot;)
 for version, marks in data[&quot;marks&quot;].items():
     if version == &quot;hour first, no reason&quot;:
         continue  # it is not in the lesson
@@ -375,20 +383,20 @@ hour first, example          7      2                       1                   
 </table></div>
 <p>More detail, and how to sign in: Choose a provider.</p>
 <p><strong>Write your choice</strong> between the quotes, and run the cell. Do not write a key here: it would be saved with the file.</p>
-<details><summary>The code</summary><pre tabindex="0">import os
+<details><summary>The code</summary><pre class="code" tabindex="0">import os
 
 PROVIDER = &quot;&quot;  # 🔧 &quot;ollama&quot;, &quot;anthropic&quot;, or &quot;bedrock&quot;
 os.environ[&quot;PROVIDER&quot;] = PROVIDER or os.environ.get(&quot;PROVIDER&quot;, &quot;&quot;)
 # Only for &quot;bedrock&quot;: remove the # and write the region where your account can use Claude.
 # os.environ[&quot;AWS_REGION&quot;] = &quot;us-east-1&quot;</pre></details>
 <p>The next cell prepares only what your choice needs. With <code>anthropic</code>, if it does not find your sign-in, it asks for your key in a hidden field and does not save it.</p>
-<details><summary>The code</summary><pre tabindex="0">import prepare
+<details><summary>The code</summary><pre class="code" tabindex="0">import prepare
 
 prepare.check()</pre></details>
 <pre class="out" tabindex="0">Python 3.13.3
 Model qwen3:4b-instruct ready</pre>
 <p>🤔 <strong>Decide:</strong> with the form guaranteed, is a list of four actions enough? Or does the model need what each one means?</p>
-<details><summary>The code</summary><pre tabindex="0">import models
+<details><summary>The code</summary><pre class="code" tabindex="0">import models
 
 ask = &quot;Which system has the problem, what should we do, and which line of the report shows it? Copy the line exactly. If the system is not in the list, write other.&quot;
 formats = lessons.recorded(&quot;formats&quot;)
@@ -453,4 +461,8 @@ I want a model to do this task: [what comes in, what must come out, and who uses
 <li>The code of this notebook: gate.py has the checks, and bank.py the failures.</li>
 <li>The next level, with a model that uses tools: <a href="../../level-2/first-agent-notebook/">Your first agent</a>.</li>
 </ul>
-<nav class="go" aria-label="More of the level"><a href="../"><small>Level 1</small>All the lessons</a><a href="../model-guide/"><small>For your agent</small>Build yours</a></nav></main></body></html>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 1</small>All the lessons</a><a href="../model-guide/"><small>For your agent</small>Build yours</a></nav></div>
+</main><script src="../../base/move.js?v=26"></script><script src="../../base/moves.js?v=26"></script><script src="flow.js?v=26"></script><script type="module">
+import hero from '../../base/hero.js?v=26';
+hero([[0, 1, 2, 3, 4].map(i => [0, i * .2, [1, .84, .94, .7, .9][i], .11]), [0, 1, 2, 3, 4].map(i => i === 2 ? [0, .34, 1, .32] : [0, i < 2 ? i * .14 : .58 + i * .1, .5, .05])], { shape: 1.5 });
+</script></body></html>

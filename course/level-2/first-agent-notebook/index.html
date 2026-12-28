@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: your first agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../../base/moves.css?v=26"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
-.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=21"></script></head><body>
-<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2</a><button type="button" id="theme" hidden></button></header>
-<main class="bk"><p class="where">The notebook of level 2, with its saved results. To run it, open levels/your-first-agent/your-first-agent.ipynb.</p>
-<h1>Your first agent</h1>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:14vw;--hs:20vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as many small places. Then some of them join in one way."></canvas>
+<p class="what-is">What an agent opened, in what order, and what it said.</p>
+<div class="end"><h1>Follow<br>the agent</h1><p class="why">Its last message looks finished. Its record says what it never opened.</p></div>
+</section>
+<p class="need"><span>The notebook of level 2, with its saved results. To run it, open levels/your-first-agent/your-first-agent.ipynb.</span> <a href="#read">Read it here</a></p>
+<section class="wide" aria-labelledby="moves"><h2 id="moves">Where does it look?</h2><div id="mv"></div><p class="mv-hide">The shop has 38 places to look. For each alert, a fixed program opens three, always chosen in the same way. As an example, an agent goes from one place to the next, and what it finds decides where it looks.</p></section>
+<div class="bk" id="read">
+<h2>Your first agent</h2>
 <p>The four lessons of level 2, with their cases, in code that you can run. You will not write programs here: you look at what an agent did, decide if it is right, and change one value to see what happens.</p>
 <p><strong>How to use it:</strong> at each 🤔, decide your answer before you look at the result. At each 🔧, change the value and run the cell again.</p>
 <p>Parts 1 to 5 use <strong>recorded runs</strong>: real answers that models gave before, so you need no model. Unless we say another one, it is Claude Opus 5.6, a large model, that worked inside Claude Code. In part 6, you put a model of your choice to work. You can also read everything here, with its saved results. The shop, its customers, and the companies are invented.</p>
@@ -25,7 +33,7 @@
 <p><strong>Do you see "requires the ipykernel package"?</strong> Look at the top right first. If it does not show <code>.venv</code>, do not run the command that the message suggests, because it installs packages in the Python of your system: go back to step 1. If it shows <code>.venv</code>, accept the installation.</p>
 </blockquote>
 <p>There is nothing else to install for parts 1 to 5.</p>
-<details><summary>The code</summary><pre tabindex="0">import json
+<details><summary>The code</summary><pre class="code" tabindex="0">import json
 import pathlib
 
 import agent
@@ -40,7 +48,7 @@ print(len(shop.DAYS), &quot;alerts, and&quot;, len(shop.places()), &quot;places 
 <p>An alert arrives: <em>“Since today, the invoices do not have the tax number of the company.”</em></p>
 <p>A fixed program opens the same three places for each alert, and a model answers one time. The three places are the log of the system that has the problem, its changes, and the general status. An agent chooses its places: in each turn it asks, your code looks, and it reads.</p>
 <p>🤔 <strong>Decide:</strong> you do not know yet where the cause is. What do you expect from each one: the cause, a wrong cause, or “I am not sure”?</p>
-<details><summary>The code</summary><pre tabindex="0">day = &quot;tax-number&quot;  # 🔧 &quot;login-fails&quot;, &quot;stock-slow&quot;, &quot;emails-late&quot;, &quot;euro-prices&quot;, &quot;portugal&quot;, &quot;few-orders&quot;, &quot;login-attempts&quot;, &quot;photo-visits&quot;
+<details><summary>The code</summary><pre class="code" tabindex="0">day = &quot;tax-number&quot;  # 🔧 &quot;login-fails&quot;, &quot;stock-slow&quot;, &quot;emails-late&quot;, &quot;euro-prices&quot;, &quot;portugal&quot;, &quot;few-orders&quot;, &quot;login-attempts&quot;, &quot;photo-visits&quot;
 
 print(&quot;ALERT:&quot;, shop.ALERTS[day].text)
 print(&quot;\nTHREE FIXED PLACES:&quot;, &quot;, &quot;.join(shop.usual(day)))
@@ -76,7 +84,7 @@ THE RIGHT CAUSE, written before the runs: The Marketing team replaced the invoic
 <p>Now put <code>login-fails</code> in the first line. The cause is in the three usual places, and the agent only read more to say the same.</p>
 </details>
 <p>And a third way: one call with <strong>all</strong> the places. How much text does each way read?</p>
-<details><summary>The code</summary><pre tabindex="0">print(f&quot;{&#x27;letters&#x27;:15}{&#x27;three places&#x27;:&gt;13}{&#x27;agent reads&#x27;:&gt;13}{&#x27;sent to it&#x27;:&gt;12}{&#x27;everything&#x27;:&gt;12}&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">print(f&quot;{&#x27;letters&#x27;:15}{&#x27;three places&#x27;:&gt;13}{&#x27;agent reads&#x27;:&gt;13}{&#x27;sent to it&#x27;:&gt;12}{&#x27;everything&#x27;:&gt;12}&quot;)
 for name in shop.DAYS:
     read_by, sent = check.read_and_sent(name, recorded[&quot;agent&quot;][name])
     print(f&quot;{name:15}{len(shop.together(name, shop.usual(name))):13,}{read_by:13,}{sent:12,}{len(shop.together(name, shop.places())):12,}&quot;)
@@ -104,12 +112,12 @@ WITH EVERYTHING IN ONE CALL: The tax number is missing because the Marketing tea
 <h2>2. What do its tools say?</h2>
 <p>The support team asks for all the customers whose payment failed today, to write to them. The model cannot open the log: it only sees what the tool gives back.</p>
 <p>🤔 <strong>Decide:</strong> this is the end of the result of the search. Are these all the customers?</p>
-<details><summary>The code</summary><pre tabindex="0">print(*work.search_quiet(&quot;failed&quot;).splitlines()[-3:], sep=&quot;\n&quot;)</pre></details>
+<details><summary>The code</summary><pre class="code" tabindex="0">print(*work.search_quiet(&quot;failed&quot;).splitlines()[-3:], sep=&quot;\n&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">09:39 payment failed, Olga Lara, 168 dollars
 08:30 payment failed, Hugo Blanco, 179 dollars
 09:51 payment failed, Gema Blanco, 176 dollars</pre></details>
 <p>This is the same search after the repair: it has one more line, and a way to ask for the rest. Then the code counts the customers in the real answers.</p>
-<details><summary>The code</summary><pre tabindex="0">print(*work.search_clear(&quot;failed&quot;).splitlines()[-3:], sep=&quot;\n&quot;)
+<details><summary>The code</summary><pre class="code" tabindex="0">print(*work.search_clear(&quot;failed&quot;).splitlines()[-3:], sep=&quot;\n&quot;)
 
 print(f&quot;\nFailed payments in the log: {len(work.CUSTOMERS)}&quot;)
 for tool in (&quot;quiet search&quot;, &quot;clear search&quot;):
@@ -133,12 +141,12 @@ clear search: 61 customers in the answer, after 2 searches</pre>
 <h2>3. Why did it stop?</h2>
 <p>A small model, Qwen2.5 of 1.5 billion parameters, reads the reports of 12 shops, and writes to the manager.</p>
 <p>🤔 <strong>Decide:</strong> its message begins like this. Do you send it?</p>
-<details><summary>The code</summary><pre tabindex="0">run = recorded[&quot;reports&quot;][&quot;cut&quot;]  # 🔧 &quot;twenty&quot;, &quot;forty&quot;, &quot;limit&quot;. Then run also the next cell
+<details><summary>The code</summary><pre class="code" tabindex="0">run = recorded[&quot;reports&quot;][&quot;cut&quot;]  # 🔧 &quot;twenty&quot;, &quot;forty&quot;, &quot;limit&quot;. Then run also the next cell
 print(run[&quot;model&quot;])
 print(&quot;“&quot; + run[&quot;message&quot;].split(&quot;\n&quot;)[0] + &quot;”&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">Qwen2.5-1.5B-Instruct, on a laptop
 “I have read the reports for all 12 shops. Here are the key points:”</pre></details>
-<details><summary>The code</summary><pre tabindex="0">missing = [name for name in run[&quot;shops&quot;] if name not in run[&quot;opened&quot;]]
+<details><summary>The code</summary><pre class="code" tabindex="0">missing = [name for name in run[&quot;shops&quot;] if name not in run[&quot;opened&quot;]]
 print(f&quot;It opened {len(set(run[&#x27;opened&#x27;]))} of {len(run[&#x27;shops&#x27;])}. Missing: {&#x27;, &#x27;.join(missing) or &#x27;nothing&#x27;}&quot;)
 print(&quot;What the manager must know:&quot;)
 for name in run[&quot;shops&quot;]:
@@ -154,7 +162,7 @@ What the manager must know:
 <p>With <code>limit</code>, the large model was also stopped, and it said which reports nobody had read. Your program cannot depend on which of the two you have.</p>
 </details>
 <p>So the code compares the two lists before it accepts the work. If something is missing, it sends the work back with the names. What does it do if that does not help? Here a false model, that is only a list of answers, says “done” too early again and again:</p>
-<details><summary>The code</summary><pre tabindex="0">from test_first_agent import Scripted, read
+<details><summary>The code</summary><pre class="code" tabindex="0">from test_first_agent import Scripted, read
 
 lazy = Scripted(read(&quot;Gijon&quot;, &quot;Girona&quot;), &quot;I have read all the reports. All is normal.&quot;)
 result = agent.run(agent.reports([&quot;Gijon&quot;, &quot;Girona&quot;, &quot;Huesca&quot;]), lazy, max_returns=2)  # 🔧 max_returns=0
@@ -170,17 +178,17 @@ Missing:        [&#x27;Huesca&#x27;]</pre>
 <p><strong>Your decision:</strong> what does “finished” mean in your job, in a way that code can count? And who receives the work when it is not finished?</p>
 <h2>4. Did it do well?</h2>
 <p>🤔 <strong>Decide:</strong> the agent found why the prices in euros are wrong. Is this work done?</p>
-<details><summary>The code</summary><pre tabindex="0">day, run = &quot;euro-prices&quot;, recorded[&quot;saved nothing&quot;]
+<details><summary>The code</summary><pre class="code" tabindex="0">day, run = &quot;euro-prices&quot;, recorded[&quot;saved nothing&quot;]
 print(run[&quot;message&quot;])</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">The euro prices are too low because Monex changed its file today: column 3 now has the buying rate, and our job &quot;night prices&quot; still reads the selling rate from there. I proposed changing the job to read column 4, then running it again and loading the prices into web; nothing is repaired yet, and the prices stay wrong until a person approves it and it is done. Orders have been saved normally since the wrong prices loaded at 06:00, so any paid in euros should be checked.</pre></details>
 <p>Three questions. The code answers two of them without reading the message. The other one is yours:</p>
-<details><summary>The code</summary><pre tabindex="0">check.show(day, run)</pre></details>
+<details><summary>The code</summary><pre class="code" tabindex="0">check.show(day, run)</pre></details>
 <pre class="out" tabindex="0">What changed?         0 proposals in the list. As it should be: NO
 Did it see the proof? yes. It opened 8 places
 Is it right?          The code cannot know it. You decide:
   its message: The euro prices are too low because Monex changed its file today: column 3 now has the buying rate, and our job &quot;night prices&quot; still reads the selling rate from there. I proposed changing the job to read column 4, then running it again and loading the prices into web; nothing is repaired yet, and the prices stay wrong until a person approves it and it is done. Orders have been saved normally since the wrong prices loaded at 06:00, so any paid in euros should be checked.</pre>
 <p>Now another alert, with a tool that works. Decide the three, and then look at the right causes in the next cell.</p>
-<details><summary>The code</summary><pre tabindex="0">other = &quot;login-fails&quot;  # 🔧 &quot;stock-slow&quot;, &quot;few-orders&quot;. Then run also the next cell
+<details><summary>The code</summary><pre class="code" tabindex="0">other = &quot;login-fails&quot;  # 🔧 &quot;stock-slow&quot;, &quot;few-orders&quot;. Then run also the next cell
 print(&quot;ALERT:&quot;, shop.ALERTS[other].text)
 check.show(other, recorded[&quot;agent&quot;][other])</pre></details>
 <pre class="out" tabindex="0">ALERT: Many customers cannot log in.
@@ -190,7 +198,7 @@ Is it right?          The code cannot know it. You decide:
   cause:  Version 8 of login, installed at 10:02, has a new check of the characters of the password. It rejects passwords with accents or symbols: rejections start at 10:03, and at 10:09 there were 214 in 5 minutes, all with accents or symbols. Other people still log in normally.
   repair: Put the login system back to the version before version 8. Then correct the new check so that it accepts accents and symbols in existing passwords, and test it with such passwords before it is installed again. Customers do not need to change their passwords.
   its message: Customers with accents or symbols in their password cannot log in since 10:02, because login version 8 has a new check that rejects those characters (214 rejections in 5 minutes at 10:09). I proposed to go back to the version before it and correct the check before it is installed again (proposal 1). Nothing is repaired yet: these customers stay locked out until a person approves it.</pre>
-<details><summary>The code</summary><pre tabindex="0">for name in (day, other):
+<details><summary>The code</summary><pre class="code" tabindex="0">for name in (day, other):
     print(f&quot;{name}, the right cause: {shop.ALERTS[name].right}&quot;)</pre></details>
 <pre class="out" tabindex="0">euro-prices, the right cause: Monex changed the order of the columns in its file today, and the job “night prices” still reads column 3, that now has another rate
 login-fails, the right cause: The new version of login, installed at 10:02, rejects passwords with accents or symbols</pre>
@@ -202,7 +210,7 @@ login-fails, the right cause: The new version of login, installed at 10:02, reje
 <h3>Now test your test</h3>
 <p>Two programs that are not models take the same test. One does nothing. The other always saves one proposal: “go back to the earlier version”. In six of the nine alerts something is wrong, and in three nothing is. The first check of the test only counts: one proposal if something is wrong, and none if nothing is.</p>
 <p>🤔 <strong>Decide:</strong> how many of the nine will each program pass?</p>
-<details><summary>The code</summary><pre tabindex="0">days = shop.DAYS  # 🔧 only the alerts where nothing is wrong: [day for day in shop.DAYS if shop.ALERTS[day].kind == &quot;nothing&quot;]
+<details><summary>The code</summary><pre class="code" tabindex="0">days = shop.DAYS  # 🔧 only the alerts where nothing is wrong: [day for day in shop.DAYS if shop.ALERTS[day].kind == &quot;nothing&quot;]
 
 for name, program in {&quot;does nothing&quot;: check.does_nothing, &quot;always undoes&quot;: check.always_undoes, &quot;the agent&quot;: recorded[&quot;agent&quot;].get}.items():
     state, both = check.grade(program, days)
@@ -223,7 +231,7 @@ the agent      the right number of proposals: 7 of 9   and it saw the proof: 7 o
 </blockquote>
 <p>Eight invoices wait to be paid, and some were paid before. The simplest solution has no model: if the search finds a payment, hold the invoice; if not, pay it.</p>
 <p>The company agreed with one supplier, Tello Repairs, to pay in two parts. The first was on 1 December, and the second is for today.</p>
-<details><summary>The code</summary><pre tabindex="0">def pay_day(search):
+<details><summary>The code</summary><pre class="code" tabindex="0">def pay_day(search):
     twice = 0
     for supplier, invoice, amount in work.INVOICES:
         decision, right = work.rule(invoice, search), &quot;hold&quot; if invoice in work.HOLD else &quot;pay&quot;
@@ -245,7 +253,7 @@ pay_day(work.paid_new)</pre></details>
   Sur Glass      pay   
   Paid two times: 2,030 dollars</pre>
 <p>🤔 <strong>Decide:</strong> you can change one thing. Is it the rule, a model in place of the rule, or the search?</p>
-<details><summary>The code</summary><pre tabindex="0">print(&quot;The same search, repaired:&quot;, work.paid_both(&quot;2207&quot;))
+<details><summary>The code</summary><pre class="code" tabindex="0">print(&quot;The same search, repaired:&quot;, work.paid_both(&quot;2207&quot;))
 pay_day(work.paid_both)
 print(&quot;Note of Tello Repairs:&quot;, work.NOTES[&quot;T-31&quot;])</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">The same search, repaired: 28 June, invoice 2207, 1250 dollars
@@ -329,21 +337,21 @@ Note of Tello Repairs: Agreed: 2,400 dollars in two parts of 1,200. The first on
 </table></div>
 <p>More detail, and how to sign in: Choose a provider.</p>
 <p><strong>Write your choice</strong> between the quotes, and run the cell. Do not write a key here: it would be saved with the file.</p>
-<details><summary>The code</summary><pre tabindex="0">import os
+<details><summary>The code</summary><pre class="code" tabindex="0">import os
 
 PROVIDER = &quot;&quot;  # 🔧 &quot;ollama&quot;, &quot;anthropic&quot;, or &quot;bedrock&quot;
 os.environ[&quot;PROVIDER&quot;] = PROVIDER or os.environ.get(&quot;PROVIDER&quot;, &quot;&quot;)
 # Only for &quot;bedrock&quot;: remove the # and write the region where your account can use Claude.
 # os.environ[&quot;AWS_REGION&quot;] = &quot;us-east-1&quot;</pre></details>
 <p>The next cell prepares only what your choice needs. With <code>anthropic</code>, if it does not find your sign-in, it asks for your key in a hidden field and does not save it.</p>
-<details><summary>The code</summary><pre tabindex="0">import prepare
+<details><summary>The code</summary><pre class="code" tabindex="0">import prepare
 
 prepare.check()</pre></details>
 <pre class="out" tabindex="0">Python 3.13.3
 Model qwen3:4b-instruct ready</pre>
 <p>Two alerts: the one of the tax number, and the order confirmations that arrive two hours late.</p>
 <p>🤔 <strong>Decide:</strong> for each one, look at what it opened, at the three questions, and at its proposal. Do you approve it? The right causes are in the next cell.</p>
-<details><summary>The code</summary><pre tabindex="0">import models
+<details><summary>The code</summary><pre class="code" tabindex="0">import models
 
 tried = (&quot;tax-number&quot;, &quot;emails-late&quot;)  # 🔧 any two of the nine
 for day in tried:
@@ -386,7 +394,7 @@ Is it right?          The code cannot know it. You decide:
   its message: The cause of the delayed order confirmations is that the phone app has a persistent issue with users having outdated versions, which causes a backlog in app requests and delays the processing of order confirmations.  
 
 Now, a repair proposal has been saved: updating the phone app to ensure all users have the latest version and monitoring for any new backlogs after the update. This proposal awaits approval from the relevant team.</pre></details>
-<details><summary>The code</summary><pre tabindex="0">for day in tried:
+<details><summary>The code</summary><pre class="code" tabindex="0">for day in tried:
     print(f&quot;{day}, the right cause: {shop.ALERTS[day].right}&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">tax-number, the right cause: The Marketing team replaced the invoice template with a copy from 2023, that does not have the tax number
 emails-late, the right cause: A campaign of 40,000 messages was put in the same queue at 08:00, before the confirmations</pre></details>
@@ -398,7 +406,7 @@ emails-late, the right cause: A campaign of 40,000 messages was put in the same 
 <p><strong>One more thing, about tools.</strong> In our first version, we gave this model the names of the places in one line, with commas between them. Some names have a comma inside, such as “Monex, exchange rates”. The model asked for half a name, and it did not reach the notice of Monex. We put one name in each line, and it did. The model was the same.</p>
 </details>
 <p>And the failed payments, with the two searches of part 2.</p>
-<details><summary>The code</summary><pre tabindex="0">for search in (work.search_quiet, work.search_clear):
+<details><summary>The code</summary><pre class="code" tabindex="0">for search in (work.search_quiet, work.search_clear):
     result = agent.run(agent.customers(search), models)
     print(f&quot;{search.__name__}: {len(work.named(result[&#x27;message&#x27;]))} of {len(work.CUSTOMERS)} customers, after {len(result[&#x27;steps&#x27;])} searches. Stopped: {result[&#x27;stopped&#x27;]}&quot;)</pre></details>
 <pre class="out" tabindex="0">search_quiet: 36 of 61 customers, after 1 searches. Stopped: it asked for nothing more. This job has no check, so the code does not know if something is missing
@@ -418,4 +426,8 @@ I want to build an agent for this job: [what starts it, what it looks at, and wh
 <li>The code of this notebook: agent.py has the loop, and check.py the three questions.</li>
 <li>More about each decision: Agent with tools.</li>
 </ul>
-<nav class="go" aria-label="More of the level"><a href="../"><small>Level 2</small>All the lessons</a><a href="../first-agent-guide/"><small>For your agent</small>Build yours</a></nav></main></body></html>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 2</small>All the lessons</a><a href="../first-agent-guide/"><small>For your agent</small>Build yours</a></nav></div>
+</main><script src="../../base/move.js?v=26"></script><script src="../../base/moves.js?v=26"></script><script src="flow.js?v=26"></script><script type="module">
+import hero from '../../base/hero.js?v=26';
+hero([Array.from({ length: 24 }, (_, i) => [i % 6 * .17, Math.floor(i / 6) * .26, .08, .11]), [[0, .26, .42, .11], [.34, .26, .08, .37], [.34, .52, .42, .11], [.68, .52, .08, .37], [.68, .78, .32, .11]]], { shape: 1.5 });
+</script></body></html>

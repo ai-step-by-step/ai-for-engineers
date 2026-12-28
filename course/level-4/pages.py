@@ -1,7 +1,7 @@
 """The frame that all the pages of level 4 share: head, header, first screen, small program, closing. python3 pages.py writes each index.html from <lesson>/body.html.
 It runs each small program in an empty folder, with the Python that comes with a Mac, and puts what it printed on the page."""
 import html, pathlib, shutil, subprocess, sys, tempfile
-H = pathlib.Path(__file__).parent; V = "22"
+H = pathlib.Path(__file__).parent; V = "26"
 HOME, L3, PDF = "../../", "../../level-3/", "extraction/"   # the home page of the course, level 3, and the approved practice of lesson 18
 LIST = [("connect/", "Lesson 17", "APIs and MCP"), ("documents/", "Lesson 18", "RAG"), ("outside/", "Lesson 19", "Security"), ("building/", "Challenge", "The building")]
 SAYS = {"Lesson 17": "How an agent reaches other systems, and how to choose which ones to connect.", "Lesson 18": "Answers from your documents: when you need them, and how to search them.", "Lesson 19": "The agent reads what strangers write. How to limit what a lie or an order in a text can do.", "Challenge": "The three ideas together. You prepare an assistant for a building of 60 homes, and then its week begins."}
@@ -76,13 +76,14 @@ rows = [row(u, n, t, SAYS[n]) for u, n, t in LIST]; rows.insert(2, row(PDF, "Pra
 <p class="what-is">Level 4. Give an agent your systems, your documents, and your messages.</p>
 <div class="end"><h1>Connect<br>it</h1><p class="why">Three lessons, a practice, and a challenge. At the end, you can choose what to connect, find the text that is valid, and limit the damage of a lie.</p></div>
 </section>
+<section class="way"><div class="mv" id="mv" data-level="4"><div class="mv-field"><canvas aria-hidden="true"></canvas></div></div></section>
 <nav class="ix" aria-label="Level 4"><ol>
 ''' + "\n".join(rows) + f'''
 <li><a href="connect-notebook/"><small>Notebook</small><b>See it work</b><span>You decide what may reach the model and what may leave, and then you try with your own model.</span></a></li>
 <li><a href="connect-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It draws what goes in and what goes out, and you decide what stays open.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons follow one example, an agent that looks for the cause of an alert in an online shop. It is only the example. Each lesson ends in another job, such as a library, a school, or a company that reads job applications, and the challenge is about a building. The systems are invented, and the answers of the models are real. Each lesson has a small program that you can run without a key. If you want to see first what a tool is, start with <a href="../level-2/tools/">lesson 7</a>.</p>
-</main><script type="module">
+</main><script src="../base/move.js?v={V}"></script><script src="../base/way.js?v={V}"></script><script type="module">
 import hero from '../base/hero.js?v={V}';
 const core = [0, .32, .3, .36], far = [[.72, 0, .28, .22], [.72, .39, .28, .22], [.72, .78, .28, .22]];
 hero([[core, ...far], [core, ...far, [.3, .475, .42, .05], [.48, .09, .05, .82], [.53, .09, .19, .05], [.53, .86, .19, .05]]], {{ shape: 1.4 }});

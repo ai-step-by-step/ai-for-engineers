@@ -9,7 +9,7 @@ const CUBE = (() => {
   const flat = (x, y, z) => [(x - z) / Math.SQRT2 / 1.504, (-y * .9063 + (x + z) / Math.SQRT2 * .4226) / 1.504], rim = [[-1, 1, -1], [1, 1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1], [-1, 1, 1]].map(p => flat(...p));
   return { nets, rim, near: flat(1, 1, 1), back: flat(-1, -1, -1) };
 })();
-window.MOVE = (box, { phases, end, measure, draw, look = () => null, start = true, rest = 3, again = () => api.restart(), tick = () => {} }) => {
+window.MOVE = (box, { phases, end, measure, draw, look = () => null, start = true, rest = 3, again, tick = () => {} }) => {
   if (!box.querySelector('.mv-foot')) box.insertAdjacentHTML('beforeend', '<div class="mv-foot"><p class="mv-say"></p><div class="mv-bar"><button type="button">Back</button><button type="button">Pause</button><button type="button">Next</button></div></div>');
   const field = box.querySelector('.mv-field'), canvas = box.querySelector('canvas'), x = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)'), probe = document.createElement('i'), color = {}, say = box.querySelector('.mv-say'), [back, play, next] = box.querySelectorAll('.mv-bar button');
   probe.hidden = true; box.append(probe);
@@ -42,19 +42,19 @@ window.MOVE = (box, { phases, end, measure, draw, look = () => null, start = tru
   function paint() {
     if (!W || !begun) return; const k = canvas.width / W; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, canvas.width, canvas.height); x.setTransform(k, 0, 0, k, 0, 0); draw(t, kit); tick(t / end());
     const p = phases(), i = at(), done = t >= end() - .02, key = [p[i][1], i, done, playing, !i && t < .3].join('|'); if (key === shown) return; shown = key;
-    say.textContent = p[i][1]; back.disabled = still.matches ? !i : !i && t < .3; next.disabled = i === p.length - 1 && done; { const w = playing ? 'Pause' : 'Play'; play.innerHTML = ICON[w] + w; } play.hidden = still.matches;
+    say.textContent = p[i][1]; back.setAttribute('aria-disabled', still.matches ? !i : !i && t < .3); next.setAttribute('aria-disabled', i === p.length - 1 && done); { const w = playing ? 'Pause' : 'Play'; play.innerHTML = ICON[w] + w; } play.hidden = still.matches;
   }
   function size() { const r = field.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !begun) return; const k = Math.min(2, devicePixelRatio || 1); canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); paints(); measure(place, kit, W, getComputedStyle(field).display === 'block'); paint(); }
   function restart() { begun = true; waited = 0; shown = ''; t = still.matches ? end() : 0; playing = !still.matches; size(); }
   const jump = (to, on, go) => { t = to; playing = on; paint(); const e = go && getComputedStyle(field).display === 'block' && look(at()); if (e) e.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); };
   /** On a phone the parts are one under the other: a new part waits until the reader can see it */
-  const hidden = i => { const e = getComputedStyle(field).display === 'block' && look(i); if (!e) return false; const r = e.getBoundingClientRect(); return r.top > innerHeight - box.querySelector('.mv-foot').offsetHeight - 60 || r.bottom < 0; };
-  back.onclick = () => { const i = at(), p = phases(); if (still.matches) jump(stop(Math.max(0, i - 1)), false, true); else jump(p[t - p[i][0] > .9 ? i : Math.max(0, i - 1)][0], true, true); };
-  next.onclick = () => { const i = at(), p = phases(); if (still.matches) jump(stop(Math.min(p.length - 1, i + 1)), false, true); else if (i + 1 < p.length) jump(p[i + 1][0], true, true); else jump(end(), false); };
+  const hidden = i => { const e = getComputedStyle(field).display === 'block' && look(i); if (!e) return false; const r = e.getBoundingClientRect(); const low = innerHeight - box.querySelector('.mv-foot').offsetHeight; return Math.min(r.bottom, r.top + 130) > low || r.bottom < 0; };
+  back.onclick = () => { if (back.ariaDisabled === 'true') return; const i = at(), p = phases(); if (still.matches) jump(stop(Math.max(0, i - 1)), false, true); else jump(p[t - p[i][0] > .9 ? i : Math.max(0, i - 1)][0], true, true); };
+  next.onclick = () => { if (next.ariaDisabled === 'true') return; const i = at(), p = phases(); if (still.matches) jump(stop(Math.min(p.length - 1, i + 1)), false, true); else if (i + 1 < p.length) jump(p[i + 1][0], true, true); else jump(end(), false); };
   play.onclick = () => { if (playing) jump(t, false); else jump(t >= end() - .02 ? 0 : t, true); };
   new ResizeObserver(size).observe(field); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && start && !begun) restart(); }, { threshold: .15 }).observe(field);
   addEventListener('themechange', size); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', size); document.fonts.ready.then(size); document.fonts.addEventListener('loadingdone', size); for (const e of field.querySelectorAll('ol, .rf-cells, .mv-grow')) new ResizeObserver(size).observe(e); still.addEventListener('change', () => { if (begun) jump(end(), false); });
-  requestAnimationFrame(function loop(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (playing && seen && begun) { const p = phases(), i = at(); let to = Math.min(end(), t + dt); if (i + 1 < p.length && to >= p[i + 1][0] && hidden(i + 1)) to = t; t = to; if (t >= end()) { waited += dt; if (waited > rest && !(getComputedStyle(field).display === 'block' && field.getBoundingClientRect().top < -innerHeight * .3)) { waited = 0; again(); } } else waited = 0; paint(); } requestAnimationFrame(loop); });
+  requestAnimationFrame(function loop(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (playing && seen && begun) { const p = phases(), i = at(); let to = Math.min(end(), t + dt); if (i + 1 < p.length && to >= p[i + 1][0] && hidden(i + 1)) to = t; t = to; if (t >= end()) { waited += dt; if (waited > rest && !(getComputedStyle(field).display === 'block' && field.getBoundingClientRect().top < -innerHeight * .3)) { waited = 0; (again ?? restart)(); } } else waited = 0; paint(); } requestAnimationFrame(loop); });
   const api = { restart, size }; return api;
 };
 /** The usual case: spheres that travel between parts of the page. plan(slim) gives { phases: [[time, sentence, where to look]], end, trips, on, words }.
@@ -68,7 +68,7 @@ window.FLOW = (box, plan, { extra, again, start, rest, tick } = {}) => {
     const [w, side, dx = 0, dy = 0] = Array.isArray(e) ? e : [e], r = put(q(w)), o = put(q(Array.isArray(other) ? other[0] : other)), x = (r.l + r.r) / 2, y = r.y; let k = side;
     if (!k) { const h = Math.max(o.l - r.r, r.l - o.r), v = Math.max(o.t - r.b, r.t - o.b); k = h >= v ? (o.l + o.r > r.l + r.r ? 'r' : 'l') : (o.y > r.y ? 'b' : 't'); }
     const p = { l: [r.l, y, -1, 0], r: [r.r, y, 1, 0], t: [x, r.t, 0, -1], b: [x, r.b, 0, 1], c: [x, y, 0, 0] }[k]; return [p[0] + dx, p[1] + dy, p[2], p[3]]; };
-  const way = (T, line) => { const [ax, ay, au, av] = end(T.from, T.to), [bx, by, bu, bv] = end(T.to, T.from), d = Math.hypot(bx - ax, by - ay) * .45; return !(au || av || bu || bv) || Math.abs(ax - bx) < 2 && !au && !bu || Math.abs(ay - by) < 2 && !av && !bv ? line([ax, ay], [bx, by]) : line([ax, ay], [ax + au * d, ay + av * d, bx + bu * d, by + bv * d, bx, by]); };
+  const way = (T, line) => { const [ax, ay, au, av] = end(T.from, T.to), [bx, by, bu, bv] = end(T.to, T.from), d = T.bow ?? Math.hypot(bx - ax, by - ay) * .45; return !(au || av || bu || bv) || Math.abs(ax - bx) < 2 && !au && !bu || Math.abs(ay - by) < 2 && !av && !bv ? line([ax, ay], [bx, by]) : line([ax, ay], [ax + au * d, ay + av * d, bx + bu * d, by + bv * d, bx, by]); };
   load();
   const move = MOVE(box, { start, rest, tick, again, phases: () => s.phases, end: () => s.end, look: i => q(s.phases[i]?.[2] ?? null),
     measure(place, { line }, W, block) { if (block !== slim) { slim = block; load(); } put = place; ways = (s.trips ?? []).map(T => way(T, line)); },

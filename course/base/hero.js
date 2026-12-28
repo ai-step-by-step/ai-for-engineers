@@ -6,7 +6,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 /** scenes: two or more lists of bars [x, y, width, height, weight = 1], from 0 to 1 in a box; shape: its width / height; stay: seconds of each scene */
 export default async function hero(scenes, { shape = 1.5, stay = 5.5 } = {}) {
   const box = document.querySelector('.hero'), canvas = box.querySelector('canvas'), what = box.querySelector('.what-is'), h1 = box.querySelector('h1'), why = box.querySelector('.why');
-  await Promise.all(['500 40px Gabarito', '600 40px Gabarito'].map(f => document.fonts.load(f)));
+  await Promise.all(['500 40px Gabarito', '600 40px Gabarito'].map(f => document.fonts.load(f))).catch(() => {});   // without the font, the drawing starts too
   let now = 0, s;
   const layout = ({ room, N, lamps, per, X, Y }) => {
     const out = new Float32Array(N * 4), [x0, y0, x1, y1] = room, W = Math.min(x1 - x0, (y1 - y0) * shape), H = W / shape, left = (x0 + x1 - W) / 2, top = (y0 + y1 - H) / 2, bars = scenes[now], area = b => b[2] * b[3] * (b[4] ?? 1), sum = bars.reduce((a, b) => a + area(b), 0);

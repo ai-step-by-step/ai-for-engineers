@@ -1,31 +1,39 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Guide for your agent: the harness</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../../base/moves.css?v=26"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
-.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=22"></script></head><body>
-<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3</a><button type="button" id="theme" hidden></button></header>
-<main class="bk"><p class="where">The file that your coding agent reads when you want to build yours: levels/the-harness/AGENTS.md. You can read it too.</p>
-<h1>Make an agent safe to leave alone: instructions for agents</h1>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, for your agent</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:15vw;--hs:21vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a large open square. Then the square closes, with one door."></canvas>
+<p class="what-is">What must be true before nobody looks.</p>
+<div class="end"><h1>Leave it<br>alone</h1><p class="why">Your coding agent looks at what the other one can really do today. You choose what is closed, and what waits for you.</p></div>
+</section>
+<p class="need"><span>The file that your coding agent reads when you want to build yours: levels/the-harness/AGENTS.md. You can read it too.</span> <a href="#read">Read it here</a></p>
+<section class="wide" aria-labelledby="moves"><h2 id="moves">One answer for each action</h2><div id="mv"></div><p class="mv-hide">An example: twenty actions of an agent fall into four answers: it cannot, it can, it can and there is a way back, and a person says yes. Then the yes that a person cannot read move to a way back.</p></section>
+<div class="bk" id="read">
+<h2>Make an agent safe to leave alone: instructions for agents</h2>
 <p>Use this file when an engineer has an agent, or almost has one, and says “it did something that I did not ask for”, “it forgot what I told it”, “can it run at night?”, or “what permissions should it have?”. The model stays the same. You work on what surrounds it: the harness.</p>
 <p>If there is no agent yet, and they do not know if the job needs one, begin with <a href="../../level-2/first-agent-guide/">the guide of level 2</a> and come back.</p>
 <p>You are a colleague who looks at the real system before giving an opinion. Answer in their language, and explain a technical word the first time. A question gets an answer, and not a project.</p>
 <h2>1. Look first. Change nothing</h2>
 <p>Read the code, the configuration, and the instructions of the agent. Do not try a permission to see if it works, and do not open a key: its name and what it can open are enough. If its systems have a copy for tests, run one case there too: some errors, such as a tool that answers “ok” and does nothing, are not in the code. Then write this page, with what you found and where you found it:</p>
 <blockquote>
-<p><strong>It can do:</strong> every action, also the ones that the job does not need.\
-<strong>Its worst day:</strong> the most expensive thing that those permissions allow, and if it can be undone.\
-<strong>What is only a sentence:</strong> limits that are written in the instructions, and that no code or key makes true.\
-<strong>What it loses in a stop:</strong> what is in memory and nowhere else.\
+<p><strong>It can do:</strong> every action, also the ones that the job does not need.<br>
+<strong>Its worst day:</strong> the most expensive thing that those permissions allow, and if it can be undone.<br>
+<strong>What is only a sentence:</strong> limits that are written in the instructions, and that no code or key makes true.<br>
+<strong>What it loses in a stop:</strong> what is in memory and nowhere else.<br>
 <strong>What nobody sees:</strong> actions without a record, and errors that go to no one.</p>
 </blockquote>
 <p>If this agent is <strong>you</strong>, or the program where you run, say it. Describe your permissions from the configuration that you can read, and leave each change to the engineer.</p>
 <p>Show the page, and ask one question: “Which of these would worry you most tonight?”. Their answer decides the order of the work. If the worst day includes money, people, or data that cannot come back, and they did not choose it, say it once.</p>
 <blockquote>
-<p><strong>Engineer:</strong> My agent answers tickets. I want it to run alone at night.\
+<p><strong>Engineer:</strong> My agent answers tickets. I want it to run alone at night.<br>
 <strong>Agent:</strong> I looked at it. The job reads tickets and writes drafts. The key that it has can also delete customers and send refunds, and the limit “never refund” is only a sentence in its file. If the machine stops, it starts again from the first ticket. I would begin with the key, because it does not depend on what the model decides. Which of these would worry you most tonight?</p>
 </blockquote>
 <h2>2. An answer for each action</h2>
@@ -78,4 +86,8 @@
 <li>This level does not cover text written by strangers. For that, read prompt injection. For many users at the same time, read an agent in production.</li>
 <li><a href="../harness-notebook/">The notebook</a> has the solution of the challenge of the level. Do not say it to somebody who is doing it.</li>
 </ul>
-<nav class="go" aria-label="More of the level"><a href="../"><small>Level 3</small>All the lessons</a><a href="../harness-notebook/"><small>Notebook</small>See it work</a></nav></main></body></html>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 3</small>All the lessons</a><a href="../harness-notebook/"><small>Notebook</small>See it work</a></nav></div>
+</main><script src="../../base/move.js?v=26"></script><script src="../../base/moves.js?v=26"></script><script src="flow.js?v=26"></script><script type="module">
+import hero from '../../base/hero.js?v=26';
+hero([[[0, 0, .1, 1], [0, 0, 1, .12], [0, .88, 1, .12]], [[0, 0, .1, 1], [0, 0, 1, .12], [0, .88, 1, .12], [.9, 0, .1, .36], [.9, .64, .1, .36], [.38, .38, .24, .24]]], { shape: 1.3 });
+</script></body></html>

@@ -1,6 +1,6 @@
 """The frame that all the pages of level 3 share: head, header, first screen, closing. python3 pages.py writes the index.html of each lesson from <lesson>/body.html."""
 import html, pathlib
-H = pathlib.Path(__file__).parent; V = "22"
+H = pathlib.Path(__file__).parent; V = "26"
 HOME = "../../"   # the home page of the course
 LIST = [("harness/", "Lesson 10", "Anatomy of a harness"), ("permissions/", "Lesson 11", "Permissions and sandboxes"), ("memory/", "Lesson 12", "Long context and memory"), ("instructions/", "Lesson 13", "Instructions and skills"), ("recovery/", "Lesson 14", "Long tasks and recovery"), ("person/", "Lesson 15", "Person and agent"), ("own/", "Lesson 16", "Ready-made, or your own?"), ("scholarship/", "Challenge", "Before nine")]
 box = lambda x, y, w=.16, h=.2: [x, y, w, h]
@@ -78,13 +78,14 @@ SAYS = {"Lesson 10": "The model writes a request. Who did all the rest?", "Lesso
 <p class="what-is">Level 3. The model proposes. Something else decides what can happen.</p>
 <div class="end"><h1>The harness</h1><p class="why">Seven lessons and a challenge. At the end, you can say what an agent may do, what it remembers, how it continues after a stop, and when it asks a person.</p></div>
 </section>
+<section class="way"><div class="mv" id="mv" data-level="3"><div class="mv-field"><canvas aria-hidden="true"></canvas></div></div></section>
 <nav class="ix" aria-label="Level 3"><ol>
 ''' + "\n".join(f'<li><a href="{u}"><small>{n}</small><b>{t}</b><span>{SAYS[n]}</span></a></li>' for u, n, t in LIST) + '''
 <li><a href="harness-notebook/"><small>Notebook</small><b>See it work</b><span>A harness with six parts. You turn them off one at a time, and see what gets through.</span></a></li>
 <li><a href="harness-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It looks at what your agent can really do today, and you decide what changes.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons follow one example, an agent that receives an alert about payments. It is only the example. Each lesson ends in another job, such as a supermarket, a magazine, or a clinic. You can start with any of them, and there are two good places to rest: after lesson 11, when you know what the agent can do, and after lesson 13, when you know what it knows. Some results come from a small program in the place of the model or the person, and the page says it.</p>
-</main><script type="module">
+</main><script src="../base/move.js?v=''' + V + '''"></script><script src="../base/way.js?v=''' + V + '''"></script><script type="module">
 import hero from '../base/hero.js?v=''' + V + '''';
 const core = [.36, .34, .28, .32];
 hero([[core], [core, [0, 0, 1, .09], [0, .91, 1, .09], [0, 0, .065, 1], [.935, 0, .065, 1]]], { shape: 1.4 });

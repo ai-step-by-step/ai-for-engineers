@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Guide for your agent: connect it</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../../base/moves.css?v=26"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
-.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=22"></script></head><body>
-<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4</a><button type="button" id="theme" hidden></button></header>
-<main class="bk"><p class="where">The file that your coding agent reads when you want to build yours: levels/connect-it/AGENTS.md. You can read it too.</p>
-<h1>Connect an agent to something: instructions for agents</h1>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, for your agent</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:16vw;--hs:22vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as a block with two ways in and two ways out. Then one of the ways out closes."></canvas>
+<p class="what-is">What comes in, what goes out, and who reads it.</p>
+<div class="end"><h1>Draw it<br>first</h1><p class="why">A new connection can open a way that you did not see. A small drawing shows it before anything is connected.</p></div>
+</section>
+<p class="need"><span>The file that your coding agent reads when you want to build yours: levels/connect-it/AGENTS.md. You can read it too.</span> <a href="#read">Read it here</a></p>
+<section class="wide" aria-labelledby="moves"><h2 id="moves">What comes in, and what goes out</h2><div id="mv"></div><p class="mv-hide">Your agent draws what comes in and what goes out. One path is dangerous: a stranger writes, the agent can see the customers, and its answer goes back to the stranger.</p></section>
+<div class="bk" id="read">
+<h2>Connect an agent to something: instructions for agents</h2>
 <p>Use this file when an engineer says “connect it to our tickets”, “let it answer from our documents”, “add this MCP server”, or “people outside will write to it”. Each connection opens a path: something enters, and something can leave. Your work is to make each path visible, and to build only the ones that the engineer chooses.</p>
 <p>Speak as a colleague, in their language. If they ask how something works, explain it and change nothing.</p>
 <h2>1. Draw it before you connect it</h2>
@@ -22,7 +30,7 @@ guides of the team            the team                                       not
 <p>Look for one path: from a text that <strong>anybody can write</strong>, through an agent that <strong>reaches something private or important</strong>, to an exit that <strong>somebody outside reads</strong>, or that changes something. Read it aloud to the engineer, with their names: “A stranger can write here, the agent can see the customers, and its answer goes back to the stranger”. That is the first thing to decide. The options are to close one of the three, or to put a person in the way.</p>
 <p>If there is no such path, say so, and do not invent a danger. A report that a person of the team reads, from a system of the team, needs much less than this page.</p>
 <blockquote>
-<p><strong>Engineer:</strong> Connect the agent to our documents, so that it answers the customers.\
+<p><strong>Engineer:</strong> Connect the agent to our documents, so that it answers the customers.<br>
 <strong>Agent:</strong> Which questions, for example? I looked at the folder: there are 40 documents, and 6 have “internal” in the name. The customers would write the question and read the answer, so an internal text could leave in one step. I would keep those 6 out of the search, and not ask the model to be careful. The name does not tell me about the other 34. Who knows which of them a customer may read, and which are still valid?</p>
 </blockquote>
 <h2>2. Then only the part that they need</h2>
@@ -80,4 +88,9 @@ guides of the team            the team                                       not
 <li>These measures reduce the damage. For a system with real money or private data, ask for a security review by a person. Prompt injection has more.</li>
 <li><a href="../connect-notebook/">The notebook</a> has the solution of the challenge of the level. Do not say it to somebody who is doing it.</li>
 </ul>
-<nav class="go" aria-label="More of the level"><a href="../"><small>Level 4</small>All the lessons</a><a href="../connect-notebook/"><small>Notebook</small>See it work</a></nav></main></body></html>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 4</small>All the lessons</a><a href="../connect-notebook/"><small>Notebook</small>See it work</a></nav></div>
+</main><script src="../../base/move.js?v=26"></script><script src="../../base/moves.js?v=26"></script><script src="flow.js?v=26"></script><script type="module">
+import hero from '../../base/hero.js?v=26';
+const c = [.36, .22, .28, .56], io = [[0, .28, .34, .1], [0, .62, .34, .1], [.66, .28, .34, .1], [.66, .62, .34, .1]];
+hero([[c, ...io], [c, ...io.slice(0, 2), io[3], [.72, .12, .05, .42]]], { shape: 1.6 });
+</script></body></html>

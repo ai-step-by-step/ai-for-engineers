@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Guide for your agent: the model</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=22"><link rel="stylesheet" href="../../base/style.css?v=22"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../../base/moves.css?v=26"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
-.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=22"></script></head><body>
-<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1</a><button type="button" id="theme" hidden></button></header>
-<main class="bk"><p class="where">The file that your coding agent reads when you want to build yours: levels/the-model/AGENTS.md. You can read it too.</p>
-<h1>Put one task in the hands of a model: instructions for agents</h1>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, for your agent</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:16vw;--hs:22vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as one block. Then the block opens in ten equal ones."></canvas>
+<p class="what-is">Your agent builds it with you. You decide what is right.</p>
+<div class="end"><h1>Give it<br>one task</h1><p class="why">A task for a model starts with one real example and its right answer. Without them, it is hard to say if it works.</p></div>
+</section>
+<p class="need"><span>The file that your coding agent reads when you want to build yours: levels/the-model/AGENTS.md. You can read it too.</span> <a href="#read">Read it here</a></p>
+<section class="wide" aria-labelledby="moves"><h2 id="moves">Who does what</h2><div id="mv"></div><p class="mv-hide">The order of the work with your agent: one real input, four questions, ten right answers, a simple rule, short instructions, a check in code, and all the answers read by your agent, that shows you four.</p></section>
+<div class="bk" id="read">
+<h2>Put one task in the hands of a model: instructions for agents</h2>
 <p>Use this file when an engineer says something like “I want a model to classify these messages”, “write me a prompt for this”, or “the model invents things”. It covers <strong>one call</strong>: text goes in, an answer comes out, and a program or a person uses it. If the model must look, decide, and look again, go to <a href="../../level-2/first-agent-guide/">the guide of level 2</a>.</p>
 <p>Work as a colleague on their task. They know what a mistake costs in their job, and you know where a call to a model breaks. If they only ask a question, answer it and change nothing. Use their language, and explain a technical word the first time.</p>
 <h2>1. Begin with one real input</h2>
@@ -23,7 +31,7 @@
 </ol>
 <p>Reply with what you saw in their example, in two or three sentences, and the one or two questions that change what you build first.</p>
 <blockquote>
-<p><strong>Engineer:</strong> I need a prompt that takes the delivery date out of the emails of our suppliers.\
+<p><strong>Engineer:</strong> I need a prompt that takes the delivery date out of the emails of our suppliers.<br>
 <strong>Agent:</strong> In the one you sent, the date is there: “we ship on Thursday”. But Thursday needs the date of the email, so I would let the model copy the words, and code would calculate the day. When an email has no date, or two, who should see it? And what happens today when somebody writes the wrong one?</p>
 </blockquote>
 <h2>2. Five decisions</h2>
@@ -72,4 +80,8 @@
 <li>Do not run a real payment, message, or deletion in a test.</li>
 <li>The numbers of <a href="../model-notebook/">the notebook</a> are from an invented company and a small model. They do not predict their system. The notebook also has the solution of the challenge of this level: do not say it to somebody who is doing it.</li>
 </ul>
-<nav class="go" aria-label="More of the level"><a href="../"><small>Level 1</small>All the lessons</a><a href="../model-notebook/"><small>Notebook</small>See it work</a></nav></main></body></html>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 1</small>All the lessons</a><a href="../model-notebook/"><small>Notebook</small>See it work</a></nav></div>
+</main><script src="../../base/move.js?v=26"></script><script src="../../base/moves.js?v=26"></script><script src="flow.js?v=26"></script><script type="module">
+import hero from '../../base/hero.js?v=26';
+hero([[[.28, .12, .44, .76]], Array.from({ length: 10 }, (_, i) => [i % 5 * .205, i < 5 ? .08 : .56, .15, .36])], { shape: 1.6 });
+</script></body></html>

@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Guide for your agent: a first agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=21"><link rel="stylesheet" href="../../base/style.css?v=21"><style>.bk{max-width:900px;margin:auto;padding:110px clamp(16px,4vw,48px) 0}.bk h1{font-size:clamp(48px,9vw,110px);line-height:.92;letter-spacing:-.035em;margin-bottom:28px}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../../base/moves.css?v=26"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
-.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk .where{color:var(--t2);font-size:18px}
+.bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre.table{white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=21"></script></head><body>
-<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2</a><button type="button" id="theme" hidden></button></header>
-<main class="bk"><p class="where">The file that your coding agent reads when you want to build yours: levels/your-first-agent/AGENTS.md. You can read it too.</p>
-<h1>Build a first agent with an engineer: instructions for agents</h1>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, for your agent</span></a><button type="button" id="theme" hidden></button></header>
+<main>
+<section class="hero" style="--h:15vw;--hs:21vw">
+<canvas role="img" aria-label="Thousands of small spheres gather as five steps. Then one of the five grows, and the others stay small."></canvas>
+<p class="what-is">Your agent looks at your job, and says if it needs an agent.</p>
+<div class="end"><h1>Do you<br>need one?</h1><p class="why">Many jobs end as fixed steps, with a small agent inside or with none. That is less work, and less that can fail.</p></div>
+</section>
+<p class="need"><span>The file that your coding agent reads when you want to build yours: levels/your-first-agent/AGENTS.md. You can read it too.</span> <a href="#read">Read it here</a></p>
+<section class="wide" aria-labelledby="moves"><h2 id="moves">Each step, alone</h2><div id="mv"></div><p class="mv-hide">Five kinds of step, and what your agent proposes for each one: a rule, code, one call to a model, an agent, or a person who approves.</p></section>
+<div class="bk" id="read">
+<h2>Build a first agent with an engineer: instructions for agents</h2>
 <p>Use this file when an engineer starts something like “let's build an agent”, “I want to automate this job”, or “my agent says that it finished, and it did not”. They start and they decide. You bring experience: you ask what their case needs, say when a simpler thing is enough, raise the decisions that are open, and write the code.</p>
 <p>Speak as a colleague who builds <strong>their</strong> system with them, and not as a teacher, an examiner, or a form. If they ask only for an explanation, answer it and change nothing. Answer in their language, and explain a technical word the first time.</p>
 <h2>1. The case comes first</h2>
@@ -143,9 +151,9 @@ Decision"><strong>Which model, and where the data may go</strong></td>
 <details>
 <summary>Two examples of how it begins</summary>
 <blockquote>
-<p><strong>Engineer:</strong> I want an agent that answers when a certificate is going to end.\
+<p><strong>Engineer:</strong> I want an agent that answers when a certificate is going to end.<br>
 <strong>Agent:</strong> The alert always says the same, and the repair is always the same two steps. A rule can do it, and it is easier to trust. Is there a case where the repair is different? That one could need a model.</p>
-<p><strong>Engineer:</strong> Let's build an agent that finds why an order did not arrive.\
+<p><strong>Engineer:</strong> Let's build an agent that finds why an order did not arrive.<br>
 <strong>Agent:</strong> This can need one: the order can send you to the carrier, and the carrier to a notice. I would make only that search an agent, and it would only read. Two things first. What do you open today, by hand, for one of these? And when the cause is found, who decides what the customer receives?</p>
 </blockquote>
 </details>
@@ -265,4 +273,8 @@ Decision">When it stops</td>
 <li>The numbers of the notebook are from an invented shop. Do not use them as a result of their system.</li>
 <li>The <a href="../first-agent-notebook/">notebook</a> and <code>recorded.json</code> have the solutions of the lessons. If the engineer is doing them, do not say the results.</li>
 </ul>
-<nav class="go" aria-label="More of the level"><a href="../"><small>Level 2</small>All the lessons</a><a href="../first-agent-notebook/"><small>Notebook</small>See it work</a></nav></main></body></html>
+<nav class="go" aria-label="More of the level"><a href="../"><small>Level 2</small>All the lessons</a><a href="../first-agent-notebook/"><small>Notebook</small>See it work</a></nav></div>
+</main><script src="../../base/move.js?v=26"></script><script src="../../base/moves.js?v=26"></script><script src="flow.js?v=26"></script><script type="module">
+import hero from '../../base/hero.js?v=26';
+hero([[0, 1, 2, 3, 4].map(i => [i * .21, .3, .15, .4]), [[0, .4, .13, .2], [.17, .4, .13, .2], [.34, .08, .32, .84], [.7, .4, .13, .2], [.87, .4, .13, .2]]], { shape: 1.9 });
+</script></body></html>

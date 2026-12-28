@@ -2,7 +2,7 @@
 import pathlib
 H = pathlib.Path(__file__).parent
 HOME = "../../"  # the home page of the course
-V = 23  # add 1 after a change
+V = 26  # add 1 after a change
 LIST = [("trace/", "Lesson 23", "Trace a failure"), ("changes/", "Lesson 24", "Tests on every change"), ("model/", "Lesson 25", "Which model, cost, and load"), ("versions/", "Lesson 26", "Versions and rollback"), ("travel/", "Challenge", "The wrong date"), ("closing/", "The end", "The complete system")]
 PAGES = {  # title of the tab, size of the title, words of the first screen, h1, why, what the drawing shows, scenes
     "trace": ("Trace a failure: where did it begin?", "--h:13vw;--hs:18vw", "The record of each step that an agent took.", "Trace<br>a failure", "The last step shows you the failure. It began in an earlier one. Without a record of the steps, you repair the wrong thing.",
@@ -79,13 +79,14 @@ SAYS = {"Lesson 23": "The step where you see the failure, and the step where it 
 <p class="what-is">Level 6. When other people depend on your agent.</p>
 <div class="end"><h1>Production</h1><p class="why">Four lessons, a challenge, and the end of the course. You learn to find what went wrong, to change the agent without breaking it, to choose its model, and to go back.</p></div>
 </section>
+<section class="way"><div class="mv" id="mv" data-level="6"><div class="mv-field"><canvas aria-hidden="true"></canvas></div></div></section>
 <nav class="ix" aria-label="Level 6"><ol>
 ''' + "\n".join(f'<li><a href="{u}"><small>{n}</small><b>{t}</b><span>{SAYS[n]}</span></a></li>' for u, n, t in LIST) + '''
 <li><a href="production-notebook/"><small>Notebook</small><b>See it work</b><span>You find where a failure began, write a rule, and see if your own model passes it.</span></a></li>
 <li><a href="production-guide/"><small>Your agent</small><b>Build yours</b><span>A guide for your coding agent. It starts with one real run, and it leaves a record, cases, and a way back.</span></a></li>
 </ol></nav>
 <p class="ix-end">The lessons follow one example: an agent that attends alerts at night, in an invented shop. It is only the example. Each lesson ends in another job, and you can start with any of them. The answers of the agents are real. Most come from a model that is small enough for our computer. It fails more, and shows it better. Each lesson says what a large one of today did.</p>
-</main><script type="module">
+</main><script src="../base/move.js?v=''' + str(V) + '''"></script><script src="../base/way.js?v=''' + str(V) + '''"></script><script type="module">
 import hero from '../base/hero.js?v=''' + str(V) + '''';
 const ring = [[.08, .1, .84, .14], [.78, .1, .14, .8], [.08, .76, .84, .14], [.08, .1, .14, .8]];
 hero([[[.08, .43, .84, .14]], ring], { shape: 1.4 });

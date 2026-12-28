@@ -21,7 +21,7 @@ In a lesson, `body.html` is the text, `page.js` the exercises, `flow.js` the mov
 ## Change a lesson
 
 1. Change its `body.html`, or its scripts. Do not change `index.html` by hand, except in the first page and in the two lessons with their own frame.
-2. Run the program of its level, such as `python3 course/level-3/pages.py`. It writes the pages. Add 1 to `V` in that file, so that browsers do not keep the old scripts.
+2. Run the program of its level, such as `python3 course/level-3/pages.py`. It writes the pages. Change `V` in that file, so that browsers do not keep the old scripts. If you changed `base/`, use the same new number in the six levels, higher than all the ones before: they share the addresses of `base/`.
 3. After a change in the notebook or the guide of a level, which are in [levels/](../levels/), run `python3 course/books.py`.
 4. Check it: `python3 -m unittest discover site`, and in a browser, `python3 course/check.py`, which needs Playwright and Chrome.
 
