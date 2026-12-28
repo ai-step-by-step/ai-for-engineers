@@ -1,0 +1,5 @@
+// data: memory
+// says: A network that learns from 100 parcels, round after round. The line of the parcels that it learned from goes up to 99%. The line of new parcels goes up, and then down to 76%.
+const m = DATA.find(x => x.examples === 100).steps, f = v => (v - 45) / 55;
+M.curve(box, { ticks: m.map(s => s.round.toLocaleString('en')), axis: 'rounds', long: 10, high: 480, series: [{ name: 'Parcels it saw', paint: 't', values: m.map(s => f(s.learned)), show: v => `${Math.round(v * 55 + 45)}%` }, { name: 'New parcels', paint: 'name', values: m.map(s => f(s.new)), show: v => `${Math.round(v * 55 + 45)}%` }],
+  says: [[0, 'A network learns from 100 parcels. At the start it does not know the examples or the new ones.'], [.1, 'First it learns what is common, and the two lines go together.'], [.36, 'Then it learns the surprises of those 100, one by one.'], [.86, `At the end: ${m.at(-1).learned}% in what it saw, and ${m.at(-1).new}% in what is new.`]], keys: [['t', 'It saw them'], ['name', 'It did not see them']] });

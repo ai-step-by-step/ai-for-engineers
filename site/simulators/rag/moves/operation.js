@@ -1,0 +1,5 @@
+// says: An example with two measured numbers, 26 and 4. Six nights. The line of the errors stays at zero. The number of fixed questions whose right section is in the first three is 26 of 26, and on the fourth night it falls to 4, because the questions use a new model and the index the old one.
+const good = [26, 26, 26, 4, 4, 4];
+M.curve(box, { ticks: ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], long: 10, high: 460, series: [
+  { name: 'Right, of 26', paint: 'name', steps: true, values: good.map(x => .06 + x / 26 * .92), show: (v, i) => String(good[i]) }, { name: 'Errors', paint: 't', values: good.map(() => .02), show: () => '0' }], marks: [[.6, 'lost']],
+  says: [[0, 'An example with our two measured numbers. Each night, the same 26 questions. The service gives no errors.'], [.6, 'On Friday the questions begin to use a new model, and the index keeps the old one.'], [.8, 'The errors are still zero. The fixed questions show it.']], keys: [['lost', 'The change'], ['name', 'What the fixed questions say']] });

@@ -13,6 +13,8 @@ This handbook of a payments team is cut at each sentence, and the model reads th
 
 <!-- web: cutter -->
 
+<!-- moves -->
+
 ## Which cut do I choose?
 
 **Start at the headings.** With four handbooks and 26 questions, all that the answer needs arrived for the 26, and the model read 1,454 characters. In the practice, every four sentences gives the same answers with less to read. Take it if it wins with your documents too, but it does not know where a rule ends: one new sentence moves all the cuts after it.

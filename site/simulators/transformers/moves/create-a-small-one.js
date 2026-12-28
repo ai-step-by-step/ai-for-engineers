@@ -1,0 +1,5 @@
+// data: learning
+// says: The training of a very small model, 400 steps. Its error goes down from the first steps. The right answers stay at 10 or 15 of 36 for a long time, and jump to 36 at step 200.
+const s = DATA.steps, most = s[0].error;
+M.curve(box, { ticks: s.map(x => x.step), axis: 'steps', long: 11, high: 480, series: [{ name: 'Error', paint: 'lost', values: s.map(x => x.error / most * .94), show: (v, i) => s[i].error.toFixed(2) }, { name: `Right, of ${DATA.of}`, paint: 'name', values: s.map(x => x.right / DATA.of * .94), show: (v, i) => String(s[i].right) }],
+  says: [[0, `At the start it writes: “${s[0].writes.split(' ').slice(0, 6).join(' ')}…”`], [.14, 'The error goes down fast, and the sentences begin to sound right.'], [.4, `The text is good, and the facts are not: ${s[4].right} of ${DATA.of} answers.`], [.63, 'Then it learns the facts. The error almost did not move, and the answers did.']], keys: [['lost', 'The error in the next word'], ['name', 'Right answers about the products']] });

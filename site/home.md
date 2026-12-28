@@ -1,5 +1,3 @@
-<!-- cover -->
-
 Tools change fast. Here you learn what lasts longer: how an AI system works inside, how to choose between options, and how to test your choice.
 
 **Is it for you?** Yes, if you can read Python and want to build with AI models, or decide how to. If you are starting from zero, begin with [AI Made Simple](https://ai-step-by-step.github.io/ai-made-simple/), without code.
@@ -14,7 +12,7 @@ Tools change fast. Here you learn what lasts longer: how an AI system works insi
 
 ## The path
 
-<!-- map -->
+<!-- moves -->
 
 Six topics, in the order of [AI Made Simple](https://ai-step-by-step.github.io/ai-made-simple/). Each one has levels, and each level adds something to the one before. You do not need to read them in order.
 
@@ -30,7 +28,7 @@ Six topics, in the order of [AI Made Simple](https://ai-step-by-step.github.io/a
 
 ## What is in a page?
 
-1. **A drawing** with the main idea, and in red, what can fail or what it means for you.
+1. **A drawing that moves,** with the main idea. In blue, what we follow. In coral, what is lost or false.
 2. **Something to try,** in most pages: you guess, change a value, and see a real result.
 3. **A decision:** the options, when each one fits, and what you give up.
 4. **A question for your agent,** and how to check its work. By your agent we mean a coding assistant that reads files and runs commands in your project. In a chat, paste the page and your data.

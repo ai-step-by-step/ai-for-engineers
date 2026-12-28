@@ -15,6 +15,8 @@ Look for the rows where they do not agree.
 
 ## What one number would have hidden
 
+<!-- moves -->
+
 | What we counted | Before | Now |
 |-----------------|-------:|----:|
 | The search brought all that the answer needs | 25 of 26 | 25 |

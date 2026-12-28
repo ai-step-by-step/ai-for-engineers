@@ -39,6 +39,8 @@ The second line looks unimportant, and it is what makes the difference. Without 
 
 <!-- web: neurons -->
 
+<!-- moves -->
+
 | Neurons | Weights | Right in 4,000 new parcels, with five random starts |
 |--------:|--------:|-----------------------------------------------------|
 | 0 | 3 | 61%, 61%, 61%, 61%, 61% |

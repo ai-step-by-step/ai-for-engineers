@@ -32,15 +32,18 @@ Use lowercase file names with hyphens, without numbers. Keep images in an `asset
 
 ## Web pages
 
-`site/build.py` turns the guides listed in its `GUIDES` into web pages. One template writes the header of all of them, so do not add a header by hand. The first page of the guides, `guides.html`, comes from `site/home.md`: a cover, the path of each topic, where to start, and the list of the lessons, which the program writes. It names only topics that have web pages.
+`site/build.py` turns the guides listed in its `GUIDES` into web pages with the design of the course: `course/base/`. One template writes the top, the first screen, and the end of all of them, so do not add them by hand. The first page of the guides, `guides.html`, comes from `site/home.md`, and the program writes its list of pages. It names only topics that have web pages.
 
-Above each page, the same line of links: the home page and each topic. It has no menu that opens. Then each page has, in this order:
+Each page has, in this order:
 
-1. The numbers of the pages, by level, with a button for the notebook and for `AGENTS.md` when they exist. A phone shows only the level of the page.
-2. The title, once.
-3. The box "You will learn", from the line `learn` at the top of the Markdown file, with a link to each practice.
-4. The main drawing, before any text.
-5. The content, a last line with the previous page, the next one, and all the topics, and at the end the list of all the lessons with the progress of the reader. Nothing in the header folds.
+1. The first screen: a drawing of spheres that shows the idea, one sentence that says what it is, the title, and why it matters. Its words and its drawing are in `site/openings.py`.
+2. The question of the page, and a **moving diagram** near the beginning. In the Markdown, `<!-- moves -->` or the first drawing says where it goes. Its file is `site/simulators/<guide>/moves/<page>.js`, and it uses the forms of `course/base/moves.js`.
+3. The text, and something to try.
+4. All the pages of the guide, the notebook of each level, `AGENTS.md`, and the links to the page before and the next one.
+
+A moving diagram starts when it is in view, repeats, and can be stopped. With reduced motion, it appears finished. Color is only for its lines and key words: blue is what the reader follows, and coral, always dotted, is what is lost or wrong. Give each page the form that its idea needs, with recorded data when the page has it, and write in its line `// says:` what it shows, for a person who cannot see it. If it would give the answer of an exercise, it goes after the exercise.
+
+GitHub shows the drawings of `assets/` in the place of the moving ones. `site/simulators/<guide>/drawing.py` writes them.
 
 **"See the code"** is a closed box with a short, complete script. Use it where a page explains something that a reader wants to see working, and one idea for each box. In the Markdown, write `<!-- code: name.json -->`, the links to the scripts, two or three points to notice, and `<!-- end of code -->`: GitHub shows the text, and the web makes the box. The JSON file, in `example/`, names each version, its file, its command, and what it printed.
 
@@ -48,7 +51,7 @@ Above each page, the same line of links: the home page and each topic. It has no
 - Plain Python goes first, to see how it works. A framework goes next to it, with a link to its documentation for the rest.
 - Say which model wrote the answer, and do not correct it.
 
-A guide with one page has the same format. `python3 -m unittest discover site` checks it and names the page that is different.
+`python3 -m unittest discover site` checks the format of all the pages, and names the page that is different.
 
 ## Quality criteria
 

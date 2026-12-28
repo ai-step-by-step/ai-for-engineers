@@ -15,6 +15,8 @@ Monday, 9:10. Your dashboard is green, and support says that the assistant answe
 
 ## Why was the dashboard green?
 
+<!-- moves -->
+
 A service that fails gives an error. An assistant that fails gives an answer. The alerts that you already have are necessary, and none of these three incidents made them ring.
 
 **No signal saw the three.** Fixed questions each night see a search or instructions that got worse. They do not see an old rule, because the test is old too. Only the comparison with the documents sees that.

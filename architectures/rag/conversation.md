@@ -9,6 +9,8 @@ learn: "To decide what the search receives when a question depends on the ones b
 
 A person asks how to restart a service, and then writes “And at midnight?”. You know what they want. The search receives three words, and none of them is the service.
 
+<!-- moves -->
+
 Somebody has to put the topic back before the search: some lines of code, or a model. Open a conversation and read what each way puts in the search box.
 
 <!-- web: talking -->

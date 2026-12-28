@@ -1,0 +1,12 @@
+// data: near
+// says: A word in the center, and five others that come near it, as much as their vectors look alike. For hot, the nearest one is cold, its opposite. For happy, glad is first and sad is second. For Monday, Tuesday is very near.
+const show = ['happy', 'hot', 'buy', 'Monday'].map(w => DATA.find(d => d.word === w)), D = 4.6, opposite = { happy: 'sad', hot: 'cold', buy: 'sell' }, says = ['“happy”. A word with the same meaning is near, and its opposite is almost as near.', '“hot”. The nearest one is its opposite.', '“buy”. The same meaning first, and then the opposite.', '“Monday”. Another day is much nearer than the word “week”.'];
+M.make(box, 'mo-near', `<p class="mo-center"></p>${[0, 1, 2, 3, 4].map(() => '<p class="mo-word"><b></b><span></span></p>').join('')}`); const center = box.querySelector('.mo-center'), words = [...box.querySelectorAll('.mo-word')]; let W, H, cx, cy, slim;
+const angle = [-2.5, -.55, .75, 2.3, 2.95], turn = [0, .35, -.3, .2];
+MOVE(box, { rest: 3, end: () => show.length * D, phases: () => show.map((s, k) => [k * D, says[k]]),
+  measure(place, kit, w) { W = w; H = box.querySelector('.mv-field').clientHeight; cx = W / 2; cy = H / 2; slim = w < 700; },
+  draw(t, { line, stroke, ball }) { const k = Math.min(show.length - 1, Math.floor(t / D)), s = show[k], u0 = t - k * D; M.write(center, s.word); center.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+    s.others.forEach(([w, near], i) => { const u = ease(part(u0, .3 + i * .15, 2 + i * .15)), R = slim ? 44 : 66, far = 1 - near * u, a = angle[i] + turn[k] * (slim ? .3 : 1), X = cx + Math.cos(a) * (R + 14 + far * (W * (slim ? .36 : .42) - R - 14)), Y = cy + Math.sin(a) * (R + 14 + far * (H * .5 - R - 14)), bad = opposite[s.word] === w; stroke(line([cx, cy], [X, Y]), 1, bad ? 'lost' : i ? 'l' : 'name', { width: bad || !i ? 5 : 2, dots: bad }); ball(X, Y, slim ? 8 : 12, bad ? 'lost' : i ? 't2' : 'name');
+      const e = words[i]; M.write(e.firstChild, w); M.write(e.lastChild, u > .96 ? near.toFixed(2) : ''); const right = Math.cos(a) >= 0, wide = e.offsetWidth, x = clamp(right ? X + 18 : X - 18 - wide, 0, W - wide), high = e.offsetHeight; e.style.transform = `translate(${x}px,${clamp(Y + (slim && Math.abs(X - cx) < wide + 40 ? (Math.sin(a) > 0 ? 26 : -26) : 0) - high / 2, 0, H - high)}px)`; });
+    ball(cx, cy, (slim ? 44 : 66), 't'); } });
+M.key(box, [['lost', 'Its opposite'], ['name', 'The nearest one, if it is not the opposite']]);

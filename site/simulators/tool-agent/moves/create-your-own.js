@@ -1,0 +1,11 @@
+// says: Five answers on a sheet become an agent for a repair service, an invented example. A message about a tap becomes a draft. A message that speaks about gas stops before the model, and goes to the caretaker with the original text.
+M.flow(box, {
+  areas: ['job agent draft', 'reads agent draft', 'can agent draft', 'stops agent person', 'works agent person'], phone: ['job reads', 'can stops', 'works works', 'agent agent', 'draft person'], columns: '1.15fr .8fr 1fr', gap: '20px 110px', cube: 'agent', D: 3.8,
+  boxes: { job: ['1. The job', '…'], reads: ['2. It reads', '…'], can: ['3. It can', '…'], stops: ['4. It stops', '…'], works: ['5. It works if', '…'], agent: ['The agent', 'Still nothing'], draft: ['The team reads', 'Nothing yet'], person: ['The caretaker reads', 'Nothing yet'] },
+  steps: [
+    { say: 'An invented example. Before any code, five answers. First: what is the job, and what may it read?', on: ['job', 'reads'], text: { job: 'Prepare a repair request', reads: 'The message, and the flats of one building' }, look: 'job' },
+    { say: 'Then: what may it do, when does it stop, and how do you know that it works?', on: ['can', 'stops', 'works'], text: { can: 'Write a draft. Never send it', stops: 'After 6 steps, or if somebody says gas or fire', works: '10 messages with the right team' }, look: 'can' },
+    { say: 'The answers are its limits, and your coding agent writes them as code.', go: [['job', 'agent'], ['reads', 'agent'], ['can', 'agent'], ['stops', 'agent'], ['works', 'agent']].map(([a, b], i) => [a, b, { out: 'r', in: 'l', a: 7.8 + i * .2, b: 9.2 + i * .2 }]), text: { agent: 'Five limits' } },
+    { say: 'A neighbor writes that a tap is broken. The result is a draft, and a person sends it.', go: [['agent', 'draft']], on: ['draft'], text: { agent: '“The tap is broken”', draft: 'A draft for flat 2A' } },
+    { say: 'Another one smells gas. Code sees the word first, so the model never reads it, and a person continues.', go: [['agent', 'person', { paint: 'lost' }]], on: ['person'], text: { agent: 'Its code stops at “gas”', person: 'The original message, now' } },
+  ], keys: [['name', 'A normal message'], ['lost', 'It stops, and a person receives it']] });

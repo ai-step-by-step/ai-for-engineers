@@ -2,7 +2,6 @@
 const DATA = {};
 const el = (tag, props = {}, ...children) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v); e.append(...children.filter(c => c !== null && c !== undefined)); return e; };
 const lab = (id, play) => { const box = document.getElementById(id); if (box) play(box, DATA[id]); };
-document.querySelector('.steps [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 const press = (box, chosen) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === chosen));
 
 // The number with its comma, a table, a text with some parts marked, and one line that is right or not.

@@ -10,32 +10,35 @@ import textwrap
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-FONT = pathlib.Path(__file__).parent / "fonts" / "architects-daughter-latin-400-normal.woff2"
+FONT = pathlib.Path(__file__).parent.parent / "course" / "base" / "vendor" / "gabarito-latin-wght-normal.woff2"
+# The colors of the course: course/base/tokens.css. "line" follows something, and "red" is only for what fails.
 PAPERS = {
-    "light": dict(paper="#f1f6fb", grid="#d8e5f1", ink="#12355b", line="#2f6db0", red="#c8371f", sheet="#ffffff", head="#ffe28a", body="#b9dcf7"),
-    "dark": dict(paper="#0e2f52", grid="#174069", ink="#eaf4ff", line="#8cc4f5", red="#ff9a88", sheet="#153c66", head="#8a6d1c", body="#2a5f92"),
+    "light": dict(paper="#f1f2f9", ink="#17181e", soft="#50535f", box="#c4c7d4", line="#1f55e0", red="#c63f14", sheet="#ffffff", head="#e2e4ee", body="#e2e4ee"),
+    "dark": dict(paper="#050507", ink="#f4f6f9", soft="#a8aeb8", box="#3b3e48", line="#6f9dff", red="#ff8d6b", sheet="#101115", head="#24262d", body="#24262d"),
 }
+
+
 def t(x, y, words, size=22, kind="ink", anchor="start", extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" class="{kind}" text-anchor="{anchor}" {extra}>{words}</text>'
 
 
 def card(x, y, words, w=170, kind="", h=44):
-    return f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" class="sheet {kind}"/>{t(x + 12, y + 29, words, 19)}</g>'
+    return f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" class="sheet {kind}"/>{t(x + 12, y + 29, words, 19)}</g>'
 
 
 def lines(x, y, n, w):
     return "".join(f'<path d="M{x} {y + i * 13}h{w if i < n - 1 else w * .6:g}" class="thin"/>' for i in range(n))
 
 
-def robot(x=0, y=0, scale=1):
-    return f'''<g transform="translate({x} {y}) scale({scale})">
-<path d="M80 -26V200" class="axis"/><path d="M-8 60H168" class="axis"/>
-<path d="M62 176v26M98 176v26" class="line thick"/><path d="M44 218q0 -18 18 -18t18 18zM80 218q0 -18 18 -18t18 18z" class="line sheet"/>
-<path d="M36 120Q8 126 6 150M124 120Q152 126 154 150" class="line none thick"/><circle cx="6" cy="158" r="9" class="line head"/><circle cx="154" cy="158" r="9" class="line head"/>
-<path d="M40 102h80l8 76h-96z" class="line body"/><rect x="58" y="118" width="44" height="28" rx="3" class="sheet"/><path d="M63 133h8l5 -9l7 17l5 -8h9" class="line none"/>
-<rect x="-2" y="36" width="12" height="30" rx="4" class="line body"/><rect x="150" y="36" width="12" height="30" rx="4" class="line body"/>
-<rect x="10" y="4" width="140" height="94" rx="38" class="line head"/><path d="M80 4v-14" class="line"/><circle cx="80" cy="-15" r="5" class="line head"/>
-<circle cx="54" cy="44" r="18" class="sheet"/><circle cx="106" cy="44" r="18" class="sheet"/><circle cx="58" cy="46" r="7" class="pupil"/><circle cx="102" cy="46" r="7" class="pupil"/><path d="M62 74q18 14 36 0" class="line none thick"/></g>'''
+def cube(x=0, y=0, scale=1):
+    """The agent: the cube of the course, with neurons inside (CUBE in course/base/move.js)."""
+    flat = lambda a, b, c: ((a - c) / 2 ** .5 / 1.504 * 92 + 80, (-b * .9063 + (a + c) / 2 ** .5 * .4226) / 1.504 * 92 + 80)
+    path = lambda points: "M" + "L".join("%.0f %.0f" % flat(*p) for p in points)
+    rim, near = [(-1, 1, -1), (1, 1, -1), (1, -1, -1), (1, -1, 1), (-1, -1, 1), (-1, 1, 1)], (1, 1, 1)
+    cells = [(80 + 92 * a, 80 + 92 * b) for a, b in ((.02, -.56), (-.52, -.2), (.55, -.12), (-.16, .1), (-.46, .44), (.36, .36), (.05, .68))]
+    links = "".join("M%.0f %.0fL%.0f %.0f" % (*cells[a], *cells[b]) for a, b in ((0, 1), (0, 2), (0, 3), (1, 3), (1, 4), (2, 3), (2, 5), (3, 5), (3, 4), (4, 6), (5, 6), (3, 6)))
+    return (f'<g transform="translate({x} {y}) scale({scale})"><path d="{path(rim)}Z" class="edge sheet"/><path d="{links}" class="link"/>'
+            + "".join(f'<circle cx="{a:.0f}" cy="{b:.0f}" r="8" class="pupil"/>' for a, b in cells) + "</g>")
 
 
 W, H = 280, 480
@@ -67,15 +70,14 @@ def draw(columns, paper, steps, about):
 
 def sheet(width, height, body, paper, about):
     c = PAPERS[paper]
-    grid = f'<pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="{c["grid"]}"/></pattern>'
     words = "".join(sorted(set("".join(body.split(">")) + "[]’“”")))
     css = f'''@font-face{{font-family:L;src:url(data:font/woff2;base64,{font(words)})}}
-text{{font-family:L,"Comic Sans MS",cursive}}.ink{{fill:{c["ink"]}}}.blue{{fill:{c["line"]}}}.red{{fill:{c["red"]}}}
-.line,.sheet,.thin,.cut,.axis,.pencil{{stroke:{c["line"]};stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}.none{{fill:none}}.sheet{{fill:{c["sheet"]}}}.head{{fill:{c["head"]}}}.body{{fill:{c["body"]}}}.pupil{{fill:{c["ink"]}}}.model{{fill:{c["body"]}}}
+text{{font-family:L,system-ui,sans-serif;font-weight:500}}.ink{{fill:{c["ink"]}}}.blue{{fill:{c["soft"]}}}.red{{fill:{c["red"]};font-weight:600}}.edge{{stroke:{c["ink"]};stroke-width:4;stroke-linejoin:round}}.link{{stroke:{c["soft"]};stroke-width:3}}
+.line,.sheet,.thin,.cut,.axis,.pencil{{stroke:{c["line"]};stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}.none{{fill:none}}.sheet{{fill:{c["sheet"]};stroke:{c["box"]}}}.thin,.axis{{stroke:{c["soft"]}}}.sheet.found{{stroke:{c["ink"]}}}.edge.sheet{{stroke:{c["ink"]}}}.head{{fill:{c["head"]}}}.body{{fill:{c["body"]}}}.blue-fill,rect.line.head{{fill:{c["line"]}}}rect.line.body{{fill:{c["box"]};stroke:{c["box"]}}}.pupil{{fill:{c["ink"]}}}.model{{fill:{c["body"]}}}
 .thin{{opacity:.45}}.thick{{stroke-width:3.5}}.found{{stroke:{c["ink"]};stroke-width:3.5}}.private{{stroke-dasharray:7 5}}.cut{{stroke:{c["ink"]};stroke-dasharray:9 7}}.axis{{stroke-width:1;stroke-dasharray:16 5 3 5;opacity:.7;fill:none}}.pencil{{stroke:{c["red"]};fill:none;stroke-width:2.5}}
 @media (prefers-reduced-motion:no-preference){{.step{{animation:s 20s infinite both}}.fail{{animation:f 20s infinite both}}@keyframes s{{0%{{opacity:.3}}4%,100%{{opacity:1}}}}@keyframes f{{0%{{opacity:0}}3%,80%{{opacity:1}}84%,100%{{opacity:0}}}}}}'''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t"><title id="t">{about}</title><defs>{grid}</defs><style>{css}</style>'
-            f'<rect width="{width}" height="{height}" fill="{c["paper"]}"/><rect width="{width}" height="{height}" fill="url(#g)"/><rect x="8" y="8" width="{width - 16}" height="{height - 16}" class="line none"/>{body}</svg>\n')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t"><title id="t">{about}</title><style>{css}</style>'
+            f'<rect width="{width}" height="{height}" rx="24" fill="{c["paper"]}"/>{body}</svg>\n')
 
 
 # The flows: boxes in a grid. In the tall layout, rows and columns change places.
@@ -100,7 +102,7 @@ def flow(drawing, tall, paper):
             body += t(x + min(c for c, lane in boxes if lane == i) * (w + gx), y - 16, name, 22, "red")
     for box, (name, words, kind) in boxes.items():
         x, y = put(box)
-        body += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" class="sheet {kind}"/>' + t(x + 14, y + 34, name, 23) + "".join(t(x + 14, y + 64 + n * 24, word, 18 if tall else 17.5, "blue") for n, word in enumerate(words))
+        body += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" class="sheet {kind}"/>' + t(x + 14, y + 34, name, 23) + "".join(t(x + 14, y + 64 + n * 24, word, 18 if tall else 17.5, "blue") for n, word in enumerate(words))
     for a, b in arrows:
         (x1, y1), (x2, y2) = put(a), put(b)
         if x1 == x2 and y1 > y2:

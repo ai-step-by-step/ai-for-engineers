@@ -1,0 +1,16 @@
+// data: cutter
+// says: The six sentences of the section about the bank, cut in two ways. With one cut at each sentence, only some of them arrive at the model, and the one that answers stays in the handbook. With one piece for the section, the six arrive.
+const S = DATA.sentences, Q = DATA.sets[0][5], N = S.length, mine = (a, b) => Q.mine[a * N - a * (a - 1) / 2 + b - a], from = S.findIndex(x => x[0] === 5), rows = S.slice(from).map(x => x[1]), answer = rows.findIndex(x => Q.needs.some(n => x.includes(n)));
+const best = [...S.map((x, i) => [mine(i, i), i]), ...Q.others.map(x => [x, -1])].sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1] - from), came = rows.map((_, i) => best.includes(i));
+M.make(box, 'mo-cuts', `<p class="mo-name">The bank is back. How do I return to normal?</p><p class="mo-doc">The handbook: “When the bank is down”</p><div class="fl-box mo-reader"><small>The model reads</small><b></b></div>`);
+const reader = box.querySelector('.mo-reader'), words = rows.map(r => r.split(' ').length); let W, r, P, top, gap, slim, x0;
+const n = came.filter(Boolean).length;
+MOVE(box, { rest: 3, end: () => 18, phases: () => [[0, 'One section of a handbook: six sentences. Each sphere is a word.'], [2.6, 'We cut at each sentence, and the search brings the closest pieces.'], [6.4, `${n === 1 ? 'One sentence' : `${['No', 'One', 'Two', 'Three'][n]} sentences`} of this section arrived. The one that answers, in blue, stayed behind.`], [9.6, 'Now the section is one piece.'], [12.2, 'The six arrive together, with the rule that the person needs.']],
+  measure(place, kit, w) { W = w; slim = w < 760; P = place(reader); const d = place(box.querySelector('.mo-doc')); top = d.b + 16; const most = Math.max(...words); r = Math.min(slim ? 7 : 13, (slim ? W - 6 : P.l - 60) / most / 2.25); gap = slim ? r * 3.4 : (P.b - top - 5 * 16) / 6; x0 = r; },
+  draw(t, { ball, line, stroke }) {
+    const open = M.mix(0, 1, ease(part(t, 2.6, 3.6))) - ease(part(t, 9.6, 10.6)), extra = open * (slim ? 8 : 16), whole = ease(part(t, 12.6, 14.4)), H = rows.length * gap + 5 * extra; let arrived = 0, k = 0;
+    rows.forEach((_, i) => { const y = top + r + i * (gap + extra), go = Math.max(came[i] ? ease(part(t, 4.2 + k * .35, 5.8 + k * .35)) * (1 - ease(part(t, 9.2, 10))) : 0, ease(part(t, 12.6 + i * .12, 14 + i * .12))); if (came[i]) k++; if (go > .97) arrived++;
+      const small = Math.min(1, (P.w - 36) / (Math.max(...words) * r * 2.25)), yy = P.t + (slim ? 92 : 108) + i * gap * Math.max(.72, small); if (open > .5 && i) stroke(line([0, y - (gap + extra) / 2], [words[i] * r * 2.25 + 20, y - (gap + extra) / 2]), 1, 'l', { width: 2 });
+      for (let j = 0; j < words[i]; j++) { const u = clamp(go * 1.25 - j * .012), x = M.mix(x0 + j * r * 2.25, P.l + 18 + r + j * r * 2.25 * small, u), stay = t > 6.4 && t < 9.4 && !came[i]; ball(x, M.mix(y, yy, u) - Math.sin(u * Math.PI) * 18, r * M.mix(1, small, u), i === answer ? 'name' : 't', stay && i !== answer ? .35 : 1); } });
+    reader.classList.toggle('fl-lost', t > 6.4 && t < 9.2); M.write(reader.lastChild, t < 4.2 || t > 9.6 && t < 12.6 ? 'Nothing yet' : `${arrived} of the 6 sentences`); } });
+M.key(box, [['name', 'The sentence that answers']]);

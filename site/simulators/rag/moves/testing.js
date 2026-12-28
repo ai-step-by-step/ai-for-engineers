@@ -1,0 +1,7 @@
+// data: tests
+// says: 26 answers go through three tests: the search, a program that looks for words, and a person who reads. With the old prompt the program accepts five answers that the person rejects. With the new one it stops one right answer.
+const stop = (row, way) => { const w = row.ways[way]; return !row.found ? 0 : !w.words ? 1 : w.end !== 'right' ? 2 : -1; }, line = way => DATA.rows.map(r => stop(r, way)), kinds = way => DATA.rows.map(r => ({ right: 'name', wrong: 'lost' })[r.ways[way].end] ?? 't2');
+const seen = way => { const l = line(way); return DATA.rows.filter((r, i) => l[i] === 2).length; }, lost = way => DATA.rows.filter((r, i) => r.ways[way].end === 'right' && line(way)[i] >= 0).length, n = x => ['none', 'one', 'two', 'three', 'four', 'five', 'six'][x] ?? x;
+M.gates(box, { posts: ['The text arrived?', 'A program looks for words', 'A person reads', 'Accepted by the three'], paints: kinds('free'), high: 520, rounds: [
+  { name: 'The old prompt', say: `The old prompt. The program lets ${n(seen('free'))} wrong answers pass, and only the person sees them.`, stop: line('free'), paint: kinds('free') },
+  { name: 'The new prompt', say: `The new prompt. Fewer wrong ones, many “not found”, and the program stops ${n(lost('exit'))} right answer.`, stop: line('exit'), paint: kinds('exit') }], keys: [['name', 'Right, for a person who reads it'], ['lost', 'Wrong'], ['t2', 'It says “not found”, or code stopped it']] });

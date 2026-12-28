@@ -15,6 +15,8 @@ It starts in the worst place. Move it, change the person, and look at two things
 
 ## The right section arrived in the three places
 
+<!-- moves -->
+
 We gave a group to each of the 24 sections, and four people asked the same 26 questions. In 60 of the 104 cases, the person may read the answer:
 
 | Where the permission acts | The model read something private | The model received nothing | The allowed answer arrived |

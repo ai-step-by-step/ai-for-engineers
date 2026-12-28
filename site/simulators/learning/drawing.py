@@ -74,7 +74,7 @@ def dots(kind=lambda km, kg: None):
         for x in range(12):
             km, kg = (x + .5) / 1.2, (11.5 - y) / 1.2
             late = (km > 5) == (kg < 5)
-            art += f'<rect x="{30 + x * 18.5:.1f}" y="{98 + y * 18.5:.1f}" width="18.5" height="18.5" class="thin {"head" if late else "body"}"/>'
+            art += f'<rect x="{30 + x * 18.5:.1f}" y="{98 + y * 18.5:.1f}" width="18.5" height="18.5" class="{"blue-fill" if late else "body"}"/>'
     return art + f'<rect x="30" y="98" width="{side}" height="{side}" class="line none"/>' + t(252, 344, "km", 18, "blue", "end") + t(30, 344, "kg, up", 18, "blue")
 
 
@@ -100,7 +100,7 @@ def many():
 
 def drawn():
     best = next(n for n in FOUND["neurons"] if n["neurons"] == 8)["map"]
-    art = "".join(f'<rect x="{30 + x * 11.1:.1f}" y="{98 + y * 11.1:.1f}" width="11.3" height="11.3" class="{"head" if best[y * 20 + x] >= "5" else "body"}"/>' for y in range(20) for x in range(20))
+    art = "".join(f'<rect x="{30 + x * 11.1:.1f}" y="{98 + y * 11.1:.1f}" width="11.3" height="11.3" class="{"blue-fill" if best[y * 20 + x] >= "5" else "body"}"/>' for y in range(20) for x in range(20))
     return art + '<rect x="30" y="98" width="222" height="222" class="line none"/>' + t(252, 344, "km", 18, "blue", "end") + t(30, 344, "kg, up", 18, "blue")
 
 
@@ -108,7 +108,7 @@ EIGHT, NONE = (next(n for n in FOUND["neurons"] if n["neurons"] == c) for c in (
 NEURONS = (f"Technical drawing of a neural network in four steps. 1, the rule: a map with the km and the kg of a parcel, divided into four squares; the late ones are light and far, or heavy and near. 2, one neuron: it multiplies the km and the kg by its weights, adds them, and gives nothing below 0. "
            f"3, a row: four neurons read the same two numbers, and an output joins them. 4, the result: with 8 neurons, the map that it learned is close to the four squares, and it is right in {EIGHT['shown']}% of new parcels. "
            "In red, what each step means for you: no straight line divides this map, a neuron alone is a line, more neurons need more examples, and it does not tell you its rule.", [
-    ("1 The rule", "Yellow: it arrives late.", inputs, ["No straight line", "divides this map."]),
+    ("1 The rule", "Blue: it arrives late.", inputs, ["No straight line", "divides this map."]),
     ("2 One neuron", "A sum with weights.", one, ["Alone, it is only", "a line."]),
     ("3 A row", "Each one, its own line.", many, ["More neurons need", "more examples."]),
     ("4 It learned", f"Right in {EIGHT['shown']}% of new ones.", drawn, ["It does not tell you", "the rule in words."]),

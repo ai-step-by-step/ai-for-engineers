@@ -6,7 +6,7 @@ lab('tokens', (box, texts) => {
     box.querySelector('blockquote').textContent = t.text; verdict(box, true, ''); pieces.hidden = true; why.textContent = '';
     answer.replaceChildren(...near.map(([words, is]) => button(words, b => {
       press(answer, b); verdict(box, is(t.gpt2), `${is(t.gpt2) ? 'Yes' : 'No'}: ${t.gpt2} token${t.gpt2 === 1 ? '' : 's'} in GPT-2, and ${t.qwen} in a newer model, Qwen2.5.`);
-      pieces.hidden = false; pieces.replaceChildren(...t.pieces.flatMap(p => { const s = el('code', { textContent: p.replace(/ /g, '·') }); s.style.border = '1px solid var(--line)'; s.style.marginRight = '3px'; return [s, ' ']; }));
+      pieces.hidden = false; pieces.replaceChildren(...t.pieces.flatMap(p => { const s = el('code', { textContent: p.replace(/ /g, '·') }); s.style.border = '1px solid var(--t2)'; s.style.marginRight = '3px'; return [s, ' ']; }));
       why.textContent = t.note;
     })));
   });

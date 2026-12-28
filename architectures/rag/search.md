@@ -9,6 +9,8 @@ learn: "To decide how an assistant looks for a technical answer, to say why, and
 
 Before an assistant answers, a program chooses which documents it will read. There is more than one way to choose. One looks for the same words, which is an old method and still a good one to compare with [[1]](#references). Another one looks for a close meaning, and for an error code a simple table can be enough.
 
+<!-- moves -->
+
 An invented software company has 49 short documents: error codes, guides, incidents, and decisions. Ask them the questions of its team, and compare the lists. The right document has a tick.
 
 <!-- web: cases -->

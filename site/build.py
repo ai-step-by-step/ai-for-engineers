@@ -26,16 +26,16 @@ from markdown_it import MarkdownIt
 import offline
 import repository
 import share
+from openings import OPENINGS
 
 SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
 FILES = os.environ.get("FILES", "https://github.com/ai-step-by-step/ai-for-engineers/blob/main/")
-# Each guide: its short name for the menu, its simulator, the drawing of each level for the home page, and its levels. A level has a name and its pages, in order. Its notebook has the same name: example/level-1-prototype.ipynb.
+# Each guide: its short name, its simulator, and its levels. A level has a name and its pages, in order. Its notebook has the same name: example/level-1-prototype.ipynb.
 GUIDES = {"concepts/learning": {
     "name": "Learning",
     "simulator": "learning",
-    "art": ["learn"],
     "levels": {
         "Level 1: learn": ["README.md", "neural-networks.md", "did-it-learn.md"],
         "To build": [],
@@ -43,7 +43,6 @@ GUIDES = {"concepts/learning": {
 }, "concepts/language": {
     "name": "Words",
     "simulator": "language",
-    "art": ["words", "limits"],
     "levels": {
         "Level 1: words": ["README.md", "how-a-language-model-writes.md", "embeddings.md"],
         "Level 2: limits": ["why-it-invents.md", "context-and-memory.md"],
@@ -52,7 +51,6 @@ GUIDES = {"concepts/learning": {
 }, "concepts/transformers": {
     "name": "Transformers",
     "simulator": "transformers",
-    "art": ["understand", "create"],
     "levels": {
         "Level 1: understand": ["README.md", "from-text-to-assistant.md", "long-contexts.md", "types-of-transformers.md"],
         "Level 2: create": ["create-a-small-one.md", "use-adapt-or-train.md"],
@@ -61,9 +59,7 @@ GUIDES = {"concepts/learning": {
 }, "architectures/rag": {
     "name": "RAG",
     "simulator": "rag",
-    "design": "panels",      # the new design. The other guides have the first one
     "example": "architectures/rag/example/short-documents",
-    "art": ["prototype", "chat", "company"],
     "levels": {
         "Level 1: prototype": ["README.md", "extraction.md", "chunks.md", "embeddings.md", "search.md", "answers.md", "testing.md"],
         "Level 2: chat": ["storage.md", "conversation.md", "real-use.md"],
@@ -73,7 +69,6 @@ GUIDES = {"concepts/learning": {
 }, "architectures/tool-agent": {
     "name": "Agents",
     "simulator": "tool-agent",
-    "art": ["agent", "work", "yours"],
     "levels": {
         "Level 1: one agent": ["README.md", "designing-tools.md", "prompt-injection.md", "evaluating-an-agent.md"],
         "Level 2: long work": ["workflow-or-agent.md", "state-and-resumption.md", "several-agents.md"],
@@ -83,50 +78,21 @@ GUIDES = {"concepts/learning": {
 }, "concepts/evaluation": {
     "name": "Evaluation",
     "simulator": "evaluation",
-    "art": ["evaluate"],
     "levels": {
         "Level 1: evaluate": ["README.md", "a-model-as-a-judge.md", "observing-an-ai-system.md"],
         "To build": [],
     },
 }}
-# Pages that are being tested. They are built, and the home page and the links above do not name them. "topic" is the guide that they belong to.
+# Pages that are being tested. They are built, and the first page of the guides does not name them.
 DRAFTS = {}
 # The addresses of the first guide of RAG, and of the two about search. Each one opens the page that has its topic now
 MOVED = {f"architectures/basic-rag/{old}.html": f"architectures/rag/{new}.html" for old, new in {
     "index": "index", "preparing-documents": "chunks", "types-of-chunks": "chunks", "embeddings-and-search": "embeddings", "types-of-embeddings": "embeddings", "choosing-models": "embeddings",
     "answering-with-sources": "answers", "testing": "testing", "storing-and-updating": "storage", "conversation": "conversation", "hybrid-search": "search", "improving": "real-use",
     "permissions": "permissions", "search-in-stages": "re-ranking", "operating": "operation", "final-challenge": "operation"}.items()} | {f"decisions/{name}/index.html": "architectures/rag/search.html" for name in ("assistant-search", "how-to-search")}
+SHARED = ("copy.js", "code.js", "lab.js", "panels.js", "base/move.js", "base/moves.js")      # the scripts of more than one page
 ALL = {**GUIDES, **DRAFTS}
 PAGES = {(ROOT / guide / name).resolve() for guide, g in ALL.items() for name in sum(g["levels"].values(), [])}
-
-ICONS = {
-    "writers": '<path d="M14 6h26l10 10v38H14z"/><path d="M40 6v10h10M22 26h20M22 34h20M22 42h12"/>',
-    "cut": '<path d="M6 32h30" stroke-dasharray="6 5"/><circle cx="54" cy="22" r="5"/><circle cx="54" cy="42" r="5"/><path d="M50 26L34 38M50 38L34 26"/>',
-    "private": '<rect x="16" y="28" width="32" height="26" rx="3"/><path d="M22 28v-7a10 10 0 0 1 20 0v7M32 38v7"/>',
-    "amount": '<rect x="8" y="10" width="36" height="24"/><path d="M14 40h36V18M20 46h36V24"/>',
-}
-
-
-# The drawings of the home page: the robot of the cover, and one for each level.
-ART = {
-    "robot": ('<path d="M62 176v26M98 176v26" class="t"/><path d="M44 218q0 -18 18 -18t18 18zM80 218q0 -18 18 -18t18 18z" class="s"/><path d="M36 120Q8 126 6 150M124 120Q152 112 160 84" class="n t"/><circle cx="6" cy="158" r="9" class="h"/>'
-              '<path d="M40 102h80l8 76h-96z" class="b"/><rect x="58" y="118" width="44" height="28" rx="3" class="s"/><path d="M63 133h8l5 -9l7 17l5 -8h9" class="n"/><rect x="-2" y="36" width="12" height="30" rx="4" class="b"/><rect x="150" y="36" width="12" height="30" rx="4" class="b"/>'
-              '<rect x="10" y="4" width="140" height="94" rx="38" class="h"/><path d="M80 4v-14"/><circle cx="80" cy="-15" r="5" class="h"/><circle cx="54" cy="44" r="18" class="s"/><circle cx="106" cy="44" r="18" class="s"/><circle cx="58" cy="46" r="7" class="p"/><circle cx="102" cy="46" r="7" class="p"/><path d="M62 74q18 14 36 0" class="n t"/>'
-              '<path d="M158 92l12 -62l12 2l-12 62l-8 10z" class="h"/><circle cx="163" cy="78" r="9" class="h"/>'),
-    "prototype": '<path d="M38 8h48l16 16v78h-64z" class="s"/><path d="M86 8v16h16M50 38h38M50 50h38M50 76h38M50 88h24" class="n"/><path d="M26 63h88" class="n c"/><circle cx="112" cy="72" r="20" class="n t"/><path d="M126 87l16 16" class="t"/>',
-    "chat": '<path d="M12 12h88v40h-60l-14 14v-14h-14z" class="s"/><path d="M26 26h58M26 38h36" class="n"/><path d="M60 62h88v34h-14v12l-14 -12h-60z" class="h"/><path d="M74 74h58M74 85h40" class="n"/>',
-    "company": '<path d="M20 102V26h52v76zM72 102V46h40v56z" class="s"/><path d="M32 40h10M50 40h10M32 56h10M50 56h10M32 72h10M50 72h10M84 60h16M84 74h10" class="n t"/><path d="M10 102h110" /><rect x="100" y="70" width="42" height="34" rx="4" class="h"/><path d="M109 70v-9a12 12 0 0 1 24 0v9M121 82v10" class="n t"/>',
-    "understand": '<path d="M24 70Q50 6 78 62M24 70Q80 -26 134 62" class="n"/><path d="M24 70Q80 -26 134 62" class="n t"/><rect x="6" y="72" width="40" height="28" class="h"/><rect x="60" y="72" width="40" height="28" class="s"/><rect x="114" y="72" width="40" height="28" class="b"/><path d="M16 86h20M70 86h20M124 86h20" class="n"/>',
-    "learn": '<path d="M20 8v92h122" class="n t"/><path d="M26 88L138 20" class="n t"/><circle cx="38" cy="70" r="6" class="b"/><circle cx="54" cy="80" r="6" class="b"/><circle cx="68" cy="52" r="6" class="b"/><circle cx="86" cy="60" r="6" class="b"/><circle cx="100" cy="32" r="6" class="b"/><circle cx="122" cy="38" r="6" class="b"/>',
-    "words": '<rect x="8" y="34" width="34" height="34" class="s"/><rect x="48" y="34" width="54" height="34" class="h"/><rect x="108" y="34" width="26" height="34" class="b"/><path d="M16 51h18M56 51h38M116 51h10" class="n"/><path d="M25 76v14M75 76v14M121 76v14" class="n"/><path d="M14 98h22M62 98h26M112 98h18" class="n t"/>',
-    "limits": '<path d="M12 14h72v36h-44l-12 12v-12h-16z" class="s"/><path d="M24 26h48M24 38h30" class="n"/><rect x="70" y="58" width="78" height="44" rx="4" class="h"/><path d="M82 72h30M82 86h44" class="n"/><path d="M128 66l10 10m0 -10l-10 10" class="n t"/>',
-    "agent": '<circle cx="80" cy="56" r="40" class="n t" stroke-dasharray="188 63"/><path d="M120 44v14h-14" class="n t"/><rect x="58" y="36" width="44" height="34" rx="12" class="h"/><circle cx="72" cy="52" r="5" class="s"/><circle cx="88" cy="52" r="5" class="s"/><rect x="4" y="44" width="28" height="24" class="s"/><rect x="128" y="44" width="28" height="24" class="b"/>',
-    "work": '<path d="M36 56h22M102 56h22" class="n t"/><rect x="4" y="38" width="34" height="36" class="b"/><rect x="60" y="38" width="42" height="36" class="h"/><rect x="124" y="38" width="34" height="36" class="s"/><path d="M12 56l6 7l12 -14M70 56l8 8l14 -16" class="n t"/><path d="M81 74v24h60v-24" class="n" stroke-dasharray="5 5"/>',
-    "yours": '<rect x="24" y="6" width="80" height="98" rx="4" class="s"/><path d="M36 26l5 5l9 -11M36 48l5 5l9 -11M36 70l5 5l9 -11M60 28h32M60 50h32M60 72h32" class="n"/><path d="M112 98l6 -26l26 -44l14 8l-26 44z" class="h"/>',
-    "evaluate": '<path d="M20 8v92h122" class="n t"/><rect x="32" y="40" width="16" height="60" class="b"/><rect x="56" y="26" width="16" height="74" class="b"/><rect x="80" y="34" width="16" height="66" class="b"/><rect x="104" y="16" width="16" height="84" class="h"/><path d="M26 30h108" class="n" stroke-dasharray="6 5"/>',
-    "create": '<path d="M30 28L80 16L130 28M30 28L80 55L130 28M30 28L80 94L130 28M30 82L80 16L130 82M30 82L80 55L130 82M30 82L80 94L130 82" class="n"/><circle cx="30" cy="28" r="12" class="s"/><circle cx="30" cy="82" r="12" class="s"/><circle cx="80" cy="16" r="12" class="h"/><circle cx="80" cy="55" r="12" class="h"/><circle cx="80" cy="94" r="12" class="h"/><circle cx="130" cy="28" r="12" class="b"/><circle cx="130" cy="82" r="12" class="b"/>',
-}
-
 
 def load(simulator):
     """The program that computes the data of the practices of a guide."""
@@ -188,90 +154,96 @@ def about(text):
     return dict(re.findall(r'^(\w+): "?(.*?)"?$', head[1], flags=re.M)) if head else {}
 
 
-def topics(here=""):
-    """The line above every page: the home page, and each guide. here is the folder of the page.
-    Each link names index.html, because without a server a link to a folder does not open its page."""
-    up = "../" * len(pathlib.Path(here).parts)
-    links = [("", "AI for Engineers")] + [(guide, g["name"]) for guide, g in GUIDES.items()]
-    return '<p class="topics" role="navigation" aria-label="Topics">' + "".join(
-        f'<a href="{up}{guide + "/" if guide else ""}index.html"{" aria-current=true" if guide == ALL.get(here, {}).get("topic", here) else ""}>{name}</a>' for guide, name in links) + "</p>"
+def course_rules():
+    """The rules of the course that the guides use: the top, the first screen, the moving diagrams, and the end. The others have names that the practices use for something else."""
+    keep = re.compile(r"^(\*|\[hidden\]|body|button|a\{|:focus|h1|canvas|\.(top|hero|what-is|end|go|mv|fl-|need)\b|\.(fl-|mv-))")
+    out = []
+    for rule in re.findall(r"@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}|[^{}@]+\{[^{}]*\}", re.sub(r"/\*.*?\*/", "", (ROOT / "course/base/style.css").read_text(), flags=re.S)):
+        rule = rule.strip()
+        inside = re.fullmatch(r"(@media[^{]*)\{(.*)\}", rule, flags=re.S)
+        rules = [r.strip() for r in re.findall(r"[^{}]+\{[^{}]*\}", inside[2] if inside else rule)]
+        rules = [r for r in rules if keep.match(r) or ".why" in r.split("{")[0]]
+        body = "".join(rules).replace(".why", ".end .why").replace(".end .end", ".end").replace("canvas{position", ".hero canvas,.mv-field>canvas{position")
+        body = re.sub(r"(?<![\w-])\.top\b", "header.top", re.sub(r"(?<![\w-])\.go\b", "nav.go", body))
+        if body:
+            out.append(f"{inside[1]}{{{body}}}" if inside else body)
+    return "\n".join(out) + "\n"
+
+
+def opening(place):
+    """The first screen: the topic in very large words, what it is, why it matters, and a drawing of spheres that says the same. Every page needs one: without it, the build stops."""
+    o = OPENINGS[place]
+    longest = max(len(re.sub(r"&\w+;", "-", line)) for line in o["title"].split("<br>"))
+    two = "<br>" in o["title"]
+    size = f'--h:{min(15 if two else 25, 62 / (.53 * longest)):.1f}vw;--hs:{min(21 if two else 34, 88 / (.53 * longest)):.1f}vw'
+    return (f'<section class="hero" style="{size}">\n<canvas role="img" aria-label="{o["drawing"]}"></canvas>\n<p class="what-is">{o["what"]}</p>\n'
+            f'<div class="end"><h1>{o["title"]}</h1><p class="why">{o["why"]}</p></div>\n</section>\n')
+
+
+def shell(place, title, about, under, need, html, end, scripts):
+    """The page around the text: the same for every guide, and for the first page of the guides."""
+    up = "../" * (len(pathlib.Path(place).parts) - 1) or "./"
+    o = OPENINGS[place]
+    (OUT / place).write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(about)}">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}base/tokens.css"><link rel="stylesheet" href="{up}guide.css"><link rel="stylesheet" href="{up}base/moves.css"><script src="{up}base/theme.js"></script><script type="importmap">{{"imports":{{"three":"{up}base/vendor/three.module.min.js"}}}}</script></head><body>
+<header class="top"><a href="{up}index.html">AI for Engineers</a>{under}<button type="button" id="theme" hidden></button></header>
+<main>
+{opening(place)}<p class="need">{need}</p>
+<div class="guide" id="content">{html}</div>
+{end}
+</main>{"".join(f'<script src="{up if s in SHARED else ""}{s}"></script>' for s in scripts)}<script type="module">
+import hero from '{up}base/hero.js';
+import {{ R, frame, line, ring }} from '{up}scenes.js';
+hero({o["scenes"]}, {{ shape: {o.get("shape", 1.4)} }});
+</script></body></html>
+''')
+
+
+def lessons(guide):
+    return [n for level, names in ALL[guide]["levels"].items() if level.startswith("Level") for n in names]
+
+
+def question(guide, name):
+    return re.search(r"^# (.*)", (ROOT / guide / name).read_text(), flags=re.M)[1]
+
+
+def pages(guide, name):
+    """All the pages of a guide, at the end of each one, with the notebook of each level and the instructions for an agent."""
+    out, order = "", lessons(guide)
+    for level, names in ALL[guide]["levels"].items():
+        if not level.startswith("Level"):
+            continue
+        items = "".join(f'<li><a href="{web(n)}"{" aria-current=page" if n == name else ""}><small>{order.index(n) + 1}</small><b>{question(guide, n)}</b></a></li>' for n in names)
+        book = f"example/{slug(level)}.ipynb"
+        out += f"<h3>{level}</h3><ol>{items}</ol>" + (f'<p class="files"><a href="{FILES}{guide}/{book}">Notebook of this level</a></p>' if (ROOT / guide / book).exists() else "")
+    return f'<section class="pages" id="pages"><h2>All the pages of {ALL[guide]["name"]}</h2>{out}<p class="files"><a href="{FILES}{guide}/AGENTS.md">AGENTS.md</a>: the instructions for your coding agent.</p></section>'
+
+
+def around(guide, name):
+    """The page before and the page after."""
+    order = lessons(guide)
+    at, link = order.index(name), lambda n, words: f'<a href="{web(n)}"><small>{words}</small>{question(guide, n)}</a>'
+    guides = "../" * len(pathlib.Path(guide).parts) + "guides.html"
+    return ('<nav class="go" aria-label="Pages">' + (link(order[at - 1], "Before") if at else f'<a href="{guides}"><small>Before</small>All the guides</a>')
+            + (link(order[at + 1], "Next") if at + 1 < len(order) else f'<a href="{guides}"><small>Next</small>All the guides</a>') + "</nav>")
+
+
+def described(text):
+    """The place of a moving diagram, and its line "says", for a person who cannot see it"""
+    return f'<div id="mv"></div><p class="mv-hide">{escape(re.search(r"^// says: (.*)$", text, flags=re.M)[1])}</p>'
 
 
 def home():
-    """The first page of the guides: the text of home.md, with the cover, the map of the levels, and the list of the pages."""
-    stations = pages = ""
+    """The first page of the guides: the text of home.md, and the list of the pages."""
+    listed = ""
     for guide, g in GUIDES.items():
-        path = (ROOT / guide / "README.md").read_text()
-        row, lists, number = "", "", 0
-        for (level, names), art in zip(g["levels"].items(), g["art"]):
-            first, items = number + 1, ""
-            for n in names:
-                text, number = (ROOT / guide / n).read_text(), number + 1
-                words = re.search(r"^# (.*)", text, flags=re.M)[1]
-                line = re.search(rf"^{number}\. \*\*\[.*?\]\({re.escape(n)}\)\.?\*\* ?(.*)$", path, flags=re.M)      # what the path of the guide says about the page
-                items += f'<li><strong><a href="{guide}/{web(n)}">{words}</a></strong><br>{line[1] if line and line[1] and line[1].lower() not in words.lower() else about(text)["learn"]}</li>'
-            row += (f'<a href="{guide}/{web(names[0])}"><svg viewBox="0 0 160 110" aria-hidden="true">{ART[art]}</svg>'
-                    f'<b>{level}</b><small>{f"Page {first}" if number == first else f"Pages {first}{' and ' if number == first + 1 else ' to '}{number}"}</small></a>')
-            lists += f'<div><h4>{level}</h4><ol start="{first}">{items}</ol></div>'
-        stations += f'<div class="stations"><h3>{g["name"]}</h3>{row}</div>'
-        pages += f'<h3>{g["name"]}</h3><div class="lists-home">{lists}</div>'
-    html = sections(render((SITE / "home.md").read_text(), SITE, web_from_home))
-    cover = f'<div class="cover"><h1>AI for Engineers</h1><svg viewBox="-20 -30 210 255" aria-hidden="true">{ART["robot"]}</svg></div>'
-    for mark, part in (("cover", cover), ("map", f'<div class="map">{stations}</div>'), ("pages", pages)):
-        html = html.replace(f"<!-- {mark} -->", part)
-    (OUT / "guides.html").write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>AI for Engineers: the guides</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body class="home">{topics()}<main><section id="top">{html}</section></main></body></html>
-''')
-
-
-def menu(guide, name):
-    """The same for every page: the numbers, at the top, and the list with the titles and the progress, at the end."""
-    numbers, titles = "", ""
-    lessons = [n for level, names in ALL[guide]["levels"].items() if level.startswith("Level") for n in names]
-    for level, names in ALL[guide]["levels"].items():
-        steps = items = ""
-        for n in names:
-            words = re.search(r"^# (.*)", (ROOT / guide / n).read_text(), flags=re.M)[1]
-            number = lessons.index(n) + 1
-            current = ' aria-current="page"' if n == name else ""
-            steps += f'<a href="{web(n)}" data-page="{web(n)}" title="{words}" aria-label="{words}"{current}>{number}</a>'
-            items += f'<li><a href="{web(n)}" data-page="{web(n)}"{current}>{words}</a></li>'
-        book = f"example/{slug(level)}.ipynb"
-        if level.startswith("Level") and not (ROOT / guide / book).exists():
-            pass
-        elif level.startswith("Level"):
-            steps += f'<a href="{FILES}{guide}/{book}" class="book" title="{book}">Notebook</a>'
-            items += f'<li><a href="{FILES}{guide}/{book}">Notebook of this level</a></li>'
-        else:
-            steps += f'<a href="{FILES}{guide}/AGENTS.md" class="book" title="Instructions for your agent">AGENTS.md</a>'
-        numbers += f'<div{" class=here" if name in names else ""}><span>{level}</span>{steps}</div>'
-        titles += items and f'<div><h3>{level} <small class="count"></small></h3><ol>{items}</ol></div>'
-    return (f'<nav aria-label="Pages, by number">{numbers}</nav>',
-            f'<section class="index" id="lessons"><h2>All the lessons</h2><div class="titles">{titles}</div>'
-            f'<p class="saved" hidden>Your progress is saved only in this browser. <button type="button" class="forget">Delete my progress</button></p></section>')
-
-
-def start(guide, name, text, html):
-    """The box under the title: what you will learn, and links to read, to try each practice, and to open the notebook."""
-    links = [f'<a href="#{re.search(r"""<section[^>]* id="([^"]+)""", html)[1]}">Read</a>'] if "<section" in html else []
-    for id, words in re.findall(r'<(?:div class="lab[^"]*"|section) id="(\w+)"[^>]*><h3[^>]*>(.*?)</h3>', html):
-        links.append(f'<a href="#{id}" class="practice">Try: {words}</a>')
-    book = re.search(r"in sections? ([\d, and]+) of \[(level-[\w-]+)\.ipynb\]", text)
-    if book:
-        links.append(f'<a href="{FILES}{guide}/example/{book[2]}.ipynb">Notebook, section {book[1].strip()}</a>')
-    return f'<div class="start"><p><b>You will learn:</b> {about(text)["learn"]}</p><p class="ways">{"".join(links)}</p></div>'
-
-
-def write(guide, name, html, scripts=()):
-    up = "../" * len(pathlib.Path(guide).parts)
-    top, end = menu(guide, name)
-    html = re.sub(r"(<hr />\n<p>(?:(?!</p>).)*)</p>\s*$", rf'\1 · <a href="{up}guides.html#the-path">All topics</a></p>', html, flags=re.S)
-    (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
-<html lang="en" data-guide="{guide}" data-page="{web(name)}"><head><meta charset="utf-8"><title>{re.search(r"<h1>(.*?)</h1>", html)[1]}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}style.css"></head><body>{topics(guide)}<main>{top}<section id="top">{html}</section>{end}</main>
-{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", *([f"{up}code.js"] if '<details class="code"' in html else []), f"{up}progress.js", *scripts])}</body></html>
-''')
+        order = lessons(guide)
+        listed += f'<h3 id="{slug(g["name"])}">{g["name"]}</h3><ol>' + "".join(f'<li><a href="{guide}/{web(n)}"><small>{i + 1}</small><b>{question(guide, n)}</b></a></li>' for i, n in enumerate(order)) + "</ol>"
+    html = sections(render((SITE / "home.md").read_text(), SITE, web_from_home)).replace("<!-- pages -->", f'<div class="pages">{listed}</div>').replace("<!-- moves -->", described((SITE / "guides.js").read_text()))
+    (OUT / "guides.move.js").write_text(f"((M, box) => {{\n{(SITE / 'guides.js').read_text()}}})(MOVES, document.getElementById('mv'));\n")
+    shell("guides.html", "AI for Engineers: the guides", "Six guides to go deeper than the lessons: how a model learns, words, transformers, RAG, agents, and evaluation.", '<span class="at">The guides</span>',
+          f'<span>{len(GUIDES)} guides, {sum(len(lessons(g)) for g in GUIDES)} pages. Read them in any order.</span> <a href="#the-path">Choose where to start</a>', f'<section id="top">{html}</section>', "", ["base/move.js", "base/moves.js", "guides.move.js"])
 
 
 def build_yourself(guide, notes):
@@ -292,7 +264,6 @@ def build_yourself(guide, notes):
 def practice(guide, source, name):
     """The box of a practice, and its script: the data that Python computed, and the code that shows it."""
     box = (source / "labs" / f"{name}.html").read_text()
-    box = re.sub(r"\{\{(\w+)\}\}", lambda m: f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS[m[1]]}</svg>', box)
     box = re.sub(r"<!-- build\n(.*?)-->", lambda m: build_yourself(guide, m[1]), box, flags=re.S)
     id = re.search(r'id="(\w+)"', box)[1]
     data = json.dumps(DATA[source.name].data(name), ensure_ascii=False, separators=(",", ":"))
@@ -334,34 +305,22 @@ def code_box(guide, name, notes):
             f'<div class="notice"><h3>What to notice</h3>{notes}</div></details>')
 
 
-def write_panels(guide, name, html, scripts):
-    """A page of the design "panels": the links above, the decisions of the topic, and the text. Its practices are panels."""
-    up = "../" * len(pathlib.Path(guide).parts)
-    links = "".join(f'<a href="{up}{g}/index.html"{" aria-current=true" if g == ALL[guide].get("topic", guide) else ""}>{x["name"]}</a>' for g, x in GUIDES.items())
-    folder, steps, order = ROOT / guide, "", [("The map", "index.html", "")]
-    for level in DATA[ALL[guide]["simulator"]].data("map"):
-        items = ""
-        for d in level["decisions"]:
-            file, _, anchor = d["href"].partition("#")
-            order.append((d["name"], web(file) + (f"#{anchor}" if anchor else ""), d["question"]))
-            items += f'<a href="{order[-1][1]}"{" aria-current=page" if file == name else ""}>{d["name"]}</a>'
-        steps += f'<span role="group" aria-label="{level["name"]}"><b>{level["name"]}</b>{items}</span>'
-    here = next((i for i, (_, href, _) in enumerate(order) if href == web(name)), 0)
-    after = f'<a class="next" href="{order[here + 1][1]}"><span>Next decision: {order[here + 1][0]}</span><b>{order[here + 1][2]}</b></a>' if here + 1 < len(order) else ""
-    (OUT / guide / web(name)).write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{re.sub("<.*?>", "", re.search(r"<h1>(.*?)</h1>", html)[1])}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(about((folder / name).read_text())["learn"])}">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}panels.css"><script src="{up}theme.js"></script></head><body><a class="skip" href="#content">Go to the content</a>
-<header class="top"><nav aria-label="Topics"><a class="brand" href="{up}index.html">AI for Engineers</a>{links}</nav><button type="button" id="theme" hidden></button></header>
-<nav class="steps" aria-label="Decisions of {ALL[guide]["name"]}" tabindex="0"><a href="index.html"{" aria-current=page" if name == "README.md" else ""}>The map</a>{steps}</nav>
-<main id="content">{html}{after}</main>
-{"".join(f'<script src="{script}"></script>' for script in [f"{up}copy.js", f"{up}code.js", f"{up}panels.js", *scripts])}</body></html>
-''')
+def moving(guide, source, name):
+    """The moving diagram of a page, and its script, with the recorded data that it asks for in its first line."""
+    text = (source / "moves" / f"{name.removesuffix('.md')}.js").read_text()
+    asked = re.match(r"// (data|file): (\S+)(?: (\w+))?\n", text)
+    seen = None if not asked else DATA[source.name].data(asked[2]) if asked[1] == "data" else json.loads((source / asked[2]).read_text())[asked[3]]
+    data = json.dumps(seen, ensure_ascii=False, separators=(",", ":"))
+    (OUT / guide / f"{name.removesuffix('.md')}.move.js").write_text(f"((M, DATA, box) => {{\n{text}}})(MOVES, {data}, document.getElementById('mv'));\n")
+    return described(text)
 
 
 def page(guide, simulator, name):
     folder, source = ROOT / guide, SITE / "simulators" / simulator
     text = (folder / name).read_text()
-    html = sections(render(re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S), folder))
+    body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    body = re.sub(r"\n---\n+\*\*Level \d.*\Z", "\n", body, flags=re.S)       # the last line of GitHub: here, the end of the page has the same links
+    html = sections(render(body, folder))
     scripts = []
 
     def insert(match):
@@ -372,20 +331,28 @@ def page(guide, simulator, name):
 
     html = re.sub(r"<!-- web: (\w+) -->", insert, html)
     html = re.sub(r"<!-- code: (\S+) -->(.*?)<!-- end of code -->", lambda m: code_box(guide, m[1], m[2]), html, flags=re.S)
-    if ALL[guide].get("design") == "panels":
-        html = re.sub(r"<!-- map -->.*?<!-- end of map -->", lambda _: insert(["", "map"]), html, flags=re.S)
-        html = re.sub(r"<h1>.*?</p>", lambda m: f'<div class="title">{m[0]}</div>', html, count=1, flags=re.S)
-        return write_panels(guide, name, f'<section id="top">{html}</section>', scripts)
-    html = html.replace("</h1>", "</h1>" + start(guide, name, text, html), 1)
-    write(guide, name, html, ["../" * len(pathlib.Path(guide).parts) + "lab.js", *scripts] if scripts else [])
+    html = re.sub(r"<!-- map -->.*?<!-- end of map -->", lambda _: insert(["", "map"]), html, flags=re.S)
+    html, count = re.subn("<!-- moves -->" if "<!-- moves -->" in html else r"(?:<p>)?<picture>.*?</picture>(?:</p>)?", lambda _: moving(guide, source, name), html, count=1, flags=re.S)
+    assert count, f"{guide}/{name} has no place for its moving diagram"
+    html = re.sub(r"(?:<p>)?<picture>.*?</picture>(?:</p>)?", "", html, flags=re.S)     # a second drawing, for GitHub
+    title = re.search(r"<h1>(.*?)</h1>", html)[1]
+    html = html.replace(f"<h1>{title}</h1>", f'<h2 id="question">{title}</h2>', 1)
+    order, up = lessons(guide), "../" * len(pathlib.Path(guide).parts)
+    runtime = [] if not scripts else ["panels.js" if simulator == "rag" else "lab.js"]
+    shell(f"{guide}/{web(name)}", re.sub("<.*?>", "", title), about(text)["learn"], f'<a class="at" href="{up}guides.html">Guides<span>, {ALL[guide]["name"]}</span></a>',
+          f'<span>{ALL[guide]["name"]}, page {order.index(name) + 1} of {len(order)}. {about(text)["learn"]}</span> <a href="#pages">All the pages</a>',
+          f'<section id="top">{html}</section>{pages(guide, name)}', around(guide, name),
+          ["copy.js", *(["code.js"] if '<details class="code"' in html else []), *runtime, *scripts, "base/move.js", "base/moves.js", f"{name.removesuffix('.md')}.move.js"])
 
 
 if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    for script in ("style.css", "copy.js", "code.js", "progress.js", "lab.js", "panels.css", "panels.js", "theme.js"):
-        shutil.copy(SITE / script, OUT)
-    shutil.copytree(SITE / "fonts", OUT / "fonts")
+    for script in SHARED:
+        if "/" not in script:
+            shutil.copy(SITE / script, OUT)
+    shutil.copy(SITE / "scenes.js", OUT)
+    (OUT / "guide.css").write_text("/* Written by build.py: the rules of course/base/style.css, and then site/guide.css */\n" + course_rules() + (SITE / "guide.css").read_text())
     shutil.copytree(ROOT / "course", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py", "*.md", "body.html", "sources.json", "__pycache__", ".DS_Store", "es"))
     sys.path.insert(0, str(ROOT / "course/es"))
     import translate
@@ -394,7 +361,7 @@ if __name__ == "__main__":
     built = 1
     for guide, g in ALL.items():
         if (ROOT / guide / "assets").exists():
-            shutil.copytree(ROOT / guide / "assets", OUT / guide / "assets")
+            shutil.copytree(ROOT / guide / "assets", OUT / guide / "assets", ignore=shutil.ignore_patterns("*.svg"))      # the drawings are for GitHub: here they move
         (OUT / guide).mkdir(parents=True, exist_ok=True)
         for name in sum(g["levels"].values(), []):
             if (ROOT / guide / name).exists():

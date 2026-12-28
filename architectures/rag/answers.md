@@ -15,6 +15,8 @@ You will read six answers of a small model, each one next to the page that it ha
 
 ## A wrong answer sounds like a right one
 
+<!-- moves -->
+
 You needed the page to see it. The people who use your assistant do not have it in front, so the first decision costs almost nothing: **show the section next to the answer.**
 
 The second one is how strict you are. We read the 34 answers with each instruction. “Right” means that a person who follows it does what the handbook says:

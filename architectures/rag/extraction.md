@@ -9,6 +9,8 @@ learn: "To see what a search really receives from a file, and to choose how to g
 
 Before a program can search a file, another program must take the words out of it. This step is called **extraction**. When it goes wrong, there is often no error. The assistant says that it did not find the answer, or gives a wrong one, and the team looks for the problem in the search.
 
+<!-- moves -->
+
 This PDF of our invented company has two pages. Look for the same fact in what a person sees and in what a program gets.
 
 <!-- web: extract -->

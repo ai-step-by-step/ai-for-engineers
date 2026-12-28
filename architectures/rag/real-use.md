@@ -13,6 +13,8 @@ An assistant does not learn from its conversations. It gets better when a person
 
 ## One complaint, thirteen changes
 
+<!-- moves -->
+
 The team repaired one question, with stricter instructions and three solved examples. Question by question, this is what else happened:
 
 | What happened | Questions |

@@ -9,6 +9,8 @@ learn: "To say if a system needs RAG at all, and which decisions come after a ye
 
 A model learned from public texts, and it does not know how your company works. For that, somebody must give it the right information with each question. There are several ways, and a search in your documents, called **RAG**, is only one of them.
 
+<!-- moves -->
+
 Here are five questions that people ask the same assistant. The first one is solved. Where should the answer of the others come from?
 
 <!-- web: need -->

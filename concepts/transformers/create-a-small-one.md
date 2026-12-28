@@ -46,6 +46,8 @@ A sentence of ten words is ten exercises: one for each next word. Nobody labels 
 
 <!-- web: learning -->
 
+<!-- moves -->
+
 Look at step 150. The error went down from 3.81 to 0.69, and the sentences sound perfect. But only 15 of the 36 new sentences have the right years. With three possible numbers, chance gives about 12. Fifty steps later, all 36 are right.
 
 **First it learned to sound right, and later to be right.** With five random starts, at step 150 it had 15, 10, 30, 13, and 9 right, and at step 250 all five had 36. The error is a mean of all the words, and most of them are easy: after `warranty` comes `of`. The word that matters to you is one of ten, so it can be wrong while the mean looks good. For that reason, do not decide with the error only: test the thing that you need. The error also stops near 0.57 and does not reach 0, and that is not a failure: nobody can guess which product or which phrase comes next.

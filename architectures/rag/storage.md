@@ -9,6 +9,8 @@ learn: "To keep the index equal to its sources, and to choose where it lives."
 
 An assistant does not read your documents. It searches in a copy of them, cut in pieces and with a vector for each one: the **index**. On the first day both are equal. Then somebody corrects a rule.
 
+<!-- moves -->
+
 Make the change yourself, and find a job that leaves the copy right again. There are four changes and four jobs.
 
 <!-- web: updating -->

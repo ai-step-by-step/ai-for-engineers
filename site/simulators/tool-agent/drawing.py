@@ -8,14 +8,14 @@ import sys
 HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE.parents[1]), str(HERE)]
 import labs
-from drawing import card, robot, row, save, t
+from drawing import card, cube, row, save, t
 
 down = lambda x, y: f'<path d="M{x} {y}v26m-7 -9l7 9l7 -9" class="line none thick"/>'
 words = lambda y, *rows, kind="blue": "".join(t(30, y + i * 25, r, 18.5, kind) for i, r in enumerate(rows))
 
 
 def asks():
-    return robot(20, 118, .62) + '<path d="M128 104h126v66h-88l-16 14v-14h-22z" class="line sheet"/>' + t(136, 130, "refund_order", 16) + t(136, 154, "A1001", 16, "blue") + words(300, "It only writes the name", "of a tool. It runs nothing.")
+    return cube(20, 118, .62) + '<path d="M128 104h126v66h-88l-16 14v-14h-22z" class="line sheet"/>' + t(136, 130, "refund_order", 16) + t(136, 154, "A1001", 16, "blue") + words(300, "It only writes the name", "of a tool. It runs nothing.")
 
 
 def checks():
@@ -24,7 +24,7 @@ def checks():
 
 
 def returns():
-    return card(30, 104, "Refunded 18 euros", 222, "found") + down(141, 156) + robot(98, 200, .52) + t(30, 352, "It reads it, and continues.", 18.5, "blue")
+    return card(30, 104, "Refunded 18 euros", 222, "found") + down(141, 156) + cube(98, 200, .52) + t(30, 352, "It reads it, and continues.", 18.5, "blue")
 
 
 def ends():

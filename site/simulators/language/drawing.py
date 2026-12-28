@@ -8,7 +8,7 @@ import sys
 HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE.parents[1]), str(HERE)]
 import labs
-from drawing import card, robot, row, save, t
+from drawing import card, cube, row, save, t
 
 FULL = next(d for d in labs.WORDS["dials"] if d["temperature"] == 1 and d["top_p"] == 1)
 NEAR = {w["word"]: dict(w["others"]) for w in labs.WORDS["near"]}
@@ -97,7 +97,7 @@ MEANING = (f"Technical drawing of embeddings in four steps. 1, a list: the token
 
 
 def continues():
-    return robot(62, 118, .86) + t(141, 352, "it always gives a next token", 17.5, "blue", "middle")
+    return cube(62, 118, .86) + t(141, 352, "it always gives a next token", 17.5, "blue", "middle")
 
 
 def alone():

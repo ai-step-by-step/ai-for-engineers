@@ -15,6 +15,8 @@ Here are three of these models, with 24 sections of handbooks in English. Choose
 
 ## The question that changed the winner
 
+<!-- moves -->
+
 | Model | Numbers | English: first | English: in 3 | Spanish: first | Spanish: in 3 |
 |-------|--------:|---------------:|--------------:|---------------:|--------------:|
 | BGE small, English | 384 | 23 of 26 | 26 | 7 | 15 |

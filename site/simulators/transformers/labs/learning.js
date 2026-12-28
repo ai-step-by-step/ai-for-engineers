@@ -5,7 +5,7 @@ lab('learning', (box, { steps, of }) => {
     const s = steps[n];
     verdict(box, true, ''); list.replaceChildren();
     box.querySelector('.after').textContent = `Error: ${s.error.toFixed(2)}. It writes: “${s.writes}”`;
-    answer.replaceChildren(el('p', { textContent: 'How many right years, in 36 new sentences?' }), ...near.map(([words, is]) => button(words, b => {
+    answer.replaceChildren(el('p', { textContent: 'In how many of 36 new sentences is the number of years right?' }), ...near.map(([words, is]) => button(words, b => {
       press(answer, b);
       verdict(box, is(s.right), `${is(s.right) ? 'Yes' : 'No'}: ${s.right} of ${of}. After “${s.text} …” it prefers ${s.next[0][0]}, with ${Math.round(100 * s.next[0][1])}%.`);
       bars(list, steps.slice(0, n + 1).map((x, i) => ({ name: `Step ${x.step}, error ${x.error.toFixed(2)}`, score: x.right, sent: true, right: i === n, digits: 0 })), of);
