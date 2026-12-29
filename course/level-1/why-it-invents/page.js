@@ -7,7 +7,7 @@
   const SAY = {
     nothing: 'With nothing to read, there is no clear winner. “Payment” gets 31%, and many other words share the rest. The model still writes one of them, and the sentence does not show the doubt. Now give it today’s logs.',
     today: 'With today’s logs, nearly 90% goes to “certificate”. The model did not become smarter. The fact was in front of it. Now give it the logs of yesterday, about another problem.',
-    yesterday: '98% for “database”. That was yesterday’s problem. The model is more sure than before, and it is wrong. The percentage says how well a word fits what it read. It does not say if that text was the right one.',
+    yesterday: '98% for “database”. That was yesterday’s problem. The number is higher than before, and the answer is wrong. The percentage says how well a word fits what it read. It does not say if that text was the right one.',
   }, LOG = { nothing: 'It has read only the alert.', today: D.logs.today, yesterday: D.logs.yesterday }, order = ['nothing', 'today', 'yesterday'], keys = [...document.querySelectorAll('.np-keys button')], met = new Set();
   window.pickWords = k => {
     met.add(k); $('#np-top').textContent = D.words[k][0][0] + (k === 'nothing' ? '…' : ''); $('#np-say').textContent = SAY[k]; if (!window.wordsDrawn) { const w = $('.np-words'); w.replaceChildren(); D.words[k].forEach(([t, p]) => make(w, 'span', `${t} `).append(Object.assign(document.createElement('small'), { textContent: `${Math.round(p * 100)}%` }))); } $('#np-log').textContent = LOG[k];

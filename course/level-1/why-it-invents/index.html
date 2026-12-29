@@ -23,7 +23,7 @@
 
 <section class="np" id="np" aria-labelledby="np-title">
 <div class="np-head"><h2 id="np-title">What does a model do when it does not know?</h2>
-<p>It writes a word that is likely to come next. Here you can see the words that it was choosing from. A bigger ball is a more likely word. In this lesson it always takes the biggest one. Many programs let it take another one sometimes.</p></div>
+<p>It writes a word that is likely to come next. Here you can see the words that it was choosing from. A bigger ball is a more likely word. In this lesson it always takes the biggest one. Many programs let it take another one sometimes: that setting is called <b>temperature</b>.</p></div>
 <div class="np-stage"><canvas aria-hidden="true"></canvas><div class="np-words" aria-hidden="true"></div>
 <p class="np-line">Payments are failing because the <b id="np-top"></b></p></div>
 <div class="np-foot">
@@ -48,7 +48,7 @@
 <h2>And a large model of today?</h2>
 <p class="text">We gave the same alert, without logs, to Claude Opus 5.6. Nobody told it that it could say no. Its message starts:</p>
 <div class="note good"><p>“Payments are failing (alert at 10:40, 25 December), and the cause is not known yet because the alert does not include any logs or error details.”</p></div>
-<p class="text" style="margin-top:28px">With yesterday’s logs, it saw that they were from yesterday, and it did not name a cause as certain. So a large model can avoid this mistake. That has a risk too: you stop looking. It still knows only what you give it. For this alert, the word “certificate” is only in today’s logs.</p>
+<p class="text" style="margin-top:28px">With yesterday’s logs, it saw that they were from yesterday, and it did not name a cause as certain. So a large model can avoid this mistake. That has a risk too: you stop looking. In its training, a model learns general things, such as that an expired certificate can stop payments. It did not learn what happened today in your system: you have to give it that. For this alert, the word “certificate” is only in today’s logs.</p>
 </section>
 
 <section>
@@ -89,4 +89,4 @@
 <nav class="go" aria-label="Lessons"><a href="../../level-1/"><small>Level 1</small>All the lessons</a><a href="../../level-1/prompts/"><small>Lesson 2</small>Prompts</a></nav>
 </section>
 </div>
-</main><script src="data.js?v=10"></script><script src="page.js?v=10"></script><script type="module" src="lesson.js?v=10"></script></body></html>
+</main><script src="data.js?v=10"></script><script src="page.js?v=11"></script><script type="module" src="lesson.js?v=10"></script></body></html>

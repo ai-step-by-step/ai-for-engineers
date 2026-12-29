@@ -131,7 +131,7 @@
   "Before an action is repeated": "Antes de repetir una acción",
   "look at what was done. If it is not there, it can be too early: ask a person, and do not repeat it": "mira qué se hizo. Si no está ahí, puede ser demasiado pronto: pregúntale a una persona, y no la repitas",
   "use a number": "usar un número",
-  "send the same request number, so that the other side does not do it twice": "envía el mismo número de solicitud, para que el otro lado no la haga dos veces",
+  "send again the number that the request had the first time. Each action has its own number. If the other side does not accept it, or may have forgotten it, ask a person, and do not repeat it": "envía otra vez el número que la solicitud tenía la primera vez. Cada acción tiene su propio número. Si el otro lado no lo acepta, o puede haberlo olvidado, pregúntale a una persona, y no la repitas",
   "ask a person": "preguntar a una persona",
   "ask a person, always": "pregúntale siempre a una persona",
   "After the last try": "Después del último intento",

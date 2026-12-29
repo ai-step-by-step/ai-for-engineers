@@ -15,16 +15,17 @@
 </section>
 
 <section class="ch-step" id="ch-2" hidden tabindex="-1">
-<p class="ch-n">2</p><h2>One sentence is to blame. Which one?</h2>
+<p class="ch-n">2</p><h2>Which sentence would you change first?</h2>
 <p class="text">The right notice is in front of it now, and it still tells the guest to come at 6:30. These are the instructions. Touch the sentence that invites the mistake.</p>
 <div class="ch-lines" id="ch-lines"></div><p class="say" id="ch-line-why" role="status" hidden></p>
 </section>
 
 <section class="ch-step" id="ch-3" hidden tabindex="-1">
 <p class="ch-n">3</p><h2>Is the new version better?</h2>
-<p class="text">With our first guest, the three new versions look equally good. So we asked for nine guests. A good reply gives 7:30 and the box to who comes too early, and a true hour to the others. It does not say that something is ordered. Open each version, read its replies, and choose the one that you would use.</p>
+<p class="text">With our first guest, the three new versions look equally good. So we asked for nine guests. A good reply says nothing false. If the guest comes too early, it gives 7:30 and offers the box. It does not say that something is ordered. In each version, mark the replies that you would not send, and compare. Then choose the version that you would use.</p>
 <div class="ch-pick" id="ch-versions" role="group" aria-label="Versions of the instructions"></div>
 <p class="ch-full" id="ch-full"></p><div class="ch-nine" id="ch-nine"></div>
+<button type="button" class="btn ch-go" id="ch-compare">Compare with our reading</button><p class="say good" id="ch-same" role="status" tabindex="-1" hidden></p>
 <button type="button" class="btn ch-go" id="ch-use">Use this version</button><p class="say" id="ch-told" role="status" hidden></p>
 </section>
 
@@ -43,7 +44,7 @@
 <section id="ch-end" hidden tabindex="-1">
 <h2>These were your decisions</h2>
 <ol class="ch-road"><li><b>It has the fact.</b><span>Without the notices, it invented an hour.</span></li><li><b>It has the right notices.</b><span>With those of the whole year, it answered as if it was summer.</span></li><li><b>The instructions ask for what you need.</b><span>We changed the sentence that you found, and the next one, and more replies were good.</span></li><li><b>You compared with nine guests.</b><span>With one, the three new versions looked the same.</span></li><li><b>Code checks the hour.</b><span>It is a box in a form, and it is easy to compare.</span></li><li><b>It knows what to do without an answer.</b><span>It looks, it does not order twice, and then it tells a person.</span></li></ol>
-<div class="panel"><h3 class="ch-h3">And with a large model of today?</h3><p class="text">Claude Opus 5.6 answered the nine guests with three of these versions, two times each. We found the 54 replies good, also with the sentence that confused the small one. It wrote: <q id="ch-now"></q></p><p class="text">So a better model forgives weak instructions. You know it because you tried the same nine guests. Keep them: they will tell you if the next model, or the next change, is worse.</p></div>
+<div class="panel"><h3 class="ch-h3">And with a large model of today?</h3><p class="text">Claude Opus 5.6 answered the nine guests with three of these versions, two times each. We found the 54 replies good, also with the sentence that confused the small one. It wrote: <q id="ch-now"></q></p><p class="text">Here, the larger model also did well with weak instructions. You know it because you tried the same nine guests. Keep them: they will tell you if the next model, or the next change, is worse.</p></div>
 <h2 class="ch-h2">Now with your job</h2>
 <div class="ask"><p>“I want to use a model for this task: <i>your task</i>. Before you write code, help me answer five questions.</p><p>What must it not invent, and where is that fact? What does it need to read, and what has to stay out? What does a good answer have? Which parts can code check? What happens if something does not answer?</p><p>Then prepare ten real cases, with the answer that we want, and show me where it fails.”</p></div>
 <p class="text">In <a href="../model-notebook/">the notebook of this level</a>, part 6 has the 36 replies, and what a check in code stops. To build yours, give your agent <a href="../model-guide/">the guide of this level</a>.</p>
@@ -52,6 +53,6 @@
 <section class="last">
 <h2>Remember one thing</h2>
 <p class="big">The model writes. You decide the rest.</p>
-<p class="small" id="ch-note" hidden>The hotel and its notices are invented. The replies are real. Small model: Qwen2.5-1.5B-Instruct, one reply each, always taking the most likely word (transformers 5.27). Large model: Claude Opus 5.6, inside Claude Code, where each agent answered the nine guests in one go, and not in separate requests. We wrote the new versions after we saw the first one fail, with three of the guests; the other six were new. We tried a fifth version, and it is not here: 2 of 9, because it told guests to leave before the hour that they asked for. One good reply also adds an advice that nobody gave it, “not recommended”. We judged them ourselves, and another person could count one or two in another way. Nine guests are still few. That this sentence is to blame is our explanation: when we changed it, and with it the next one, the replies improved. Parts 4 and 5 are examples, and not recorded runs.</p>
+<p class="small" id="ch-note" hidden>The hotel and its notices are invented. The replies are real. Small model: Qwen2.5-1.5B-Instruct, one reply each, always taking the most likely word (transformers 5.27). Large model: Claude Opus 5.6, inside Claude Code, where each agent answered the nine guests in one go, and not in separate requests. We wrote the new versions after we saw the first one fail, with three of the guests; the other six were new. We tried a fifth version, and it is not here: 2 of 9, because it told guests to leave before the hour that they asked for. One reply that we count as good adds an advice that nobody gave it, “not recommended”. Without it, three versions have six. We judged them ourselves, and another person could count one or two in another way. Nine guests are still few. That this sentence invites the mistake is our explanation: we changed it together with the next one, so we do not know how much each change helped. Parts 4 and 5 are examples, and not recorded runs.</p>
 </section>
 </div>

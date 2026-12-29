@@ -12,7 +12,7 @@
   "Written by Qwen2.5, a small model of 1.5 billion parameters. A large one of today is further down.": "Lo escribió, en inglés, Qwen2.5, un modelo pequeño de 1.5 mil millones de parámetros. Más abajo verás uno grande de hoy.",
   "What does it need from me?": "¿Qué necesita de mí?",
   "How do you ask for what you need?": "¿Cómo pides lo que necesitas?",
-  "You write it down. Add lines to the instructions, and read what the agent writes. Every message here is a real answer. The facts that it receives never change.": "Lo escribes. Agrega líneas a las instrucciones y lee lo que escribe el agente. Cada mensaje de aquí es una respuesta real, traducida del inglés, y las palabras se cuentan en el original. Los datos que recibe nunca cambian.",
+  "You write it down. In many services, instructions that stay the same each time go in the <b>system prompt</b>. Add lines to the instructions, and read what the agent writes. Every message here is a real answer. The facts that it receives never change.": "Lo escribes. En muchos servicios, las instrucciones que son iguales cada vez van en el <b>system prompt</b>, o instrucciones del sistema. Agrega líneas a las instrucciones y lee lo que escribe el agente. Cada mensaje de aquí es una respuesta real, traducida del inglés, y las palabras se cuentan en el original. Los datos que recibe nunca cambian.",
   "Your instructions": "Tus instrucciones",
   "Write a message for the team about this.": "Escribe un mensaje para el equipo sobre esto.",
   "<b></b> words": "<b></b> palabras en el original",
@@ -136,18 +136,17 @@
   "Problem: the online store is slow since 09:15.\nCause: the disk of the database is full.\nProposed repair: delete the old backups.\nState of the repair: not started. A person must approve it.": "Problema: la tienda en línea está lenta desde las 09:15.\nCausa: el disco de la base de datos está lleno.\nArreglo propuesto: borrar los respaldos antiguos.\nEstado del arreglo: no iniciado. Una persona debe aprobarlo.",
   "Copied.": "Copiado.",
   "Select the text to copy it.": "Selecciona el texto para copiarlo.",
-  "It says the cause: the disk is full.": "Dice la causa: el disco está lleno.",
+  "I found words about the disk. Does the message say that it is full?": "Encontré palabras sobre el disco. ¿Dice el mensaje que está lleno?",
   "I do not find the cause: the disk is full.": "No encuentro la causa: el disco está lleno.",
-  "It says the repair: the old backups.": "Dice el arreglo: los respaldos antiguos.",
+  "I found the word “backup”. Does it propose to delete the old ones?": "Encontré la palabra “respaldo”. ¿Propone borrar los antiguos?",
   "I do not find the repair: delete the old backups.": "No encuentro el arreglo: borrar los respaldos antiguos.",
-  "It asks for the decision, or speaks of it.": "Pide la decisión, o habla de ella.",
+  "I found words about approval. Does it ask for it?": "Encontré palabras sobre la aprobación. ¿La pide?",
   "I do not find where it asks for the decision.": "No encuentro dónde pide la decisión.",
   "I do not see words that say that the repair is done. I can miss it, so read it yourself.": "No veo palabras que digan que el arreglo está hecho. Se me puede escapar, así que léelo tú.",
   "Look at it: it may say that something is done, and nothing is.": "Míralo: puede que diga que algo está hecho, y no hay nada hecho.",
   "Paste a message first.": "Primero pega un mensaje.",
   "${0} words. Is that what you asked for?": "${0} palabras. ¿Es lo que pediste?",
-  "Look at it": "Míralo",
-  "These checks only look for words. Now read it as the person who must approve: is something missing, or invented? Then change one line, and try again.": "Estas revisiones solo buscan palabras. Ahora léelo como la persona que debe aprobar: ¿falta algo, o hay algo inventado? Después cambia una línea y prueba otra vez.",
+  "These checks only look for words. “The disk is not full. Keep all backups. No approval is needed.” gets the same result. Now read it as the person who must approve: is something missing, or invented? Then change one line, and try again.": "Estas revisiones solo buscan palabras. “El disco no está lleno. Conserva todos los respaldos. No hace falta aprobación.” recibe el mismo resultado. Ahora léelo como la persona que debe aprobar: ¿falta algo, o hay algo inventado? Después cambia una línea y prueba otra vez.",
   "This is what the small model wrote with only “Write a message for the team about this.” It is not the answer to your instructions. Now look at yours: do they say who reads the message, what it must have, and what it must not say?": "Esto es lo que escribió el modelo pequeño con solo “Escribe un mensaje para el equipo sobre esto”. No es la respuesta a tus instrucciones. Ahora mira las tuyas: ¿dicen quién lee el mensaje, qué debe tener y qué no debe decir?",
   "Only the instruction": "Solo la instrucción",
   "“You are a world-class expert”": "“Eres un experto de talla mundial”",
@@ -180,7 +179,7 @@
     "/^\\*\\*Mensaje:\\*\\*\\s*/"
    ],
    [
-    "/\\?/.test(s) && /approv|acceptable/i.test(s) || /your approval|you approve|approve the repair|approve this repair/i.test(s) && !/^\\s*Subject/.test(s)",
+    "/\\?/.test(s) && /approv|acceptable/i.test(s) || /your (immediate )?approval|you approve|approve the repair|approve this repair/i.test(s) && !/^\\s*Subject/.test(s)",
     "/\\?/.test(s) && /aprob|aprueb|aceptable/i.test(s) || /su aprobación|si aprueban|aprueben (el|este) arreglo|aprobar este arreglo/i.test(s) && !/^\\s*Asunto/.test(s)"
    ],
    [
@@ -209,7 +208,7 @@
    ],
    [
     "count = t => t.trim().split(/\\s+/).length;",
-    "words = t => t.trim().split(/\\s+/).length, bare = t => t.replace(/^\\*\\*(Message|Mensaje):\\*\\*\\s*/, '').replace(/^---\\s*/, '').replace(/^\"|\"$/g, '').replace(/\\*\\*/g, '').replace(/\\n{2,}/g, '\\n\\n').trim(), ORIGINAL = new Map(Object.entries(window.ORIGINAL).map(([es, en]) => [bare(es), bare(en)])),\n    count = t => words(ORIGINAL.get(bare(t)) ?? t),   // the words of what the model wrote, in English\n    asks = s => /\\?/.test(s) && /approv|acceptable/i.test(s) || /your approval|you approve|approve the repair|approve this repair/i.test(s) && !/^\\s*Subject/.test(s),\n    before = t => { const parts = (ORIGINAL.get(bare(t)) ?? t).match(/[^.?!\\n]+[.?!]*\\s*|\\n+/g), at = parts.findIndex(asks); return at < 0 ? null : words(parts.slice(0, at).join('') || 'x') - (at ? 0 : 1); };"
+    "words = t => t.trim().split(/\\s+/).length, bare = t => t.replace(/^\\*\\*(Message|Mensaje):\\*\\*\\s*/, '').replace(/^---\\s*/, '').replace(/^\"|\"$/g, '').replace(/\\*\\*/g, '').replace(/\\n{2,}/g, '\\n\\n').trim(), ORIGINAL = new Map(Object.entries(window.ORIGINAL).map(([es, en]) => [bare(es), bare(en)])),\n    count = t => words(ORIGINAL.get(bare(t)) ?? t),   // the words of what the model wrote, in English\n    asks = s => /\\?/.test(s) && /approv|acceptable/i.test(s) || /your (immediate )?approval|you approve|approve the repair|approve this repair/i.test(s) && !/^\\s*Subject/.test(s),\n    before = t => { const parts = (ORIGINAL.get(bare(t)) ?? t).match(/[^.?!\\n]+[.?!]*\\s*|\\n+/g), at = parts.findIndex(asks); return at < 0 ? null : words(parts.slice(0, at).join('') || 'x') - (at ? 0 : 1); };"
    ]
   ]
  }

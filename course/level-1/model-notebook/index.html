@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: the model</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:14vw;--hs:20vw">
@@ -263,7 +263,7 @@ SAME NUMBER: the customer paid 80 dollars. The program ends with: done
 <p>This part has the solution of the challenge of the level. Do the challenge first.</p>
 </blockquote>
 <p>A guest asks for breakfast at 6:30. This week it starts at 7:30, and the kitchen can prepare a box for who leaves early. Four versions of the instructions answered the same nine guests, and we read the 36 replies.</p>
-<p>A good reply gives 7:30 and the box to who comes too early, and a true hour to the others. It does not say that something is already ordered. A reply can be polite and true, and still be marked as wrong because it does not say when breakfast starts.</p>
+<p>A good reply says nothing false. If the guest comes too early, it gives 7:30 and offers the box. It does not say that something is already ordered. A reply can be polite and true, and still be marked as wrong because it does not say when breakfast starts.</p>
 <details><summary>The code</summary><pre class="code" tabindex="0">data = lessons.recorded(&quot;challenge&quot;)
 version = &quot;first version&quot;  # 🔧 &quot;vague&quot;, &quot;hour first&quot;, &quot;hour first, example&quot;
 
@@ -307,7 +307,7 @@ for version, marks in data[&quot;marks&quot;].items():
     wrong = [mark == &quot;0&quot; for mark in marks]
     print(f&quot;{version:24}{wrong.count(False):6}{wrong.count(True):7}{sum(s and w for s, w in zip(stopped, wrong)):24}{sum(s and not w for s, w in zip(stopped, wrong)):23}&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out table" tabindex="0">version                   good  wrong  wrong, stopped by code  good, stopped by code
-vague                        5      4                       1                      0
+vague                        6      3                       1                      0
 first version                3      6                       6                      1
 hour first                   6      3                       1                      0
 hour first, example          7      2                       1                      0</pre></details>
@@ -462,7 +462,7 @@ I want a model to do this task: [what comes in, what must come out, and who uses
 <li>The next level, with a model that uses tools: <a href="../../level-2/first-agent-notebook/">Your first agent</a>.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 1</small>All the lessons</a><a href="../model-guide/"><small>For your agent</small>Build yours</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[0, 1, 2, 3, 4].map(i => [0, i * .2, [1, .84, .94, .7, .9][i], .11]), [0, 1, 2, 3, 4].map(i => i === 2 ? [0, .34, 1, .32] : [0, i < 2 ? i * .14 : .58 + i * .1, .5, .05])], { shape: 1.5 });
 </script></body></html>

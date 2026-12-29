@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Context: what should a model read?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 1<span>, lesson 3</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:19vw;--hs:23vw">
@@ -32,7 +32,7 @@
 <section>
 <h2>The line that explains it</h2>
 <p class="text">Half of the tests failed also with the best start. The cause was in the logs each time, and we had written it in four ways. Which ones did the model use? Touch the two that you think.</p>
-<div class="cx-write" id="cx-write"></div><p class="say good" id="cx-write-end" role="status" hidden>✓ It found the cause with “wrong” and with “failed”, in the three days. “A new address” and “was changed” look like a normal day, and a new person in your team would perhaps pass over them too. So part of the context is written long before the question: in what your systems say about themselves.</p>
+<div class="cx-write" id="cx-write"></div><p class="say good" id="cx-write-end" role="status" hidden>✓ It found the cause with “wrong” and with “failed”, in the three days. “A new address” and “was changed” only report a change. They do not say that something went wrong, and a new person in your team would perhaps pass over them too. So part of the context is written long before the question: in what your systems say about themselves.</p>
 </section>
 
 <section>
@@ -74,8 +74,8 @@
 </section>
 <nav class="go" aria-label="Lessons"><a href="../prompts/"><small>Lesson 2</small>Prompts</a><a href="../formats/"><small>Lesson 4</small>Formatted answers</a></nav>
 </div>
-</main><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const w = [.9, .7, .96, .6, .85, .98, .74, .9, .66, .94, .8, .7, .97, .62], line = (i, t) => [0, i * .072, w[i], .036, t];
 hero([w.map((_, i) => line(i, 1)), [8, 9, 10, 11].map(i => line(i, 1))], { shape: 1.35 });
 </script></body></html>

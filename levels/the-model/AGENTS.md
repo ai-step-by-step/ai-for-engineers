@@ -18,7 +18,7 @@ One example shows more than a description. Before you answer, try these four que
 Reply with what you saw in their example, in two or three sentences, and the one or two questions that change what you build first.
 
 > **Engineer:** I need a prompt that takes the delivery date out of the emails of our suppliers.\
-> **Agent:** In the one you sent, the date is there: “we ship on Thursday”. But Thursday needs the date of the email, so I would let the model copy the words, and code would calculate the day. When an email has no date, or two, who should see it? And what happens today when somebody writes the wrong one?
+> **Agent:** The one you sent says “we ship on Thursday”. That is the day when it leaves, and not the day when it arrives. Do you want that date, or should the delivery date stay empty until somebody asks the supplier? And when an email has no date, or two, who should see it?
 
 ## 2. Five decisions
 
@@ -70,7 +70,7 @@ Next to the code, a file `DECISIONS.md`, with one line for each decision: what w
 Before you say that it is ready:
 
 - [ ] Every input has an approved answer, and you say which inputs are invented.
-- [ ] You ran them three times, and you say which ones changed. With a fixed seed they will not change: use another seed each time.
+- [ ] You ran them three times, and you say which ones changed. If the model always takes the most likely word, or the seed is fixed, they will probably not change: use sampling, and another seed each time.
 - [ ] You made it fail on purpose: no source, a wrong source, a cut answer, and a service that does not answer.
 - [ ] No action can happen twice, also when two inputs ask for the same thing.
 - [ ] A person with a name receives what does not pass, and you know what happens when that person is not there.

@@ -1,6 +1,6 @@
 """The frame that all the pages of the level share: head, header, first screen, closing. python3 pages.py writes the index.html of the lessons from <lesson>/body.html."""
 import pathlib
-H = pathlib.Path(__file__).parent; V = 27   # add 1 after a change
+H = pathlib.Path(__file__).parent; V = 28   # add 1 after a change
 HOME = "../../"   # the home page of the course
 L1 = "why-it-invents/"   # lesson 1 has its own frame
 L2 = "../../level-2/"   # level 2
