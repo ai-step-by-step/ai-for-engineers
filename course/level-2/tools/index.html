@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tools: what an agent can see and do</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, lesson 7</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:21vw;--hs:29vw">
@@ -51,7 +51,7 @@
 
 <section class="wide" aria-labelledby="doors">
 <h2 id="doors">Every tool is a door</h2>
-<p class="lead">A tool that reads can be general: at worst, it shows too much. A tool that changes something should do one thing. You are preparing an agent that finds the cause of a problem and proposes a repair, as in lesson 6. Which doors do you open?</p>
+<p class="lead">A tool that only reads can still show private data, so open only what this job needs. A tool that changes something should do one thing. You are preparing an agent that finds the cause of a problem and proposes a repair, as in lesson 6. Which doors do you open?</p>
 <div class="tl-doors" id="tl-doors"></div>
 <p class="lead tl-gap" id="tl-doors-end" role="status"></p>
 <p class="lead tl-gap">The model decides what to ask for. Your code decides what exists, and what comes back. A person decides what changes.</p>
@@ -85,15 +85,19 @@ def search_clear(text, after=0):      # it says what is missing
     if not OPEN:
         return [&quot;I could not look: the log does not open. This does not say that it is empty.&quot;]
     found = [x for x in LOG if text in x]
+    if not found:
+        return [&quot;No results. I looked in the complete log.&quot;]
+    if not 0 &lt;= after &lt; len(found):
+        return [f&quot;There are {len(found)}. “after” can be from 0 to {len(found) - 1}.&quot;]
     end = min(after + LIMIT, len(found))
     result = found[after:end] + [f&quot;These are {after + 1} to {end} of {len(found)}.&quot;]
     if end &lt; len(found):
         result.append(f&quot;Ask again with after={end} to see the others.&quot;)
-    return result if found else [&quot;No results. I looked in the complete log.&quot;]
+    return result
 
 print(&quot;Quiet:&quot;, search_quiet(&quot;failed&quot;)[-1])
 print(&quot;Clear:&quot;, *search_clear(&quot;failed&quot;)[-2:])
-print(&quot;Then: &quot;, search_clear(&quot;failed&quot;, after=37)[-1])</pre><button type="button" class="btn">Copy the program</button><span role="status"></span><p style="margin-top:28px">What it prints:</p><pre tabindex="0" aria-label="What it prints">Quiet: payment failed, customer 37
+print(&quot;Then: &quot;, search_clear(&quot;failed&quot;, after=LIMIT)[-1])</pre><button type="button" class="btn">Copy the program</button><span role="status"></span><p style="margin-top:28px">What it prints:</p><pre tabindex="0" aria-label="What it prints">Quiet: payment failed, customer 37
 Clear: These are 1 to 37 of 61. Ask again with after=37 to see the others.
 Then:  These are 38 to 61 of 61.</pre></div></details>
 <p class="text">In <a href="../first-agent-notebook/">the notebook of this level</a>, part 2 counts the customers in the real answers, before and after the repair.</p>
@@ -112,8 +116,8 @@ Then:  These are 38 to 61 of 61.</pre></div></details>
 </section>
 <nav class="go" aria-label="Lessons"><a href="../choose/"><small>Lesson 6</small>Agent, fixed steps, or no AI?</a><a href="../loop/"><small>Lesson 8</small>The agent loop</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=27"></script><script src="data.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/parts.js?v=28"></script><script src="data.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const rows = [0, 1, 2, 3, 4, 5, 6, 7], cell = (r, c) => [c * .26, r * .127, .22, .085];
 hero([rows.flatMap(r => [0, 1, 2, 3].map(c => cell(r, c))), rows.slice(0, 4).flatMap(r => [0, 1, 2, 3].map(c => cell(r, c)))], { shape: 1.4 });
 </script></body></html>

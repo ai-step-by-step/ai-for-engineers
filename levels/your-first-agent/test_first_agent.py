@@ -46,7 +46,7 @@ class Loop(unittest.TestCase):
 
     def test_no_progress_goes_to_a_person(self):
         record = agent.run(agent.reports(["Lugo", "Jaca"]), Scripted(read("Lugo"), "I read all."))
-        self.assertEqual((record["stopped"], record["missing"], record["returned"]), ("no progress: a person must look", ["Jaca"], 2))
+        self.assertEqual((record["stopped"], record["missing"], record["returned"]), ("sent back 2 times, and something is still missing: a person must look", ["Jaca"], 2))
 
     def test_the_limit_is_not_called_done(self):
         record = agent.run(agent.reports(["Lugo", "Jaca"]), Scripted(read("Lugo")), max_turns=3)
@@ -72,6 +72,23 @@ class Loop(unittest.TestCase):
     def test_without_a_check_the_code_does_not_say_that_it_is_complete(self):
         record = agent.run(agent.customers(work.search_quiet), Scripted("All."))
         self.assertIn("no check", record["stopped"])
+        self.assertIn("no check", agent.run(agent.reports(["Lugo"], counts=False), Scripted("All."))["stopped"])
+
+    def test_a_tool_that_fails_does_not_erase_the_record(self):
+        job = agent.reports(["Lugo"])
+
+        def broken(record, shop):
+            raise ConnectionError("no answer")
+
+        job.functions["read"] = broken
+        record = agent.run(job, Scripted(read("Lugo"), "I read it."))
+        self.assertIn("The tool failed: no answer", record["steps"][0]["result"])
+        self.assertEqual(record["missing"], ["Lugo"])
+
+    def test_the_letters_sent_count_each_call(self):
+        model = Scripted([("look", {"place": "status"})], [("propose", {"cause": "a", "repair": "b"})], "Saved.")
+        read_by, sent = check.read_and_sent("tax-number", agent.run(agent.alert("tax-number"), model))
+        self.assertEqual(sent, 2 * read_by)
 
 
 class Tools(unittest.TestCase):
@@ -79,6 +96,18 @@ class Tools(unittest.TestCase):
         ask = [("propose", {"cause": "a", "repair": "b"})]
         self.assertEqual(len(agent.run(agent.alert("euro-prices"), Scripted(ask, "Saved."))["saved"]), 1)
         self.assertEqual(agent.run(agent.alert("euro-prices", saves=False), Scripted(ask, "Saved."))["saved"], [])
+
+    def test_one_decision_for_each_alert(self):
+        good, empty, end = {"cause": "a", "repair": "b"}, {"cause": " ", "repair": "b"}, {"reason": "c"}
+        record = agent.run(agent.alert("euro-prices"), Scripted([("propose", empty), ("propose", good), ("propose", good), ("close", end)], "Saved."))
+        self.assertEqual(([step["ok"] for step in record["steps"]], len(record["saved"])), ([False, True, False, False], 1))
+        record = agent.run(agent.alert("few-orders"), Scripted([("close", end), ("propose", good)], "Closed."))
+        self.assertEqual(([step["ok"] for step in record["steps"]], record["saved"]), ([True, False], []))
+
+    def test_after_the_last_result_it_does_not_say_that_there_is_nothing(self):
+        for after in (61, 100, -1):
+            self.assertIn("There are 61 results", work.search_clear("failed", after))
+        self.assertIn("No results", work.search_clear("lobster"))
 
     def test_the_clear_search_reaches_all(self):
         self.assertEqual(len(work.named(work.search_quiet("failed"))), 37)
@@ -95,7 +124,7 @@ class Numbers(unittest.TestCase):
         self.assertEqual([len(work.named(run["message"])) for run in RECORDED["quiet search"]], [37, 37, 61])
         self.assertEqual({name: len(set(run["opened"])) for name, run in RECORDED["reports"].items()}, {"cut": 10, "sent back": 10, "twenty": 13, "forty": 40, "limit": 25})
         read, sent = zip(*(check.read_and_sent(day, run) for day, run in RECORDED["agent"].items()))
-        self.assertEqual((min(read), max(read), min(sent), max(sent)), (2001, 6019, 2001, 9254))
+        self.assertEqual((min(read), max(read), min(sent), max(sent)), (2001, 6019, 4002, 32314))
         self.assertTrue(all(check.proof(day, run) for day, run in RECORDED["agent"].items()))
 
     def test_the_rule_pays_twice_until_it_sees_the_two_systems(self):

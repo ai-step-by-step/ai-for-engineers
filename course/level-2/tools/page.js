@@ -28,7 +28,7 @@
   // One line
   choose($('#tl-line'), [
     ['“37 results.”', false, 'It is true, and it sounds complete. The model now has a number that confirms the mistake.'],
-    ['“37 of 61 results.”', false, 'Now it knows that 24 are missing. But it does not know how to ask for them. It can only repeat the same search.'],
+    ['“37 of 61 results.”', false, 'Now it knows that 24 are missing. But it must guess how to find them, for example hour by hour.'],
     ['“There can be more results.”', false, 'Better, but always true. The model does not know if it happened this time, how many are missing, or how to see them.'],
     [`“${D.honest}”`, true, 'It says that something is missing, how much, and what to do now.']], 'Which line do you add?', () => { $('#tl-done').hidden = false; keys[1].hidden = false; });
 
@@ -40,7 +40,7 @@
   let cards = CARD.length; CARD.forEach(([title, key, o]) => { const a = make($('#tl-lines'), 'article'); make(a, 'h3', title); choose(a, o, title, () => { card[key] = key === 'status' ? { type: 'string', enum: ['failed', 'paid', 'waiting'] } : o.find(x => x[1])[0]; card.on = key; draw(); if (!--cards) $('#tl-card-end').hidden = false; }); }); draw();
 
   // Doors
-  const DOORS = [['Read any log', 1, 'Open. It only reads, and a cause can be anywhere. First take out what it must not see, such as passwords.'], ['Run any command on the server', 0, 'Closed. One door like this opens all the others.'], ['Propose a repair, with its cause and its proof', 1, 'Open. It writes in one place, in one form, and a person decides.'], ['Send an email to any address', 0, 'Closed. A text in a log can ask it to send data to a stranger. It could write to the team, and only to the team.'], ['Do a repair that a person approved', 0, 'Closed for this agent. Your code can do it after the yes. Then nobody has to trust that the agent asked.']]; let left = DOORS.length;
+  const DOORS = [['Read any log of the company', 0, 'Closed. It only reads, but it would also see private data that this job does not need.'], ['Read the logs that you chose for this job', 1, 'Open. You choose them, and your code takes out what the model must not see, such as passwords.'], ['Run any command on the server', 0, 'Closed. One door like this opens all the others.'], ['Propose a repair, with its cause and its proof', 1, 'Open. It writes in one place, in one form, and a person decides.'], ['Send an email to any address', 0, 'Closed. A text in a log can ask it to send data to a stranger. It could write to the team, and only to the team.'], ['Do a repair that a person approved', 0, 'Closed for this agent. Your code can do it after the yes. Then nobody has to trust that the agent asked.']]; let left = DOORS.length;
   DOORS.forEach(([name, ok, why]) => { const a = make($('#tl-doors'), 'article', '', 'panel'); make(a, 'h3', name); const say = make(a, 'p', '', 'say'); say.hidden = true; say.setAttribute('role', 'status'); const row = make(a, 'div', '', 'keys'); ['Open it', 'Keep it closed'].forEach((w, i) => { const b = button(row, w); b.onclick = () => { const right = (i === 0) === !!ok; row.hidden = true; say.hidden = false; say.className = `say ${right ? 'good' : 'bad'}`; say.textContent = `${right ? '✓' : '✕'} ${why}`; a.classList.add(ok ? 'open' : 'shut'); if (!--left) $('#tl-doors-end').textContent = 'Two doors are enough: it reads what it needs, and it can only write a proposal. “Do not send emails” in the prompt is a request. A tool that does not exist is a limit.'; }; }); });
 
   // Other jobs

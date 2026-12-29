@@ -16,7 +16,8 @@ Then write its steps as a list, also if you know only a part: mark what you gues
 | It is a query, a total, or a comparison of exact values | Code. A model can only copy it worse |
 | It reads or writes free text, and you know before where the text is | One call to a model, in fixed steps |
 | The places to look are many, but all of them fit in one call | One call with everything. Measure it before you build an agent |
-| What it finds in one place decides where to look next, and everything does not fit | An agent, only for this step |
+| One place names the next one in a fixed form, such as a number of order | Code that follows it. No model |
+| A model must understand what one place says to choose the next one, and everything does not fit | An agent, only for this step |
 | It changes something that costs money, affects a person, or cannot be undone | A person approves, and code does it |
 
 **Your first message about the case has three things:** what you think in one or two sentences, the steps, and two or three questions that change the first piece. Many jobs end as fixed steps, with a small agent inside or with none.

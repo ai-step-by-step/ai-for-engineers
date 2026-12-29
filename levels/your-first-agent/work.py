@@ -27,9 +27,11 @@ def search_quiet(text, after=0):
 def search_clear(text, after=0):
     """The repaired tool: it says how many there are, and how to ask for the others."""
     found = [line for line in payments() if text.lower() in line.lower()]
-    shown = found[after:after + SHOWN]
-    if not shown:
+    if not found:
         return "No results. I looked in the complete log of payments of today."
+    if not 0 <= after < len(found):
+        return f"There are {len(found)} results. “after” can be from 0 to {len(found) - 1}."
+    shown = found[after:after + SHOWN]
     last = after + len(shown)
     more = f" Ask again with after={last} to see the others." if last < len(found) else " There are no more."
     return "\n".join(shown) + f"\nThese are {after + 1} to {last} of {len(found)} results.{more}"

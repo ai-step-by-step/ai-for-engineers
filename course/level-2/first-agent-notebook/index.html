@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: your first agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:14vw;--hs:20vw">
@@ -91,22 +91,22 @@ for name in shop.DAYS:
 
 print(&quot;\nWITH EVERYTHING IN ONE CALL:&quot;, recorded[&quot;all the places&quot;][day])</pre></details>
 <pre class="out table" tabindex="0">letters         three places  agent reads  sent to it  everything
-login-fails            1,959        3,040       5,994      16,834
-stock-slow             1,548        2,632       5,190      16,827
-emails-late            1,472        4,435       7,396      16,716
-euro-prices            1,627        4,295       6,113      16,918
-portugal               1,894        5,765       9,254      16,972
-tax-number             1,773        3,403       6,862      16,904
-few-orders             1,857        6,019       9,144      16,762
-login-attempts         1,900        2,001       2,001      17,052
-photo-visits           1,552        2,902       3,078      16,776
+login-fails            1,959        3,040       9,034      16,834
+stock-slow             1,548        2,632       7,822      16,827
+emails-late            1,472        4,435      11,831      16,716
+euro-prices            1,627        4,295      10,408      16,918
+portugal               1,894        5,765      32,314      16,972
+tax-number             1,773        3,403      10,265      16,904
+few-orders             1,857        6,019      15,163      16,762
+login-attempts         1,900        2,001       4,002      17,052
+photo-visits           1,552        2,902       5,980      16,776
 
 WITH EVERYTHING IN ONE CALL: The tax number is missing because the Marketing team replaced the template &quot;invoice&quot; today at 07:50 to add the new logo, and used its design of 2023 as the base, which very probably does not have the tax number; the invoices system read that template at 08:00, and at 09:15 accounting found 60 invoices without the number. I propose to put back the previous template now, add the new logo to it together with Marketing, and check one test invoice; then correct and send again all the invoices created since 08:00 (the 60 and the later ones), in the way that accounting decides. Version 19 of invoices (07:30, faster start) does not look like the cause, so I would not roll it back, and changes to this template should be checked by accounting in the future.</pre>
 <details>
 <summary><b>What to notice</b></summary>
-<p>The model remembers nothing between turns, so your code sends the earlier text again: that is “sent to it”.</p>
-<p>We read the 27 answers, and compared each one with the right cause: three places, 5 of 9; the agent, 9 of 9; everything, 9 of 9. <strong>The agent did not win in quality here</strong>, because this shop is small and everything fits in one call. It is worth it when everything does not fit, and one finding decides where to look next.</p>
-<p>It is one run of each, so it is an example and not a rate. Each agent did three alerts in the same conversation, and each “one call” did the nine.</p>
+<p>The model remembers nothing between turns, so your code sends the earlier text again in each call, until the last message: that is “sent to it”. In <code>portugal</code>, the agent received more text than everything in one call: the tool that saves its proposal did not work, and it tried again.</p>
+<p>We read the 27 answers, and compared each one with the right cause: three places, 5 of 9; the agent, 9 of 9; everything, 9 of 9. <strong>The agent did not win in quality here</strong>, because this shop is small and everything fits in one call. It is worth it when everything does not fit, and a model must understand one finding to choose where to look next.</p>
+<p>It is one run of each, so it is an example and not a rate. One of the five is a close call, <code>login-attempts</code>: the model said that it looked like a test, and asked whose test it was. Each agent did three alerts in the same conversation, and each “one call” did the nine.</p>
 </details>
 <p><strong>Your decision:</strong> for each step of a job, can you write in advance where to look? If you can, you do not need an agent for that step.</p>
 <h2>2. What do its tools say?</h2>
@@ -173,7 +173,7 @@ print(&quot;Stopped:       &quot;, result[&quot;stopped&quot;])
 print(&quot;Missing:       &quot;, result[&quot;missing&quot;])</pre></details>
 <pre class="out table" tabindex="0">The model says: I have read all the reports. All is normal.
 Sent back:      2 times
-Stopped:        no progress: a person must look
+Stopped:        sent back 2 times, and something is still missing: a person must look
 Missing:        [&#x27;Huesca&#x27;]</pre>
 <p><strong>Your decision:</strong> what does “finished” mean in your job, in a way that code can count? And who receives the work when it is not finished?</p>
 <h2>4. Did it do well?</h2>
@@ -270,7 +270,7 @@ print(&quot;Note of Tello Repairs:&quot;, work.NOTES[&quot;T-31&quot;])</pre></d
 Note of Tello Repairs: Agreed: 2,400 dollars in two parts of 1,200. The first on 1 December, the second on 25 December.</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>The first search looks only in the new system, and does not say it. The repair is in the tool again. After it, the rule fails in one: Tello Repairs. Its right answer is to pay only the second part, 1,200 dollars, and that is in a note, in free text. So the rule can do most of the work, and somebody must read the notes: a model that proposes, or a person.</p>
+<p>The first search looks only in the new system, and does not say it. The repair is in the tool again. After it, the rule fails in one: Tello Repairs. Its right answer is to pay only the second part, 1,200 dollars, and that is in a note, in free text. This cell compares only “pay” and “hold”, so it would also accept a payment of 2,400: a real check compares the amount too. So the rule can do most of the work, and somebody must read the notes: a model that proposes, or a person.</p>
 </details>
 <h2>6. Now with a model</h2>
 <p>Until here, the models had already answered. Now you run a small agent with a model that you choose. It is not the same agent as before: the shop is the same, but its instructions are shorter, and it has fewer tools. If you do not want to, read the saved results.</p>
@@ -427,7 +427,7 @@ I want to build an agent for this job: [what starts it, what it looks at, and wh
 <li>More about each decision: Agent with tools.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 2</small>All the lessons</a><a href="../first-agent-guide/"><small>For your agent</small>Build yours</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([Array.from({ length: 24 }, (_, i) => [i % 6 * .17, Math.floor(i / 6) * .26, .08, .11]), [[0, .26, .42, .11], [.34, .26, .08, .37], [.34, .52, .42, .11], [.68, .52, .08, .37], [.68, .78, .32, .11]]], { shape: 1.5 });
 </script></body></html>

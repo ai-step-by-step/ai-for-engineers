@@ -1,12 +1,12 @@
 """The frame that all the pages of level 2 share: head, header, first screen, small program, closing. python3 pages.py writes each index.html from <lesson>/body.html.
 It runs each small program in an empty folder, with the Python that comes with a Mac, and puts what it printed on the page."""
 import html, pathlib, shutil, subprocess, sys, tempfile
-H = pathlib.Path(__file__).parent; V = "27"
+H = pathlib.Path(__file__).parent; V = "28"
 HOME, L1 = "../../", "../../level-1/"   # the home page of the course, and level 1
 LIST = [("choose/", "Lesson 6", "Agent, fixed steps, or no AI?"), ("tools/", "Lesson 7", "Tools"), ("loop/", "Lesson 8", "The agent loop"), ("check/", "Lesson 9", "Did it do well?"), ("paid/", "Challenge", "Paid twice?")]
 SAYS = {"Lesson 6": "An agent chooses its own next step. When is that worth it, and when is a rule enough?", "Lesson 7": "What a model can ask your code to do, and what comes back. You will be the model.", "Lesson 8": "Ask, run, read, and again, until something stops it. Was that the right moment?", "Lesson 9": "How to test an agent by what it did, and not by what it says.", "Challenge": "The four ideas together, with money: some invoices arrived two times."}
 PAGES = {  # title of the tab, size of the title, words of the first screen, what the drawing shows, scenes, need line, link
-    "choose": ("Agent, fixed steps, or no AI?", "--h:13vw;--hs:16vw", "An agent is a model that chooses its own next step.", "Agent<br>or not?", "Some work needs that freedom. Some needs fixed steps, or a plain rule. You choose, one step at a time.", "Thousands of small spheres gather as three steps in a line. Then the line divides into many ways.",
+    "choose": ("Agent, fixed steps, or no AI?", "--h:13vw;--hs:16vw", "An agent is a program that lets a model choose the next step.", "Agent<br>or not?", "Some work needs that freedom. Some needs fixed steps, or a plain rule. You choose, one step at a time.", "Thousands of small spheres gather as three steps in a line. Then the line divides into many ways.",
         "hero([[[0, .4, .24, .2], [.24, .47, .14, .06], [.38, .4, .24, .2], [.62, .47, .14, .06], [.76, .4, .24, .2]], [[0, .4, .2, .2], [.2, .47, .16, .06], [.36, .08, .05, .84], [.41, .08, .2, .06], [.41, .47, .2, .06], [.41, .86, .2, .06], [.61, .02, .14, .18], [.61, .41, .14, .18], [.61, .8, .14, .18], [.75, .47, .11, .06], [.86, .41, .14, .18]]], { shape: 1.6 });",
         "You need nothing from the other lessons. The alerts of a shop are only an example: it works for any job.", "five", "Decide five alerts"),
     "tools": ("Tools: what an agent can see and do", "--h:21vw;--hs:29vw", "The functions that a model can ask your code to run.", "Tools", "A model cannot look at anything by itself. Its tools are its eyes and its hands, and you make them.", "Thousands of small spheres gather as a full table. Then a part of the table goes away.",

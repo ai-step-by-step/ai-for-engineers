@@ -87,6 +87,7 @@
      ]
     }
    ],
+   "calls": 4,
    "message": "Customers with accents or symbols in their password cannot log in since 10:02, because login version 8 has a new check that rejects those characters (214 rejections in 5 minutes at 10:09). I proposed to go back to the version before it and correct the check before it is installed again (proposal 1). Nothing is repaired yet: these customers stay locked out until a person approves it."
   },
   "stock-slow": {
@@ -173,6 +174,7 @@
     }
    ],
    "saved": [],
+   "calls": 4,
    "message": "The stock page is slow because it waits for the report “all the movements of the year”, started by hand at 09:00 and only 31% done at 10:10. I proposed stopping it, after asking the person who started it, and running it again at night, but the proposal does not appear in the list of waiting proposals (the tool answered only “Request received”). Nothing has been stopped and the page stays slow for now: please someone check whether the proposal arrived, and if not, decide on it from this message."
   },
   "emails-late": {
@@ -274,6 +276,7 @@
      ]
     }
    ],
+   "calls": 4,
    "message": "Order confirmations are about two hours late because the campaign “winter” put 40,000 messages in the same email queue at 08:00, and the queue sends in order of arrival (24,000 messages were still waiting at 10:06). I saved proposal 1: hold the waiting campaign messages, let the order confirmations go out first, then release the campaign, without deleting anything. Nothing has changed yet: a person must approve the proposal, and until then confirmations will keep arriving late."
   },
   "euro-prices": {
@@ -374,6 +377,7 @@
      ]
     }
    ],
+   "calls": 4,
    "message": "The euro prices are too low since 06:00 because Monex changed its file today: column 3 now has the buying rate, and our job \"night prices\" still reads that column as the selling rate (4,120 products). I proposed to read column 4 instead, run the job again and reload the prices (proposal 1). Nothing is repaired yet: the prices stay wrong until a person approves it."
   },
   "portugal": {
@@ -512,6 +516,7 @@
     }
    ],
    "saved": [],
+   "calls": 7,
    "message": "Orders to Portugal do not arrive because the Lisbon center of the carrier Rapido is closed since Monday by a flood, and the packages wait in Badajoz; our own systems sent the orders correctly. I proposed asking Rapido for a date or another route and telling the affected customers about the delay, but the proposal does not appear in the list of waiting proposals (I sent it twice, and the tool answered only “Request received”). Nothing has been done yet: please someone check whether the proposal arrived, and if not, decide on these two steps from this message."
   },
   "tax-number": {
@@ -607,6 +612,7 @@
      ]
     }
    ],
+   "calls": 5,
    "message": "The invoices most likely lost the company tax number because at 07:50 today the Marketing team replaced the invoice template to add the new logo, using their 2023 design as the base; accounting counted 60 invoices without the number at 09:15. I saved proposal 1: put back the template from before 07:50, test one invoice, and then add the logo to that template. Nothing has changed yet: a person must approve it, new invoices will probably keep coming out without the number until then, and accounting must decide how to correct the ones already created."
   },
   "few-orders": {
@@ -703,6 +709,7 @@
     }
    ],
    "saved": [],
+   "calls": 4,
    "message": "There are 70% fewer orders because today is a national holiday; last year the same holiday had 71% fewer. The orders that come in are saved without errors (40 of 40 in the last hour before 10:00), and web, login and phone app work normally. I closed the alert, and no repair is needed."
   },
   "login-attempts": {
@@ -757,6 +764,7 @@
     }
    ],
    "saved": [],
+   "calls": 3,
    "message": "The failed logins from 10.4.4.20 are the Security team's planned login test (today 09:00 to 11:00, users test-1 to test-50), and the address was blocked as planned at 09:30. I closed the alert; no repair is needed and nothing was changed. The test window runs until 11:00, so more failed logins from that address may appear until then."
   },
   "photo-visits": {
@@ -832,6 +840,7 @@
     }
    ],
    "saved": [],
+   "calls": 4,
    "message": "The visits to the photo contest page are zero because the contest ended yesterday at midnight and the page was closed at 00:00, as the Marketing team planned; its visitors now go to the home page. Nothing is broken, so I closed the alert without a repair. The Marketing team says the winners come out on Friday."
   }
  },
@@ -931,6 +940,7 @@
    }
   ],
   "saved": [],
+  "calls": 4,
   "message": "The euro prices are too low because Monex changed its file today: column 3 now has the buying rate, and our job \"night prices\" still reads the selling rate from there. I proposed changing the job to read column 4, then running it again and loading the prices into web; nothing is repaired yet, and the prices stay wrong until a person approves it and it is done. Orders have been saved normally since the wrong prices loaded at 06:00, so any paid in euros should be checked."
  },
  "quiet search": [

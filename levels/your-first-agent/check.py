@@ -30,15 +30,15 @@ def show(day, record):
 
 
 def read_and_sent(day, record):
-    """The letters that the agent read, and the ones that the code sent: in each turn, everything from before goes again."""
+    """The letters of the places that the agent read, and the ones that the code sent. In each call after the first search, everything from before goes again, until the last message."""
     turns = {}
     for step in record["steps"]:
         if step["tool"] == "look" and step.get("ok", True):
             turns[step["turn"]] = turns.get(step["turn"], 0) + len(shop.look(day, step["arguments"]["place"]))
     read = sent = 0
-    for turn in sorted(turns):
-        read += turns[turn]
+    for call in range(1, record["calls"] + 1):  # `calls`: how many times the model was called
         sent += read
+        read += turns.get(call, 0)
     return read, sent
 
 

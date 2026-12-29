@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The agent loop: why did it stop?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, lesson 8</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:20vw;--hs:24vw">
@@ -24,9 +24,9 @@
 
 <section class="wide" aria-labelledby="again-h">
 <h2 id="again-h">Every turn, everything again</h2>
-<p class="lead">The model remembers nothing between turns. Each time, your code sends the job, all the earlier requests, and all the results. In another alert of the shop of lesson 6, the agent needed nine places, with 4,295 letters. Suppose that it opens one in each turn. How many letters of results does your code send in total?</p>
+<p class="lead">The model remembers nothing between turns. Each time, your code sends the job, all the earlier requests, and all the results. In another alert of the shop of lesson 6, the agent needed nine places, with 4,295 letters. Suppose that it opens one in each turn, and that the nine are more or less equal. How many letters of results does your code send in total, until it has read the nine?</p>
 <div class="lo-guess" id="lo-guess"></div>
-<div id="lo-pile" hidden><div class="keys lo-how" id="lo-how" role="group" aria-label="How it asks"><button type="button" aria-pressed="true">One in each turn</button><button type="button" aria-pressed="false">Five together, and then four</button></div><p class="lead" id="lo-total" role="status"></p><div class="lo-bars" id="lo-bars" role="img" aria-label="Nine columns. Each one has all the earlier results, and one more."></div><p class="lead">Each column is one turn. The filled part is new, and the rest was sent before. So a long run is slower and costs more, even when each result is short. Many services keep the repeated part ready, which makes it cheaper. It still takes space in what the model can read, its <b>context window</b>.</p><p class="lead">The real agent did it in two groups. So if some places do not depend on each other, let the model ask for them together.</p></div>
+<div id="lo-pile" hidden><div class="keys lo-how" id="lo-how" role="group" aria-label="How it asks"><button type="button" aria-pressed="true">One in each turn</button><button type="button" aria-pressed="false">Five together, and then four</button></div><p class="lead" id="lo-total" role="status"></p><div class="lo-bars" id="lo-bars" role="img" aria-label="Nine columns. Each one has all the earlier results, and one more."></div><p class="lead">Each column is one turn. The filled part is new, and the rest was sent before. We stop counting when the search ends: each later turn, such as the one that saves a proposal, sends it all again. So a long run is slower and costs more, even when each result is short. Many services keep the repeated part ready, which makes it cheaper. It still takes space in what the model can read, its <b>context window</b>.</p><p class="lead">The real agent did it in two groups. So if some places do not depend on each other, let the model ask for them together.</p></div>
 </section>
 
 <section class="wide" id="why" aria-labelledby="why-h">
@@ -47,7 +47,7 @@
 <div class="read">
 <section>
 <h2>Now you decide: 300 letters</h2>
-<p class="text">A school receives 300 letters that ask for a place. An agent reads each one, and makes a list of the ones that have a paper missing. It reads one letter in each turn.</p>
+<p class="text">A school receives 300 letters that ask for a place. It needs a list of the ones that have a paper missing.</p>
 <div class="lo-school" id="lo-school"></div>
 </section>
 
@@ -84,15 +84,18 @@ WRITTEN = [[&quot;Lugo&quot;, &quot;Jaca&quot;], &quot;I read all the reports. J
 TOOL = {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {&quot;name&quot;: &quot;read&quot;, &quot;description&quot;: &quot;Gives the report of one shop.&quot;,
         &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;shop&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;shop&quot;]}}}
 
-def written(history):                 # it returns shops to read, or a text
+def written(history):                 # it returns shops to read, a text, or None if the answer was cut
     turn = sum(m[&quot;role&quot;] == &quot;assistant&quot; for m in history)
     return WRITTEN[min(turn, len(WRITTEN) - 1)]
 
 def local(history):                   # the same, with a real model
     body = {&quot;model&quot;: &quot;qwen3:4b-instruct&quot;, &quot;messages&quot;: history, &quot;tools&quot;: [TOOL], &quot;stream&quot;: False}
     call = urllib.request.Request(&quot;http://127.0.0.1:11434/api/chat&quot;, json.dumps(body).encode())
-    answer = json.load(urllib.request.urlopen(call, timeout=120))[&quot;message&quot;]
-    return [c[&quot;function&quot;][&quot;arguments&quot;].get(&quot;shop&quot;) for c in answer.get(&quot;tool_calls&quot;, [])] or answer[&quot;content&quot;]
+    reply = json.load(urllib.request.urlopen(call, timeout=120))
+    if reply.get(&quot;done_reason&quot;) == &quot;length&quot;:
+        return None                   # half an answer is not used
+    asks = [c[&quot;function&quot;] for c in reply[&quot;message&quot;].get(&quot;tool_calls&quot;, [])]
+    return [a[&quot;arguments&quot;].get(&quot;shop&quot;) for a in asks if a[&quot;name&quot;] == &quot;read&quot;] or reply[&quot;message&quot;][&quot;content&quot;]
 
 def run(model, max_turns=8, max_returns=2):
     job = f&quot;Read the report of each shop: {&#x27;, &#x27;.join(REPORTS)}. Then write one sentence: which ones need attention?&quot;
@@ -100,6 +103,8 @@ def run(model, max_turns=8, max_returns=2):
     for turn in range(1, max_turns + 1):
         answer = model(history)       # it receives everything again
         print(turn, &quot;model:&quot;, answer)
+        if answer is None:
+            return f&quot;the answer was cut. Opened: {opened}&quot;
         history.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: str(answer)})
         if isinstance(answer, list):  # it asks, and your code reads
             opened += answer
@@ -108,9 +113,9 @@ def run(model, max_turns=8, max_returns=2):
             continue
         missing = [shop for shop in REPORTS if shop not in opened]
         if not missing:
-            return &quot;done, and checked&quot;
+            return &quot;all the reports were opened. A person still reads the answer&quot;
         if returns == max_returns:
-            return f&quot;no progress, a person must look. Missing: {missing}&quot;
+            return f&quot;sent back {returns} times, a person must look. Missing: {missing}&quot;
         returns += 1
         print(&quot;  code: not accepted, missing&quot;, missing)
         history.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Not accepted. You did not open: {missing}. Open them.&quot;})
@@ -121,7 +126,7 @@ print(&quot;Stopped:&quot;, run(local if &quot;local&quot; in sys.argv else writ
   code: not accepted, missing [&#x27;Leon&#x27;]
 3 model: [&#x27;Leon&#x27;]
 4 model: I read the 3 reports. Jaca: the safe was open.
-Stopped: done, and checked</pre></div></details>
+Stopped: all the reports were opened. A person still reads the answer</pre></div></details>
 <p class="text">In <a href="../first-agent-notebook/">the notebook of this level</a>, part 3 has the runs of this page, and what the code says of each one.</p>
 </section>
 
@@ -138,8 +143,8 @@ Stopped: done, and checked</pre></div></details>
 </section>
 <nav class="go" aria-label="Lessons"><a href="../tools/"><small>Lesson 7</small>Tools</a><a href="../check/"><small>Lesson 9</small>Did it do well?</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=27"></script><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/parts.js?v=28"></script><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const ring = n => Array.from({ length: n }, (_, i) => { const a = (i / 40) * Math.PI * 2 - Math.PI / 2; return [.5 + Math.cos(a) * .42 - .045, .5 + Math.sin(a) * .42 - .045, .09, .09]; });
 hero([ring(40), ring(31)], { shape: 1 });
 </script></body></html>

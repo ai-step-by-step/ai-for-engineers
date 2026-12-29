@@ -10,12 +10,16 @@ def search_clear(text, after=0):      # it says what is missing
     if not OPEN:
         return ["I could not look: the log does not open. This does not say that it is empty."]
     found = [x for x in LOG if text in x]
+    if not found:
+        return ["No results. I looked in the complete log."]
+    if not 0 <= after < len(found):
+        return [f"There are {len(found)}. “after” can be from 0 to {len(found) - 1}."]
     end = min(after + LIMIT, len(found))
     result = found[after:end] + [f"These are {after + 1} to {end} of {len(found)}."]
     if end < len(found):
         result.append(f"Ask again with after={end} to see the others.")
-    return result if found else ["No results. I looked in the complete log."]
+    return result
 
 print("Quiet:", search_quiet("failed")[-1])
 print("Clear:", *search_clear("failed")[-2:])
-print("Then: ", search_clear("failed", after=37)[-1])
+print("Then: ", search_clear("failed", after=LIMIT)[-1])

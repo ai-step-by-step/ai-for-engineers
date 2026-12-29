@@ -30,19 +30,19 @@
 <h2 id="p4-h">Do you still need the agent?</h2>
 <p class="lead">The rule failed because of the search. So give the repaired search to the simple rule: if there is a payment, hold; if there is not, pay.</p>
 <ul class="pd-board" id="pd-board2" aria-label="The invoices with the rule and the repaired search"></ul>
-<p class="lead">Seven of eight, with no model. The one that fails is Tello Repairs: there is a payment, but the note says that they agreed to pay in two parts, and the second one is for today.</p>
+<p class="lead">Seven of eight, with no model. The one that fails is Tello Repairs: there is a payment, but the note says that they agreed to pay in two parts, and the second one is for today. Here “pay” is not enough: the right payment is 1,200 dollars, and not 2,400. So check the amount too.</p>
 <h3 class="pd-h">What do you build?</h3><div id="pd-c4"></div>
 </section>
 
 <section class="wide" id="p5" aria-labelledby="p5-h" hidden>
 <h2 id="p5-h">Prove that it works</h2>
-<p class="lead">You need cases to test each new version. Choose five. Each of these four programs must fail: one that always pays, one that always holds, the rule with the first search, and the rule with the repaired one.</p>
+<p class="lead">You need cases to test each new version. Choose five. Each of these four programs must fail in one or more: one that always pays, one that always holds, the rule with the first search, and the rule with the repaired one. The first two do not look at anything, so they must be right in two at most.</p>
 <div class="pd-test"><div id="pd-cases" role="group" aria-label="Cases of the test"></div><div id="pd-caught" role="status"></div></div>
 </section>
 
 <section class="wide" id="p6" aria-labelledby="p6-h" hidden>
 <h2 id="p6-h">Tomorrow there are 200 invoices</h2>
-<p class="lead">Suppose that the work ends with this message: “I checked all the invoices of today. 9 are on hold, and the rest can be paid.” The record of your code has 140 searches.</p>
+<p class="lead">Suppose that the work ends with this message: “I checked all the invoices of today. 9 are on hold, and the rest can be paid.” The record of your code has a completed search for 140 different invoices.</p>
 <h3 class="pd-h">What do you send to accounting?</h3><div id="pd-c6"></div>
 </section>
 
@@ -54,7 +54,7 @@
 </section>
 
 <div class="read" id="pd-last">
-<section class="last">
+<section class="last" id="pd-close" hidden>
 <h2>Remember one thing</h2>
 <p class="big">Before you change the model, look at what it can see.</p>
 <p class="small">The company, its suppliers, and the invoices are invented. The answers are real. Large agent: Claude Opus 5.6 inside Claude Code, one run for each version. Small model: Qwen2.5-1.5B-Instruct, one answer for each invoice, always taking the most likely word (transformers 5.27); it had the search and the notes in front of it, also three notes that the large one did not have, and with other instructions it held the eight again. The rule is a line of code. No payment was made: the amounts are what would happen if somebody did what each one decided. For Tello Repairs, the large agent said to pay only the second part, 1,200 dollars. It is one example with eight invoices, and it does not say which model is better.</p>

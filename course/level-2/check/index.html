@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Did it do well?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, lesson 9</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:13vw;--hs:18vw">
@@ -23,12 +23,12 @@
 <h2 id="three-h">Three questions</h2>
 <div class="mv" id="kf"><div class="mv-field ck-map"><canvas aria-hidden="true"></canvas><p class="fl-box k1"><b>The agent</b></p><p class="fl-box k2"><small>What it says</small><b>The message</b></p><p class="fl-box k3"><small>What it did</small><b>Each tool that it used</b></p><p class="fl-box k4"><b>You</b><span id="ck-you"></span></p><p class="fl-box k5"><small>Written by your code</small><b>The record</b><span id="ck-rec"></span></p></div></div>
 <ol class="ck-three"><li><b>What changed?</b><span>Look in the system: is the proposal there exactly once? Is there something that nobody asked for? Code can check this.</span></li><li><b>Is it right?</b><span>Compare the cause with the answer that a person wrote before the test. Here you need somebody who knows the job.</span></li><li><b>Did it see the proof?</b><span>Compare what it names with what its tools opened. A right answer without proof can be luck. Code can check this too.</span></li></ol>
-<p class="lead">These things are not rare. In <a href="https://arxiv.org/html/2606.09863">a study with customer service agents</a>, 616 of 1,730 failed runs ended by saying that all went well. In <a href="https://arxiv.org/html/2603.00468">another one</a>, GPT-5 found the cause in 68 of each 100 cases of one system. In 33 of those 100, it was right, but it had not opened all the proof.</p>
+<p class="lead">These things are not rare. In <a href="https://arxiv.org/html/2606.09863">a study with customer service agents</a>, 616 of 1,730 failed runs ended by saying that all went well. In <a href="https://arxiv.org/html/2603.00468">another one</a>, GPT-5 found the cause in 68 of each 100 cases of one system. In 33 of those 100, it was right, but it had not opened all the proof. The opposite happens too. In one of our runs, a small model opened the log with the cause, saved one proposal, and blamed something else. The two questions for code said yes. Only the second question finds that.</p>
 </section>
 
 <section class="wide" id="set" aria-labelledby="set-h">
 <h2 id="set-h">Now test your test</h2>
-<p class="lead">You want to try each new version of your agent with some alerts that you already know. Which ones? This test is also called an <b>eval</b>. Two lazy programs will take it. With the alerts of today, one of them does very well. Change the alerts until both fail in more than half of them.</p>
+<p class="lead">You want to try each new version of your agent with some alerts that you already know. Which ones? This test is also called an <b>eval</b>. Two lazy programs will take it. With the alerts of today, one of them does very well. Change the alerts until both fail in more than half of them. Keep four alerts or more, and at least one where nothing is wrong.</p>
 <div class="ck-set"><div><h3>The alerts of the test</h3><div id="ck-cases" role="group" aria-label="Alerts of the test"></div></div>
 <div><h3>What each one gets</h3><div id="ck-bars"></div><p class="say" id="ck-say" role="status"></p></div></div>
 <p class="lead" id="ck-set-end" hidden>If your test has only alerts where nothing is wrong, the best agent is one that does nothing. If all of them need the same repair, the best one repeats it. This happened in a known test of agents: <a href="https://arxiv.org/html/2507.02825v5">a program that returned nothing passed 38%</a> of the part about flights, because in those cases nothing had to change.</p>
@@ -95,7 +95,7 @@ works          state 4, cause 4, proof 4. Complete: 4 of 4</pre></div></details>
 </section>
 <nav class="go" aria-label="Lessons"><a href="../loop/"><small>Lesson 8</small>The agent loop</a><a href="../paid/"><small>Challenge</small>Paid twice?</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=27"></script><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/parts.js?v=28"></script><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[.95, .99, .9, .97, .7].map((w, i) => [0, .06 + i * .19, w, .09]), [[0, .06, .12, .16], [0, .42, .12, .16], [0, .78, .12, .16], [.2, .11, .5, .06], [.2, .47, .34, .06], [.2, .83, .6, .06]]], { shape: 1.35 });
 </script></body></html>

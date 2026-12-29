@@ -13,9 +13,9 @@
 
 <section class="wide" aria-labelledby="again-h">
 <h2 id="again-h">Every turn, everything again</h2>
-<p class="lead">The model remembers nothing between turns. Each time, your code sends the job, all the earlier requests, and all the results. In another alert of the shop of lesson 6, the agent needed nine places, with 4,295 letters. Suppose that it opens one in each turn. How many letters of results does your code send in total?</p>
+<p class="lead">The model remembers nothing between turns. Each time, your code sends the job, all the earlier requests, and all the results. In another alert of the shop of lesson 6, the agent needed nine places, with 4,295 letters. Suppose that it opens one in each turn, and that the nine are more or less equal. How many letters of results does your code send in total, until it has read the nine?</p>
 <div class="lo-guess" id="lo-guess"></div>
-<div id="lo-pile" hidden><div class="keys lo-how" id="lo-how" role="group" aria-label="How it asks"><button type="button" aria-pressed="true">One in each turn</button><button type="button" aria-pressed="false">Five together, and then four</button></div><p class="lead" id="lo-total" role="status"></p><div class="lo-bars" id="lo-bars" role="img" aria-label="Nine columns. Each one has all the earlier results, and one more."></div><p class="lead">Each column is one turn. The filled part is new, and the rest was sent before. So a long run is slower and costs more, even when each result is short. Many services keep the repeated part ready, which makes it cheaper. It still takes space in what the model can read, its <b>context window</b>.</p><p class="lead">The real agent did it in two groups. So if some places do not depend on each other, let the model ask for them together.</p></div>
+<div id="lo-pile" hidden><div class="keys lo-how" id="lo-how" role="group" aria-label="How it asks"><button type="button" aria-pressed="true">One in each turn</button><button type="button" aria-pressed="false">Five together, and then four</button></div><p class="lead" id="lo-total" role="status"></p><div class="lo-bars" id="lo-bars" role="img" aria-label="Nine columns. Each one has all the earlier results, and one more."></div><p class="lead">Each column is one turn. The filled part is new, and the rest was sent before. We stop counting when the search ends: each later turn, such as the one that saves a proposal, sends it all again. So a long run is slower and costs more, even when each result is short. Many services keep the repeated part ready, which makes it cheaper. It still takes space in what the model can read, its <b>context window</b>.</p><p class="lead">The real agent did it in two groups. So if some places do not depend on each other, let the model ask for them together.</p></div>
 </section>
 
 <section class="wide" id="why" aria-labelledby="why-h">
@@ -36,7 +36,7 @@
 <div class="read">
 <section>
 <h2>Now you decide: 300 letters</h2>
-<p class="text">A school receives 300 letters that ask for a place. An agent reads each one, and makes a list of the ones that have a paper missing. It reads one letter in each turn.</p>
+<p class="text">A school receives 300 letters that ask for a place. It needs a list of the ones that have a paper missing.</p>
 <div class="lo-school" id="lo-school"></div>
 </section>
 

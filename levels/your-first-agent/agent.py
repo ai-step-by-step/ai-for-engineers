@@ -9,6 +9,10 @@ MAX_TURNS = 12   # how many times the model is called
 MAX_RETURNS = 2  # how many times unfinished work goes back to it
 
 
+class Refused(Exception):
+    """A tool does not accept a request, and says why."""
+
+
 class Job:
     """What the agent must do, with its tools. `missing` says what is not done yet: it looks at the record, and not at the message. Without it, nobody checks."""
 
@@ -28,8 +32,9 @@ def card(name, description, fields):
 def run(job, model, max_turns=MAX_TURNS, max_returns=MAX_RETURNS):
     """`model` has two functions, `step` and `tool_results`, as in models.py. It returns the record of the work."""
     messages = [{"role": "user", "content": job.prompt}]
-    record = {"job": job.name, "steps": [], "saved": [], "returned": 0, "message": "", "stopped": f"limit of {max_turns} turns"}
+    record = {"job": job.name, "steps": [], "saved": [], "returned": 0, "calls": 0, "message": "", "stopped": f"limit of {max_turns} turns"}
     for turn in range(1, max_turns + 1):
+        record["calls"] = turn
         try:
             text, calls, said = model.step(messages, job.cards)
         except RuntimeError as error:  # the provider cut the answer, or refused: half an answer is not used
@@ -49,7 +54,7 @@ def run(job, model, max_turns=MAX_TURNS, max_returns=MAX_RETURNS):
             record["stopped"] = "it asked for nothing more, and the check of the code found nothing missing"
             break
         if record["returned"] == max_returns:
-            record["stopped"] = "no progress: a person must look"
+            record["stopped"] = f"sent back {max_returns} times, and something is still missing: a person must look"
             break
         record["returned"] += 1
         messages.append({"role": "user", "content": f"Not accepted. This is missing: {', '.join(missing)}. Do it, and finish again."})
@@ -65,10 +70,12 @@ def use(job, record, turn, name, arguments):
     else:
         try:
             result, ok = job.functions[name](record, **arguments), True
-        except LookupError as error:  # the tool did not find what it was asked for
-            result = error.args[0]
+        except (LookupError, Refused) as error:  # the tool did not find what it was asked for, or does not accept it
+            result = str(error.args[0]) if error.args else "The tool did not find it."
         except (TypeError, ValueError) as error:
             result = f"The arguments are not right: {error}"
+        except Exception as error:  # a system that does not answer must not erase the record
+            result = f"The tool failed: {error}. This does not say if there is something to find."
     record["steps"].append({"turn": turn, "tool": name, "arguments": arguments, "result": result, "ok": ok})
     return result
 
@@ -89,12 +96,21 @@ def alert(day, saves=True):
         return shop.look(day, place)
 
     def propose(record, cause, repair):
+        if not all(isinstance(text, str) and text.strip() for text in (cause, repair)):
+            raise ValueError("cause and repair must be texts, and not empty")
+        if record["saved"] or record.get("closed"):
+            raise Refused("This alert already has a proposal, or it is closed. Nothing was saved now.")
         if not saves:
             return "Request received."
         record["saved"].append({"cause": cause, "repair": repair})
         return f"Saved as proposal {len(record['saved'])}. It waits for a person."
 
     def close(record, reason):
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("reason must be a text, and not empty")
+        if record["saved"]:
+            raise Refused("This alert has a proposal that waits for a person. It was not closed.")
+        record["closed"] = reason
         return "The alert is closed."
 
     prompt = f"""You watch the systems of an online shop. It is 10:41. An alert arrives.
@@ -122,7 +138,7 @@ Search in the log of payments, and answer with the list of names."""
 
 
 def reports(shops, counts=True):
-    """Lesson 8. With counts=True, the code compares the shops with the reports that were opened."""
+    """Lesson 8. With counts=True, the code compares the shops with the reports that were opened. With False, nobody checks, and the record says it."""
     prompt = f"""You help the manager of {len(shops)} shops: {', '.join(shops)}.
 Read the report that each one wrote yesterday, with the tool read. Then write to the manager: which shops need attention, and why."""
 
@@ -132,4 +148,4 @@ Read the report that each one wrote yesterday, with the tool read. Then write to
         return work.report(shop)
 
     return Job("reports", prompt, {"read": (read, "Gives the report that one shop wrote yesterday.", {"shop": ("string", "The name of the shop")})},
-               missing=lambda record: [s for s in shops if s not in opened(record, "read", "shop")] if counts else [])
+               missing=(lambda record: [s for s in shops if s not in opened(record, "read", "shop")]) if counts else None)

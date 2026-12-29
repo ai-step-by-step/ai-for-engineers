@@ -14,7 +14,7 @@
     const a = make($('#ch-five'), 'article', '', 'panel'); make(a, 'h3', alert); const ul = make(a, 'ul', '', 'log'); text.forEach(t => make(ul, 'li', t));
     choose(a, WAYS.map((w, i) => [w, i === right, why[i]]), alert, () => { if (said) { const b = make(a, 'p', `“${said}”`, 'said'); make(b, 'small', right === 2 ? 'What the model said with only the three places' : 'What the model said with the three places'); } if (!--left) { $('#score').hidden = false; } });
   });
-  D.score.forEach(([name, found, how, read, note]) => { const r = make($('#ch-score'), 'div', '', 'panel'); make(r, 'h3', name); const dots = make(r, 'p', '', 'dots'); dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', `${found} of 9 causes`); for (let i = 0; i < 9; i++) make(dots, 'i', i < found ? '✓' : '', i < found ? 'y' : ''); make(r, 'b', `${found} of 9 causes`); make(r, 'p', how); const bar = make(r, 'div', '', 'bar'); make(bar, 'i').style.width = `${Math.max(1.5, read / 175)}%`; make(r, 'p', note, 'who'); });
+  D.score.forEach(([name, found, how, read, note]) => { const r = make($('#ch-score'), 'div', '', 'panel'); make(r, 'h3', name); const dots = make(r, 'p', '', 'dots'); dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', `${found} of 9 causes`); for (let i = 0; i < 9; i++) make(dots, 'i', i < found ? '✓' : '', i < found ? 'y' : ''); make(r, 'b', `${found} of 9 causes`); make(r, 'p', how); const bar = make(r, 'div', '', 'bar'); make(bar, 'i').style.width = `${Math.max(1.5, read / 330)}%`; make(r, 'p', note, 'who'); });
 
   // The travel agency
   const list = (box, items) => { items.forEach(([text, options]) => { const a = make($(box), 'article'); make(a, 'h3', text); choose(a, options, text).classList.add('row'); }); };

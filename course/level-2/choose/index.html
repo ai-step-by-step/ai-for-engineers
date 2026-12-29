@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Agent, fixed steps, or no AI?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 2<span>, lesson 6</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:13vw;--hs:16vw">
 <canvas role="img" aria-label="Thousands of small spheres gather as three steps in a line. Then the line divides into many ways."></canvas>
-<p class="what-is">An agent is a model that chooses its own next step.</p>
+<p class="what-is">An agent is a program that lets a model choose the next step.</p>
 <div class="end"><h1>Agent<br>or not?</h1><p class="why">Some work needs that freedom. Some needs fixed steps, or a plain rule. You choose, one step at a time.</p></div>
 </section>
 <p class="need"><span>You need nothing from the other lessons. The alerts of a shop are only an example: it works for any job.</span> <a href="#five">Decide five alerts</a></p>
@@ -15,7 +15,7 @@
 <p class="lead">An online shop has 38 places where the cause can be: what each system wrote today, what changed, the jobs of the night, and the notices of other teams and companies. An agent starts to look. Inside, it is three lines that repeat:</p>
 <ol class="ch-loop"><li id="ch-l0"><b>The model</b> asks to look in one place, or in several.</li><li id="ch-l1"><b>Your code</b> looks, and gives back the text.</li><li id="ch-l2"><b>The model</b> reads it, and decides where to look next. Or it stops.</li></ol>
 <div class="mv" id="mp"><div class="mv-field ch-field"><canvas aria-hidden="true"></canvas><p class="fl-box ch-model" id="ch-model"><b>The model</b></p><div class="ch-map" id="ch-map"></div></div><div class="ch-now" id="ch-said"></div></div>
-<p class="lead" id="ch-end" hidden>In the third turn, it opened a notice after a text that said “see our notice”. When you wrote the program, you could not know that today the clue would be in Marketing. That is the reason to use an agent.</p>
+<p class="lead" id="ch-end" hidden>In the third turn, it opened a notice after a text that said “see our notice”. When you wrote the program, you could not know that today the clue would be in Marketing. If each text named the next place in a fixed form, code could follow it. An agent helps when somebody must understand the text to know where to look.</p>
 <p class="who">A real run of Claude Opus 5.6, in a shop that we invented. We show the line that mattered in each place.</p>
 </section>
 
@@ -35,10 +35,10 @@
 
 <section class="wide" id="score" aria-labelledby="score-h" hidden>
 <h2 id="score-h">Did the agent win?</h2>
-<p class="lead">We gave nine alerts to the same model, in three ways. In six the shop has a problem, and in three nothing is wrong. We wrote each cause before the runs. The bar shows the text that we sent, in the longest of the nine.</p>
+<p class="lead">We gave nine alerts to the same model, in three ways. In six the shop has a problem, and in three nothing is wrong. We wrote each cause before the runs. The bar shows the text of the places that we sent, in the longest of the nine.</p>
 <div class="ch-score" id="ch-score"></div>
-<p class="lead">Not here. The agent found the nine, and so did one answer with everything in front of it. This shop is small, and its 38 places fit in about six pages of text. In a company with a thousand systems, they do not fit, and somebody must choose where to look.</p>
-<p class="lead">The agent sent less text than the one with everything. But it needed more turns, and each turn takes time. And the model remembers nothing between turns, so your code sends the earlier text again. You will see that in lesson 8.</p>
+<p class="lead">Not here. The agent found the nine, and so did one answer with everything in front of it. This shop is small, and its 38 places fit in about six pages of text. With a thousand systems, the text can be too much to send each time, and somebody must choose where to look.</p>
+<p class="lead">In eight of the nine, the agent sent less text than the one with everything. In the longest, it sent almost double. The model remembers nothing between turns, so your code sends the earlier text again in each one. In that alert, the tool that saves the proposal did not work, and the agent tried again. You will see more of this in lesson 8.</p>
 </section>
 
 <section class="wide" aria-labelledby="one">
@@ -105,18 +105,18 @@ Loop:
 
 <section>
 <h2>What you can ask your agent for</h2>
-<div class="ask"><p>“Write the steps of this job as a list. For each one, tell me if we know the step before we start.</p><p>If a rule is enough, write code. If the step reads or writes free text, use one answer of a model. Use an agent only where one finding decides where to look next.</p><p>That agent can only read. A person approves what changes something.</p><p>Compare it with the simple way in ten real cases, and show me what each one got right, and how much it read.”</p></div>
+<div class="ask"><p>“Write the steps of this job as a list. For each one, tell me if we know the step before we start.</p><p>If a rule is enough, write code. If the step reads or writes free text, use one answer of a model. If code can follow a finding to the next place, use code. Use an agent only where a model must understand the finding to choose where to look.</p><p>That agent can only read. A person approves what changes something.</p><p>Compare it with the simple way in ten real cases, and show me what each one got right, and how much it read.”</p></div>
 <p class="text">To build a complete one, give your agent <a href="../first-agent-guide/">the guide of this level</a>. It asks for your case, and you decide.</p>
 </section>
 
 <section class="last">
 <h2>Remember one thing</h2>
 <p class="big">If you can write the steps in advance, you do not need an agent.</p>
-<p class="small">The shop and its alerts are invented; the answers are real. Claude Opus 5.6 answered inside Claude Code, one time for each alert and each way, so these numbers are an example and not a rate. Each agent did three alerts in the same conversation, and each “one answer” did the nine. In three alerts, the tool that saves its proposal gave an unclear answer; it did not change the search of the cause. We read the answers and decided if each one named the cause. A model of 1.5 billion parameters, Qwen2.5, named none of the causes with three places, and two of the nine with everything in front of it. “It read” counts the text of the places. “Sent again” counts that text in each turn where the model receives it. The five steps of the shop, and the answers of the travel agency, are our advice, and not a measurement.</p>
+<p class="small">The shop and its alerts are invented; the answers are real. Claude Opus 5.6 answered inside Claude Code, one time for each alert and each way, so these numbers are an example and not a rate. Each agent did three alerts in the same conversation, and each “one answer” did the nine. In two alerts, the tool answered “Request received.” and did not save the proposal; it did not change the search of the cause. We read the answers and decided if each one named the cause. One of the five with three places is a close call: it said that the failed logins looked like a test, and it asked whose test it was. A model of 1.5 billion parameters, Qwen2.5, named none of the causes with three places, and two of the nine with everything in front of it. “It read” counts the text of the places. “Sent again” counts that text in each turn where the model receives it, until its last message. The five steps of the shop, and the answers of the travel agency, are our advice, and not a measurement.</p>
 </section>
 <nav class="go" aria-label="Lessons"><a href="../../level-1/"><small>Level 1</small>The model</a><a href="../tools/"><small>Lesson 7</small>Tools</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=27"></script><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/parts.js?v=28"></script><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[[0, .4, .24, .2], [.24, .47, .14, .06], [.38, .4, .24, .2], [.62, .47, .14, .06], [.76, .4, .24, .2]], [[0, .4, .2, .2], [.2, .47, .16, .06], [.36, .08, .05, .84], [.41, .08, .2, .06], [.41, .47, .2, .06], [.41, .86, .2, .06], [.61, .02, .14, .18], [.61, .41, .14, .18], [.61, .8, .14, .18], [.75, .47, .11, .06], [.86, .41, .14, .18]]], { shape: 1.6 });
 </script></body></html>
