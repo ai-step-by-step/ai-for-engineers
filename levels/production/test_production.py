@@ -44,8 +44,8 @@ class Gate(unittest.TestCase):
 class Cost(unittest.TestCase):
     def test_the_sizes_of_the_lesson(self):
         sizes = lessons.recorded("model")["tokens"]
-        self.assertEqual(cost.tokens_read(1, sizes["start"], sizes["short"]), 2 * 555 + 94)
-        self.assertEqual(cost.tokens_read(4, sizes["start"], sizes["long"]), 5 * 555 + 2477 * 10)
+        self.assertEqual(cost.tokens_read(1, sizes["start"], sizes["short"]), 2 * 600 + 94)
+        self.assertEqual(cost.tokens_read(4, sizes["start"], sizes["long"]), 5 * 600 + 2477 * 10)
 
 
     def test_a_limit_that_is_passed_by_little_is_passed(self):
@@ -82,6 +82,12 @@ class Agent(unittest.TestCase):
         self.assertEqual(self.attend([[("look", {"system": "weather"})], [close]] * agent.TURNS)["end"], "nothing")
         trace = self.attend([[look, close], [close, person], [person]])
         self.assertEqual((trace["end"], trace["why"]), ("call_person", ""))
+
+    def test_an_ending_on_another_system_or_with_two_in_the_text_is_not_done(self):
+        look, other, right = [("look", {"system": "payments"})], [("go_back", {"system": "login", "why": "x"})], [("go_back", {"system": "payments", "why": "x"})]
+        self.assertEqual(self.attend([look, other, right])["end"], "go_back")
+        self.assertEqual(self.attend([look] + [other] * (agent.TURNS - 1))["end"], "nothing")
+        self.assertEqual(self.attend([look] + ['Do not close{"why": "it waits"}. Use call_person{"why": "orders"}'] * (agent.TURNS - 1))["end"], "nothing")
 
     def test_failing_again_is_failing_now(self):
         self.assertIn("failing now", alerts.in_words([5, 0, 0, 0, 0, 0, 0, 0, 6, 7]))

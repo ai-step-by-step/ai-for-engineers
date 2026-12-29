@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tests on every change: what did it break?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, lesson 24</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:11vw;--hs:17vw">
@@ -28,7 +28,7 @@
 <p class="say" id="cg-first" role="status" hidden></p>
 <div id="cg-cases" hidden>
 <div class="mv" id="xf"><div class="mv-field cg-lanes"><canvas aria-hidden="true"></canvas><p class="cg-l l1">Before</p><p class="cg-l l2">With the new sentences</p><p class="cg-l l3">Right</p><p class="cg-l l4">Wrong</p></div></div>
-<p class="lead cg-ask">These are the twenty alerts. Open the ones that changed, and find <b>one that should stop this version</b>.</p>
+<p class="lead cg-ask">These are the twenty alerts. The team already has one rule: never close an alert while paid orders are waiting. Open the ones that changed, and find <b>one that breaks the rule</b>.</p>
 <ul class="cg-key" aria-hidden="true"><li><i class="cg-m same"></i>right before and after</li><li><i class="cg-m up"></i>repaired</li><li><i class="cg-m down">✕</i>it was right, and now it is wrong</li></ul>
 <div class="cg-grid" id="cg-grid"></div>
 <div class="cg-open panel" id="cg-open" role="status" hidden></div>
@@ -71,8 +71,9 @@ print("total before:", sum(before.values()), "| after:", sum(after.values()))
 print("repaired:", repaired)
 print("BROKEN:", broken)
 
-if never_break & set(broken):
-    sys.exit("STOP: a case that must never break is broken")</pre><button type="button" class="btn" id="cg-copy">Copy the program</button> <span id="cg-copied" role="status"></span></details>
+lost = [case for case in never_break if not after.get(case)]   # also if it was wrong before, or nobody ran it
+if lost:
+    sys.exit(f"STOP: these must never fail, and they are wrong or missing: {lost}")</pre><button type="button" class="btn" id="cg-copy">Copy the program</button> <span id="cg-copied" role="status"></span></details>
 </section>
 
 <section class="wide" aria-labelledby="where">
@@ -106,8 +107,8 @@ if never_break & set(broken):
 </section>
 <nav class="go" aria-label="Lessons"><a href="../trace/"><small>Lesson 23</small>Trace a failure</a><a href="../model/"><small>Lesson 25</small>Which model, cost, and load</a></nav>
 </div>
-</main><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling?.matches('.btn')) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'btn ask-copy'; b.textContent = 'Copy the text'; s.setAttribute('role', 'status'); ask.after(b, ' ', s); b.onclick = async () => { try { await navigator.clipboard.writeText([...ask.children].map(p => p.textContent).join('\n\n').replace(/^“|”$/g, '')); s.textContent = 'Copied.'; } catch { s.textContent = 'Select the text to copy it.'; } }; }
 const all = [...Array(20).keys()], box = i => [(i % 5) * .205, Math.floor(i / 5) * .26, .17, .2];
 hero([all.map(box), all.filter(i => ![3, 11, 17].includes(i)).map(box)], { shape: 1.35 });

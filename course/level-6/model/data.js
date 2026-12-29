@@ -151,11 +151,11 @@ window.DATA = {
  ],
  "third": "This is the shortest way, with two calls. In our runs with one hundred lines more, 16 of 20 alerts needed a third call, and the average was 6,149 tokens.",
  "tokens": {
-  "start": 555,
+  "start": 600,
   "short": 94,
   "long": 2477
  },
- "long": "And more text can also make the answer worse. In our test, with one hundred normal lines more, this model ended 11 of 20 alerts well, and not 16. It sent 18 of the 20 to a person, and only 14 needed one.",
+ "long": "And more text can also make the answer worse. In our test, we kept the same instructions, the third ones of lesson 24, and changed only what the tool returned. With one hundred normal lines more, this model ended 11 of 20 alerts well, and not 16. It sent 18 of the 20 to a person, and not 12. Only 14 needed one.",
  "done": [
   [
    "Only what it needs",
@@ -173,8 +173,8 @@ window.DATA = {
   "team": 60,
   "use": {
    "short": [
-    1271,
-    2.1
+    1472,
+    2.25
    ],
    "long": [
     6149,
@@ -183,9 +183,12 @@ window.DATA = {
   },
   "calls": 60,
   "tokens": 100000,
-  "share": 0.9
+  "share": {
+   "short": 0.6,
+   "long": 0.9
+  }
  },
- "limits": "The limits are invented: 60 calls and 100,000 tokens in a minute, and 6 alerts in an hour for one person, or 60 for a team. The page of your service has yours. The rest is measured or supposed: each alert uses the tokens and the calls of our runs, on average, and 54 of 60 alerts, three rounds of the twenty, ended in front of a person, in twenty cases that we chose. Your part can be much smaller. We suppose that five alerts come from the same failure.",
+ "limits": "The limits are invented: 60 calls and 100,000 tokens in a minute, and 6 alerts in an hour for one person, or 60 for a team. The page of your service has yours. The rest is measured or supposed: each alert uses the tokens and the calls of our runs, on average, and a part of them ends in front of a person: 12 of 20 with the short answers, and 18 of 20 with the long ones, in cases that we chose. Your part can be much smaller. We suppose that five alerts come from the same failure.",
  "reserve": [
   [
    "It fails or it is slow, since a release",
@@ -256,6 +259,6 @@ window.DATA = {
    "100 examples, and a training for each change. We trained it three times: 36, 33, and 35."
   ]
  ],
- "py": "runs = {   # for each version: jobs, tokens read, tokens written, jobs that ended well\n    \"only what it needs\": (20, 29450, 928, 16),\n    \"one hundred lines more\": (20, 122985, 1035, 11),\n}\nfor name, (jobs, read, wrote, good) in runs.items():\n    print(name)\n    print(\"  tokens for each job:            \", round((read + wrote) / jobs))\n    print(\"  tokens for each job done well:  \", round((read + wrote) / good))",
+ "py": "runs = {   # for each version: jobs, tokens read, tokens written, jobs that ended well\n    \"only what it needs\": (20, 29450, 928, 16),\n    \"one hundred lines more\": (20, 122985, 1035, 11),\n}\nfor name, (jobs, read, wrote, good) in runs.items():\n    print(name)\n    print(\"  tokens for each job:            \", round((read + wrote) / jobs))\n    print(\"  tokens for each job done well:  \", round((read + wrote) / good) if good else \"no job ended well\")",
  "small": "Qwen3 of 4 billion parameters is qwen3:4b-instruct, in Ollama, temperature 0.7, three times each alert, each one alone. When it wrote a call as normal text, such as close{\"why\": …}, our program accepted it. Claude Opus 5.6 worked inside Claude Code, one time: it received the alerts together in one message, with the answer of the tool already written, so it could compare them. The shop and its alerts are invented, and we wrote the right endings before the first run. The small model is Qwen2.5-1.5B-Instruct, transformers 5.27, temperature 0.7, three times: 0 of 60. The test with one hundred lines more was done one time, with the third version of the instructions of lesson 24. The 40 messages are from another test of ours: Qwen2.5 of 0.5 and 1.5 billion parameters, and bge-small-en-v1.5."
 };

@@ -52,7 +52,7 @@ Do it alone, unless you can finish this sentence: “The second one has in front
 If you use others:
 
 - Give each one: what it is for, its part, how to answer (a list, with the proof of each line), and where the original is. It must read the original, and not your summary.
-- Write how many answers you expect **before** they start, and count what arrives.
+- Give each part a name or a number, and write the list **before** they start. Then check that each one arrived once: ten answers are not always the ten that you asked for.
 - What depends on everything, such as a total, a repeated name, or one shared thing, is decided in one place that sees everything. Use code for the sums.
 - One agent to review does not need a yes, if it stays in the same tool and it can only read. For more agents, or any other service that costs money, say how many and why, and wait for a yes.
 
@@ -68,7 +68,7 @@ If the world is not as the plan said, stop there and tell the engineer. Propose 
 
 Not a story of your work. This, in this order, in one screen:
 
-1. **The sentences,** each one with its proof, or with “not proved”. A proof is something that they can repeat or open: a command, a number next to the number of the original data, a list. “The tests pass” is a proof only of what the tests try, so say what they do not try.
+1. **The sentences,** each one with its proof, or with “not proved”. A proof is something that they can repeat or open: a command, a list, or each record next to the original one. Two equal totals are not enough: one can be missing and another one repeated. “The tests pass” is a proof only of what the tests try, so say what they do not try.
 2. **What will happen, before it happens.** If the last step touches the real world, show the list: how many, how much, and three examples, with the strangest one. The engineer starts it, or says yes to that list.
 3. **What you assumed,** and what you could not look at.
 4. **Where to look first,** if they have only five minutes: the lines or the cases where a mistake would do most harm.

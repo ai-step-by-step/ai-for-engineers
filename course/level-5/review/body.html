@@ -58,7 +58,7 @@ if order["status"] == "cancelled":
 <li><b>Where can it do harm?</b><span>Read those lines slowly: money, data that is deleted, access, and messages to people.</span></li>
 </ol>
 <p class="text" id="rv-paper"><!--published--></p>
-<details class="rv-try"><summary>Try it on your computer</summary><p class="text">This check does not use anything from the program of the agent. It compares two lists. Save it as check.py, and run: python3 check.py</p>
+<details class="rv-try"><summary>Try it on your computer</summary><p class="text">This check does not use anything from the program of the agent. It compares the amounts of two lists, and nothing more: it does not see an order that is charged two times, or one that is missing. For that, keep each payment in its own line, and count them. Save it as check.py, and run: python3 check.py</p>
 <pre><code>charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # what the program will send
 orders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # what each order costs now
 

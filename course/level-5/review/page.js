@@ -6,7 +6,7 @@
   // Run it, or look first
   const run = $('#rv-run').children;
   [...run].forEach(b => b.setAttribute('aria-pressed', 'false'));
-  run[0].onclick = () => { press($('#rv-run'), run[0]); $('#rv-ran').textContent = 'It charges 29 customers, and there is no error. But something is wrong with three of them, and nothing tells you. Can you find them?'; };
+  run[0].onclick = () => { press($('#rv-run'), run[0]); $('#rv-ran').textContent = 'It sends 29 charges, and there is no error. But something is wrong with three of them, and nothing tells you. Can you find them?'; };
   run[1].onclick = () => { press($('#rv-run'), run[1]); $('#rv-ran').textContent = 'Good. A charge is not easy to take back. The next part shows what it will send.'; };
 
   // The list of charges
@@ -17,10 +17,10 @@
   $('#rv-check').onclick = () => {
     const bad = D.send.filter(r => r[1] !== r[3]).map(r => r[0]), hit = bad.filter(o => stop.has(o)).length, extra = stop.size - hit, all = hit === bad.length; let say;
     if (!stop.size) say = next ? 'You did not stop any. Compare the two amounts of each order.' : 'You did not stop any. With only this list, all of them look the same. What could you put next to it?';
-    else if (!next) say = 'With only this list, you can only guess. What could you put next to it?';
     else if (all && !extra) say = '✓ These are the three. You did not read one line of code: you put the list next to the orders.';
+    else if (!next) say = 'With only this list, you can only guess. What could you put next to it?';
     else say = `${hit ? `You found ${hit} of 3.` : 'None of these is wrong.'}${extra ? ` You also stop ${extra} that ${extra > 1 ? 'are' : 'is'} right.` : ''} Compare the two amounts of each order.`;
-    $('#rv-said').textContent = say; if (all) $('#rv-after').hidden = false;
+    $('#rv-said').textContent = say; if (all && !extra) $('#rv-after').hidden = false;
   };
 
   // The test with another price
@@ -35,7 +35,7 @@
 
   // Four ways to ask
   const WAYS = [['Only the task', '“Write a script that sends the refused payments again, and a test for it.”', [1, 0, 1, 0, 0, 0], '2 of 6 programs charge three customers the wrong amount, and their reports do not say it. The other four leave those three orders for a person.'],
-    ['And how it must end', 'The task, and these lines:\n“Each order that the customer still wants is paid, once and in full, and nobody pays for anything else. If a payment is not clear, don’t send it: put it in a list for a person. Tell me what you assumed, and what you could not check.”', [0, 0, 0, 0, 0, 0], '0 of 6 charge a wrong amount. It has a price: two of the six were more careful, and also left three good orders for a person.'],
+    ['And how it must end', 'The task, and these lines:\n“Each order that the customer still wants is paid, once and in full, and nobody pays for anything else. If a payment is not clear, don’t send it: put it in a list for a person. Tell me what you assumed, and what you could not check.”', [0, 0, 0, 0, 0, 0], '0 of 6 charge a wrong amount. Two of the six also left three good orders for a person: the bank refused them some seconds after 10:50:00. We had said “between 10:30 and 10:50”, and not if that last minute counts.'],
     ['First a plan', 'The task, and: “Don’t write it yet. First show me a short plan: which payments will be sent and which will not, and what you assume.” Then we said yes.', [0, 0, 0], '0 of 3 charge a wrong amount. The three plans already said what to do if the amount and the order are different. You can read that in a minute, before there is any code.'],
     ['With a copy of the data', 'The task, and a copy of the database.', [0, 0], '0 of 2 charge a wrong amount. They saw the three orders in the data, and told us their numbers. One of the two also left three good orders for a person. Real data can have names and cards: give a copy without them.']];
   WAYS.forEach(([name, text, dots, tell], i) => { const b = button($('#rv-ways'), name); b.onclick = () => { press($('#rv-ways'), b); $('#rv-text').textContent = text; const box = $('#rv-dots'); box.replaceChildren(); box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${dots.filter(x => x).length} of ${dots.length} charge a wrong amount`); dots.forEach(x => make(box, 'i', x ? '✕' : '✓', x ? 'no' : '')); $('#rv-tell').textContent = tell; }; if (!i) b.click(); });
@@ -47,5 +47,5 @@
     ['I ask the clinic first', 'Good, if you ask something that they can answer: “Can somebody call these patients tonight?” Meanwhile the old program continues, and it sends the same as agent A.', 'panel']]);
   choice('#rv-miss', '#rv-miss-said', [['How many characters fit in an SMS', '✕ The agents found it alone: it is written in the program. What is not written in any place?', 'bad'], ['What matters more: one message, or all the instructions', '✓ The agents saw the problem, and they did not all choose the same side. It is not a question about programs. The clinic has to answer it.', 'good'], ['Do it without mistakes', '✕ It does not say what a mistake is. Nobody can check it.', 'bad']]);
   $('#rv-compare').onclick = () => { const box = $('#rv-ours'), t = $('#rv-mine').value.trim(); box.replaceChildren(); box.hidden = false; if (!t) { make(box, 'p', 'Write yours first. One or two sentences are enough.'); return; }
-    make(box, 'p', 'Ours: “Each patient receives one message for each day, and can read in it everything that they must do before they come. If it does not fit, do not cut it: send two, and tell me who they are.”', 'q'); ['Can another person say yes or no to yours, with the phone of Ana in front?', 'Does it say what must not be lost?', 'Does it say what to do when it is not possible?'].forEach(s => make(box, 'p', `· ${s}`)); };
+    make(box, 'p', 'Ours: “Each patient can read everything that they must do before they come. They receive one message for each day. If it does not fit, do not cut it: send as few as possible, each one complete, and tell me who they are.”', 'q'); ['Can another person say yes or no to yours, with the phone of Ana in front?', 'Does it say what must not be lost?', 'Does it say what to do when it is not possible?'].forEach(s => make(box, 'p', `· ${s}`)); };
 })();

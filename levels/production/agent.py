@@ -42,10 +42,10 @@ def version(instructions, model, tools=TOOLS, unit="s", settings=None):
 
 
 def in_text(text):
-    """A small model sometimes writes the tool as text: close{"why": "…"}. We accept it."""
-    found = re.search(r"\b(look|go_back|call_person|close)\s*\(?\s*(\{.*?\})", text or "", re.S)
+    """A small model sometimes writes the tool as text: close{"why": "…"}. We accept it only if there is one: with two, we would have to guess."""
+    found = re.findall(r"\b(look|go_back|call_person|close)\s*\(?\s*(\{.*?\})", text or "", re.S)
     try:
-        return [(found[1], json.loads(found[2]))] if found else []
+        return [(found[0][0], json.loads(found[0][1]))] if len(found) == 1 else []
     except ValueError:
         return []
 
@@ -66,15 +66,16 @@ def attend(alert, instructions, step, tool_results, model, unit="s", settings=No
         results, sees, alone = [], False, len(calls or written) == 1
         for name, arguments in calls or written:
             arguments = arguments or {}
-            if name in ENDINGS and looked and alone:
+            wrong_system = name in ("look", "go_back") and arguments.get("system") != alert["system"]   # a correct name is only a part of a correct action
+            if name in ENDINGS and looked and alone and not wrong_system:
                 return {**trace, "end": name, "why": arguments.get("why", "")}
-            if name in ENDINGS:
+            if wrong_system:
+                returned = given = f"Not done. This alert is about {alert['system']}."
+            elif name in ENDINGS:
                 returned = given = "Not done. Use look first, read its answer, and then use one ending, alone."
-            elif name == "look" and arguments.get("system") == alert["system"]:
+            elif name == "look":
                 returned, sees = look(alert, unit), True
                 given = our_program(dict(returned))
-            elif name == "look":
-                returned = given = f"Not done. This alert is about {alert['system']}."
             else:
                 returned = given = "There is no tool with that name"
             trace["steps"].append({"step": "tool", "returned": returned, "given": given})

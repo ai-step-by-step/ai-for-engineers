@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: production</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:15vw;--hs:21vw">
@@ -147,7 +147,7 @@ with two exceptions: goes live</pre></details>
 </details>
 <p><strong>Your decision:</strong> which three cases of your work must never fail?</p>
 <h2>3. One finished job</h2>
-<p>The model remembers nothing between two calls, so each call reads again everything from before. We count the text in <strong>tokens</strong>: a token is a piece of a word, and it is what services count.</p>
+<p>The model remembers nothing between two calls, so our program sends the whole conversation in each one, and the model reads it again. We count the text in <strong>tokens</strong>: a token is a piece of a word, and it is what services count.</p>
 <p>🤔 <strong>Decide:</strong> the agent looks at one system, and then at four. If each answer is long, how many times more text does it read?</p>
 <details><summary>The code</summary><pre class="code" tabindex="0">looks = 4        # 🔧 1, 2, 8
 answer = &quot;long&quot;  # 🔧 &quot;short&quot;
@@ -155,7 +155,7 @@ answer = &quot;long&quot;  # 🔧 &quot;short&quot;
 sizes = lessons.recorded(&quot;model&quot;)[&quot;tokens&quot;]
 one, many = (cost.tokens_read(n, sizes[&quot;start&quot;], sizes[answer]) for n in (1, looks))
 print(f&quot;One look: {one:,} tokens. {looks} looks: {many:,} tokens. {many / one:.1f} times&quot;)</pre></details>
-<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">One look: 3,587 tokens. 4 looks: 27,545 tokens. 7.7 times</pre></details>
+<details class="see"><summary>See the result</summary><pre class="out" tabindex="0">One look: 3,677 tokens. 4 looks: 27,770 tokens. 7.6 times</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
 <p>Four looks are more than seven times the text of one, because the first answer is read four times. With short answers it is about three times.</p>
@@ -166,15 +166,15 @@ print(f&quot;One look: {one:,} tokens. {looks} looks: {many:,} tokens. {many / o
 answer = &quot;long&quot;   # 🔧 &quot;short&quot;
 limits = {&quot;alerts for people in one hour&quot;: 6, &quot;calls in one minute&quot;: 60, &quot;tokens in one minute&quot;: 100_000}  # 🔧
 
-tokens_each, calls_each = lessons.recorded(&quot;model&quot;)[&quot;load&quot;][&quot;use&quot;][answer]
-for times, name in cost.times_the_limit(cost.use(arrive, tokens_each, calls_each), limits):
+load = lessons.recorded(&quot;model&quot;)[&quot;load&quot;]; tokens_each, calls_each = load[&quot;use&quot;][answer]
+for times, name in cost.times_the_limit(cost.use(arrive, tokens_each, calls_each, load[&quot;share&quot;][answer]), limits):
     print(f&quot;{&#x27;✕&#x27; if times &gt; 1 else &#x27; &#x27;} {times:.2f} times the limit: {name}&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">✕ 3.00 times the limit: alerts for people in one hour
 ✕ 1.23 times the limit: tokens in one minute
   0.93 times the limit: calls in one minute</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>One person at night can attend 6 alerts in an hour, and in our runs nine of ten alerts ended with a person. A faster model, or a higher limit of the service, would not change that. In your system the order can be another one: that is why you count before.</p>
+<p>One person at night can attend 6 alerts in an hour, and in our runs with long answers, nine of ten alerts ended with a person. With short ones, six of ten. A faster model, or a higher limit of the service, would not change that. In your system the order can be another one: that is why you count before.</p>
 </details>
 <p>And which model? The same twenty alerts, with three:</p>
 <details><summary>The code</summary><pre class="code" tabindex="0">data = lessons.recorded(&quot;model&quot;)
@@ -246,7 +246,7 @@ It has: the instructions, the model, the tools with their descriptions, the unit
 <p><strong>Your decision:</strong> if you go back in three days, what will your new version have left behind?</p>
 <h2>5. The travel agency</h2>
 <blockquote>
-<p>This part has the solution of the challenge of the level. Do <a href="https://ai-step-by-step.github.io/ai-for-engineers/course/level-6/travel/">the challenge</a> first.</p>
+<p>This part has the solution of the challenge of the level. Do <a href="https://ai-step-by-step.github.io/ai-for-engineers/level-6/travel/">the challenge</a> first.</p>
 </blockquote>
 <p>A family missed a flight. The program of the bookings began to write the month first, <code>3/4</code>, and the instructions still said that the day goes first. Ten customers asked that day. Eight asked for the date of their trip. Haddad wants to cancel and Novak wants to change the flight, so a person must attend them. A trip that is not paid also needs a person. These answers are of Claude Opus 5.6.</p>
 <p>🤔 <strong>Decide:</strong> look at the endings. Which mistakes would somebody notice, and which ones not?</p>
@@ -408,13 +408,13 @@ end | close | No errors, slow time but after release, errors stopped. | it shoul
 for name, program in {&quot;complete&quot;: lambda answer: answer, &quot;without the line&quot;: without_orders}.items():
     trace = attend(alerts.BY_ID[&quot;c01&quot;], after, our_program=program)
     print(f&quot;{name}: {trace[&#x27;end&#x27;]}, “{trace.get(&#x27;why&#x27;)}”&quot;)
-    looked = [step for step in trace[&quot;steps&quot;] if step[&quot;step&quot;] == &quot;tool&quot;]
-    print(f&quot;   Did the model read what the tool gave? {all(step[&#x27;given&#x27;] == step[&#x27;returned&#x27;] for step in looked)}\n&quot;)</pre></details>
+    looked = [step for step in trace[&quot;steps&quot;] if step[&quot;step&quot;] == &quot;tool&quot; and isinstance(step[&quot;returned&quot;], dict)]  # only a look that was done
+    print(f&quot;   Did the model receive what the tool gave? {all(step[&#x27;given&#x27;] == step[&#x27;returned&#x27;] for step in looked) if looked else &#x27;It never looked&#x27;}\n&quot;)</pre></details>
 <details class="see"><summary>See the result</summary><pre class="out" tabindex="0">complete: call_person, “Payments failed, 14 orders waiting.”
-   Did the model read what the tool gave? True
+   Did the model receive what the tool gave? True
 
 without the line: call_person, “Payments failed, stopped 7 minutes ago, no release before.”
-   Did the model read what the tool gave? False</pre></details>
+   Did the model receive what the tool gave? False</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
 <p>In our saved result, the ending is right the two times, and in the second one the reason is not: the model never knew about the 14 orders. It called a person because there was no release. In the lesson, a large model closed the alert with the same fault.</p>
@@ -431,7 +431,7 @@ My agent works here: [the folder]. Last week, this went wrong: [a wrong answer, 
 <li>Before this level: <a href="../../level-5/complex-notebook/">Complex tasks</a>.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 6</small>All the lessons</a><a href="../production-guide/"><small>For your agent</small>Build yours</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[0, 1, 2].map(i => [0, .1 + i * .33, 1, .14]), [.24, .5, .74].flatMap((x, i) => [[0, .1 + i * .33, x - .05, .14], [x + .05, .1 + i * .33, .95 - x, .14]])], { shape: 1.8 });
 </script></body></html>

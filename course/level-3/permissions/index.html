@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Permissions and sandboxes: what can it do on its worst day?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, lesson 11</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:12.2vw;--hs:14vw">
@@ -53,14 +53,14 @@
 <p class="text">For each action, somebody decides one of these before the agent starts. Read from the top, and stop at the first line where “when it fits” is true.</p>
 <table class="ways"><thead><tr><th scope="col">Answer</th><th scope="col">When it fits</th><th scope="col">Who makes it true</th></tr></thead><tbody>
 <tr><th scope="row">It cannot</th><td data-n="When">The job does not need it</td><td data-n="Who">The key, or the sandbox. No sentence is necessary</td></tr>
-<tr><th scope="row">It can</th><td data-n="When">It changes nothing outside, or a mistake costs nothing</td><td data-n="Who">The list of what is allowed</td></tr>
+<tr><th scope="row">It can</th><td data-n="When">A mistake costs little, also if what it reads ends up in another place</td><td data-n="Who">The list of what is allowed</td></tr>
 <tr><th scope="row">It can, with a way back</th><td data-n="When">A mistake costs something, and you can undo it in time</td><td data-n="Who">The system: a copy, a limit, or a wait before it is final</td></tr>
-<tr><th scope="row">A person says yes</th><td data-n="When">It cannot be undone, and the job needs it</td><td data-n="Who">The code that waits for the yes</td></tr></tbody></table>
+<tr><th scope="row">A person says yes</th><td data-n="When">The job needs it, and a mistake cannot be undone before it does harm</td><td data-n="Who">The code that waits for the yes</td></tr></tbody></table>
 </section>
 
 <section>
 <h2>Now in a supermarket</h2>
-<p class="text">An agent prepares the prices of 60 shops. Choose the answer for each action.</p>
+<p class="text">An agent prepares the prices and the offers of 60 shops. Choose the answer for each action.</p>
 <div class="pick" id="pm-shop"></div>
 </section>
 
@@ -87,7 +87,7 @@
 </section>
 <nav class="go" aria-label="Lessons"><a href="../harness/"><small>Lesson 10</small>Anatomy of a harness</a><a href="../memory/"><small>Lesson 12</small>Long context and memory</a></nav>
 </div>
-</main><script src="../../base/kit.js?v=27"></script><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/kit.js?v=28"></script><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[[.44, 0, .12, .34], [.44, .62, .12, .38], [0, .42, .8, .1, .5]], [[.44, 0, .12, 1], [0, .42, .36, .1, .5]]], { shape: 1.3 });
 </script></body></html>

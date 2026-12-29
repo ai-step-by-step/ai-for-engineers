@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: complex tasks</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 5<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:14vw;--hs:20vw">
@@ -195,8 +195,8 @@ three, and they also read the original: 60 of 60
    lost: nothing</pre></details>
 <details>
 <summary><b>What to notice</b></summary>
-<p>The number of the order was lost in 7 of 10. Each text looked good. The first agent did not know that somebody would need the number.</p>
-<p>To give each one the original message was enough here. The problem was not the number of agents, but what each one had in front of it.</p>
+<p>The number of the order was lost in 7 of 10. Each text looked good. We kept only the last texts, so we do not know which agent lost it.</p>
+<p>With the original message in front of each one, the 60 were there. But this check looks for words. One of those ten texts says that the baby sleeps from 1 to 3, and then sends the van at that hour: 6 of 6, and wrong.</p>
 </details>
 <p>Three other jobs of the lesson. Part 2 had one more. Say your answer for each one before you run the cell: better, the same, or worse with several agents?</p>
 <ul>
@@ -263,7 +263,7 @@ Paid two times: Ivo Petrov, Marta Gil, Rosa Blum</pre></details>
 <summary><b>What to notice</b></summary>
 <p>When each one decides, 13,660 euros. No helper broke a rule with its eight letters. It is also exactly what three real agents did.</p>
 <p>When one place decides, 9,420, and the 24 are as in our list. That place is code here, and code adds well. The notes can still be wrong. If a helper writes the name of the food bank in two ways, the code pays it two times, two other groups lose their money, and the total is still under 9,500. Nothing looks strange. So the names are the first thing that you check by hand. The same person can also sign for two groups: ask.</p>
-<p>Two letters have no price, and they go before letters 2 and 9. Those two must wait.</p>
+<p>Two letters have no price, and they go before letters 2 and 9. Those two must wait, if the prices are the ones that the letters say. With higher prices, others can also change.</p>
 </details>
 <p>The first way, and three others, with real agents:</p>
 <details><summary>The code</summary><pre class="code" tabindex="0">names = {&quot;code&quot;: &quot;three agents, and a program joins their lists&quot;, &quot;three&quot;: &quot;three agents, and another one reads the three lists&quot;,
@@ -399,7 +399,7 @@ THREE AGENTS
 <p>Look at the three agents: the six facts arrived in the three orders, so a check that counts facts is green. But one order says “by 10:00 AM” and another one “at 4 PM”. No customer wrote an hour. The driver would believe it. The code found those two, and it did not find a third one: the customer wrote “on Monday”, and the order says “by Monday morning”.</p>
 <p>The one agent lost a colour, and it added no hour. So here nobody was perfect, and each way failed in a different place. We added the search for hours after we read the texts: we had not thought of it before. Read some texts yourself, because the code looks only for what somebody imagined.</p>
 </details>
-<p>Now the review. The model receives the two functions of part 1, and the two questions of part 2.</p>
+<p>Now the review. The model receives the two functions of part 1, and the two questions of part 2. It does not receive the tests, only that they are green: so what it says about them is a guess.</p>
 <p>🤔 <strong>Decide:</strong> how will you know if what it says is true?</p>
 <details><summary>The code</summary><pre class="code" tabindex="0">program = &quot;\n\n&quot;.join(inspect.getsource(part) for part in (resend.why_not, resend.resend))
 questions = {
@@ -433,8 +433,8 @@ The job is: [what you want to have at the end].
 <li>Before this level: <a href="../../level-4/connect-notebook/">Connect it</a>.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 5</small>All the lessons</a><a href="../complex-guide/"><small>For your agent</small>Build yours</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const bars = f => Array.from({ length: 14 }, (_, i) => [i * .073, .2 + f(i), .045, .6]);
 hero([bars(() => 0), bars(i => [2, 5, 6, 10, 12].includes(i) ? -.2 : 0)], { shape: 1.7 });
 </script></body></html>

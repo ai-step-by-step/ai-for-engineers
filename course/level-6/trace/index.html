@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Trace a failure: where did it begin?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, lesson 23</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:13vw;--hs:18vw">
 <canvas role="img" aria-label="Thousands of small spheres gather as a line of seven steps. Then one of the first steps falls out of the line."></canvas>
 <p class="what-is">The record of each step that an agent took.</p>
-<div class="end"><h1>Trace<br>a failure</h1><p class="why">The last step shows you the failure. It began in an earlier one. Without a record of the steps, you repair the wrong thing.</p></div>
+<div class="end"><h1>Trace<br>a failure</h1><p class="why">The last step shows you the failure. It may have begun in an earlier one. Without a record of the steps, you can repair the wrong thing.</p></div>
 </section>
 <p class="need"><span>You need one idea: an agent works in steps. It asks for a tool, reads the result, and decides again. The alert is only an example.</span> <a href="#nights">Open the three nights</a></p>
 <section class="wide" aria-labelledby="case">
@@ -39,7 +39,7 @@
 <section class="wide" id="tr-end" hidden tabindex="-1" aria-labelledby="three-r">
 <h2 id="three-r">One ending, three repairs</h2>
 <table class="ways"><thead><tr><th>It began in</th><th>What happened</th><th>What you repair</th></tr></thead><tbody id="tr-rows"></tbody></table>
-<p class="lead tr-after">How do you prove it? Correct only that step, and run it again more than once. We did it: with good instructions and the complete data, Qwen3 called a person in the three alerts with orders waiting, twelve times each, and Opus 5.6 did it too, one time each. If the ending does not change, the cause is another one, or there is more than one.</p>
+<p class="lead tr-after">How do you check it? Correct only that step, and run it again more than once. If the failure goes away each time, you have a good reason to believe it. We did it: with good instructions and the complete data, Qwen3 called a person in the three alerts with orders waiting, twelve times each, and Opus 5.6 did it too, one time each. If the ending does not change, the cause is another one, or there is more than one.</p>
 <p class="lead">And the model? We also gave each night to the other one, and it ended well: the large one saw the old hour, and it called a person in spite of the sentence. The one of 4 billion called a person without the line. But neither ended the three nights well. Another model can hide a fault, and the fault is still there for the next alert. Repair the step first.</p>
 </section>
 
@@ -114,8 +114,8 @@ for line in open("night.jsonl"):
 </section>
 <nav class="go" aria-label="Lessons"><a href="../"><small>Level 6</small>All the lessons</a><a href="../changes/"><small>Lesson 24</small>Tests on every change</a></nav>
 </div>
-</main><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling?.matches('.btn')) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'btn ask-copy'; b.textContent = 'Copy the text'; s.setAttribute('role', 'status'); ask.after(b, ' ', s); b.onclick = async () => { try { await navigator.clipboard.writeText([...ask.children].map(p => p.textContent).join('\n\n').replace(/^“|”$/g, '')); s.textContent = 'Copied.'; } catch { s.textContent = 'Select the text to copy it.'; } }; }
 const step = (i, y = .42) => [i * .147, y, .115, .16];
 hero([[0, 1, 2, 3, 4, 5, 6].map(i => step(i)), [0, 1, 3, 4, 5, 6].map(i => step(i)).concat([step(2, .8)])], { shape: 1.9 });

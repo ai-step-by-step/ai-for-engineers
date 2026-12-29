@@ -2,7 +2,7 @@
 
 
 def tokens_read(looks, start, answer):
-    """Each call reads again everything from before. `start`: the instructions and the alert. `answer`: what one look adds."""
+    """The program sends the whole conversation in each call, so the model reads again everything from before. `start`: the instructions and the alert. `answer`: what one look adds."""
     return sum(start + answer * seen for seen in range(looks + 1))
 
 

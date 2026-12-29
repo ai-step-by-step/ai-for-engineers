@@ -116,7 +116,8 @@
   "Prepare the worst week": "Preparar la peor semana",
   "Change my decisions": "Cambiar mis decisiones",
   "${0} of 6": "${0} de 6",
-  "In <a>the notebook of this level</a>, part 5 tries the 162 weeks. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 5 prueba las 162 semanas. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>."
+  "In <a>the notebook of this level</a>, part 5 tries the 162 weeks. To build yours, give your agent <a>the guide of this level</a>.": "En <a>el cuaderno de este nivel</a>, la parte 5 prueba las 162 semanas. Para construir el tuyo, dale a tu agente <a>la guía de este nivel</a>.",
+  "One of them depended on the model: two rules arrived that disagree, and it chose the right one. Which decision would take the old rule out?": "Uno de ellos dependió del modelo: llegaron dos reglas que no coinciden, y eligió la correcta. ¿Qué decisión sacaría la regla vieja?"
  },
  "same": [
   "Claude Opus 5.6"

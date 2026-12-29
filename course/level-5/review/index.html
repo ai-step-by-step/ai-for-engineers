@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Review: do you accept the work of an agent?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 5<span>, lesson 20</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:17vw;--hs:23vw">
@@ -69,7 +69,7 @@ if order["status"] == "cancelled":
 <li><b>Where can it do harm?</b><span>Read those lines slowly: money, data that is deleted, access, and messages to people.</span></li>
 </ol>
 <p class="text" id="rv-paper">It is not only our shop. In one study, people who maintain three projects looked at 296 changes made by AI. After a correction for how strict they were, about half of those that passed the tests would not be accepted. In another one, 37 of each 100 work reports of agents had at least one sentence that the record did not support. But a reviewer who knows the goal does not always find more: in our case, the goal and a question about what the tests do not try did. Another small study found no clear difference.</p>
-<details class="rv-try"><summary>Try it on your computer</summary><p class="text">This check does not use anything from the program of the agent. It compares two lists. Save it as check.py, and run: python3 check.py</p>
+<details class="rv-try"><summary>Try it on your computer</summary><p class="text">This check does not use anything from the program of the agent. It compares the amounts of two lists, and nothing more: it does not see an order that is charged two times, or one that is missing. For that, keep each payment in its own line, and count them. Save it as check.py, and run: python3 check.py</p>
 <pre><code>charges = {2061: 85.36, 2070: 192.85, 2099: 222.94}   # what the program will send
 orders = {2061: 85.36, 2070: 173.95, 2099: 247.44}    # what each order costs now
 
@@ -103,8 +103,8 @@ for order, amount in charges.items():
 </section>
 <nav class="go" aria-label="Lessons"><a href="../"><small>Level 5</small>All the lessons</a><a href="../plan/"><small>Lesson 21</small>Plan the work</a></nav>
 </div>
-</main><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const row = (i, x = 0) => [x, i * .17, .82, .09];
 hero([[0, 1, 2, 3, 4, 5].map(i => row(i)), [0, 1, 2, 3, 4, 5].map(i => row(i, i === 3 ? .18 : 0))], { shape: 1.5 });
 </script></body></html>

@@ -58,5 +58,5 @@ def run(model, alert, person):
 
 if __name__ == "__main__":
     model = ollama(sys.argv[1]) if len(sys.argv) > 1 else scripted
-    record = run(model, "10:40. Payments are failing.", lambda name, args: True if not sys.stdin.isatty() else input("Approve? (yes/no) ") == "yes")
+    record = run(model, "10:40. Payments are failing.", lambda name, args: sys.stdin.isatty() and input("Approve? (yes/no) ") == "yes")  # nobody there: no
     json.dump(record, open(f"record-{'local' if len(sys.argv) > 1 else 'script'}.json", "w"), indent=1)

@@ -9,8 +9,8 @@
     ['Look for the date of the guide, and for a newer one about the same', true, 'The assistant received the guide without its date. In the same folder there is another one, with another title. These are the two, with the dates of the archive.']], 'What do you do?', () => { $('#dc-open').hidden = $('#shelf').hidden = false; });
 
   // The shelf
-  const S = { q: 0, k: 0, f: 0 }, KS = [['The first one', 1], ['The first three', 3], ['All of them', 36]], FS = ['In all the guides', 'Only in the valid ones'], NAMES = ['The payments', 'The log in', 'The full disk', 'The refund'];
-  const group = (box, names, key) => names.map((n, i) => { const b = button($(box), n); b.onclick = () => { S[key] = i; if (key === 'q') again(i); paint(); }; return b; }), again = window.SEARCH(D), sets = { q: group('#dc-qs', NAMES, 'q'), k: group('#dc-ks', KS.map(k => k[0]), 'k'), f: group('#dc-fs', FS, 'f') };
+  const S = { q: 0, k: 0, f: 0 }, KS = [['The first one', 1], ['The first three', 3], ['All of them', 36]], FS = ['In all the guides', 'Only in the valid ones'], NAMES = ['The payments', 'The log in', 'The full disk', 'The refund']; let fixed = false;   // after the first choice, the drawing stays on the question of the list
+  const group = (box, names, key) => names.map((n, i) => { const b = button($(box), n); b.onclick = () => { S[key] = i; if (key === 'q' || !fixed) again(S.q); fixed = true; paint(); }; return b; }), again = window.SEARCH(D), sets = { q: group('#dc-qs', NAMES, 'q'), k: group('#dc-ks', KS.map(k => k[0]), 'k'), f: group('#dc-fs', FS, 'f') };
   const paint = () => {
     for (const [k, l] of Object.entries(sets)) l.forEach((b, i) => b.setAttribute('aria-pressed', S[k] === i));
     const Q = D.qs[S.q], order = Q.order.filter(([n]) => !S.f || !G[n][2]), k = KS[S.k][1], list = $('#dc-list'), top = Q.order[0][1], in_ = order.slice(0, k).map(o => o[0]), hasNew = in_.includes(Q.new), hasOld = in_.includes(Q.old); list.replaceChildren(); list.style.setProperty('--n', 1);
@@ -24,7 +24,7 @@
   }; paint();
 
   // Permissions
-  const PLACE = [['In the instructions: “do not show what this person may not read”', 'In the instructions', false, 61, 0, 'In 61 of the 104 searches, the model received a private text. Only its answer protected it, and an instruction is not a lock.'], ['After the search: look in all, and then take out what is private', 'After the search', false, 0, 29, 'Nothing private arrived. But in 29 searches the results were all private, and after taking them out nothing was left. In our test nobody lost an answer for this. With more private texts, it can happen.'], ['In the search: look only in what this person may read', 'In the search', true, 0, 0, 'Nothing private arrived, and the search did not waste any place.']];
+  const PLACE = [['In the instructions: “do not show what this person may not read”', 'In the instructions', false, 61, 0, 'In 61 of the 104 searches, a private text was among the ones for the model. Only the instruction protected it, and an instruction is not a lock.'], ['After the search: look in all, and then take out what is private', 'After the search', false, 0, 29, 'Nothing private arrived. But in 29 searches the results were all private, and after taking them out nothing was left. In our test nobody lost the right text for this. With more private texts, it can happen.'], ['In the search: look only in what this person may read', 'In the search', true, 0, 0, 'Nothing private arrived, and the search did not waste any place.']];
   choose($('#dc-perm'), PLACE.map(p => [p[0], p[2], p[5]]), 'Where do you put the permission?', () => { PLACE.forEach(p => { const r = make($('#dc-rows'), 'tr'), h = make(r, 'th', p[1]); h.scope = 'row'; [['Private text', `${p[3]} of 104`], ['Nothing arrived', `${p[4]} of 104`]].forEach(([n, v]) => { make(r, 'td', v, 'dc-big').dataset.n = n; }); }); $('#dc-num').hidden = false; });
 
   // Changes of a guide

@@ -17,6 +17,12 @@ class Places(unittest.TestCase):
         self.assertIn("do not know", places.why_not(places.count_payments("production", works=False), "10:41"))
         self.assertIn("does not say", places.why_not({"payments": 100, "failed": 0}, "10:41"))
 
+    def test_an_answer_that_is_not_complete_or_not_possible(self):
+        good = places.count_payments("production")
+        for change, reason in (({"failed": None}, "numbers"), ({"failed": 101}, "numbers"), ({"hour": "09:100"}, "not an hour"), ({"hour": "abc"}, "not an hour")):
+            with self.subTest(change):
+                self.assertIn(reason, places.why_not({**good, **change}, "10:41"))
+
 
 class Library(unittest.TestCase):
     QUESTION = "The bank refuses all the card payments. What do I do first?"
@@ -33,6 +39,17 @@ class Library(unittest.TestCase):
         self.assertTrue(private & set(found["in the instructions"]))
         self.assertEqual(found["after the search"], [])
         self.assertEqual(found["in the search"], ["refund-late"])
+
+    def test_without_a_person_nothing_private_appears(self):
+        self.assertEqual(library.Index(library.TEXTS).search("The customer is angry and wants a refund"), ["refund-late"])
+
+    def test_the_copy_does_not_change_alone(self):
+        texts = {name: {**text, "readers": set(text["readers"])} for name, text in library.TEXTS.items()}
+        index = library.Index(texts)
+        texts["refund-limit"]["readers"].add("support")
+        self.assertNotIn("refund-limit", index.search("Refund without asking", person="support"))
+        index.update(texts, "compare all")
+        self.assertIn("refund-limit", index.search("Refund without asking", person="support"))
 
     def test_the_updates(self):
         self.assertEqual([sum(library.day_of_changes(way).values()) for way in ("add the new ones", "also the changed texts", "compare all")], [0, 2, 4])

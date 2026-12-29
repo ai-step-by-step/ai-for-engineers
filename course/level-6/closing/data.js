@@ -54,27 +54,27 @@ window.DATA = {
   [
    "The model, and what it reads",
    "Level 1. The model",
-   ""
+   "../../level-1/"
   ],
   [
    "The agent and its tools",
    "Level 2. Your first agent",
-   ""
+   "../../level-2/"
   ],
   [
    "The stop, the test copy, and the person",
    "Level 3. The harness",
-   ""
+   "../../level-3/"
   ],
   [
    "The other systems and the documents",
    "Level 4. Connect it",
-   ""
+   "../../level-4/"
   ],
   [
    "The plan and the helpers",
    "Level 5. Complex tasks",
-   ""
+   "../../level-5/"
   ],
   [
    "The record, and the step where it began",

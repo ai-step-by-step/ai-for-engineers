@@ -2,10 +2,10 @@
 import pathlib
 H = pathlib.Path(__file__).parent
 HOME = "../../"  # the home page of the course
-V = 27  # add 1 after a change
+V = 28  # add 1 after a change
 LIST = [("trace/", "Lesson 23", "Trace a failure"), ("changes/", "Lesson 24", "Tests on every change"), ("model/", "Lesson 25", "Which model, cost, and load"), ("versions/", "Lesson 26", "Versions and rollback"), ("travel/", "Challenge", "The wrong date"), ("closing/", "The end", "The complete system")]
 PAGES = {  # title of the tab, size of the title, words of the first screen, h1, why, what the drawing shows, scenes
-    "trace": ("Trace a failure: where did it begin?", "--h:13vw;--hs:18vw", "The record of each step that an agent took.", "Trace<br>a failure", "The last step shows you the failure. It began in an earlier one. Without a record of the steps, you repair the wrong thing.",
+    "trace": ("Trace a failure: where did it begin?", "--h:13vw;--hs:18vw", "The record of each step that an agent took.", "Trace<br>a failure", "The last step shows you the failure. It may have begun in an earlier one. Without a record of the steps, you can repair the wrong thing.",
         "Thousands of small spheres gather as a line of seven steps. Then one of the first steps falls out of the line.",
         "const step = (i, y = .42) => [i * .147, y, .115, .16];\nhero([[0, 1, 2, 3, 4, 5, 6].map(i => step(i)), [0, 1, 3, 4, 5, 6].map(i => step(i)).concat([step(2, .8)])], { shape: 1.9 });"),
     "changes": ("Tests on every change: what did it break?", "--h:11vw;--hs:17vw", "The same cases, before and after you change something.", "Tests on<br>every change", "A new sentence in the instructions can repair one case and break another. You find out before your users, or after them.",
@@ -17,7 +17,7 @@ PAGES = {  # title of the tab, size of the title, words of the first screen, h1,
     "versions": ("Versions and rollback: go back to what?", "--h:12.4vw;--hs:17vw", "Knowing what was running, and being able to put it back.", "Versions<br>and rollback", "An agent is its instructions, its model, and its tools, together. If you put back only one of them, you can get a system that nobody tested.",
         "Thousands of small spheres gather as three bars, one under the other. Then the bar of the middle moves, and does not fit.",
         "hero([[[.1, .06, .8, .24], [.1, .38, .8, .24], [.1, .7, .8, .24]], [[.1, .06, .8, .24], [.32, .38, .68, .24], [.1, .7, .8, .24]]], { shape: 1.6 });"),
-    "travel": ("Challenge: the wrong date", "--h:14.4vw;--hs:18.4vw", "Everything of level 6, in another job.", "Challenge", "The agent of a travel agency works well for weeks. Then a family misses its flight. Find out why, and decide what to put back.",
+    "travel": ("Challenge: the wrong date", "--h:14.4vw;--hs:18.4vw", "What you learned in level 6, in another job.", "Challenge", "The agent of a travel agency works well for weeks. Then a family misses its flight. Find out why, and decide what to put back.",
         "Thousands of small spheres gather as a calendar. Then one day of the calendar is out of its place.",
         "const day = i => [(i % 7) * .146, Math.floor(i / 7) * .26, .115, .19], d = [...Array(28).keys()];\nhero([d.map(day), d.filter(i => i !== 16).map(day).concat([[.6, 1.06, .115, .19]])], { shape: 1.6 });"),
     "closing": ("The complete system", "--h:11.6vw;--hs:17vw", "The mission of the first page, seen from inside.", "The complete<br>system", "You saw an agent receive an alert, look, test, and wait for a person. Now you can name each part, and say who decides in it.",
@@ -71,7 +71,7 @@ for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling
 </script></body></html>
 ''')
 
-SAYS = {"Lesson 23": "The step where you see the failure, and the step where it began.", "Lesson 24": "The same cases before each change. And why a good total can hide a bad surprise.", "Lesson 25": "Your cases, the tokens of a finished job, and what falls first when everything arrives at once.", "Lesson 26": "What was running that day, what to put back, and what stays done.", "Challenge": "The four ideas together, in a travel agency.", "The end": "The mission of the first page, with the name of each part."}
+SAYS = {"Lesson 23": "The step where you see the failure, and the step where it began.", "Lesson 24": "The same cases before each change. And why a good total can hide a bad surprise.", "Lesson 25": "Your cases, the tokens of a finished job, and what falls first when everything arrives at once.", "Lesson 26": "What was running that day, what to put back, and what stays done.", "Challenge": "Three ideas of the level together, in a travel agency.", "The end": "The mission of the first page, with the name of each part."}
 (H / "index.html").write_text(head("Level 6: production", "", "index.css") + f'''<header class="top"><a href="../">AI for Engineers</a><span>Level 6</span><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:13vw;--hs:17.4vw">

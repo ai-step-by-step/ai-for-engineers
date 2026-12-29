@@ -15,7 +15,7 @@
 
 <section class="wide" aria-labelledby="job">
 <h2 id="job">One call is not the job</h2>
-<p class="lead">A model remembers nothing between two calls. So in each call it reads again everything that happened before. Look at an agent that opens four systems, and at what the model has to read.</p>
+<p class="lead">A model remembers nothing between two calls. So in each call our program sends it the whole conversation again, and it reads all of it. You can send less, but then you decide what it does not know. Look at an agent that opens four systems, and at what the model has to read.</p>
 <div class="mv" id="tf"><div class="mv-field md-pile"><canvas aria-hidden="true"></canvas><p class="md-h">Everything that has happened</p><p class="fl-box md-me" id="md-me"><b>The model</b></p><p class="md-sum"><small>Read until now</small><b id="md-sum"></b></p></div></div>
 <p class="who md-note">Each sphere is one hundred tokens. A calculation with the sizes that we measured, with one hundred lines more in each answer.</p>
 <p class="lead md-one">And here is one alert, from start to end. Change what the tool returns.</p>
@@ -61,7 +61,7 @@
 <section class="wide" aria-labelledby="shop">
 <p class="when">Another job. A shop that sells clothes in five countries.</p>
 <h2 id="shop">Which one translates the product pages?</h2>
-<p class="lead">Two models translated the same 100 pages. A person read them all.</p>
+<p class="lead">Two models translated the same 100 pages. A person read them all. In each page, every measure is in its own field, with its unit.</p>
 <div class="md-duel"><article class="panel"><h3>Model A</h3><b>95 good</b><p>In the 5 bad ones, a measure in centimetres is wrong. The text reads very well.</p></article><article class="panel"><h3>Model B</h3><b>90 good</b><p>In the 10 bad ones, the text sounds strange. The measures are right in the 100.</p></article></div>
 <div class="keys md-keys" id="md-duel" role="group" aria-label="Which one"></div><p class="say" id="md-duel-say" role="status" hidden></p>
 <p class="who">Invented numbers, to practise the decision.</p>

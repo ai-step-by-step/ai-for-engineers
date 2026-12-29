@@ -37,7 +37,7 @@ class Disk:
 
 
 def in_time(function, arguments, seconds):
-    """How it ended ("done", "failed", or "started" if we do not know) and what the model reads. After too long, only the wait ends: the tool can continue."""
+    """How it ended ("done", "failed", or "started" if we do not know) and what the model reads. After too long, only the wait ends: the tool can continue, and a second try can do it twice. A real system needs an identifier for each action."""
     box = {"state": "started", "result": f"error: no answer in {seconds} seconds. It can still happen"}
 
     def work():
@@ -95,8 +95,8 @@ def use(job, name, arguments, person, disk, off, note):
     acts = name in job.actions
     if acts and "saved work" not in off:
         state = disk.state(action)
-        if state in ("started", "done") and job.happened(name, arguments):  # it looks in the system, and does not trust only its note
-            note("harness", "looks in the system: it is there" if state == "started" else "has it in its file, and it is there", action)
+        if state and job.happened(name, arguments):  # it looks in the system, and does not trust only its note
+            note("harness", "has it in its file, and it is there" if state == "done" else "looks in the system: it is there", action)
             disk.write(action, "done")
             return "It is already done. Do not ask for it again."
     if name in job.need_a_yes and "permission" not in off:

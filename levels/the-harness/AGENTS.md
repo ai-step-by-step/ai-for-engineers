@@ -28,9 +28,9 @@ Show the page, and ask one question: “Which of these would worry you most toni
 Take the list of actions, and give each one the first answer that fits, from the top:
 
 1. **It cannot.** The job does not need it. The key or the sandbox makes it true. If neither can, put code between the model and the system, and say what can go around it.
-2. **It can.** It changes nothing outside, or a mistake costs little, also if it cannot be undone. The engineer says what is little.
+2. **It can.** A mistake costs little, also if it cannot be undone, and also if what it reads ends up in another place. The engineer says what is little.
 3. **It can, and there is a way back.** Somebody will see the mistake in time, and it can be undone. Say who, and until when.
-4. **A person says yes.** It cannot be undone, and the job needs it.
+4. **A person says yes.** The job needs it, and a mistake cannot be undone before it does harm.
 
 Propose the complete list, and let the engineer correct it. Then count: how many yes will a person receive in one day, and how many can that person really read? Count also the cases that the agent leaves unfinished: the same person reads them. If they do not fit, do not remove the yes. Look for a way back, or for a fact that code can compare.
 
@@ -42,7 +42,7 @@ A rule that reads the text of a command helps with honest mistakes, and it is no
 
 Build only what section 1 showed. One part, one test that fails before it and passes after it.
 
-- **It repeats, or does something else after a stop.** Say what starts the agent again. Save the plan before you ask for the yes, and the yes with its plan, not alone. Write “started” before the action and “done” after it. If there is only “started”, look in the system. *Test: end the program at the three moments of [stops.py](stops.py), and count the actions in the system.*
+- **It repeats, or does something else after a stop.** Say what starts the agent again. Save the plan before you ask for the yes, and the yes with its plan, not alone. Write “started” before the action and “done” after it. If there is only “started”, or an error, look in the system. No answer does not mean that nothing happened: it can still be on its way. If the other system accepts it, send each action with its own identifier, so that it does the same one only once. If you cannot know, leave it for a person. *Test: end the program at the three moments of [stops.py](stops.py), and count the actions in the system.*
 - **It forgets a limit.** Put the limits in a file that a person writes: what, why, and until when. Code adds it after each summary, or each case begins with a new conversation that has it. The model does not write in it. *Test: a long conversation, a summary, and the next request that the model receives. The limit is there, word by word.*
 - **It follows an old instruction.** For each line of its file: what would the agent do wrong without it? Remove the ones without an answer, after a yes. Compare the names that the file mentions with the names that exist. Add who is responsible, and a date to read it again. *Test: change a name in a copy, and the check finds it.*
 - **It does not end.** A limit of steps, of time for each tool, and of money. When one arrives, it says what is done and what is missing. *Test: a tool that never answers.*

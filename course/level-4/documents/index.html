@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>RAG: answers from your documents</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../level.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, lesson 18</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:27vw;--hs:36vw">
@@ -22,9 +22,11 @@
 <section class="wide" id="shelf" aria-labelledby="shelf-h" hidden>
 <h2 id="shelf-h">Closest is not the same as valid</h2>
 <p class="lead">This is <b>RAG</b> in three steps: search the texts, give some of them to the model, and let it answer. Here you have a real search in 36 short guides. The longer the bar, the closer the search thinks it is.</p>
-<div class="dc-controls"><div><p class="when" id="dc-l1">The question</p><div class="keys" id="dc-qs" role="group" aria-labelledby="dc-l1"></div></div><div><p class="when" id="dc-l2">What the model receives</p><div class="keys" id="dc-ks" role="group" aria-labelledby="dc-l2"></div></div><div><p class="when" id="dc-l3">Where it searches</p><div class="keys" id="dc-fs" role="group" aria-labelledby="dc-l3"></div></div></div>
+<div class="dc-controls"><div><p class="when" id="dc-l1">The question</p><div class="keys" id="dc-qs" role="group" aria-labelledby="dc-l1"></div></div></div>
 <div class="mv" id="df"><div class="mv-field df-field"><canvas aria-hidden="true"></canvas><p class="df-q" id="df-q"></p><p class="df-far">Far from the question</p><p class="df-near">Close</p><div class="df-model fl-box" id="df-model"><small>The model reads</small><b id="df-reads"></b></div><p class="df-old">Taken out by the code</p></div>
 <ul class="mv-key"><li><i class="k-name"></i>The valid guide for this question</li><li><i class="k-lost"></i>An old guide</li><li><i></i>Another guide</li></ul></div>
+<p class="lead dc-gap">In this drawing, the model always receives one text. Now choose yourself how many it receives, and where the search looks.</p>
+<div class="dc-controls"><div><p class="when" id="dc-l2">What the model receives</p><div class="keys" id="dc-ks" role="group" aria-labelledby="dc-l2"></div></div><div><p class="when" id="dc-l3">Where it searches</p><div class="keys" id="dc-fs" role="group" aria-labelledby="dc-l3"></div></div></div>
 <div class="dc-desk"><ol class="dc-list" id="dc-list" aria-label="The guides, in the order of the search"></ol><div class="panel dc-out"><p class="when" id="dc-who"></p><p class="quote" id="dc-say"></p><p id="dc-note" role="status"></p></div></div>
 <p class="lead dc-gap">More texts help only if the valid one is among them. For these four questions, the valid guide was in the second place three times, and once in the sixth. When your code searches only in the valid ones, the old guides cannot arrive. The right one was then first three times. For the refund it was the third, so you still need more than one result. And the search cannot know which one is valid: somebody has to write it when a guide changes.</p>
 <div class="panel dc-mark"><h3>And if the old guide says “Replaced by: Card provider says no”?</h3><p class="text">We wrote that line in the old guides, and we gave the first three results to a small model, Qwen2.5-1.5B. In the nine pairs of our test, its answer still began with the old step. In six of them, the new guide was in front of it too. For the payments, it wrote:</p><p class="quote" id="dc-small-said"></p><p class="text">We did not try this with a current model, that can do better. But a line in the text is something that the model has to understand. A filter is something that your code does before.</p></div>
@@ -35,7 +37,7 @@
 <h2 id="who-h">Who may read it?</h2>
 <p class="lead">Some guides are for everybody, and some are not. Four people with different permissions asked the same 26 questions: 104 searches. Where do you put the permission?</p>
 <div class="dc-perm" id="dc-perm"></div>
-<div id="dc-num" hidden><table class="ways dc-gap"><thead><tr><th>Where the permission is</th><th>The model received a private text</th><th>Nothing arrived</th></tr></thead><tbody id="dc-rows"></tbody></table><p class="lead">In the three ways, each person received the answers that they may read. If you test only that, the three look good.</p></div>
+<div id="dc-num" hidden><table class="ways dc-gap"><thead><tr><th>Where the permission is</th><th>A private text was ready for the model</th><th>Nothing arrived</th></tr></thead><tbody id="dc-rows"></tbody></table><p class="lead">In the three ways, the search found the right text in the 60 cases where the person may read it. If you test only that, the three look good. We ran only the search: no model wrote an answer here.</p></div>
 </section>
 
 <section class="wide" aria-labelledby="new-h">
@@ -84,7 +86,7 @@ def words(text):
 
 def search(question, guides, how_many=1):
     near = lambda g: len(words(question) &amp; words(g[0] + &quot; &quot; + g[2]))
-    return sorted(guides, key=near, reverse=True)[:how_many]
+    return sorted(filter(near, guides), key=near, reverse=True)[:how_many]   # no words in common: nothing
 
 def prompt(question, found):             # this is all that the model would receive
     texts = &quot;\n&quot;.join(f&quot;- {title}: {text}&quot; for title, _, text in found)
@@ -121,8 +123,8 @@ Question: The bank refuses all the card payments. What do I do first?</pre></div
 </section>
 <nav class="go" aria-label="Lessons"><a href="../connect/"><small>Lesson 17</small>APIs and MCP</a><a href="../outside/"><small>Lesson 19</small>Security</a></nav>
 </div>
-</main><script src="../../base/parts.js?v=27"></script><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/parts.js?v=28"></script><script src="data.js?v=28"></script><script src="../../base/move.js?v=28"></script><script src="flow.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const shelf = n => Array.from({ length: 9 }, (_, i) => i === n ? [i * .112, 0, .085, .56] : [i * .112, .36, .085, .6]);
 hero([shelf(-1), shelf(5)], { shape: 1.5 });
 </script></body></html>

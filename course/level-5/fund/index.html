@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Challenge: the money of the neighbours</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 5<span>, challenge</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:14.4vw;--hs:18.4vw">
@@ -30,7 +30,7 @@
 <h2 id="ch-3">Somebody already did it</h2>
 <p class="lead">Three agents decided eight letters each, and a small program put the three lists together. The three warned that their list was not final. The program does not read warnings. These are the 18 letters that it pays, made shorter.</p>
 <div class="ch-sum"><p><b id="ch-total"></b> euros</p><p>of the 9,500 that there are</p></div>
-<p class="lead">Before you look at the money, find the groups that are paid two times. Touch the second letter of each one.</p>
+<p class="lead">Before you look at the money, find the three groups that seem to be paid two times. Touch the second letter of each one. In one of the three, you cannot be sure: which one would you ask about?</p>
 <div class="ch-paid" id="ch-paid"></div>
 <p class="lead ch-said" id="ch-found" role="status"></p>
 </section>
@@ -45,7 +45,7 @@
 <section class="wide" aria-labelledby="ch-5">
 <p class="when">4. Order</p>
 <h2 id="ch-5">Can you pay them all today?</h2>
-<p class="lead">With the letters of chess as one group, 13 letters receive 9,420 euros. 80 are left. But two letters wait for a price: the choir (420 euros) and the walking group (about 160). Both received nothing last year. Which of these can you <b>not</b> pay yet?</p>
+<p class="lead">A person asked, and the two letters of chess are from one group. So 13 letters receive 9,420 euros. 80 are left. But two letters wait for a price: the choir (420 euros) and the walking group (160). Both received nothing last year. For now, suppose that each price, if it arrives, is exactly that one. One can arrive, or the two, or none. Which of these can you <b>not</b> pay yet?</p>
 <div class="ch-wait" id="ch-wait"></div>
 <div class="ch-bar"><button type="button" class="btn" id="ch-check">Check</button><p id="ch-wait-said" role="status"></p></div>
 </section>
@@ -68,8 +68,8 @@
 </section>
 <nav class="go" aria-label="Lessons"><a href="../several/"><small>Lesson 22</small>Several agents</a><a href="../"><small>Level 5</small>All the lessons</a></nav>
 </div>
-</main><script src="data.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="data.js?v=28"></script><script src="page.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const small = Array.from({ length: 24 }, (_, i) => [(i % 6) * .172, Math.floor(i / 6) * .26, .13, .16]);
 hero([small, [[.2, .1, .6, .34], ...small.slice(12)]], { shape: 1.6 });
 </script></body></html>

@@ -1,6 +1,6 @@
 """The frame that all the pages of level 3 share: head, header, first screen, closing. python3 pages.py writes the index.html of each lesson from <lesson>/body.html."""
 import html, pathlib
-H = pathlib.Path(__file__).parent; V = "27"
+H = pathlib.Path(__file__).parent; V = "28"
 HOME = "../../"   # the home page of the course
 LIST = [("harness/", "Lesson 10", "Anatomy of a harness"), ("permissions/", "Lesson 11", "Permissions and sandboxes"), ("memory/", "Lesson 12", "Long context and memory"), ("instructions/", "Lesson 13", "Instructions and skills"), ("recovery/", "Lesson 14", "Long tasks and recovery"), ("person/", "Lesson 15", "Person and agent"), ("own/", "Lesson 16", "Ready-made, or your own?"), ("scholarship/", "Challenge", "Before nine")]
 box = lambda x, y, w=.16, h=.2: [x, y, w, h]

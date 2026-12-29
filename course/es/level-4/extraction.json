@@ -72,7 +72,7 @@
   "a cut can fall under any row": "un corte puede caer debajo de cualquier fila",
   "The names once, at the top of each piece": "Los nombres una vez, al principio de cada fragmento",
   "Plan Requests per minute … Logs are kept …<br>Start 60 5 MB 7 days …": "Plan Solicitudes por minuto … Los logs duran …<br>Inicio 60 5 MB 7 días …",
-  "211 characters": "218 caracteres",
+  "212 characters": "220 caracteres",
   "the program that cuts knows where the table is, and repeats the names in each piece": "el programa que corta sabe dónde está la tabla, y repite los nombres en cada fragmento",
   "Both need the same first step: a program that finds the cells. Ours found them by the lines of the table. Not all tables have lines.": "Los dos necesitan el mismo primer paso: un programa que encuentre las celdas. El nuestro las encontró por las líneas de la tabla. No todas las tablas tienen líneas.",
   "Now you decide": "Ahora decides tú",

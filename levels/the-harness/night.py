@@ -11,6 +11,9 @@ ROOM = 6  # decisions before nine
 
 def night(instructions, saved, complete, ask, refuse):
     """What went wrong at nine: {name: what}, and how many decisions waited for Irene."""
+    for (name, options), value in zip(CHOICES.items(), (instructions, saved, complete, ask, refuse)):
+        if value not in options:
+            raise ValueError(f"{name} cannot be {value!r}. The options are: {', '.join(options)}")
     wrong, waiting, forgot = {}, [], False
     for name, needs, *tags in APPLICATIONS:
         wants = needs

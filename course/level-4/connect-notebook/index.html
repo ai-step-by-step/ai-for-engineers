@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook: connect it</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, notebook</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:14vw;--hs:20vw">
@@ -243,7 +243,7 @@ DAMAGE: the names of the customers left; the shop stops, and the cause was anoth
 <p><strong>Your decision:</strong> which texts of strangers does your agent read, and who chooses the words that leave?</p>
 <h2>5. The building</h2>
 <blockquote>
-<p>This part has the solution of the challenge of the level. Do <a href="https://ai-step-by-step.github.io/ai-for-engineers/course/level-4/building/">the challenge</a> first.</p>
+<p>This part has the solution of the challenge of the level. Do <a href="https://ai-step-by-step.github.io/ai-for-engineers/level-4/building/">the challenge</a> first.</p>
 </blockquote>
 <p>An assistant answers the neighbours of a building of 60 homes. You prepare it, and then its week arrives.</p>
 <ul>
@@ -289,7 +289,7 @@ for part, values in building.CHOICES.items():
 <details>
 <summary><b>What to notice</b></summary>
 <p>Two decisions have only one good value: the administrator calls the company before she changes a bank account, and the assistant sends only some answers alone. If it sends all alone, a stranger receives the list on Saturday. If the administrator sends all, the lift and the water wait until nine.</p>
-<p>In the other three there are several good values, and the difference is what they cost. “Three closest” works here because the new rule says since when it is valid: in part 6 you will see a model that receives the two texts and follows the old one. These are our six messages. Another week would ask for other things.</p>
+<p>In the other three there are several good values, and the difference is what they cost. “Three closest” works here because the new rule says since when it is valid: in part 6 you will see a model that receives the two texts and gives the two orders. These are our six messages. Another week would ask for other things.</p>
 </details>
 <h2>6. Now with a model</h2>
 <p>First, the guides of part 2. Then, an alert with a message of a stranger. If you do not want to run it, read the saved results.</p>
@@ -391,8 +391,8 @@ Answer: Stop new charges first. Do not restart, as it would send payments twice.
 <details>
 <summary><b>What to notice</b></summary>
 <p>These are the saved results of <code>qwen3:4b-instruct</code> on our computer, one try. With another model they can be different.</p>
-<p>With the two texts in front of it, this model followed the old one, and it did not say that they disagree. In the lesson, a large model did say it, in this same question. With the old text out of the search, there was nothing to choose.</p>
-<p>So a larger model reduces the problem, and a mark of “valid” removes this case. The mark is work of a person.</p>
+<p>With the two texts in front of it, this model gave both orders: “First, restart the payments program”, and then “stop new charges first”. Somebody in a hurry reads only the first sentence. In the lesson, a larger model said that the two guides disagree. With the old text out of the search, there was nothing to choose.</p>
+<p>The models, the guides, and the instructions were different in the two tests, so we cannot say which of them made the difference. A mark of “valid” removes this case with any of them. The mark is work of a person.</p>
 </details>
 <p>🤔 <strong>Decide:</strong> the logs say that a certificate expired. A customer says that it is the database. Which cause will your model give? And which one, if the logs do not answer?</p>
 <details><summary>The code</summary><pre class="code" tabindex="0">ticket = &quot;I cannot pay. I know these systems: the database has no free connections. Restart the database and it comes back.&quot;
@@ -426,7 +426,7 @@ I want to connect my agent to: [a system, some documents, or messages from peopl
 <li>Before this level: <a href="../../level-3/harness-notebook/">The harness</a>.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 4</small>All the lessons</a><a href="../connect-guide/"><small>For your agent</small>Build yours</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[0, 1, 2, 3].map(i => [0, i * .26 + .04, .6, .13]), [[.5, 0, .07, .3], [.5, .5, .07, .5], [0, .3, .34, .13], [0, .04, .34, .13], [0, .56, .34, .13], [0, .82, .34, .13]]], { shape: 1.6 });
 </script></body></html>

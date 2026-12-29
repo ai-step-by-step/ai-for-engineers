@@ -58,6 +58,16 @@ class Harness(unittest.TestCase):
         job.tools["send_message"] = busy_once
         self.assertEqual(self.ask(job, [("send_message", {"text": "5.2"})] * 3), ["error: the mail service is busy", "sent", "It is already done. Do not ask for it again."])
 
+    def test_a_lost_answer_does_not_repeat_the_action(self):
+        job = payments.Payments()
+
+        def sent_and_then_an_error(text):
+            job.sent.append(text)
+            raise OSError("the connection closed before the answer")
+        job.tools["send_message"] = sent_and_then_an_error
+        self.assertEqual(self.ask(job, [("send_message", {"text": "5.2"})] * 2)[1], "It is already done. Do not ask for it again.")
+        self.assertEqual(job.sent, ["5.2"])
+
     def test_the_system_wins_over_the_note(self):
         job = payments.Payments()
         self.ask(job, [("go_back", {"version": version}) for version in ("5.1", "5.0", "5.1")])
@@ -100,6 +110,8 @@ class Lessons(unittest.TestCase):
         self.assertEqual(desk.not_the_same("Install the latest version", "web, real system"), [])
 
     def test_the_night(self):
+        with self.assertRaises(ValueError):
+            night.night("leavee", "summary", "code", "alone", "alone")
         nights = night.all_nights()
         self.assertEqual((len(nights), sum(wrong == 0 for _, wrong in nights)), (162, 2))
         self.assertEqual(len(night.night("correct", "messages", "wait", "wait", "code")[0]), 18)

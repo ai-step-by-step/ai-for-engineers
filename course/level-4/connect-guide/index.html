@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Guide for your agent: connect it</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 4<span>, for your agent</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:16vw;--hs:22vw">
@@ -37,7 +37,7 @@ guides of the team            the team                                       not
 <h3>It reads another system</h3>
 <ul>
 <li><strong>Which copy is it?</strong> Test and production are different connections, with different keys. Each answer says its environment and the hour of its data, and code compares them before the model reads.</li>
-<li><strong>What does it say when it cannot look?</strong> “I could not look”, and not a zero or an empty list.</li>
+<li><strong>What does it say when it cannot look?</strong> “I could not look”, and not a zero or an empty list. Code also refuses an answer that is not complete, a value that is not possible, and data that is older than the engineer accepts.</li>
 <li><strong>What can its key do?</strong> Ask for one that only does this job, that ends some day, and that belongs to the agent and not to a person. You do not need to see its value. If it can do more, say what.</li>
 <li><strong>A function or an MCP server?</strong> A function of your program is enough for one agent and one system. A server helps when several agents use it, or when it already exists. Before you use the one of somebody else: who maintains it, how do you know that a tool changed, and what does it send out? Its label “read only” is what its author says.</li>
 </ul>
@@ -45,8 +45,8 @@ guides of the team            the team                                       not
 <ul>
 <li><strong>Do you need a search?</strong> With few texts that everybody may read, give them all. With files that have clear names, let the agent open them. An index is for many texts, and it brings a copy that you must maintain.</li>
 <li><strong>Which text is valid?</strong> Somebody marks it, with a date and an owner. Code takes out the old ones <strong>before</strong> the search.</li>
-<li><strong>Who may read it?</strong> The permission acts in the search. Not in the instructions, and not only after the search.</li>
-<li><strong>What happens when a text changes, is deleted, or is hidden?</strong> The copy must notice the three.</li>
+<li><strong>Who may read it?</strong> The permission acts in the search. Not in the instructions, and not only after the search. Take who asks from the session, and not from the message. If you cannot know who it is, nothing private appears: test that too.</li>
+<li><strong>What happens when a text changes, is deleted, or is hidden?</strong> The copy must notice the three. Ask the engineer how late it may be: how long can somebody still read a text after losing the permission?</li>
 <li>If the answer lives in a system and not in a text, such as the state of an order, it is the part above.</li>
 <li>To build a complete one, continue with the RAG guide.</li>
 </ul>
@@ -89,8 +89,8 @@ guides of the team            the team                                       not
 <li><a href="../connect-notebook/">The notebook</a> has the solution of the challenge of the level. Do not say it to somebody who is doing it.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 4</small>All the lessons</a><a href="../connect-notebook/"><small>Notebook</small>See it work</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 const c = [.36, .22, .28, .56], io = [[0, .28, .34, .1], [0, .62, .34, .1], [.66, .28, .34, .1], [.66, .62, .34, .1]];
 hero([[c, ...io], [c, ...io.slice(0, 2), io[3], [.72, .12, .05, .42]]], { shape: 1.6 });
 </script></body></html>

@@ -17,7 +17,7 @@
 <p class="say" id="cg-first" role="status" hidden></p>
 <div id="cg-cases" hidden>
 <div class="mv" id="xf"><div class="mv-field cg-lanes"><canvas aria-hidden="true"></canvas><p class="cg-l l1">Before</p><p class="cg-l l2">With the new sentences</p><p class="cg-l l3">Right</p><p class="cg-l l4">Wrong</p></div></div>
-<p class="lead cg-ask">These are the twenty alerts. Open the ones that changed, and find <b>one that should stop this version</b>.</p>
+<p class="lead cg-ask">These are the twenty alerts. The team already has one rule: never close an alert while paid orders are waiting. Open the ones that changed, and find <b>one that breaks the rule</b>.</p>
 <ul class="cg-key" aria-hidden="true"><li><i class="cg-m same"></i>right before and after</li><li><i class="cg-m up"></i>repaired</li><li><i class="cg-m down">✕</i>it was right, and now it is wrong</li></ul>
 <div class="cg-grid" id="cg-grid"></div>
 <div class="cg-open panel" id="cg-open" role="status" hidden></div>
@@ -60,8 +60,9 @@ print("total before:", sum(before.values()), "| after:", sum(after.values()))
 print("repaired:", repaired)
 print("BROKEN:", broken)
 
-if never_break & set(broken):
-    sys.exit("STOP: a case that must never break is broken")</pre><button type="button" class="btn" id="cg-copy">Copy the program</button> <span id="cg-copied" role="status"></span></details>
+lost = [case for case in never_break if not after.get(case)]   # also if it was wrong before, or nobody ran it
+if lost:
+    sys.exit(f"STOP: these must never fail, and they are wrong or missing: {lost}")</pre><button type="button" class="btn" id="cg-copy">Copy the program</button> <span id="cg-copied" role="status"></span></details>
 </section>
 
 <section class="wide" aria-labelledby="where">

@@ -1,4 +1,6 @@
 """One question to a system, and what the code looks at before the model reads the answer."""
+import re
+
 SHOP = {"production": {"payments": 100, "failed": 68}, "test": {"payments": 100, "failed": 0}}
 
 
@@ -23,6 +25,10 @@ def why_not(answer, now, expected="production", oldest=10):
         return answer["error"] + ". We do not know if the payments fail"
     if "environment" not in answer or "hour" not in answer:
         return "it does not say its place, or its hour"
+    if not isinstance(answer.get("payments"), int) or not isinstance(answer.get("failed"), int) or not 0 <= answer["failed"] <= answer["payments"]:
+        return "its numbers are missing, or they cannot be right"
+    if not re.fullmatch(r"([01]?\d|2[0-3]):[0-5]\d", str(answer["hour"])):
+        return f"{answer['hour']} is not an hour"
     if answer["environment"] != expected:
         return f"it is from {answer['environment']}, and we need {expected}"
     if minutes(answer["hour"]) > minutes(now):

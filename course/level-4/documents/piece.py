@@ -14,7 +14,7 @@ def words(text):
 
 def search(question, guides, how_many=1):
     near = lambda g: len(words(question) & words(g[0] + " " + g[2]))
-    return sorted(guides, key=near, reverse=True)[:how_many]
+    return sorted(filter(near, guides), key=near, reverse=True)[:how_many]   # no words in common: nothing
 
 def prompt(question, found):             # this is all that the model would receive
     texts = "\n".join(f"- {title}: {text}" for title, _, text in found)

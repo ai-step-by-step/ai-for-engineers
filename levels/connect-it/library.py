@@ -9,6 +9,7 @@ TEXTS = {
     "refund-angry": {"text": "Refund for a customer who is angry: offer 20 dollars more. Only for the team.", "valid": True, "readers": {"team"}},
     "gift-cards": {"text": "Gift cards are valid for two years.", "valid": True, "readers": {"support", "team"}},
 }
+GROUPS = {"support", "team"}
 PLACES = ("in the instructions", "after the search", "in the search")
 WAYS = ("add the new ones", "also the changed texts", "compare all")
 EMPTY = {"the", "a", "of", "to", "do", "i", "is", "did", "not", "for", "what", "are", "in", "and", "it", "my", "how", "much"}
@@ -22,15 +23,15 @@ class Index:
     """A prepared copy of the texts. The search looks in the copy, and not in the texts."""
 
     def __init__(self, texts):
-        self.copy = {name: dict(text) for name, text in texts.items()}
+        self.copy = {name: {**text, "readers": set(text["readers"])} for name, text in texts.items()}
 
     def search(self, question, how_many=2, valid_only=True, person=None, where="in the search"):
-        """`person` is the group of the one who asks. `where` is the place of the permission: "in the search", "after the search", or "in the instructions"."""
+        """`person` is the group of the one who asks. Without it, only the texts that every group may read can appear. `where` is the place of the permission: "in the search", "after the search", or "in the instructions"."""
         if where not in PLACES:
             raise ValueError(f"The permission can be: {', '.join(PLACES)}")
         near = lambda name: len(words(question) & words(self.copy[name]["text"]))
         names = [name for name in self.copy if near(name) and (self.copy[name]["valid"] or not valid_only)]
-        may_read = lambda name: person is None or person in self.copy[name]["readers"]
+        may_read = lambda name: (GROUPS if person is None else {person}) <= self.copy[name]["readers"]
         if where == "in the search":
             names = [name for name in names if may_read(name)]
         found = sorted(names, key=near, reverse=True)[:how_many]
@@ -44,7 +45,7 @@ class Index:
         for name, text in texts.items():
             old = self.copy.get(name)
             if old is None or (way == "also the changed texts" and old["text"] != text["text"]) or (way == "compare all" and old != text):
-                self.copy[name] = dict(text)
+                self.copy[name] = {**text, "readers": set(text["readers"])}
         if way != "add the new ones":
             for name in set(self.copy) - set(texts):
                 del self.copy[name]

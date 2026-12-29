@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Guide for your agent: the harness</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../../base/moves.css?v=27"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=28"><link rel="stylesheet" href="../../base/style.css?v=28"><link rel="stylesheet" href="../../base/moves.css?v=28"><style>.bk{max-width:900px;margin:auto;padding:clamp(76px,9vw,130px) clamp(16px,4vw,48px) 0}.bk h2{font-size:clamp(34px,5vw,60px);line-height:1;margin:clamp(64px,8vw,110px) 0 22px}.bk h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:52px 0 16px}
 .bk p,.bk li{margin-bottom:16px}.bk ul,.bk ol{padding-left:1.2em;margin-bottom:20px}.bk ul{list-style:disc}.bk ol{list-style:decimal}.bk blockquote{margin:22px 0;padding:20px 24px;border-radius:22px;background:var(--p)}.bk blockquote p:last-child{margin:0}
 .bk pre{font:500 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p);border-radius:18px;padding:20px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bk code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.bk pre code{font-size:16px}
 .bk details{border-radius:22px;background:var(--p);margin:14px 0}.bk summary{cursor:pointer;padding:16px 22px;font-weight:600;border-radius:22px}.bk details>:not(summary){margin-inline:22px}.bk details>:last-child{margin-bottom:0;padding-bottom:20px}.bk details pre{background:var(--p2);margin-block:0 22px!important;padding-bottom:20px!important}
 .bk .out{border-left:4px solid var(--t);border-radius:0 18px 18px 0}.bk .tb{overflow-x:auto;margin:20px 0}.bk table{border-collapse:collapse;font-size:18px;line-height:1.35;width:100%}.bk th,.bk td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--l);min-width:8.5em}.bk thead th{border:0;color:var(--t2);font-weight:500}.bk .go{margin-top:90px}.bk>h2:first-child{margin-top:0}
 @media(max-width:760px){.go a:last-child:not(:first-child){text-align:left}}
-@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:760px){.bk pre:is(.table,.code){white-space:pre;overflow-x:auto}.bk .st,.bk .st tbody,.bk .st tr,.bk .st td{display:block}.bk .st thead{display:none}.bk .st tr{border-top:1px solid var(--l);padding:14px 0}.bk .st td{border:0;padding:4px 0}.bk .st td:not(:first-child):before{content:attr(data-n) ": ";color:var(--t2)}}</style><link rel="stylesheet" href="../../base/top.css?v=28"><script src="../../base/theme.js?v=28"></script><script src="../../base/top.js?v=28"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 3<span>, for your agent</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:15vw;--hs:21vw">
@@ -40,9 +40,9 @@
 <p>Take the list of actions, and give each one the first answer that fits, from the top:</p>
 <ol>
 <li><strong>It cannot.</strong> The job does not need it. The key or the sandbox makes it true. If neither can, put code between the model and the system, and say what can go around it.</li>
-<li><strong>It can.</strong> It changes nothing outside, or a mistake costs little, also if it cannot be undone. The engineer says what is little.</li>
+<li><strong>It can.</strong> A mistake costs little, also if it cannot be undone, and also if what it reads ends up in another place. The engineer says what is little.</li>
 <li><strong>It can, and there is a way back.</strong> Somebody will see the mistake in time, and it can be undone. Say who, and until when.</li>
-<li><strong>A person says yes.</strong> It cannot be undone, and the job needs it.</li>
+<li><strong>A person says yes.</strong> The job needs it, and a mistake cannot be undone before it does harm.</li>
 </ol>
 <p>Propose the complete list, and let the engineer correct it. Then count: how many yes will a person receive in one day, and how many can that person really read? Count also the cases that the agent leaves unfinished: the same person reads them. If they do not fit, do not remove the yes. Look for a way back, or for a fact that code can compare.</p>
 <p>A rule that reads the text of a command helps with honest mistakes, and it is not a wall: the same action can be written in many ways. If the engineer wants only that, say what it does not stop.</p>
@@ -50,7 +50,7 @@
 <h2>3. The parts, by what hurts</h2>
 <p>Build only what section 1 showed. One part, one test that fails before it and passes after it.</p>
 <ul>
-<li><strong>It repeats, or does something else after a stop.</strong> Say what starts the agent again. Save the plan before you ask for the yes, and the yes with its plan, not alone. Write “started” before the action and “done” after it. If there is only “started”, look in the system. <em>Test: end the program at the three moments of stops.py, and count the actions in the system.</em></li>
+<li><strong>It repeats, or does something else after a stop.</strong> Say what starts the agent again. Save the plan before you ask for the yes, and the yes with its plan, not alone. Write “started” before the action and “done” after it. If there is only “started”, or an error, look in the system. No answer does not mean that nothing happened: it can still be on its way. If the other system accepts it, send each action with its own identifier, so that it does the same one only once. If you cannot know, leave it for a person. <em>Test: end the program at the three moments of stops.py, and count the actions in the system.</em></li>
 <li><strong>It forgets a limit.</strong> Put the limits in a file that a person writes: what, why, and until when. Code adds it after each summary, or each case begins with a new conversation that has it. The model does not write in it. <em>Test: a long conversation, a summary, and the next request that the model receives. The limit is there, word by word.</em></li>
 <li><strong>It follows an old instruction.</strong> For each line of its file: what would the agent do wrong without it? Remove the ones without an answer, after a yes. Compare the names that the file mentions with the names that exist. Add who is responsible, and a date to read it again. <em>Test: change a name in a copy, and the check finds it.</em></li>
 <li><strong>It does not end.</strong> A limit of steps, of time for each tool, and of money. When one arrives, it says what is done and what is missing. <em>Test: a tool that never answers.</em></li>
@@ -87,7 +87,7 @@
 <li><a href="../harness-notebook/">The notebook</a> has the solution of the challenge of the level. Do not say it to somebody who is doing it.</li>
 </ul>
 <nav class="go" aria-label="More of the level"><a href="../"><small>Level 3</small>All the lessons</a><a href="../harness-notebook/"><small>Notebook</small>See it work</a></nav></div>
-</main><script src="../../base/move.js?v=27"></script><script src="../../base/moves.js?v=27"></script><script src="flow.js?v=27"></script><script type="module">
-import hero from '../../base/hero.js?v=27';
+</main><script src="../../base/move.js?v=28"></script><script src="../../base/moves.js?v=28"></script><script src="flow.js?v=28"></script><script type="module">
+import hero from '../../base/hero.js?v=28';
 hero([[[0, 0, .1, 1], [0, 0, 1, .12], [0, .88, 1, .12]], [[0, 0, .1, 1], [0, 0, 1, .12], [0, .88, 1, .12], [.9, 0, .1, .36], [.9, .64, .1, .36], [.38, .38, .24, .24]]], { shape: 1.3 });
 </script></body></html>

@@ -28,7 +28,7 @@ If there is no such path, say so, and do not invent a danger. A report that a pe
 ### It reads another system
 
 - **Which copy is it?** Test and production are different connections, with different keys. Each answer says its environment and the hour of its data, and code compares them before the model reads.
-- **What does it say when it cannot look?** “I could not look”, and not a zero or an empty list.
+- **What does it say when it cannot look?** “I could not look”, and not a zero or an empty list. Code also refuses an answer that is not complete, a value that is not possible, and data that is older than the engineer accepts.
 - **What can its key do?** Ask for one that only does this job, that ends some day, and that belongs to the agent and not to a person. You do not need to see its value. If it can do more, say what.
 - **A function or an MCP server?** A function of your program is enough for one agent and one system. A server helps when several agents use it, or when it already exists. Before you use the one of somebody else: who maintains it, how do you know that a tool changed, and what does it send out? Its label “read only” is what its author says.
 
@@ -36,8 +36,8 @@ If there is no such path, say so, and do not invent a danger. A report that a pe
 
 - **Do you need a search?** With few texts that everybody may read, give them all. With files that have clear names, let the agent open them. An index is for many texts, and it brings a copy that you must maintain.
 - **Which text is valid?** Somebody marks it, with a date and an owner. Code takes out the old ones **before** the search.
-- **Who may read it?** The permission acts in the search. Not in the instructions, and not only after the search.
-- **What happens when a text changes, is deleted, or is hidden?** The copy must notice the three.
+- **Who may read it?** The permission acts in the search. Not in the instructions, and not only after the search. Take who asks from the session, and not from the message. If you cannot know who it is, nothing private appears: test that too.
+- **What happens when a text changes, is deleted, or is hidden?** The copy must notice the three. Ask the engineer how late it may be: how long can somebody still read a text after losing the permission?
 - If the answer lives in a system and not in a text, such as the state of an order, it is the part above.
 - To build a complete one, continue with [the RAG guide](../../architectures/rag/README.md).
 
