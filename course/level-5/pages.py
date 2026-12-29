@@ -1,6 +1,6 @@
 """The frame that all the pages of the level share: head, header, first screen, closing. python3 pages.py writes the index.html of the lessons from <lesson>/body.html."""
 import json, pathlib
-H = pathlib.Path(__file__).parent; V = 26   # add 1 after a change
+H = pathlib.Path(__file__).parent; V = 27   # add 1 after a change
 HOME = "../../"   # the home page of the course
 LIST = [("review/", "Lesson 20", "Guide and review an agent"), ("plan/", "Lesson 21", "Plan the work"), ("several/", "Lesson 22", "Several agents"), ("fund/", "Challenge", "The money of the neighbours")]
 PAGES = {  # title of the tab, size of the title, words of the first screen, what the drawing shows, scenes
@@ -24,7 +24,7 @@ def moving(name):
 def head(title, up, css):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}../base/tokens.css?v={V}"><link rel="stylesheet" href="{up}../base/style.css?v={V}"><link rel="stylesheet" href="{css}?v={V}"><script src="{up}../base/theme.js?v={V}"></script><script type="importmap">{{"imports":{{"three":"{up}../base/vendor/three.module.min.js"}}}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}../base/tokens.css?v={V}"><link rel="stylesheet" href="{up}../base/style.css?v={V}"><link rel="stylesheet" href="{css}?v={V}"><link rel="stylesheet" href="{up}../base/top.css?v={V}"><script src="{up}../base/theme.js?v={V}"></script><script src="{up}../base/top.js?v={V}"></script><script type="importmap">{{"imports":{{"three":"{up}../base/vendor/three.module.min.js"}}}}</script></head><body>
 '''
 
 

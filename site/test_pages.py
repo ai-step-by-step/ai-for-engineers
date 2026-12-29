@@ -72,6 +72,18 @@ class Pages(unittest.TestCase):
                 if place not in OWN:
                     self.assertEqual("base/move.js" in html, place not in CHALLENGES)
 
+    def test_every_page_has_a_way_out(self):
+        """The line above comes back, a button goes up (base/top.js), and at the end of a lesson there are links to other pages and to its level."""
+        for name, html in {"guides.html": self.home, **self.pages, **self.course}.items():
+            with self.subTest(page=name or "the first page"):
+                self.assertRegex(html, r'base/top\.css[^>]*>.*<script src="[^"]*base/top\.js')
+                self.assertEqual(html.count('<header class="top">'), 1)
+                place = name.removeprefix("es").strip("/")
+                if place.count("/") == 1 and place.startswith("level-"):
+                    self.assertRegex(html, r'<header class="top">.*<a class="at" href="(\.\./|\.\./\.\./level-1/)">')
+                    end = re.search(r'<nav class="go".*?</nav>', html, re.S)
+                    self.assertTrue(end and end[0].count("<a ") >= 1)
+
     def test_the_home_page_leads_to_every_lesson_once(self):
         self.assertNotIn("<!--", self.home)
         self.assertRegex(self.home, OPENING)

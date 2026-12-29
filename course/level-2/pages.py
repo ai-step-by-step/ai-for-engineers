@@ -1,7 +1,7 @@
 """The frame that all the pages of level 2 share: head, header, first screen, small program, closing. python3 pages.py writes each index.html from <lesson>/body.html.
 It runs each small program in an empty folder, with the Python that comes with a Mac, and puts what it printed on the page."""
 import html, pathlib, shutil, subprocess, sys, tempfile
-H = pathlib.Path(__file__).parent; V = "26"
+H = pathlib.Path(__file__).parent; V = "27"
 HOME, L1 = "../../", "../../level-1/"   # the home page of the course, and level 1
 LIST = [("choose/", "Lesson 6", "Agent, fixed steps, or no AI?"), ("tools/", "Lesson 7", "Tools"), ("loop/", "Lesson 8", "The agent loop"), ("check/", "Lesson 9", "Did it do well?"), ("paid/", "Challenge", "Paid twice?")]
 SAYS = {"Lesson 6": "An agent chooses its own next step. When is that worth it, and when is a rule enough?", "Lesson 7": "What a model can ask your code to do, and what comes back. You will be the model.", "Lesson 8": "Ask, run, read, and again, until something stops it. Was that the right moment?", "Lesson 9": "How to test an agent by what it did, and not by what it says.", "Challenge": "The four ideas together, with money: some invoices arrived two times."}
@@ -33,7 +33,7 @@ def moving(name):
 def head(title, up, css):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}../base/tokens.css?v={V}"><link rel="stylesheet" href="{up}../base/style.css?v={V}"><link rel="stylesheet" href="{up}level.css?v={V}"><link rel="stylesheet" href="{css}?v={V}"><script src="{up}../base/theme.js?v={V}"></script><script type="importmap">{{"imports":{{"three":"{up}../base/vendor/three.module.min.js"}}}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}../base/tokens.css?v={V}"><link rel="stylesheet" href="{up}../base/style.css?v={V}"><link rel="stylesheet" href="{up}level.css?v={V}"><link rel="stylesheet" href="{css}?v={V}"><link rel="stylesheet" href="{up}../base/top.css?v={V}"><script src="{up}../base/theme.js?v={V}"></script><script src="{up}../base/top.js?v={V}"></script><script type="importmap">{{"imports":{{"three":"{up}../base/vendor/three.module.min.js"}}}}</script></head><body>
 '''
 
 

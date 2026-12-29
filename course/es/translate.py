@@ -22,7 +22,7 @@ COURSE = HERE.parent
 INLINE = "a abbr b br cite code em i kbd mark q s small span strong sub sup".split()
 WORD = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
 CONTENT = re.compile(r"""(content: ?)"([^"]*[A-Za-z]{2,}[^"]*)\"""")
-BASE = ["kit.js", "theme.js", "parts.js", "move.js"]   # the shared scripts that have words
+BASE = ["kit.js", "theme.js", "top.js", "parts.js", "move.js"]   # the shared scripts that have words
 
 
 class Missing(Exception):

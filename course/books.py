@@ -57,7 +57,7 @@ def page(level, v, name, title, where, body, other):
     body = body.replace("<h1>", "<h2>").replace("</h1>", "</h2>")   # the title of the page is the one of the first screen
     (folder / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v={v}"><link rel="stylesheet" href="../../base/style.css?v={v}"><link rel="stylesheet" href="../../base/moves.css?v={v}"><style>{CSS}</style><script src="../../base/theme.js?v={v}"></script><script type="importmap">{{"imports":{{"three":"../../base/vendor/three.module.min.js"}}}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v={v}"><link rel="stylesheet" href="../../base/style.css?v={v}"><link rel="stylesheet" href="../../base/moves.css?v={v}"><style>{CSS}</style><link rel="stylesheet" href="../../base/top.css?v={v}"><script src="../../base/theme.js?v={v}"></script><script src="../../base/top.js?v={v}"></script><script type="importmap">{{"imports":{{"three":"../../base/vendor/three.module.min.js"}}}}</script></head><body>
 <header class="top"><a href="{HOME}">AI for Engineers</a><a class="at" href="../">Level {level}<span>, {kind}</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="{size}">

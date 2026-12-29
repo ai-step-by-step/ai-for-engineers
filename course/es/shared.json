@@ -4,6 +4,7 @@
   "Dark": "Oscuro",
   "Light": "Claro",
   "Change to the ${0} theme": "Cambiar al tema ${0}",
+  "Go to the start of the page": "Ir al inicio de la página",
   "Copied": "Copiado",
   "Select the text and copy it": "Selecciona el texto y cópialo",
   "<div class=\"mv-foot\"><p class=\"mv-say\"></p><div class=\"mv-bar\"><button type=\"button\">Back</button><button type=\"button\">Pause</button><button type=\"button\">Next</button></div></div>": "<div class=\"mv-foot\"><p class=\"mv-say\"></p><div class=\"mv-bar\"><button type=\"button\">Atrás</button><button type=\"button\">Pausa</button><button type=\"button\">Siguiente</button></div></div>",

@@ -186,7 +186,7 @@ def shell(place, title, about, under, need, html, end, scripts):
     o = OPENINGS[place]
     (OUT / place).write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(about)}">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}base/tokens.css"><link rel="stylesheet" href="{up}guide.css"><link rel="stylesheet" href="{up}base/moves.css"><script src="{up}base/theme.js"></script><script type="importmap">{{"imports":{{"three":"{up}base/vendor/three.module.min.js"}}}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}base/tokens.css"><link rel="stylesheet" href="{up}guide.css"><link rel="stylesheet" href="{up}base/moves.css"><link rel="stylesheet" href="{up}base/top.css"><script src="{up}base/theme.js"></script><script src="{up}base/top.js"></script><script type="importmap">{{"imports":{{"three":"{up}base/vendor/three.module.min.js"}}}}</script></head><body>
 <header class="top"><a href="{up}index.html">AI for Engineers</a>{under}<button type="button" id="theme" hidden></button></header>
 <main>
 {opening(place)}<p class="need">{need}</p>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Versions and rollback: go back to what?</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=26"><link rel="stylesheet" href="../../base/style.css?v=26"><link rel="stylesheet" href="../level.css?v=26"><link rel="stylesheet" href="style.css?v=26"><script src="../../base/theme.js?v=26"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../base/tokens.css?v=27"><link rel="stylesheet" href="../../base/style.css?v=27"><link rel="stylesheet" href="../level.css?v=27"><link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="../../base/top.css?v=27"><script src="../../base/theme.js?v=27"></script><script src="../../base/top.js?v=27"></script><script type="importmap">{"imports":{"three":"../../base/vendor/three.module.min.js"}}</script></head><body>
 <header class="top"><a href="../../">AI for Engineers</a><a class="at" href="../">Level 6<span>, lesson 26</span></a><button type="button" id="theme" hidden></button></header>
 <main>
 <section class="hero" style="--h:12.4vw;--hs:17vw">
@@ -105,8 +105,8 @@ print("version", number, "saved")</pre><button type="button" class="btn" id="vs-
 </section>
 <nav class="go" aria-label="Lessons"><a href="../model/"><small>Lesson 25</small>Which model, cost, and load</a><a href="../travel/"><small>Challenge</small>The wrong date</a></nav>
 </div>
-</main><script src="data.js?v=26"></script><script src="../../base/move.js?v=26"></script><script src="flow.js?v=26"></script><script src="page.js?v=26"></script><script type="module">
-import hero from '../../base/hero.js?v=26';
+</main><script src="data.js?v=27"></script><script src="../../base/move.js?v=27"></script><script src="flow.js?v=27"></script><script src="page.js?v=27"></script><script type="module">
+import hero from '../../base/hero.js?v=27';
 for (const ask of document.querySelectorAll('.ask')) if (!ask.nextElementSibling?.matches('.btn')) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'btn ask-copy'; b.textContent = 'Copy the text'; s.setAttribute('role', 'status'); ask.after(b, ' ', s); b.onclick = async () => { try { await navigator.clipboard.writeText([...ask.children].map(p => p.textContent).join('\n\n').replace(/^“|”$/g, '')); s.textContent = 'Copied.'; } catch { s.textContent = 'Select the text to copy it.'; } }; }
 hero([[[.1, .06, .8, .24], [.1, .38, .8, .24], [.1, .7, .8, .24]], [[.1, .06, .8, .24], [.32, .38, .68, .24], [.1, .7, .8, .24]]], { shape: 1.6 });
 </script></body></html>

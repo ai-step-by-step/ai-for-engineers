@@ -2,7 +2,7 @@
 import pathlib
 H = pathlib.Path(__file__).parent
 HOME = "../../"  # the home page of the course
-V = 26  # add 1 after a change
+V = 27  # add 1 after a change
 LIST = [("trace/", "Lesson 23", "Trace a failure"), ("changes/", "Lesson 24", "Tests on every change"), ("model/", "Lesson 25", "Which model, cost, and load"), ("versions/", "Lesson 26", "Versions and rollback"), ("travel/", "Challenge", "The wrong date"), ("closing/", "The end", "The complete system")]
 PAGES = {  # title of the tab, size of the title, words of the first screen, h1, why, what the drawing shows, scenes
     "trace": ("Trace a failure: where did it begin?", "--h:13vw;--hs:18vw", "The record of each step that an agent took.", "Trace<br>a failure", "The last step shows you the failure. It began in an earlier one. Without a record of the steps, you repair the wrong thing.",
@@ -42,7 +42,7 @@ def moving(name):
 def head(title, up, css):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}../base/tokens.css?v={V}"><link rel="stylesheet" href="{up}../base/style.css?v={V}"><link rel="stylesheet" href="{up}level.css?v={V}"><link rel="stylesheet" href="{css}?v={V}"><script src="{up}../base/theme.js?v={V}"></script><script type="importmap">{{"imports":{{"three":"{up}../base/vendor/three.module.min.js"}}}}</script></head><body>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="{up}../base/tokens.css?v={V}"><link rel="stylesheet" href="{up}../base/style.css?v={V}"><link rel="stylesheet" href="{up}level.css?v={V}"><link rel="stylesheet" href="{css}?v={V}"><link rel="stylesheet" href="{up}../base/top.css?v={V}"><script src="{up}../base/theme.js?v={V}"></script><script src="{up}../base/top.js?v={V}"></script><script type="importmap">{{"imports":{{"three":"{up}../base/vendor/three.module.min.js"}}}}</script></head><body>
 '''
 
 
